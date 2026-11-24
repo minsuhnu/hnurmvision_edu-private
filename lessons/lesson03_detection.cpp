@@ -41,15 +41,19 @@ std::vector<Armor> pair_light_masks(const std::array<cv::Mat, 2>& masks,
       const cv::RotatedRect rect = cv::minAreaRect(contour);
       float length = std::max(rect.size.width, rect.size.height);
       float width = std::min(rect.size.width, rect.size.height);
-      // 远距离灯条在图像上只有 1 px 宽：minAreaRect 退化为零宽矩形，contourArea 也约为 0。
-      // 面积门限改用 max(contourArea, 长*宽)；明确请求细条兼容时，再用轮廓 bbox 短边兜底零宽，
-      // 否则 6 m 处整块装甲板会被面积/长宽比两个门限一起丢掉。
-      if (allow_thin_bars && width < 1.0f) {
-        const cv::Rect box = cv::boundingRect(contour);
-        width = std::max(1.0f, static_cast<float>(std::min(box.width, box.height)));
-        length = std::max(length, static_cast<float>(std::max(box.width, box.height)));
+      // 严格路径（3–4.5 m）保持与基线完全一致：面积只允许用真实轮廓面积，避免细长
+      // 噪点/背景条纹通过面积门限变成伪灯条。
+      float area = static_cast<float>(cv::contourArea(contour));
+      // 远距离兜底路径：6 m 灯条在图像上只有 1 px 宽，minAreaRect 退化为零宽、
+      // contourArea≈0，必须用 bbox 短边兜底并允许 长*宽 作为面积度量。
+      if (allow_thin_bars) {
+        if (width < 1.0f) {
+          const cv::Rect box = cv::boundingRect(contour);
+          width = std::max(1.0f, static_cast<float>(std::min(box.width, box.height)));
+          length = std::max(length, static_cast<float>(std::max(box.width, box.height)));
+        }
+        area = std::max(area, length * width);
       }
-      const float area = std::max(static_cast<float>(cv::contourArea(contour)), length * width);
       if (area < 8.0f || length < 6.0f || width < 1.0f || length / width < 2.0f ||
           length / width > 35.0f)
         continue;
