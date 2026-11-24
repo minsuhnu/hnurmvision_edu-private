@@ -1,0 +1,8 @@
+# sha256 of nn deliverables (produced 2026-11-24T20:36:17+08:00)
+# lessons/lesson03_detection.cpp = current main integration at copy time (nn detect_hybrid + lead pair_light_masks + far detect_opencv far-recovery)
+0e90c1bee4e8b9423367f0d66a75bb072a85db7ab2c1cae210cc6ceeee9d5c24  lessons/lesson03_detection.cpp
+# lessons/lesson03_detection.patch = nn diff vs pre-nn main (detect_hybrid + includes only)
+4faa40e7d93b2566071adaa3ed26534215f35c92f0f5951fba6e7dfb0b964d7d  lessons/lesson03_detection.patch
+78567ab6d8c4362bb44f19a221e62f24836ef952d14c1c9c8874c3ab8b1fc0c2  experiments/tools/nn_hybrid_eval.cpp
+6f8db23ea40c23225f0c6e9a9827a034a14f3acf8605a443e4b2e86c3d9fc3b0  experiments/tools/nn_probe.cpp
+61fe573cb5b61dbdc579538169ab7db332b43085ad2e1401833d8dc54cf8de1b  experiments/notes/nn_report.md

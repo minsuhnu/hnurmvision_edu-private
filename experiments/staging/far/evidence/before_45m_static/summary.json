@@ -1,0 +1,2621 @@
+{
+  "run": {
+    "out": "/tmp/runs/far_base_45m",
+    "argv": [
+      "experiments/bench.py",
+      "--out",
+      "/tmp/runs/far_base_45m",
+      "--scenes",
+      "static",
+      "--seconds",
+      "20",
+      "--attempts",
+      "2",
+      "--binary",
+      "/home/minsu/RM/work-far/build-exp/training",
+      "--lock",
+      "--sim-set",
+      "training.targets_x=-6.5"
+    ],
+    "provenance": {
+      "argv": [
+        "experiments/bench.py",
+        "--out",
+        "/tmp/runs/far_base_45m",
+        "--scenes",
+        "static",
+        "--seconds",
+        "20",
+        "--attempts",
+        "2",
+        "--binary",
+        "/home/minsu/RM/work-far/build-exp/training",
+        "--lock",
+        "--sim-set",
+        "training.targets_x=-6.5"
+      ],
+      "sim_overrides": {
+        "training.targets_x": "-6.5"
+      },
+      "inputs_sha256": {
+        "/home/minsu/RM/work-far/simulation/simulator/target/release/daedalus": "8a83c8cbd454523f24285e0bbb087097149fc238e7af67afe12efe9065adfa4c",
+        "/home/minsu/RM/work-far/build-exp/training": "2ebb84b6cfd6ef9fa3e1200c330e308b038ec57716c90e6eb21ed962f6f968f0",
+        "/home/minsu/RM/work-far/configs/lesson05_tracking.yaml": "e394e7d0dd58dec4514f98ac94c53f40532dfdc57b9a6ba675a3db7ce6e9ef6b",
+        "/home/minsu/RM/work-far/configs/simulation.yaml": "cab52764477ae80577c48f5cb8e60e0748d507b3488c9339790e15fb13209d72",
+        "/home/minsu/RM/work-far/simulation/simulator/config.toml": "c357784f391defad62d3cedc32a5ef1938cab2d2dfd53c45d277200e960cd01b",
+        "/home/minsu/RM/work-far/experiments/bench.py": "1ef76ab5e554ba2eccffa9c88a6e5069af6e6a37d087eede483784d7de23d57f",
+        "experiments/bench.py": "1ef76ab5e554ba2eccffa9c88a6e5069af6e6a37d087eede483784d7de23d57f",
+        "/home/minsu/RM/work-far/src/lesson04_demo.cpp": "674e7b4f7527b7a0cc55972916e7a9746bb2f3f6c810cd65cc2746a7a787f9e8",
+        "/home/minsu/RM/work-far/src/lesson04_runtime.cpp": "f6e0955d68d22e2f8bff7511f422a858b040415cad7c685a1179548c8c00b4bd",
+        "/home/minsu/RM/work-far/src/main.cpp": "1176900d713bbc0353753c8c983ee8048d4cdc67070b5c09cbe1e6d0ff6e5d7a",
+        "/home/minsu/RM/work-far/src/pose_inference.cpp": "64d31b99cf56852c5d962f2f9854fade34fd8255a00426c7d31be20cb65b8eb0",
+        "/home/minsu/RM/work-far/src/realtime_processor.cpp": "cd766cfd56a6c4c722d209044c8ed172b905738c61e8c76a9872bd08bf1d7772",
+        "/home/minsu/RM/work-far/lessons/lesson02_io.cpp": "548473f90d4001b75554aff6ee45554f16e39db9c9185af61d257acaf3cf1f9e",
+        "/home/minsu/RM/work-far/lessons/lesson03_detection.cpp": "f362735f5a7fa3894e809f67b2a1c1a75cdcc6f86caafcb3a3e8c8eac38d5eab",
+        "/home/minsu/RM/work-far/lessons/lesson04_tracking.cpp": "854ff53d3af2497c9893c0b759eda2952753118ac2a3a87e7627215e85322424",
+        "/home/minsu/RM/work-far/lessons/lesson05_aiming.cpp": "1b5f116ecd791909989c91ad4c26329785b3474cf4871e58b42f6a805fdb0866",
+        "/home/minsu/RM/work-far/io/config.cpp": "5749df6d2a34529a886ad1cf9cfff2f5aa9cbdb903104c6a9898f231e111a058",
+        "/home/minsu/RM/work-far/io/config.hpp": "c14bc316af6b3338d4dcb9f1b3c93412f5c763a60fbba8d286269da316d0a0e5",
+        "/home/minsu/RM/work-far/io/io_context.hpp": "e9bf7e89f97888be802dda2a27a38962936939b43bca7e43870a4ea772babacd",
+        "/home/minsu/RM/work-far/include/ballistics.hpp": "5bb2896c8e2dbf4f0289fcb32294067ca5ac1d8071e7139cee4ae1590cff0771",
+        "/home/minsu/RM/work-far/include/fire_control.hpp": "f2b4a28ce962d92adb3a1c707761729c08524c728aef8dc2a259f45e2847122a",
+        "/home/minsu/RM/work-far/include/lessons.hpp": "1a1eea7a1fd29f48868ceaa53a7766b7629c05f507f18a1bbb559df11fe4dc43",
+        "/home/minsu/RM/work-far/include/pose_history.hpp": "253caa30db344b0800b24306e6cbe34511ae075463d80630c0b9c8df59c79640",
+        "/home/minsu/RM/work-far/include/pose_inference.hpp": "f0e030952bdefef00b17db5e98f21580d37eb9d8aeb5c493ce8004c8f776b588",
+        "/home/minsu/RM/work-far/include/realtime_processor.hpp": "a6bee4215f988631f93eff60af06db8ebd74f08774d9d33547d3c5b7c2265529",
+        "/home/minsu/RM/work-far/include/tracking_state.hpp": "ca1011969fe91fd8a0d66c3d6c2a9e6be7d65e7bb2fd07a2957fea728e304efa",
+        "/home/minsu/RM/work-far/include/types.hpp": "00ec07a09abffeb56f2bdc3b99d7b162695d5e9aae726a62f4f31ac1741e6734"
+      },
+      "scenes": [
+        "static"
+      ],
+      "attempts": 2,
+      "seconds": 20.0
+    },
+    "scenes": [
+      "static"
+    ],
+    "attempts_per_scene": 2,
+    "targets_x_m": -6.5,
+    "target_distance_m": 4.5,
+    "detector": "opencv",
+    "seconds_per_window": 20.0,
+    "config": {
+      "training": {
+        "hit_detection": "swept",
+        "hit_debug": false,
+        "damage_per_hit": 10.0,
+        "enabled": true,
+        "observer": "[-11.0, 0.01, 0.0]",
+        "targets_x": -6.5,
+        "targets_y": 0.0,
+        "lane_spacing": 2.0,
+        "solo_target": true,
+        "translation_amplitude": 0.5,
+        "translation_period": 4.0,
+        "rotation_speed": 2.0
+      }
+    }
+  },
+  "timebase": {
+    "mono_at_sim_zero": 3481.7235702827984,
+    "source": "armor_impact_minimisation",
+    "pitch_convention": 0.47234242188587927,
+    "yaw_convention": -1.1977505401272737e-05,
+    "muzzle_z": 0.08497654646635056,
+    "bullet_speed": 25.00000076839496,
+    "refine_delta_s": -0.6,
+    "refine_mean_dist_cm": 3.75,
+    "refine_samples": 1,
+    "yaw_convention_std_deg": 0.06530631802317734,
+    "pitch_convention_std_deg": 3.3880370682040413
+  },
+  "calibration": {
+    "pitch_convention": 0.47234242188587927,
+    "yaw_convention": -1.1977505401272737e-05,
+    "muzzle_z": 0.08497654646635056,
+    "bullet_speed": 25.00000076839496,
+    "yaw_convention_std_deg": 0.06530631802317734,
+    "pitch_convention_std_deg": 3.3880370682040413
+  },
+  "fire_config": {
+    "fire_tolerance_rad": 0.01,
+    "fire_pitch_tolerance_rad": 0.0,
+    "fire_command_jump_rad": 0.08,
+    "source": "binary defaults (no yaml keys)"
+  },
+  "attempts": [
+    {
+      "scene": "static",
+      "attempt": 1,
+      "stem": "static_1",
+      "status": "ok",
+      "start": 3489.7646061385003,
+      "end": 3509.8953267879997,
+      "wall_seconds": 20.13072064949938,
+      "boards": [
+        "armor_0",
+        "armor_1",
+        "armor_2",
+        "armor_3"
+      ],
+      "score": {
+        "accuracy_percent": 0.0,
+        "damage": 0.0,
+        "dps": 0.0,
+        "hits": 0,
+        "off_target": 0,
+        "shots": 178,
+        "target": 0,
+        "test_seconds": 20.117618855000007
+      },
+      "panel_png": null,
+      "scores_json": "/tmp/runs/far_base_45m/static_1_scores.json",
+      "failures": {},
+      "coverage": {
+        "frames": 997,
+        "control": 997,
+        "observed": 997,
+        "shoot_request": 997,
+        "velocity_valid": 997,
+        "control_percent": 100.0,
+        "observed_percent": 100.0,
+        "shoot_request_percent": 100.0,
+        "phase_counts": {
+          "TRACKING": 997
+        },
+        "phase_percent": {
+          "TRACKING": 100.0
+        },
+        "diagnostic_counts": {
+          "PnP + statistical mesh observable fit; mounting assumed": 997
+        },
+        "diagnostic_percent": {
+          "PnP + statistical mesh observable fit; mounting assumed": 100.0
+        },
+        "detections_hist": {
+          "0": 0,
+          "1": 997,
+          "2": 0,
+          "3": 0
+        },
+        "detections_mean": 1.0,
+        "processing_ms": {
+          "n": 997,
+          "mean": 19.75631375225677,
+          "p50": 19.159162,
+          "p90": 21.263231599999997,
+          "std": 2.3097673038076154
+        },
+        "age_ms": {
+          "n": 997,
+          "mean": 60.79399644934804,
+          "p50": 60.401614,
+          "p90": 70.9909734,
+          "std": 7.706354675643753
+        },
+        "phase_transitions": {},
+        "temp_lost_episodes": 0,
+        "temp_lost_mean_s": null
+      },
+      "io": {
+        "write_frames": 1186,
+        "cmd_control": 1186,
+        "cmd_control_percent": 100.0,
+        "cmd_shoot": 1186,
+        "cmd_shoot_percent": 100.0,
+        "can_control": 1186,
+        "can_control_percent": 100.0,
+        "can_fire": 1186,
+        "can_fire_percent": 100.0,
+        "denied": {},
+        "settled_sub_reasons": {},
+        "settled_tolerances": {
+          "model": "measured",
+          "fire_tolerance_rad": 0.01,
+          "fire_pitch_tolerance_rad": 0.0,
+          "fire_command_jump_rad": 0.05,
+          "source": "inferred from io.jsonl",
+          "agreement": 1.0
+        }
+      },
+      "overwritten": {
+        "frames": 897,
+        "processed": 897,
+        "overwritten": 189,
+        "overwritten_final": 238,
+        "result_age_ms": {
+          "n": 897,
+          "mean": 71.67112280379041,
+          "p50": 71.565909,
+          "p90": 84.01365299999999,
+          "std": 10.193737244369146
+        },
+        "capture_age_ms": {
+          "n": 897,
+          "mean": 35.98689666220736,
+          "p50": 35.795334,
+          "p90": 44.634921799999994,
+          "std": 6.375459271649728
+        }
+      },
+      "launches_actual": 179,
+      "shots_from_score": 178,
+      "gt_aim": {
+        "n": 997,
+        "bias_m": [
+          -0.000832556543575,
+          0.10563249485000004,
+          -0.146056550458
+        ],
+        "bias_norm_m": 0.18025380176385694,
+        "residual_norm_p50_m": 0.18025380176385694,
+        "residual_norm_p90_m": 0.18025380176385694,
+        "corrected_norm_p50_m": 0.0,
+        "corrected_norm_p90_m": 0.0,
+        "corrected_std_m": [
+          2.981665621936576e-16,
+          0.0,
+          0.0
+        ],
+        "yaw_error": {
+          "median_deg": -0.012163626765833085,
+          "p90_abs_deg": 0.012163626765833085,
+          "std_deg": 0.0
+        },
+        "pitch_error": {
+          "median_deg": -0.934972562333583,
+          "p90_abs_deg": 0.934972562333583,
+          "std_deg": 3.975693351829396e-16
+        },
+        "calibration": {
+          "pitch_convention": 0.47234242188587927,
+          "yaw_convention": -1.1977505401272737e-05,
+          "muzzle_z": 0.08497654646635056
+        }
+      },
+      "ballistics": {
+        "launches": 179,
+        "kinds": {
+          "Environment": 179
+        },
+        "miss_classes_bias_corrected": {
+          "far_gt8cm": 179
+        },
+        "miss_classes_raw": {
+          "far_gt8cm": 179
+        },
+        "impact_offset_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "impact_offset_norm_cm": 0.0,
+        "hit_zone_radius_cm": 5.0,
+        "armor_hit_min_dist_p50_cm": null,
+        "armor_hit_min_dist_p90_cm": null,
+        "convertible_by_kind": {},
+        "convertible_total": 0,
+        "convertible_qf": 0,
+        "upper_bound_hits": 0,
+        "note": "QueryFailure is counted as a potential hit only as an inference: the swept trajectory stops as close to the armor as real hits do.",
+        "shots": [
+          {
+            "shot_id": 64,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 65,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 66,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 67,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 68,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 69,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 70,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 71,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 72,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 73,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 74,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 75,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 76,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 77,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 78,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 79,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 80,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 81,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 82,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 83,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 84,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 85,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 86,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 87,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 88,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 89,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 90,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 91,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 92,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 93,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 94,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 95,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 96,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 97,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 98,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 99,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 100,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 101,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 102,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 103,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 104,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 105,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 106,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 107,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 108,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 109,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 110,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 111,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 112,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 113,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 114,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 115,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 116,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 117,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 118,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 119,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 120,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 121,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 122,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 123,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 124,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 125,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 126,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 127,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 128,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 129,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 130,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 131,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 132,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 133,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 134,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 135,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 136,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 137,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 138,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 139,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 140,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 141,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 142,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 143,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 144,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 145,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 146,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 147,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 148,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 149,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 150,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 151,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 152,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 153,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 154,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 155,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 156,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 157,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 158,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 159,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 160,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 161,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 162,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 163,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 164,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 165,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 166,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 167,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 168,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 169,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 170,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 171,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 172,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 173,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 174,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 175,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 176,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 177,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 178,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 179,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 180,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 181,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 182,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 183,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 184,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 185,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 186,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 187,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 188,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 189,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 190,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 191,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 192,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 193,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 194,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 195,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 196,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 197,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 198,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 199,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 200,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 201,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 202,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 203,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 204,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 205,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 206,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 207,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 208,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 209,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 210,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 211,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 212,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 213,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 214,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 215,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 216,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 217,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 218,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 219,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 220,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 221,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 222,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 223,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 224,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 225,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 226,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 227,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 228,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 229,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 230,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 231,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 232,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 233,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 234,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 235,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 236,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 237,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 238,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 239,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 240,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 241,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          },
+          {
+            "shot_id": 242,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 51.4
+          }
+        ]
+      }
+    },
+    {
+      "scene": "static",
+      "attempt": 2,
+      "stem": "static_2",
+      "status": "ok",
+      "start": 3513.290411468,
+      "end": 3533.420992981,
+      "wall_seconds": 20.130581512999925,
+      "boards": [
+        "armor_0",
+        "armor_1",
+        "armor_2",
+        "armor_3"
+      ],
+      "score": {
+        "accuracy_percent": 0.5586592178770949,
+        "damage": 10.0,
+        "dps": 0.4966656918700196,
+        "hits": 1,
+        "off_target": 0,
+        "shots": 179,
+        "target": 0,
+        "test_seconds": 20.134267704999967
+      },
+      "panel_png": null,
+      "scores_json": "/tmp/runs/far_base_45m/static_2_scores.json",
+      "failures": {},
+      "coverage": {
+        "frames": 1019,
+        "control": 1019,
+        "observed": 1019,
+        "shoot_request": 1019,
+        "velocity_valid": 1019,
+        "control_percent": 100.0,
+        "observed_percent": 100.0,
+        "shoot_request_percent": 100.0,
+        "phase_counts": {
+          "TRACKING": 1019
+        },
+        "phase_percent": {
+          "TRACKING": 100.0
+        },
+        "diagnostic_counts": {
+          "PnP + statistical mesh observable fit; mounting assumed": 1019
+        },
+        "diagnostic_percent": {
+          "PnP + statistical mesh observable fit; mounting assumed": 100.0
+        },
+        "detections_hist": {
+          "0": 0,
+          "1": 984,
+          "2": 33,
+          "3": 2
+        },
+        "detections_mean": 1.0363101079489696,
+        "processing_ms": {
+          "n": 1019,
+          "mean": 19.23021086457311,
+          "p50": 18.939634,
+          "p90": 20.185701599999998,
+          "std": 1.5587627905192087
+        },
+        "age_ms": {
+          "n": 1019,
+          "mean": 59.463085658488716,
+          "p50": 59.663032,
+          "p90": 67.7420754,
+          "std": 6.700996920110922
+        },
+        "phase_transitions": {},
+        "temp_lost_episodes": 0,
+        "temp_lost_mean_s": null
+      },
+      "io": {
+        "write_frames": 1188,
+        "cmd_control": 1188,
+        "cmd_control_percent": 100.0,
+        "cmd_shoot": 1188,
+        "cmd_shoot_percent": 100.0,
+        "can_control": 1188,
+        "can_control_percent": 100.0,
+        "can_fire": 890,
+        "can_fire_percent": 74.91582491582491,
+        "denied": {
+          "unsettled": 298
+        },
+        "settled_sub_reasons": {
+          "measured_pitch_lag": 298
+        },
+        "settled_tolerances": {
+          "model": "measured",
+          "fire_tolerance_rad": 0.01,
+          "fire_pitch_tolerance_rad": 0.0,
+          "fire_command_jump_rad": 0.05,
+          "source": "inferred from io.jsonl",
+          "agreement": 0.9992
+        }
+      },
+      "overwritten": {
+        "frames": 909,
+        "processed": 909,
+        "overwritten": 168,
+        "overwritten_final": 437,
+        "result_age_ms": {
+          "n": 909,
+          "mean": 69.72599922332233,
+          "p50": 68.536817,
+          "p90": 80.5393258,
+          "std": 8.925953684828782
+        },
+        "capture_age_ms": {
+          "n": 909,
+          "mean": 35.4092540330033,
+          "p50": 34.683143,
+          "p90": 44.3937124,
+          "std": 6.075731742385482
+        }
+      },
+      "launches_actual": 173,
+      "shots_from_score": 179,
+      "gt_aim": {
+        "n": 1019,
+        "bias_m": [
+          -0.000832556543575,
+          0.13068014153000007,
+          -0.146056550458
+        ],
+        "bias_norm_m": 0.1959859905003146,
+        "residual_norm_p50_m": 0.1941815861788038,
+        "residual_norm_p90_m": 0.2271750091648996,
+        "corrected_norm_p50_m": 0.025047646680000035,
+        "corrected_norm_p90_m": 0.060702998318628555,
+        "corrected_std_m": [
+          0.00033096562652178314,
+          0.034256746607018586,
+          0.01003067716192654
+        ],
+        "yaw_error": {
+          "median_deg": -0.012163626765833085,
+          "p90_abs_deg": 0.04256209755371953,
+          "std_deg": 0.02338069747235972
+        },
+        "pitch_error": {
+          "median_deg": 0.8085557551615986,
+          "p90_abs_deg": 7.8219056603319155,
+          "std_deg": 3.622912518489259
+        },
+        "calibration": {
+          "pitch_convention": 0.47234242188587927,
+          "yaw_convention": -1.1977505401272737e-05,
+          "muzzle_z": 0.08497654646635056
+        }
+      },
+      "ballistics": {
+        "launches": 173,
+        "kinds": {
+          "Environment": 168,
+          "Body": 4,
+          "Armor": 1
+        },
+        "miss_classes_bias_corrected": {
+          "far_gt8cm": 172
+        },
+        "miss_classes_raw": {
+          "far_gt8cm": 172
+        },
+        "impact_offset_m": [
+          -0.0079,
+          -0.0095,
+          0.0355
+        ],
+        "impact_offset_norm_cm": 3.75,
+        "hit_zone_radius_cm": 0.0,
+        "armor_hit_min_dist_p50_cm": 0.0,
+        "armor_hit_min_dist_p90_cm": 0.0,
+        "convertible_by_kind": {},
+        "convertible_total": 0,
+        "convertible_qf": 0,
+        "upper_bound_hits": 1,
+        "note": "QueryFailure is counted as a potential hit only as an inference: the swept trajectory stops as close to the armor as real hits do.",
+        "shots": [
+          {
+            "shot_id": 273,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 274,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 275,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 276,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 277,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 278,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 279,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 280,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 281,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 282,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 283,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 284,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 285,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 286,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 287,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 288,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 289,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 290,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 291,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 292,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 293,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 294,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 295,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 296,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 297,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 298,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 299,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 300,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 301,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 302,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 303,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 304,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 305,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 306,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 307,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 308,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 309,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 310,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 311,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 312,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 313,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 314,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 315,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 316,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 317,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 318,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 319,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 320,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 321,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 322,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 323,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 324,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 325,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 326,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 327,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 328,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 329,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 330,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 331,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 332,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 333,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 334,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 335,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 336,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 337,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 338,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 339,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 340,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 341,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 342,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 343,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 344,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 345,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 346,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 347,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 348,
+            "kind": "Environment",
+            "min_dist_cm": 51.4,
+            "corrected_min_cm": 52.57
+          },
+          {
+            "shot_id": 349,
+            "kind": "Environment",
+            "min_dist_cm": 46.5,
+            "corrected_min_cm": 47.69
+          },
+          {
+            "shot_id": 350,
+            "kind": "Environment",
+            "min_dist_cm": 48.67,
+            "corrected_min_cm": 49.86
+          },
+          {
+            "shot_id": 351,
+            "kind": "Environment",
+            "min_dist_cm": 49.09,
+            "corrected_min_cm": 50.27
+          },
+          {
+            "shot_id": 352,
+            "kind": "Environment",
+            "min_dist_cm": 43.85,
+            "corrected_min_cm": 45.07
+          },
+          {
+            "shot_id": 353,
+            "kind": "Environment",
+            "min_dist_cm": 39.19,
+            "corrected_min_cm": 40.43
+          },
+          {
+            "shot_id": 354,
+            "kind": "Environment",
+            "min_dist_cm": 47.29,
+            "corrected_min_cm": 48.48
+          },
+          {
+            "shot_id": 355,
+            "kind": "Environment",
+            "min_dist_cm": 48.23,
+            "corrected_min_cm": 49.42
+          },
+          {
+            "shot_id": 356,
+            "kind": "Environment",
+            "min_dist_cm": 47.39,
+            "corrected_min_cm": 48.59
+          },
+          {
+            "shot_id": 357,
+            "kind": "Environment",
+            "min_dist_cm": 44.3,
+            "corrected_min_cm": 45.5
+          },
+          {
+            "shot_id": 358,
+            "kind": "Environment",
+            "min_dist_cm": 39.96,
+            "corrected_min_cm": 41.19
+          },
+          {
+            "shot_id": 359,
+            "kind": "Environment",
+            "min_dist_cm": 49.45,
+            "corrected_min_cm": 50.64
+          },
+          {
+            "shot_id": 360,
+            "kind": "Environment",
+            "min_dist_cm": 55.32,
+            "corrected_min_cm": 56.47
+          },
+          {
+            "shot_id": 361,
+            "kind": "Environment",
+            "min_dist_cm": 56.02,
+            "corrected_min_cm": 57.18
+          },
+          {
+            "shot_id": 362,
+            "kind": "Environment",
+            "min_dist_cm": 48.54,
+            "corrected_min_cm": 49.72
+          },
+          {
+            "shot_id": 363,
+            "kind": "Environment",
+            "min_dist_cm": 53.98,
+            "corrected_min_cm": 55.15
+          },
+          {
+            "shot_id": 364,
+            "kind": "Environment",
+            "min_dist_cm": 44.36,
+            "corrected_min_cm": 45.56
+          },
+          {
+            "shot_id": 365,
+            "kind": "Environment",
+            "min_dist_cm": 52.87,
+            "corrected_min_cm": 54.04
+          },
+          {
+            "shot_id": 366,
+            "kind": "Environment",
+            "min_dist_cm": 51.49,
+            "corrected_min_cm": 52.66
+          },
+          {
+            "shot_id": 367,
+            "kind": "Environment",
+            "min_dist_cm": 47.3,
+            "corrected_min_cm": 48.49
+          },
+          {
+            "shot_id": 368,
+            "kind": "Environment",
+            "min_dist_cm": 49.59,
+            "corrected_min_cm": 50.77
+          },
+          {
+            "shot_id": 369,
+            "kind": "Environment",
+            "min_dist_cm": 46.48,
+            "corrected_min_cm": 47.68
+          },
+          {
+            "shot_id": 370,
+            "kind": "Environment",
+            "min_dist_cm": 52.52,
+            "corrected_min_cm": 53.69
+          },
+          {
+            "shot_id": 371,
+            "kind": "Environment",
+            "min_dist_cm": 50.06,
+            "corrected_min_cm": 51.24
+          },
+          {
+            "shot_id": 372,
+            "kind": "Environment",
+            "min_dist_cm": 50.06,
+            "corrected_min_cm": 51.24
+          },
+          {
+            "shot_id": 373,
+            "kind": "Environment",
+            "min_dist_cm": 50.06,
+            "corrected_min_cm": 51.24
+          },
+          {
+            "shot_id": 374,
+            "kind": "Environment",
+            "min_dist_cm": 50.06,
+            "corrected_min_cm": 51.24
+          },
+          {
+            "shot_id": 375,
+            "kind": "Environment",
+            "min_dist_cm": 50.06,
+            "corrected_min_cm": 51.24
+          },
+          {
+            "shot_id": 376,
+            "kind": "Environment",
+            "min_dist_cm": 50.06,
+            "corrected_min_cm": 51.24
+          },
+          {
+            "shot_id": 377,
+            "kind": "Environment",
+            "min_dist_cm": 50.06,
+            "corrected_min_cm": 51.24
+          },
+          {
+            "shot_id": 378,
+            "kind": "Environment",
+            "min_dist_cm": 47.84,
+            "corrected_min_cm": 49.03
+          },
+          {
+            "shot_id": 379,
+            "kind": "Environment",
+            "min_dist_cm": 44.27,
+            "corrected_min_cm": 45.48
+          },
+          {
+            "shot_id": 380,
+            "kind": "Environment",
+            "min_dist_cm": 44.26,
+            "corrected_min_cm": 45.47
+          },
+          {
+            "shot_id": 381,
+            "kind": "Environment",
+            "min_dist_cm": 41.6,
+            "corrected_min_cm": 42.83
+          },
+          {
+            "shot_id": 382,
+            "kind": "Environment",
+            "min_dist_cm": 44.36,
+            "corrected_min_cm": 45.57
+          },
+          {
+            "shot_id": 383,
+            "kind": "Environment",
+            "min_dist_cm": 39.88,
+            "corrected_min_cm": 41.11
+          },
+          {
+            "shot_id": 384,
+            "kind": "Environment",
+            "min_dist_cm": 40.77,
+            "corrected_min_cm": 42.0
+          },
+          {
+            "shot_id": 385,
+            "kind": "Environment",
+            "min_dist_cm": 37.39,
+            "corrected_min_cm": 38.65
+          },
+          {
+            "shot_id": 386,
+            "kind": "Environment",
+            "min_dist_cm": 39.61,
+            "corrected_min_cm": 40.85
+          },
+          {
+            "shot_id": 387,
+            "kind": "Environment",
+            "min_dist_cm": 39.06,
+            "corrected_min_cm": 40.3
+          },
+          {
+            "shot_id": 388,
+            "kind": "Environment",
+            "min_dist_cm": 35.35,
+            "corrected_min_cm": 36.61
+          },
+          {
+            "shot_id": 389,
+            "kind": "Environment",
+            "min_dist_cm": 27.37,
+            "corrected_min_cm": 28.73
+          },
+          {
+            "shot_id": 390,
+            "kind": "Environment",
+            "min_dist_cm": 34.32,
+            "corrected_min_cm": 35.6
+          },
+          {
+            "shot_id": 391,
+            "kind": "Environment",
+            "min_dist_cm": 39.45,
+            "corrected_min_cm": 40.69
+          },
+          {
+            "shot_id": 392,
+            "kind": "Environment",
+            "min_dist_cm": 44.22,
+            "corrected_min_cm": 45.43
+          },
+          {
+            "shot_id": 393,
+            "kind": "Environment",
+            "min_dist_cm": 42.6,
+            "corrected_min_cm": 43.82
+          },
+          {
+            "shot_id": 394,
+            "kind": "Environment",
+            "min_dist_cm": 37.22,
+            "corrected_min_cm": 38.47
+          },
+          {
+            "shot_id": 395,
+            "kind": "Environment",
+            "min_dist_cm": 37.22,
+            "corrected_min_cm": 38.47
+          },
+          {
+            "shot_id": 396,
+            "kind": "Environment",
+            "min_dist_cm": 37.22,
+            "corrected_min_cm": 38.47
+          },
+          {
+            "shot_id": 397,
+            "kind": "Environment",
+            "min_dist_cm": 37.22,
+            "corrected_min_cm": 38.47
+          },
+          {
+            "shot_id": 398,
+            "kind": "Environment",
+            "min_dist_cm": 86.24,
+            "corrected_min_cm": 87.33
+          },
+          {
+            "shot_id": 399,
+            "kind": "Environment",
+            "min_dist_cm": 86.24,
+            "corrected_min_cm": 87.33
+          },
+          {
+            "shot_id": 400,
+            "kind": "Environment",
+            "min_dist_cm": 86.24,
+            "corrected_min_cm": 87.33
+          },
+          {
+            "shot_id": 401,
+            "kind": "Environment",
+            "min_dist_cm": 86.24,
+            "corrected_min_cm": 87.33
+          },
+          {
+            "shot_id": 402,
+            "kind": "Environment",
+            "min_dist_cm": 86.24,
+            "corrected_min_cm": 87.33
+          },
+          {
+            "shot_id": 403,
+            "kind": "Environment",
+            "min_dist_cm": 86.24,
+            "corrected_min_cm": 87.33
+          },
+          {
+            "shot_id": 404,
+            "kind": "Environment",
+            "min_dist_cm": 86.24,
+            "corrected_min_cm": 87.33
+          },
+          {
+            "shot_id": 405,
+            "kind": "Environment",
+            "min_dist_cm": 85.77,
+            "corrected_min_cm": 86.85
+          },
+          {
+            "shot_id": 406,
+            "kind": "Environment",
+            "min_dist_cm": 84.55,
+            "corrected_min_cm": 85.63
+          },
+          {
+            "shot_id": 407,
+            "kind": "Environment",
+            "min_dist_cm": 83.36,
+            "corrected_min_cm": 84.45
+          },
+          {
+            "shot_id": 408,
+            "kind": "Environment",
+            "min_dist_cm": 82.37,
+            "corrected_min_cm": 83.46
+          },
+          {
+            "shot_id": 409,
+            "kind": "Environment",
+            "min_dist_cm": 82.91,
+            "corrected_min_cm": 84.0
+          },
+          {
+            "shot_id": 410,
+            "kind": "Environment",
+            "min_dist_cm": 82.91,
+            "corrected_min_cm": 84.0
+          },
+          {
+            "shot_id": 411,
+            "kind": "Environment",
+            "min_dist_cm": 82.24,
+            "corrected_min_cm": 83.33
+          },
+          {
+            "shot_id": 412,
+            "kind": "Environment",
+            "min_dist_cm": 81.64,
+            "corrected_min_cm": 82.73
+          },
+          {
+            "shot_id": 413,
+            "kind": "Environment",
+            "min_dist_cm": 81.47,
+            "corrected_min_cm": 82.56
+          },
+          {
+            "shot_id": 414,
+            "kind": "Environment",
+            "min_dist_cm": 80.6,
+            "corrected_min_cm": 81.69
+          },
+          {
+            "shot_id": 415,
+            "kind": "Environment",
+            "min_dist_cm": 79.07,
+            "corrected_min_cm": 80.17
+          },
+          {
+            "shot_id": 416,
+            "kind": "Environment",
+            "min_dist_cm": 77.1,
+            "corrected_min_cm": 78.2
+          },
+          {
+            "shot_id": 417,
+            "kind": "Body",
+            "min_dist_cm": 19.46,
+            "corrected_min_cm": 15.94
+          },
+          {
+            "shot_id": 418,
+            "kind": "Environment",
+            "min_dist_cm": 43.67,
+            "corrected_min_cm": 40.28
+          },
+          {
+            "shot_id": 419,
+            "kind": "Environment",
+            "min_dist_cm": 43.71,
+            "corrected_min_cm": 40.31
+          },
+          {
+            "shot_id": 420,
+            "kind": "Environment",
+            "min_dist_cm": 43.75,
+            "corrected_min_cm": 40.35
+          },
+          {
+            "shot_id": 421,
+            "kind": "Environment",
+            "min_dist_cm": 43.79,
+            "corrected_min_cm": 40.4
+          },
+          {
+            "shot_id": 422,
+            "kind": "Environment",
+            "min_dist_cm": 43.81,
+            "corrected_min_cm": 40.42
+          },
+          {
+            "shot_id": 423,
+            "kind": "Environment",
+            "min_dist_cm": 43.84,
+            "corrected_min_cm": 40.45
+          },
+          {
+            "shot_id": 424,
+            "kind": "Environment",
+            "min_dist_cm": 43.85,
+            "corrected_min_cm": 40.46
+          },
+          {
+            "shot_id": 425,
+            "kind": "Body",
+            "min_dist_cm": 28.54,
+            "corrected_min_cm": 25.01
+          },
+          {
+            "shot_id": 426,
+            "kind": "Armor",
+            "min_dist_cm": 3.75,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 427,
+            "kind": "Environment",
+            "min_dist_cm": 96.35,
+            "corrected_min_cm": 97.41
+          },
+          {
+            "shot_id": 428,
+            "kind": "Environment",
+            "min_dist_cm": 95.98,
+            "corrected_min_cm": 97.04
+          },
+          {
+            "shot_id": 429,
+            "kind": "Environment",
+            "min_dist_cm": 95.67,
+            "corrected_min_cm": 96.73
+          },
+          {
+            "shot_id": 430,
+            "kind": "Environment",
+            "min_dist_cm": 95.22,
+            "corrected_min_cm": 96.28
+          },
+          {
+            "shot_id": 431,
+            "kind": "Environment",
+            "min_dist_cm": 94.87,
+            "corrected_min_cm": 95.94
+          },
+          {
+            "shot_id": 432,
+            "kind": "Environment",
+            "min_dist_cm": 94.53,
+            "corrected_min_cm": 95.6
+          },
+          {
+            "shot_id": 433,
+            "kind": "Environment",
+            "min_dist_cm": 94.23,
+            "corrected_min_cm": 95.3
+          },
+          {
+            "shot_id": 434,
+            "kind": "Environment",
+            "min_dist_cm": 65.18,
+            "corrected_min_cm": 66.3
+          },
+          {
+            "shot_id": 435,
+            "kind": "Body",
+            "min_dist_cm": 20.36,
+            "corrected_min_cm": 16.82
+          },
+          {
+            "shot_id": 436,
+            "kind": "Environment",
+            "min_dist_cm": 43.54,
+            "corrected_min_cm": 40.11
+          },
+          {
+            "shot_id": 437,
+            "kind": "Environment",
+            "min_dist_cm": 43.58,
+            "corrected_min_cm": 40.15
+          },
+          {
+            "shot_id": 438,
+            "kind": "Environment",
+            "min_dist_cm": 43.61,
+            "corrected_min_cm": 40.18
+          },
+          {
+            "shot_id": 439,
+            "kind": "Environment",
+            "min_dist_cm": 43.62,
+            "corrected_min_cm": 40.21
+          },
+          {
+            "shot_id": 440,
+            "kind": "Environment",
+            "min_dist_cm": 43.66,
+            "corrected_min_cm": 40.24
+          },
+          {
+            "shot_id": 441,
+            "kind": "Environment",
+            "min_dist_cm": 43.68,
+            "corrected_min_cm": 40.27
+          },
+          {
+            "shot_id": 442,
+            "kind": "Body",
+            "min_dist_cm": 12.19,
+            "corrected_min_cm": 8.55
+          },
+          {
+            "shot_id": 443,
+            "kind": "Environment",
+            "min_dist_cm": 17.23,
+            "corrected_min_cm": 18.75
+          },
+          {
+            "shot_id": 444,
+            "kind": "Environment",
+            "min_dist_cm": 16.75,
+            "corrected_min_cm": 18.28
+          },
+          {
+            "shot_id": 445,
+            "kind": "Environment",
+            "min_dist_cm": 16.87,
+            "corrected_min_cm": 18.4
+          }
+        ]
+      },
+      "notes": [
+        "launch events (173) differ from scored shots (179) by >3"
+      ]
+    }
+  ],
+  "aggregate": {
+    "static": {
+      "attempts": 2,
+      "dps_best": 0.4966656918700196,
+      "dps_mean": 0.2483328459350098,
+      "dps_std": 0.2483328459350098,
+      "accuracy_best": 0.5586592178770949,
+      "accuracy_mean": 0.27932960893854747,
+      "accuracy_std": 0.27932960893854747,
+      "hits_total": 1,
+      "shots_total": 357,
+      "off_target_total": 0
+    }
+  },
+  "warnings": []
+}

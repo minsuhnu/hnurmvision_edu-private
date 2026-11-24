@@ -1,0 +1,256 @@
+{
+  "/tmp/full_new03": {
+    "rotation_1": {
+      "score": {
+        "shots": 180,
+        "hits": 0,
+        "accuracy_percent": 0.0,
+        "dps": 0.0
+      },
+      "aim_frames": 1179,
+      "aim_observed_percent": 100.0,
+      "phase": {
+        "TRACKING": 1179
+      },
+      "diagnostic_top": {
+        "PnP + statistical mesh observable fit; mounting assumed": 1179
+      },
+      "target_position_unique": 1,
+      "target_position_span_m": 0.0,
+      "io_write_frames": 1181,
+      "io_cmd_control": 1181,
+      "io_cmd_yaw_unique": 1,
+      "io_cmd_pitch_unique": 1,
+      "io_cmd_yaw_range_deg": [
+        -97.35,
+        -97.35
+      ],
+      "io_can_fire_frames": 1181,
+      "detection_frames": 1077,
+      "detection_unique_corner_sets": 818
+    },
+    "rotation_2": {
+      "score": {
+        "shots": 178,
+        "hits": 0,
+        "accuracy_percent": 0.0,
+        "dps": 0.0
+      },
+      "aim_frames": 1184,
+      "aim_observed_percent": 100.0,
+      "phase": {
+        "TRACKING": 1184
+      },
+      "diagnostic_top": {
+        "PnP + statistical mesh observable fit; mounting assumed": 1184
+      },
+      "target_position_unique": 1,
+      "target_position_span_m": 0.0,
+      "io_write_frames": 1184,
+      "io_cmd_control": 1184,
+      "io_cmd_yaw_unique": 1,
+      "io_cmd_pitch_unique": 1,
+      "io_cmd_yaw_range_deg": [
+        -97.35,
+        -97.35
+      ],
+      "io_can_fire_frames": 1184,
+      "detection_frames": 1095,
+      "detection_unique_corner_sets": 841
+    },
+    "static_1": {
+      "score": {
+        "shots": 179,
+        "hits": 179,
+        "accuracy_percent": 100.0,
+        "dps": 88.97504201150227
+      },
+      "aim_frames": 1008,
+      "aim_observed_percent": 100.0,
+      "phase": {
+        "TRACKING": 1008
+      },
+      "diagnostic_top": {
+        "PnP + statistical mesh observable fit; mounting assumed": 1008
+      },
+      "target_position_unique": 1,
+      "target_position_span_m": 0.0,
+      "io_write_frames": 1180,
+      "io_cmd_control": 1180,
+      "io_cmd_yaw_unique": 1,
+      "io_cmd_pitch_unique": 1,
+      "io_cmd_yaw_range_deg": [
+        -90.03,
+        -90.03
+      ],
+      "io_can_fire_frames": 1180,
+      "detection_frames": 1038,
+      "detection_unique_corner_sets": 2
+    },
+    "static_2": {
+      "score": {
+        "shots": 182,
+        "hits": 182,
+        "accuracy_percent": 100.0,
+        "dps": 90.3975786037045
+      },
+      "aim_frames": 1050,
+      "aim_observed_percent": 100.0,
+      "phase": {
+        "TRACKING": 1050
+      },
+      "diagnostic_top": {
+        "PnP + statistical mesh observable fit; mounting assumed": 1050
+      },
+      "target_position_unique": 1,
+      "target_position_span_m": 0.0,
+      "io_write_frames": 1198,
+      "io_cmd_control": 1198,
+      "io_cmd_yaw_unique": 1,
+      "io_cmd_pitch_unique": 1,
+      "io_cmd_yaw_range_deg": [
+        -90.03,
+        -90.03
+      ],
+      "io_can_fire_frames": 1198,
+      "detection_frames": 1091,
+      "detection_unique_corner_sets": 2
+    },
+    "translation_1": {
+      "score": {
+        "shots": 46,
+        "hits": 0,
+        "accuracy_percent": 0.0,
+        "dps": 0.0
+      },
+      "aim_frames": 1184,
+      "aim_observed_percent": 24.24,
+      "phase": {
+        "TEMP_LOST": 168,
+        "TRACKING": 282,
+        "LOST": 729,
+        "DETECTING": 5
+      },
+      "diagnostic_top": {
+        "mesh observable refinement rejected": 736,
+        "PnP + statistical mesh observable fit; mounting assumed": 287,
+        "no candidate meets caller-provided reprojection limit": 161
+      },
+      "target_position_unique": 157,
+      "target_position_span_m": 0.4315,
+      "io_write_frames": 1197,
+      "io_cmd_control": 285,
+      "io_cmd_yaw_unique": 162,
+      "io_cmd_pitch_unique": 179,
+      "io_cmd_yaw_range_deg": [
+        -98.22,
+        -97.0
+      ],
+      "io_can_fire_frames": 260,
+      "detection_frames": 1137,
+      "detection_unique_corner_sets": 1063
+    },
+    "translation_2": {
+      "score": {
+        "shots": 61,
+        "hits": 0,
+        "accuracy_percent": 0.0,
+        "dps": 0.0
+      },
+      "aim_frames": 1168,
+      "aim_observed_percent": 32.71,
+      "phase": {
+        "TRACKING": 378,
+        "TEMP_LOST": 177,
+        "LOST": 609,
+        "DETECTING": 4
+      },
+      "diagnostic_top": {
+        "mesh observable refinement rejected": 629,
+        "PnP + statistical mesh observable fit; mounting assumed": 382,
+        "no candidate meets caller-provided reprojection limit": 157
+      },
+      "target_position_unique": 142,
+      "target_position_span_m": 0.4208,
+      "io_write_frames": 1186,
+      "io_cmd_control": 390,
+      "io_cmd_yaw_unique": 161,
+      "io_cmd_pitch_unique": 174,
+      "io_cmd_yaw_range_deg": [
+        -98.28,
+        -96.88
+      ],
+      "io_can_fire_frames": 361,
+      "detection_frames": 1126,
+      "detection_unique_corner_sets": 1033
+    }
+  },
+  "/tmp/rot_new01": {
+    "rotation_1": {
+      "score": {
+        "shots": 133,
+        "hits": 50,
+        "accuracy_percent": 37.59398496240601,
+        "dps": 24.855167231747853
+      },
+      "aim_frames": 1016,
+      "aim_observed_percent": 99.61,
+      "phase": {
+        "TRACKING": 903,
+        "DETECTING": 109,
+        "TEMP_LOST": 3,
+        "LOST": 1
+      },
+      "diagnostic_top": {
+        "PnP + statistical mesh observable fit; mounting assumed": 1012,
+        "mesh observable refinement rejected": 4
+      },
+      "target_position_unique": 1010,
+      "target_position_span_m": 2.978,
+      "io_write_frames": 1183,
+      "io_cmd_control": 977,
+      "io_cmd_yaw_unique": 722,
+      "io_cmd_pitch_unique": 621,
+      "io_cmd_yaw_range_deg": [
+        -95.41,
+        -85.95
+      ],
+      "io_can_fire_frames": 487,
+      "detection_frames": 1044,
+      "detection_unique_corner_sets": 1101
+    },
+    "rotation_2": {
+      "score": {
+        "shots": 136,
+        "hits": 55,
+        "accuracy_percent": 40.44117647058823,
+        "dps": 27.31669465995036
+      },
+      "aim_frames": 1014,
+      "aim_observed_percent": 99.8,
+      "phase": {
+        "TRACKING": 908,
+        "DETECTING": 104,
+        "LOST": 1,
+        "TEMP_LOST": 1
+      },
+      "diagnostic_top": {
+        "PnP + statistical mesh observable fit; mounting assumed": 1012,
+        "mesh observable refinement rejected": 2
+      },
+      "target_position_unique": 1012,
+      "target_position_span_m": 0.8254,
+      "io_write_frames": 1179,
+      "io_cmd_control": 980,
+      "io_cmd_yaw_unique": 749,
+      "io_cmd_pitch_unique": 612,
+      "io_cmd_yaw_range_deg": [
+        -96.45,
+        -85.56
+      ],
+      "io_can_fire_frames": 589,
+      "detection_frames": 1057,
+      "detection_unique_corner_sets": 1127
+    }
+  }
+}

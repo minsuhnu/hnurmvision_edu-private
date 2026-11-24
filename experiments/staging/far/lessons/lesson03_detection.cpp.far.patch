@@ -1,0 +1,54 @@
+--- mainline_lesson03_orig.cpp	2026-11-24 20:24:19.721334468 +0800
++++ mainline_lesson03_patched.cpp	2026-11-24 20:24:19.714333809 +0800
+@@ -31,17 +31,27 @@
+   std::size_t right;
+ };
+ 
+-std::vector<Armor> pair_light_masks(const std::array<cv::Mat, 2>& masks) {
++std::vector<Armor> pair_light_masks(const std::array<cv::Mat, 2>& masks,
++                                    bool allow_thin_bars = false) {
+   std::vector<LightBar> lights;
+   for (int color = 0; color < 2; ++color) {
+     std::vector<std::vector<cv::Point>> contours;
+     cv::findContours(masks[color], contours, cv::RETR_EXTERNAL, cv::CHAIN_APPROX_SIMPLE);
+     for (const auto& contour : contours) {
+-      if (cv::contourArea(contour) < 8.0) continue;
+       const cv::RotatedRect rect = cv::minAreaRect(contour);
+-      const float length = std::max(rect.size.width, rect.size.height);
+-      const float width = std::min(rect.size.width, rect.size.height);
+-      if (length < 6.0f || width < 1.0f || length / width < 2.0f || length / width > 35.0f)
++      float length = std::max(rect.size.width, rect.size.height);
++      float width = std::min(rect.size.width, rect.size.height);
++      // 远距离灯条在图像上只有 1 px 宽：minAreaRect 退化为零宽矩形，contourArea 也约为 0。
++      // 面积门限改用 max(contourArea, 长*宽)；明确请求细条兼容时，再用轮廓 bbox 短边兜底零宽，
++      // 否则 6 m 处整块装甲板会被面积/长宽比两个门限一起丢掉。
++      if (allow_thin_bars && width < 1.0f) {
++        const cv::Rect box = cv::boundingRect(contour);
++        width = std::max(1.0f, static_cast<float>(std::min(box.width, box.height)));
++        length = std::max(length, static_cast<float>(std::max(box.width, box.height)));
++      }
++      const float area = std::max(static_cast<float>(cv::contourArea(contour)), length * width);
++      if (area < 8.0f || length < 6.0f || width < 1.0f || length / width < 2.0f ||
++          length / width > 35.0f)
+         continue;
+ 
+       cv::Point2f corners[4];
+@@ -123,7 +133,17 @@
+     cv::subtract(channels[color == 0 ? 2 : 0], channels[color == 0 ? 0 : 2], difference);
+     cv::threshold(difference, masks[color], 70, 255, cv::THRESH_BINARY);
+   }
+-  return pair_light_masks(masks);
++  auto armors = pair_light_masks(masks);
++  if (!armors.empty()) return armors;
++  // 远距离回退：仿真相机 fx=1303.7，6 m 时灯条只有约 9-13 px 高、1 px 宽，
++  // 抗锯齿后 B-R 峰值约 80-90，70 阈值只剩 1 px 宽、面积趋近 0，严格门限必然丢检。
++  // 只在严格阈值一无所获时二次检测（更低阈值 + 细条几何），3 m/4.5 m 的检出行为不变。
++  for (int color = 0; color < 2; ++color) {
++    cv::Mat difference;
++    cv::subtract(channels[color == 0 ? 2 : 0], channels[color == 0 ? 0 : 2], difference);
++    cv::threshold(difference, masks[color], 40, 255, cv::THRESH_BINARY);
++  }
++  return pair_light_masks(masks, true);
+ }
+ 
+ std::vector<Armor> detect_pose(const cv::Mat& image) {

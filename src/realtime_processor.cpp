@@ -1,0 +1,154 @@
+#include "realtime_processor.hpp"
+#include <utility>
+#include <cstdlib>
+#include <fstream>
+#include <iomanip>
+
+namespace training {
+namespace {
+TrackingState realtime_tracking_state() {
+  auto state =
+      load_tracking_state(std::getenv("RM_TRACKING_CONFIG") ? std::getenv("RM_TRACKING_CONFIG")
+                                                            : "configs/lesson04.yaml");
+  const std::string backend = std::getenv("RM_DETECTOR") ? std::getenv("RM_DETECTOR") : "opencv";
+  // Hybrid 沿用灯条几何；纯 Pose 关键点尚未与该网格模型建立对应。
+  if (backend != "opencv" && backend != "hybrid")
+    state.parameters.models = {};
+  return state;
+}
+}  // namespace
+RealtimeProcessor::RealtimeProcessor(CameraCalibration calibration)
+    : calibration_(std::move(calibration)),
+      tracking_(realtime_tracking_state()),
+      thread_(&RealtimeProcessor::run, this) {}
+RealtimeProcessor::~RealtimeProcessor() {
+  stop();
+}
+
+void RealtimeProcessor::submit(std::uint64_t sequence, const SensorData& input) {
+  std::lock_guard<std::mutex> lock(mutex_);
+  if (stopping_)
+    return;
+  if (pending_)
+    ++overwritten_;
+  pending_ = Job{sequence, input};  // 图像共享只读像素，任务持有引用。
+  ready_.notify_one();
+}
+
+std::shared_ptr<const ProcessedFrame> RealtimeProcessor::latest() const {
+  std::lock_guard<std::mutex> lock(mutex_);
+  return completed_;
+}
+
+std::uint64_t RealtimeProcessor::overwritten() const {
+  std::lock_guard<std::mutex> lock(mutex_);
+  return overwritten_;
+}
+
+void RealtimeProcessor::stop() {
+  {
+    std::lock_guard<std::mutex> lock(mutex_);
+    stopping_ = true;
+    pending_.reset();
+  }
+  ready_.notify_one();
+  if (thread_.joinable())
+    thread_.join();
+}
+
+void RealtimeProcessor::run() {
+  std::ofstream aim_log;
+  if (const char* path = std::getenv("RM_AIM_LOG")) {
+    aim_log.open(path, std::ios::app);
+    aim_log << std::setprecision(12);
+  }
+  while (true) {
+    Job job;
+    {
+      std::unique_lock<std::mutex> lock(mutex_);
+      ready_.wait(lock, [&] { return stopping_ || pending_.has_value(); });
+      if (stopping_)
+        return;
+      job = std::move(*pending_);
+      pending_.reset();
+    }
+    auto result = std::make_shared<ProcessedFrame>();
+    result->sequence = job.sequence;
+    result->input = std::move(job.input);
+    const auto started = Clock::now();
+    try {
+      result->armors = lesson03_detection(result->input.image);
+      const auto target = lesson04_tracking(result->armors, result->input.timestamp,
+                                            result->input.imu_q, calibration_, tracking_);
+      result->tracking = tracking_;
+      if (target && tracking_.observed && tracking_.velocity_valid) {
+        result->command = lesson05_aiming(*target, result->input.timestamp,
+                                          result->input.bullet_speed,
+                                          tracking_.parameters.aim_lead_s);
+        // 预测质量门控：换板/重捕后的最初几帧短窗速度噪声大，抢射会明显拉低命中；
+        // 连续可用观测达到 fire_stable_frames 后才请求开火（云台照常跟随）。
+        result->command.shoot =
+            result->command.control &&
+            tracking_.stable_frames >= tracking_.parameters.fire_stable_frames;
+      }
+    } catch (const std::exception& error) {
+      result->error = error.what();
+      result->armors.clear();
+      result->command = {};
+    }
+    result->processing_ms =
+        std::chrono::duration<double, std::milli>(Clock::now() - started).count();
+    if (aim_log.is_open()) {
+      const auto& s = result->tracking;
+      const double now_s = std::chrono::duration<double>(Clock::now().time_since_epoch()).count();
+      const double age_ms = std::chrono::duration<double,std::milli>(Clock::now()-result->input.timestamp).count();
+      aim_log << "{\"t\":" << now_s
+              << ",\"capture_t\":" << (now_s - age_ms / 1000.0)
+              << ",\"ros_stamp_ns\":" << result->input.ros_stamp_ns
+              << ",\"frame\":" << result->sequence << ",\"processing_ms\":" << result->processing_ms
+              << ",\"age_ms\":" << age_ms
+              << ",\"detections\":" << result->armors.size()
+              << ",\"phase\":\"" << track_phase_name(s.phase) << '"'
+              << ",\"confirmations\":" << s.confirmations
+              << ",\"reacquired\":" << s.reacquired_this_frame
+              << ",\"stable_frames\":" << s.stable_frames
+              << ",\"generation\":" << s.generation
+              << ",\"observed\":" << s.observed << ",\"velocity_valid\":" << s.velocity_valid
+              << ",\"control\":" << result->command.control << ",\"shoot_request\":" << result->command.shoot
+              << ",\"yaw\":" << result->command.yaw << ",\"pitch\":" << result->command.pitch
+              << ",\"target_distance\":" << result->command.target_distance
+              << ",\"diagnostic\":\"" << s.diagnostic << '"';
+      const auto& q = result->input.imu_q.coeffs();
+      aim_log << ",\"imu\":[" << q.x() << ',' << q.y() << ',' << q.z() << ',' << q.w() << ']';
+      if (s.target) {
+        const auto& p=s.target->position; const auto& v=s.target->velocity;
+        aim_log << ",\"position\":[" << p.x() << ',' << p.y() << ',' << p.z()
+                << "],\"velocity\":[" << v.x() << ',' << v.y() << ',' << v.z() << ']';
+      }
+      if (s.selected) {
+        aim_log << ",\"corners\":[";
+        for (int k = 0; k < 4; ++k)
+          aim_log << (k ? "," : "") << '[' << s.selected->corners[k].x << ',' << s.selected->corners[k].y << ']';
+        aim_log << ']';
+      }
+      if (s.model_pose_camera && s.phase != TrackPhase::Lost) {
+        // 模型（灯条平面）坐标系的 +z 是装甲板外法线；CENTER 系 z 轴不是法线。
+        const Eigen::Vector3d normal =
+            s.reference_from_camera *
+            Eigen::Vector3d(s.model_pose_camera->rotation_camera_object(0, 2),
+                            s.model_pose_camera->rotation_camera_object(1, 2),
+                            s.model_pose_camera->rotation_camera_object(2, 2));
+        const auto& t = s.center_pose_camera->translation_camera_object_m;
+        aim_log << ",\"plate_normal\":[" << normal.x() << ',' << normal.y() << ',' << normal.z()
+                << "],\"plate_t_camera\":[" << t[0] << ',' << t[1] << ',' << t[2] << ']';
+      }
+      aim_log << "}\n";
+      if (result->sequence % 100 == 0) aim_log.flush();
+    }
+    {
+      std::lock_guard<std::mutex> lock(mutex_);
+      completed_ = std::move(result);
+    }
+  }
+}
+}  // namespace training

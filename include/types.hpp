@@ -3,6 +3,7 @@
 #include <opencv2/core.hpp>
 #include <array>
 #include <chrono>
+#include <cstdint>
 
 namespace training {
 using Clock = std::chrono::steady_clock;
@@ -24,6 +25,7 @@ struct SensorData {
   TimePoint timestamp{};
   Eigen::Quaterniond imu_q = Eigen::Quaterniond::Identity();
   double bullet_speed = 0;  // m/s
+  std::int64_t ros_stamp_ns = 0;  // 图像 header 时间戳（ROS 系统时钟），仅用于离线对时/诊断日志
 };
 
 // 第三讲输出：一块装甲板的图像观测。
@@ -46,5 +48,6 @@ struct Command {
   bool shoot = false;
   double yaw = 0;
   double pitch = 0;
+  double target_distance = 0;  // m，预测命中位置相对云台原点的距离
 };
 }  // namespace training
