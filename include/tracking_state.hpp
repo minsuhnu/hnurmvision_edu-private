@@ -145,6 +145,9 @@ struct TrackingParameters {
   // 闪烁，速度接近 0，外推 100 ms 风险低；运动目标仍用较短的 coast_s，
   // 避免正弦/旋转外推误差。两者分开，便于 A/B 与回退。
   double coast_static_s = 0.10;
+  // 整车旋转模型可用时的 coast 时长：相位/半径已知，120 ms 外推误差 ~2 mm，
+  // 比低阈值重检可靠。换板瞬间的连续 2–4 帧漏检靠它维持控制与开火。
+  double coast_rotation_s = 0.12;
   // 横向正弦预测（旋转/平移靶）：默认关闭，A/B 后决定是否启用。
   bool lateral_model_enabled = false;
   double lateral_window_s = 1.20;
@@ -195,6 +198,10 @@ struct TrackingState {
   std::deque<TrackSample> lateral_history;
   // 整车旋转估计器（观测缓冲 + 拟合），每帧喂入板心与朝外法线。
   RotationEstimator rotation_estimator;
+  // 最近一次有效的整车旋转估计（带自己的 anchor 时间）。估计器逐帧重建，个别帧
+  // 拟合不通过时若立刻退回"位置+速度"链路，俯仰/距离会在 0.35 m 噪声上跳一下，
+  // 开火门控随即失败；这里在估计短暂失效时沿用最近一次有效结果（相位按 ω 外推）。
+  RotationEstimate last_rotation;
   // 上一帧选中的槽位（选板迟滞用）：两块板交替"最正对"时不让瞄点每帧跳 0.3 m。
   int aim_slot = -1;
   bool mesh_refinement_used = false;

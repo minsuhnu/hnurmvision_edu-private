@@ -93,6 +93,8 @@ class RotationEstimator {
   std::size_t size() const { return samples_.size(); }
   int last_slot() const { return last_slot_; }
   std::string debug_string() const;
+  // 最近一次 recompute 的失败原因（诊断用，成功时清空）。
+  const std::string& last_reason() const { return last_reason_; }
 
  private:
   struct Sample {
@@ -106,6 +108,7 @@ class RotationEstimator {
   std::deque<Sample> samples_;
   std::optional<RotationEstimate> current_{};
   int last_slot_ = 0;
+  std::string last_reason_;
 };
 
 }  // namespace training

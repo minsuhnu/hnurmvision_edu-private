@@ -81,6 +81,7 @@ void RotationEstimator::reset() {
   samples_.clear();
   current_.reset();
   last_slot_ = 0;
+  last_reason_.clear();
 }
 
 void RotationEstimator::trim(double newest) {
@@ -129,14 +130,14 @@ void RotationEstimator::recompute() {
     sum_range += range;
     ++count;
   }
-  if (count < static_cast<int>(samples_.size() / 2)) { ROT_DBG("fail count %d/%zu\n", count, samples_.size()); return; }
+  if (count < static_cast<int>(samples_.size() / 2)) { last_reason_ = "fail count %d/%zu\n"; ROT_DBG("fail count %d/%zu\n", count, samples_.size()); return; }
   const double norm = std::hypot(sum_x, sum_y);
   if (!(norm > 1e-6)) return;
   RotationEstimate estimate;
   estimate.los = Eigen::Vector3d(sum_x / norm, sum_y / norm, 0.0);
   estimate.lateral = perpendicular(estimate.los);
   const double mean_range = sum_range / count;
-  if (!(mean_range > 0.5) || !std::isfinite(mean_range)) { ROT_DBG("fail range\n"); return; }
+  if (!(mean_range > 0.5) || !std::isfinite(mean_range)) { last_reason_ = "fail range\n"; ROT_DBG("fail range\n"); return; }
   double radius = std::clamp(p.nominal_radius, p.radius_min, p.radius_max);
   if (previous && previous->valid) radius = previous->radius;
 
@@ -159,7 +160,7 @@ void RotationEstimator::recompute() {
     const double sine = std::clamp(delta * depth / radius, -1.0, 1.0);
     phases.push_back({s.t, std::asin(sine), lateral, depth, s.position.z(), s.position});
   }
-  if (phases.size() < static_cast<std::size_t>(std::max(6, p.min_samples / 2))) { ROT_DBG("fail phases %zu\n", phases.size()); return; }
+  if (phases.size() < static_cast<std::size_t>(std::max(6, p.min_samples / 2))) { last_reason_ = "fail phases %zu\n"; ROT_DBG("fail phases %zu\n", phases.size()); return; }
 
   // ---- 3) 相位展开 + 粗角速度：折叠差分在 17 ms 帧间隔上被 PnP 横向噪声
   // （~1 cm → 0.05 rad）放大成 ±3 rad/s，直接取中位数会把分支展开错。这里对
@@ -204,6 +205,8 @@ void RotationEstimator::recompute() {
     return std::sqrt(sq / n);
   };
   std::vector<double> trial(phases.size(), 0.0);
+  int accepted_candidates = 0;
+  double best_rejected = std::numeric_limits<double>::infinity();
   for (int direction = -1; direction <= 1; direction += 2) {
     for (double magnitude = p.min_rate; magnitude <= p.max_rate + 1e-9; magnitude += 0.5) {
       const double guess = direction * magnitude;
@@ -211,10 +214,12 @@ void RotationEstimator::recompute() {
       double omega_trial = 0, phase_trial = 0;
       double residual = fit_residual(trial, &omega_trial, &phase_trial);
       if (!std::isfinite(residual) || !std::isfinite(omega_trial)) continue;
+      best_rejected = std::min(best_rejected, residual);
       // 拟合出来的角速度必须与候选同号同量级，否则分支展开不自洽。
       if (omega_trial * guess <= 0 || std::abs(omega_trial) < p.min_rate * 0.7 ||
           std::abs(omega_trial) > p.max_rate * 1.2)
         continue;
+      ++accepted_candidates;
       double score = residual;
       if (previous && previous->valid) {
         score += 0.02 * std::abs(std::abs(omega_trial) - std::abs(previous->omega));
@@ -228,7 +233,8 @@ void RotationEstimator::recompute() {
     }
   }
   if (!std::isfinite(best_candidate) || !std::isfinite(best_score)) {
-    ROT_DBG("fail candidate search\n");
+    last_reason_ = "fail candidate search n=%zu accepted=%d best_res=%.3f span=%.2f\n"; ROT_DBG("fail candidate search n=%zu accepted=%d best_res=%.3f span=%.2f\n", phases.size(),
+            accepted_candidates, best_rejected, phase_span);
     return;
   }
 
@@ -258,7 +264,7 @@ void RotationEstimator::recompute() {
     phase0 = (sum_phi - omega * sum_t) / weight;
     if (!std::isfinite(omega) || !std::isfinite(phase0)) return;
     if (std::abs(omega) < p.min_rate || std::abs(omega) > p.max_rate) {
-      ROT_DBG("fail omega %.3f\n", omega);
+      last_reason_ = "fail omega %.3f\n"; ROT_DBG("fail omega %.3f\n", omega);
       return;
     }
     double sq = 0;
@@ -297,15 +303,15 @@ void RotationEstimator::recompute() {
   }
   const double lateral_residual = max_lateral - min_lateral;
   if (phase_residual > p.max_phase_residual_rad) {
-    ROT_DBG("fail phase_res %.3f\n", phase_residual);
+    last_reason_ = "fail phase_res %.3f\n"; ROT_DBG("fail phase_res %.3f\n", phase_residual);
     return;
   }
   if (lateral_residual < p.min_lateral_span_m) {
-    ROT_DBG("fail span %.3f\n", lateral_residual);
+    last_reason_ = "fail span %.3f\n"; ROT_DBG("fail span %.3f\n", lateral_residual);
     return;
   }
   if (max_abs_lateral > radius * 1.25) {
-    ROT_DBG("fail amplitude %.3f\n", max_abs_lateral);
+    last_reason_ = "fail amplitude %.3f\n"; ROT_DBG("fail amplitude %.3f\n", max_abs_lateral);
     return;
   }
   // ---- 5) 转轴位置：中心 = 板心 - R*(方向偏移) 的均值；同时给出各槽位高度 ----
@@ -373,6 +379,7 @@ void RotationEstimator::recompute() {
   estimate.lateral_residual = lateral_residual;
   estimate.samples = kept;
   estimate.slots_seen = slots_seen;
+  last_reason_.clear();
   last_slot_ = slot_of.empty() ? 0 : slot_of.back();
   current_ = estimate;
 }
@@ -380,7 +387,8 @@ void RotationEstimator::recompute() {
 std::string RotationEstimator::debug_string() const {
   char buffer[192];
   if (!current_ || !current_->valid) {
-    std::snprintf(buffer, sizeof(buffer), "rot:-/%zu", samples_.size());
+    std::snprintf(buffer, sizeof(buffer), "rot:-/%zu/%s", samples_.size(),
+                  last_reason_.empty() ? "-" : last_reason_.c_str());
     return buffer;
   }
   std::snprintf(buffer, sizeof(buffer), "rot:%.2f/%.3f/%d/%zu", current_->omega,

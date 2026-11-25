@@ -1,4 +1,5 @@
 #include "tracking_state.hpp"
+#include <cstdio>
 #include <opencv2/calib3d.hpp>
 #include <opencv2/imgproc.hpp>
 #include <yaml-cpp/yaml.h>
@@ -53,16 +54,35 @@ std::optional<Target> miss(TrackingState& s, TimePoint t) {
   // can_fire 只有 57–75%、TEMP_LOST 占 10–20%，这一项直接吃掉远处的分。
   {
     const double gap = seconds(t, s.last_seen);
+    // 整车旋转模型可用时，coast 的允许时长与预测都由模型给出：四块板的相位是
+    // 确定的，外推 120 ms 的板心误差只有 ω²R·Δt²/2 ≈ 2 mm，比 4.5 m 上低阈值
+    // 重检的角点噪声小得多。换板瞬间的 2–3 帧漏检因此可以继续输出控制与开火。
+    const bool rotation_coast = s.target && s.target->rotation.valid;
     const double coast =
-        (s.target && s.target->velocity.allFinite() && s.target->velocity.norm() < 0.25)
-            ? s.parameters.coast_static_s
-            : s.parameters.coast_s;
+        rotation_coast ? s.parameters.coast_rotation_s
+                       : ((s.target && s.target->velocity.allFinite() &&
+                           s.target->velocity.norm() < 0.25)
+                              ? s.parameters.coast_static_s
+                              : s.parameters.coast_s);
     if (s.phase == TrackPhase::Tracking && s.target && s.velocity_valid &&
         std::isfinite(gap) && gap > 1e-6 && gap <= coast) {
       Target coasted = *s.target;
-      const Eigen::Vector3d predicted =
-          coasted.motion.valid ? coasted.motion.position_at(gap)
-                               : coasted.position + coasted.velocity * gap;
+      Eigen::Vector3d predicted = coasted.motion.valid ? coasted.motion.position_at(gap)
+                                                       : coasted.position + coasted.velocity * gap;
+      if (rotation_coast) {
+        const double dt_anchor = std::chrono::duration<double>(t.time_since_epoch()).count() -
+                                 coasted.rotation.anchor_t;
+        double best = std::numeric_limits<double>::infinity();
+        int slot = -1;
+        for (int k = 0; k < 4; ++k) {
+          const double d = (coasted.rotation.slot_center(0.0, k) - coasted.position).squaredNorm();
+          if (d < best) { best = d; slot = k; }
+        }
+        if (slot >= 0 && best < 0.25 * 0.25) {
+          const Eigen::Vector3d model = coasted.rotation.slot_center(dt_anchor, slot);
+          if (model.allFinite()) predicted = model;
+        }
+      }
       if (predicted.allFinite()) {
         coasted.position = predicted;
         s.observed = true;  // 有可用的目标估计（外推），但本帧没有新观测
@@ -353,6 +373,9 @@ TrackingState load_tracking_state(const std::string& path) {
   if (y["fire_stable_frames"]) p.fire_stable_frames = y["fire_stable_frames"].as<int>();
   if (y["coast_ms"]) p.coast_s = y["coast_ms"].as<double>() / 1000.0;
   if (y["coast_static_ms"]) p.coast_static_s = y["coast_static_ms"].as<double>() / 1000.0;
+  if (y["coast_rotation_ms"]) p.coast_rotation_s = y["coast_rotation_ms"].as<double>() / 1000.0;
+  if (!std::isfinite(p.coast_rotation_s) || p.coast_rotation_s < 0 || p.coast_rotation_s > 0.35)
+    throw std::runtime_error("invalid rotation coast duration");
   if (y["lateral_model_enabled"]) p.lateral_model_enabled = y["lateral_model_enabled"].as<bool>();
   if (y["lateral_window_ms"]) p.lateral_window_s = y["lateral_window_ms"].as<double>() / 1000.0;
   if (y["lateral_max_residual_mm"])
@@ -433,6 +456,14 @@ TrackingState load_tracking_state(const std::string& path) {
     }
   }
   s.rotation_estimator.configure(s.parameters.rotation);
+  std::fprintf(stderr,
+               "[tracking] rotation_model enabled=%d window=%.2fs min_window=%.2fs samples=%d "
+               "radius=%.3f rate=[%.2f,%.2f] phase_res=%.3f span=%.3f\n",
+               s.parameters.rotation.enabled ? 1 : 0, s.parameters.rotation.window_s,
+               s.parameters.rotation.min_window_s, s.parameters.rotation.min_samples,
+               s.parameters.rotation.nominal_radius, s.parameters.rotation.min_rate,
+               s.parameters.rotation.max_rate, s.parameters.rotation.max_phase_residual_rad,
+               s.parameters.rotation.min_lateral_span_m);
   return s;
 }
 
@@ -690,8 +721,15 @@ std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, Ti
   s.motion_bank.observe(observation);
   // 整车旋转估计：喂入本帧板心 + 朝外法线，得到转轴/半径/角速度/相位。
   s.rotation_estimator.observe(steady_seconds(t), next.position, plate_normal);
-  if (const auto estimate = s.rotation_estimator.estimate(); estimate && estimate->valid)
+  if (const auto estimate = s.rotation_estimator.estimate(); estimate && estimate->valid) {
     next.rotation = *estimate;
+    s.last_rotation = *estimate;
+  } else if (s.last_rotation.valid &&
+             steady_seconds(t) - s.last_rotation.anchor_t <= 0.25) {
+    // 估计器偶发不通过：沿用最近一次有效结果（≤250 ms），避免链路在
+    // "模型预测"与"位置+速度"之间来回切换造成的俯仰/距离跳变。
+    next.rotation = s.last_rotation;
+  }
   // 选板迟滞：命中时刻（名义 0.22 s 后）更替一块板只接受"明显更正对"的候选。
   const int previous_slot = s.aim_slot;
   s.aim_slot = -1;

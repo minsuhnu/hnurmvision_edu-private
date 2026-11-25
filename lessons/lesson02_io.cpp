@@ -332,7 +332,12 @@ void IoContext::write(const Command& command) {
   {
     std::lock_guard<std::mutex> lock(mutex_);
 
-    valid_input = opened_ && input_valid_ &&
+    // 用"最近一次成功收到图像的时间"判据，而不是 read() 的瞬时标志：
+    // "算完即发"路径会在两次 read() 之间发布指令，此时 read() 可能刚把瞬时标志
+    // 置 false（本次 10 ms 等待内没有新帧），实测 12–25% 的写入被误判为无有效输入、
+    // 整帧丢掉云台与开火机会。500 ms 超时仍然 fail-closed：主循环对过期结果会直接
+    // 下发零指令。
+    valid_input = opened_ && last_valid_image_time_ != TimePoint{} &&
         Clock::now() - last_valid_image_time_ <= kFeedbackTimeout;
     if (latest_feedback_) {
       measured_yaw = latest_feedback_->yaw * kPi / 180.0;
