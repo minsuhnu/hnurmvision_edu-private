@@ -3,13 +3,13 @@
   "targets": [
     {
       "accuracy_percent": 100.0,
-      "damage": 1840.0,
-      "dps": 91.44919277849728,
-      "hits": 184,
+      "damage": 1850.0,
+      "dps": 91.87538433596336,
+      "hits": 185,
       "off_target": 0,
-      "shots": 184,
+      "shots": 185,
       "target": 0,
-      "test_seconds": 20.12046190999998
+      "test_seconds": 20.135970187999995
     },
     {
       "accuracy_percent": 0.0,

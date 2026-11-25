@@ -22,14 +22,14 @@
       "test_seconds": 0.0
     },
     {
-      "accuracy_percent": 54.166666666666664,
-      "damage": 650.0,
-      "dps": 32.27849101163578,
-      "hits": 65,
+      "accuracy_percent": 62.32876712328767,
+      "damage": 910.0,
+      "dps": 45.20235446767392,
+      "hits": 91,
       "off_target": 0,
-      "shots": 120,
+      "shots": 146,
       "target": 2,
-      "test_seconds": 20.137248664000044
+      "test_seconds": 20.13169470300001
     }
   ]
 }

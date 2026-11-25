@@ -1,9 +1,9 @@
 {
-  "out": "/home/minsu/RM/r14_final/opencv_motion",
+  "out": "/home/minsu/RM/r14b/opencv_motion",
   "ok": true,
-  "command": "experiments/bench.py --out /home/minsu/RM/r14_final/opencv_motion --detector opencv --seconds 20 --attempts 2 --attempt-retries 0 --lock --binary build/training --tracking configs/lesson05_tracking.yaml --sim-yaml configs/simulation.yaml --sim simulation/simulator/target/release/daedalus --scenes translation,rotation --sim-set training.targets_x=-6.5 --sim-set training.translation_amplitude=0.5 --sim-set training.translation_period=3.14159265 --sim-set training.rotation_speed=2.0",
-  "started_at_epoch": 1795622624.909,
-  "wall_seconds": 104.992,
+  "command": "experiments/bench.py --out /home/minsu/RM/r14b/opencv_motion --detector opencv --seconds 20 --attempts 2 --attempt-retries 0 --lock --binary build/training --tracking configs/lesson05_tracking.yaml --sim-yaml configs/simulation.yaml --sim simulation/simulator/target/release/daedalus --scenes translation,rotation --sim-set training.targets_x=-6.5 --sim-set training.translation_amplitude=0.5 --sim-set training.translation_period=3.14159265 --sim-set training.rotation_speed=2.0",
+  "started_at_epoch": 1795623045.184,
+  "wall_seconds": 105.075,
   "lock_wait_seconds": 0.0,
   "scenes": [
     "translation",
@@ -20,72 +20,72 @@
       "scene": "translation",
       "attempt": 1,
       "status": "ok",
-      "shots": 174,
-      "hits": 126,
-      "accuracy_percent": 72.41379310344827,
-      "dps": 62.58490072364793,
+      "shots": 176,
+      "hits": 142,
+      "accuracy_percent": 80.68181818181819,
+      "dps": 70.53143516301186,
       "off_target": 0,
-      "test_seconds": 20.13265157300001
+      "test_seconds": 20.13286695099999
     },
     "translation_2": {
       "scene": "translation",
       "attempt": 2,
       "status": "ok",
-      "shots": 170,
-      "hits": 109,
-      "accuracy_percent": 64.11764705882354,
-      "dps": 54.139553484117194,
+      "shots": 164,
+      "hits": 78,
+      "accuracy_percent": 47.5609756097561,
+      "dps": 38.77583558001118,
       "off_target": 0,
-      "test_seconds": 20.133154594999958
+      "test_seconds": 20.11562067799997
     },
     "rotation_1": {
       "scene": "rotation",
       "attempt": 1,
       "status": "ok",
-      "shots": 133,
-      "hits": 84,
-      "accuracy_percent": 63.1578947368421,
-      "dps": 41.75909854633961,
+      "shots": 146,
+      "hits": 83,
+      "accuracy_percent": 56.84931506849315,
+      "dps": 41.25404658793298,
       "off_target": 0,
-      "test_seconds": 20.115376750000035
+      "test_seconds": 20.119238441999997
     },
     "rotation_2": {
       "scene": "rotation",
       "attempt": 2,
       "status": "ok",
-      "shots": 133,
-      "hits": 79,
-      "accuracy_percent": 59.3984962406015,
-      "dps": 39.24164640306655,
+      "shots": 137,
+      "hits": 77,
+      "accuracy_percent": 56.2043795620438,
+      "dps": 38.24254544956382,
       "off_target": 0,
-      "test_seconds": 20.131673168999995
+      "test_seconds": 20.134642999000015
     }
   },
   "training_restarts": [],
   "failures": [],
   "cleanup_killed": [],
   "process_returns": {
-    "gt_logger@15773": 0,
-    "simulator@15774": -6,
-    "training@15864": 0
+    "gt_logger@17638": 0,
+    "simulator@17639": -6,
+    "training@17729": 0
   },
   "notes": [
     "simulator exited with SIGABRT during shutdown; scores were exported before this and are unaffected (known Daedalus shutdown behaviour)"
   ],
   "artifacts": {
-    "run_json": "/home/minsu/RM/r14_final/opencv_motion/run.json",
-    "gt_jsonl": "/home/minsu/RM/r14_final/opencv_motion/gt.jsonl",
+    "run_json": "/home/minsu/RM/r14b/opencv_motion/run.json",
+    "gt_jsonl": "/home/minsu/RM/r14b/opencv_motion/gt.jsonl",
     "panel_pngs": [
-      "/home/minsu/RM/r14_final/opencv_motion/translation_1_panel.png",
-      "/home/minsu/RM/r14_final/opencv_motion/translation_2_panel.png",
-      "/home/minsu/RM/r14_final/opencv_motion/rotation_1_panel.png",
-      "/home/minsu/RM/r14_final/opencv_motion/rotation_2_panel.png"
+      "/home/minsu/RM/r14b/opencv_motion/translation_1_panel.png",
+      "/home/minsu/RM/r14b/opencv_motion/translation_2_panel.png",
+      "/home/minsu/RM/r14b/opencv_motion/rotation_1_panel.png",
+      "/home/minsu/RM/r14b/opencv_motion/rotation_2_panel.png"
     ],
     "scores_jsons": [
-      "/home/minsu/RM/r14_final/opencv_motion/translation_1_scores.json",
-      "/home/minsu/RM/r14_final/opencv_motion/translation_2_scores.json",
-      "/home/minsu/RM/r14_final/opencv_motion/rotation_1_scores.json",
-      "/home/minsu/RM/r14_final/opencv_motion/rotation_2_scores.json"
+      "/home/minsu/RM/r14b/opencv_motion/translation_1_scores.json",
+      "/home/minsu/RM/r14b/opencv_motion/translation_2_scores.json",
+      "/home/minsu/RM/r14b/opencv_motion/rotation_1_scores.json",
+      "/home/minsu/RM/r14b/opencv_motion/rotation_2_scores.json"
     ]
   }
 }

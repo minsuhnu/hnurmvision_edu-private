@@ -56,7 +56,12 @@ std::vector<Armor> pair_light_masks(const std::array<cv::Mat, 2>& masks,
         }
         area = std::max(area, length * width);
       }
-      if (area < 8.0f || length < 6.0f || width < 1.0f || length / width < 2.0f ||
+      // 灯条必须是"细条"：真实 LED 灯条在 3–6 m 上宽 2–5 px、长 12–60 px，长宽比
+      // 中位数 8（实测 284 个候选 p25=4、p50=8）。把下限从 2.0 提到 2.6 可以剔掉
+      // "贴边板两条灯条连成一块"的合并块（10–20 px 宽、长宽比 ~1.6–2.5）——这种块
+      // 会被当成灯条与相邻板配对，把相邻板的正确配对也吃掉，导致旋转靶在 ~55° 以上
+      // 整段（200–300 ms）无检测。
+      if (area < 8.0f || length < 6.0f || width < 1.0f || length / width < 2.6f ||
           length / width > 35.0f)
         continue;
 

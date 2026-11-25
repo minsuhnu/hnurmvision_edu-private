@@ -2,7 +2,7 @@
   "argv": [
     "experiments/bench.py",
     "--out",
-    "/home/minsu/RM/r14_final/opencv_motion",
+    "/home/minsu/RM/r14b/opencv_motion",
     "--detector",
     "opencv",
     "--seconds",
@@ -31,12 +31,12 @@
     "--sim-set",
     "training.rotation_speed=2.0"
   ],
-  "out": "/home/minsu/RM/r14_final/opencv_motion",
-  "started_at_epoch": 1795622624.909,
-  "finished_at_epoch": 1795622729.902,
-  "started_monotonic": 2378.490746,
-  "finished_monotonic": 2483.483226,
-  "wall_seconds": 104.992,
+  "out": "/home/minsu/RM/r14b/opencv_motion",
+  "started_at_epoch": 1795623045.184,
+  "finished_at_epoch": 1795623150.259,
+  "started_monotonic": 2798.765022,
+  "finished_monotonic": 2903.840035,
+  "wall_seconds": 105.075,
   "lock_wait_seconds": 0.0,
   "scenes": [
     "translation",
@@ -58,155 +58,155 @@
   "actions": [
     {
       "key": "F8",
-      "t": 2383.330789,
-      "t_before": 2383.280495,
-      "t_after": 2383.381083,
+      "t": 2803.658841,
+      "t_before": 2803.608619,
+      "t_after": 2803.709063,
       "purpose": "initial clear",
-      "elapsed_s": 4.84
+      "elapsed_s": 4.894
     },
     {
       "key": "F6",
-      "t": 2383.511642,
-      "t_before": 2383.461533,
-      "t_after": 2383.56175,
+      "t": 2803.83946,
+      "t_before": 2803.78937,
+      "t_after": 2803.88955,
       "purpose": "cycle target to translation",
-      "elapsed_s": 5.021
+      "elapsed_s": 5.074
     },
     {
       "key": "F8",
-      "t": 2385.593994,
-      "t_before": 2385.543931,
-      "t_after": 2385.644058,
+      "t": 2805.921551,
+      "t_before": 2805.871442,
+      "t_after": 2805.97166,
       "purpose": "clear window (translation_1)",
-      "elapsed_s": 7.103
+      "elapsed_s": 7.157
     },
     {
       "key": "F7",
-      "t": 2387.776589,
-      "t_before": 2387.726496,
-      "t_after": 2387.826682,
+      "t": 2808.103482,
+      "t_before": 2808.053399,
+      "t_after": 2808.153564,
       "purpose": "start scored window (translation_1)",
-      "elapsed_s": 9.286
+      "elapsed_s": 9.338
     },
     {
       "key": "F7",
-      "t": 2407.907108,
-      "t_before": 2407.857022,
-      "t_after": 2407.957195,
+      "t": 2828.233993,
+      "t_before": 2828.183933,
+      "t_after": 2828.284054,
       "purpose": "stop scored window (translation_1)",
-      "elapsed_s": 29.416
+      "elapsed_s": 29.469
     },
     {
       "key": "F9",
-      "t": 2408.538159,
-      "t_before": 2408.488048,
-      "t_after": 2408.588271,
+      "t": 2828.865008,
+      "t_before": 2828.814957,
+      "t_after": 2828.915059,
       "purpose": "export scores (translation_1, press 1)",
-      "elapsed_s": 30.047
+      "elapsed_s": 30.1
     },
     {
       "key": "F8",
-      "t": 2409.553124,
-      "t_before": 2409.503029,
-      "t_after": 2409.603218,
+      "t": 2829.875224,
+      "t_before": 2829.825147,
+      "t_after": 2829.925301,
       "purpose": "clear window (translation_2)",
-      "elapsed_s": 31.062
+      "elapsed_s": 31.11
     },
     {
       "key": "F7",
-      "t": 2411.735462,
-      "t_before": 2411.68536,
-      "t_after": 2411.785564,
+      "t": 2832.05743,
+      "t_before": 2832.007326,
+      "t_after": 2832.107535,
       "purpose": "start scored window (translation_2)",
-      "elapsed_s": 33.245
+      "elapsed_s": 33.292
     },
     {
       "key": "F7",
-      "t": 2431.865999,
-      "t_before": 2431.815916,
-      "t_after": 2431.916081,
+      "t": 2852.188029,
+      "t_before": 2852.13792,
+      "t_after": 2852.238139,
       "purpose": "stop scored window (translation_2)",
-      "elapsed_s": 53.375
+      "elapsed_s": 53.423
     },
     {
       "key": "F9",
-      "t": 2432.496919,
-      "t_before": 2432.446845,
-      "t_after": 2432.546993,
+      "t": 2852.819184,
+      "t_before": 2852.769088,
+      "t_after": 2852.869279,
       "purpose": "export scores (translation_2, press 1)",
-      "elapsed_s": 54.006
+      "elapsed_s": 54.054
     },
     {
       "key": "F6",
-      "t": 2433.348417,
-      "t_before": 2433.298323,
-      "t_after": 2433.398511,
+      "t": 2853.664259,
+      "t_before": 2853.614158,
+      "t_after": 2853.71436,
       "purpose": "cycle target to rotation",
-      "elapsed_s": 54.858
+      "elapsed_s": 54.899
     },
     {
       "key": "F8",
-      "t": 2435.430511,
-      "t_before": 2435.380419,
-      "t_after": 2435.480602,
+      "t": 2855.746662,
+      "t_before": 2855.696578,
+      "t_after": 2855.796747,
       "purpose": "clear window (rotation_1)",
-      "elapsed_s": 56.94
+      "elapsed_s": 56.982
     },
     {
       "key": "F7",
-      "t": 2437.61268,
-      "t_before": 2437.562575,
-      "t_after": 2437.662784,
+      "t": 2857.928468,
+      "t_before": 2857.878371,
+      "t_after": 2857.978565,
       "purpose": "start scored window (rotation_1)",
-      "elapsed_s": 59.122
+      "elapsed_s": 59.163
     },
     {
       "key": "F7",
-      "t": 2457.743252,
-      "t_before": 2457.693168,
-      "t_after": 2457.793337,
+      "t": 2878.059316,
+      "t_before": 2878.009206,
+      "t_after": 2878.109426,
       "purpose": "stop scored window (rotation_1)",
-      "elapsed_s": 79.253
+      "elapsed_s": 79.294
     },
     {
       "key": "F9",
-      "t": 2458.374213,
-      "t_before": 2458.324128,
-      "t_after": 2458.424299,
+      "t": 2878.690616,
+      "t_before": 2878.640506,
+      "t_after": 2878.740726,
       "purpose": "export scores (rotation_1, press 1)",
-      "elapsed_s": 79.883
+      "elapsed_s": 79.926
     },
     {
       "key": "F8",
-      "t": 2459.227239,
-      "t_before": 2459.177146,
-      "t_after": 2459.277332,
+      "t": 2879.531325,
+      "t_before": 2879.481204,
+      "t_after": 2879.581445,
       "purpose": "clear window (rotation_2)",
-      "elapsed_s": 80.736
+      "elapsed_s": 80.766
     },
     {
       "key": "F7",
-      "t": 2461.409529,
-      "t_before": 2461.359436,
-      "t_after": 2461.459623,
+      "t": 2881.716152,
+      "t_before": 2881.666056,
+      "t_after": 2881.766249,
       "purpose": "start scored window (rotation_2)",
-      "elapsed_s": 82.919
+      "elapsed_s": 82.951
     },
     {
       "key": "F7",
-      "t": 2481.540275,
-      "t_before": 2481.490198,
-      "t_after": 2481.590351,
+      "t": 2901.846854,
+      "t_before": 2901.796763,
+      "t_after": 2901.896944,
       "purpose": "stop scored window (rotation_2)",
-      "elapsed_s": 103.05
+      "elapsed_s": 103.082
     },
     {
       "key": "F9",
-      "t": 2482.171386,
-      "t_before": 2482.121291,
-      "t_after": 2482.221482,
+      "t": 2902.47766,
+      "t_before": 2902.427567,
+      "t_after": 2902.527754,
       "purpose": "export scores (rotation_2, press 1)",
-      "elapsed_s": 103.681
+      "elapsed_s": 103.713
     }
   ],
   "launches": [
@@ -216,13 +216,13 @@
       "cmd": [
         "/usr/bin/python3",
         "/home/minsu/RM/hnurmvision_edu/experiments/gt_logger.py",
-        "/home/minsu/RM/r14_final/opencv_motion/gt.jsonl",
+        "/home/minsu/RM/r14b/opencv_motion/gt.jsonl",
         "--seconds",
         "246.0"
       ],
-      "pid": 15773,
-      "started_monotonic": 2378.525364,
-      "started_after_run_s": 0.035
+      "pid": 17638,
+      "started_monotonic": 2798.798864,
+      "started_after_run_s": 0.034
     },
     {
       "role": "simulator",
@@ -230,20 +230,20 @@
       "cmd": [
         "/home/minsu/RM/hnurmvision_edu/simulation/simulator/target/release/daedalus"
       ],
-      "pid": 15774,
-      "started_monotonic": 2378.525795,
-      "started_after_run_s": 0.035
+      "pid": 17639,
+      "started_monotonic": 2798.799151,
+      "started_after_run_s": 0.034
     },
     {
       "role": "training",
       "log": "training.log",
       "cmd": [
         "build/training",
-        "/home/minsu/RM/r14_final/opencv_motion/simulation.yaml"
+        "/home/minsu/RM/r14b/opencv_motion/simulation.yaml"
       ],
-      "pid": 15864,
-      "started_monotonic": 2379.036671,
-      "started_after_run_s": 0.546
+      "pid": 17729,
+      "started_monotonic": 2799.312845,
+      "started_after_run_s": 0.548
     }
   ],
   "attempts": [
@@ -254,21 +254,21 @@
       "status": "ok",
       "failures": [],
       "retries": [],
-      "panel_png": "/home/minsu/RM/r14_final/opencv_motion/translation_1_panel.png",
-      "scores_json": "/home/minsu/RM/r14_final/opencv_motion/translation_1_scores.json",
+      "panel_png": "/home/minsu/RM/r14b/opencv_motion/translation_1_panel.png",
+      "scores_json": "/home/minsu/RM/r14b/opencv_motion/translation_1_scores.json",
       "stem": "translation_1",
-      "start": 2387.7765889445,
-      "end": 2407.907108,
-      "wall_seconds": 20.13051941950016,
+      "start": 2808.1034816290003,
+      "end": 2828.233993,
+      "wall_seconds": 20.130511763999493,
       "score": {
-        "accuracy_percent": 72.41379310344827,
-        "damage": 1260.0,
-        "dps": 62.58490072364793,
-        "hits": 126,
+        "accuracy_percent": 80.68181818181819,
+        "damage": 1420.0,
+        "dps": 70.53143516301186,
+        "hits": 142,
         "off_target": 0,
-        "shots": 174,
+        "shots": 176,
         "target": 1,
-        "test_seconds": 20.13265157300001
+        "test_seconds": 20.13286695099999
       },
       "export": {
         "damage_per_hit": 10.0
@@ -283,21 +283,21 @@
       "status": "ok",
       "failures": [],
       "retries": [],
-      "panel_png": "/home/minsu/RM/r14_final/opencv_motion/translation_2_panel.png",
-      "scores_json": "/home/minsu/RM/r14_final/opencv_motion/translation_2_scores.json",
+      "panel_png": "/home/minsu/RM/r14b/opencv_motion/translation_2_panel.png",
+      "scores_json": "/home/minsu/RM/r14b/opencv_motion/translation_2_scores.json",
       "stem": "translation_2",
-      "start": 2411.735461659,
-      "end": 2431.865999,
-      "wall_seconds": 20.13053701949957,
+      "start": 2832.057430332,
+      "end": 2852.188029,
+      "wall_seconds": 20.130598939000265,
       "score": {
-        "accuracy_percent": 64.11764705882354,
-        "damage": 1090.0,
-        "dps": 54.139553484117194,
-        "hits": 109,
+        "accuracy_percent": 47.5609756097561,
+        "damage": 780.0,
+        "dps": 38.77583558001118,
+        "hits": 78,
         "off_target": 0,
-        "shots": 170,
+        "shots": 164,
         "target": 1,
-        "test_seconds": 20.133154594999958
+        "test_seconds": 20.11562067799997
       },
       "export": {
         "damage_per_hit": 10.0
@@ -312,21 +312,21 @@
       "status": "ok",
       "failures": [],
       "retries": [],
-      "panel_png": "/home/minsu/RM/r14_final/opencv_motion/rotation_1_panel.png",
-      "scores_json": "/home/minsu/RM/r14_final/opencv_motion/rotation_1_scores.json",
+      "panel_png": "/home/minsu/RM/r14b/opencv_motion/rotation_1_panel.png",
+      "scores_json": "/home/minsu/RM/r14b/opencv_motion/rotation_1_scores.json",
       "stem": "rotation_1",
-      "start": 2437.6126797055,
-      "end": 2457.743252,
-      "wall_seconds": 20.130572722500347,
+      "start": 2857.9284680685,
+      "end": 2878.059316,
+      "wall_seconds": 20.130847982999967,
       "score": {
-        "accuracy_percent": 63.1578947368421,
-        "damage": 840.0,
-        "dps": 41.75909854633961,
-        "hits": 84,
+        "accuracy_percent": 56.84931506849315,
+        "damage": 830.0,
+        "dps": 41.25404658793298,
+        "hits": 83,
         "off_target": 0,
-        "shots": 133,
+        "shots": 146,
         "target": 2,
-        "test_seconds": 20.115376750000035
+        "test_seconds": 20.119238441999997
       },
       "export": {
         "damage_per_hit": 10.0
@@ -341,21 +341,21 @@
       "status": "ok",
       "failures": [],
       "retries": [],
-      "panel_png": "/home/minsu/RM/r14_final/opencv_motion/rotation_2_panel.png",
-      "scores_json": "/home/minsu/RM/r14_final/opencv_motion/rotation_2_scores.json",
+      "panel_png": "/home/minsu/RM/r14b/opencv_motion/rotation_2_panel.png",
+      "scores_json": "/home/minsu/RM/r14b/opencv_motion/rotation_2_scores.json",
       "stem": "rotation_2",
-      "start": 2461.4095293065,
-      "end": 2481.540275,
-      "wall_seconds": 20.13074547299948,
+      "start": 2881.716152473,
+      "end": 2901.846854,
+      "wall_seconds": 20.13070129300013,
       "score": {
-        "accuracy_percent": 59.3984962406015,
-        "damage": 790.0,
-        "dps": 39.24164640306655,
-        "hits": 79,
+        "accuracy_percent": 56.2043795620438,
+        "damage": 770.0,
+        "dps": 38.24254544956382,
+        "hits": 77,
         "off_target": 0,
-        "shots": 133,
+        "shots": 137,
         "target": 2,
-        "test_seconds": 20.131673168999995
+        "test_seconds": 20.134642999000015
       },
       "export": {
         "damage_per_hit": 10.0
@@ -370,20 +370,20 @@
   "process_returns": [
     {
       "role": "gt_logger",
-      "pid": 15773,
-      "started_monotonic": 2378.525363,
+      "pid": 17638,
+      "started_monotonic": 2798.798863,
       "returncode": 0
     },
     {
       "role": "simulator",
-      "pid": 15774,
-      "started_monotonic": 2378.525794,
+      "pid": 17639,
+      "started_monotonic": 2798.79915,
       "returncode": -6
     },
     {
       "role": "training",
-      "pid": 15864,
-      "started_monotonic": 2379.036669,
+      "pid": 17729,
+      "started_monotonic": 2799.312844,
       "returncode": 0
     }
   ],

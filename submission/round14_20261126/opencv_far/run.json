@@ -2,7 +2,7 @@
   "argv": [
     "experiments/bench.py",
     "--out",
-    "/home/minsu/RM/r14_final/opencv_far",
+    "/home/minsu/RM/r14b/opencv_far",
     "--detector",
     "opencv",
     "--seconds",
@@ -25,12 +25,12 @@
     "--sim-set",
     "training.targets_x=-5.0"
   ],
-  "out": "/home/minsu/RM/r14_final/opencv_far",
-  "started_at_epoch": 1795622569.993,
-  "finished_at_epoch": 1795622624.692,
-  "started_monotonic": 2323.574535,
-  "finished_monotonic": 2378.273942,
-  "wall_seconds": 54.699,
+  "out": "/home/minsu/RM/r14b/opencv_far",
+  "started_at_epoch": 1795622990.199,
+  "finished_at_epoch": 1795623044.965,
+  "started_monotonic": 2743.780869,
+  "finished_monotonic": 2798.546056,
+  "wall_seconds": 54.765,
   "lock_wait_seconds": 0.0,
   "scenes": [
     "static"
@@ -48,75 +48,75 @@
   "actions": [
     {
       "key": "F8",
-      "t": 2328.383136,
-      "t_before": 2328.332911,
-      "t_after": 2328.433361,
+      "t": 2748.639696,
+      "t_before": 2748.589529,
+      "t_after": 2748.689862,
       "purpose": "initial clear",
-      "elapsed_s": 4.809
+      "elapsed_s": 4.859
     },
     {
       "key": "F8",
-      "t": 2330.064525,
-      "t_before": 2330.01444,
-      "t_after": 2330.114611,
+      "t": 2750.321532,
+      "t_before": 2750.271425,
+      "t_after": 2750.371639,
       "purpose": "clear window (static_1)",
-      "elapsed_s": 6.49
+      "elapsed_s": 6.541
     },
     {
       "key": "F7",
-      "t": 2332.246619,
-      "t_before": 2332.196523,
-      "t_after": 2332.296715,
+      "t": 2752.503518,
+      "t_before": 2752.453397,
+      "t_after": 2752.553639,
       "purpose": "start scored window (static_1)",
-      "elapsed_s": 8.672
+      "elapsed_s": 8.723
     },
     {
       "key": "F7",
-      "t": 2352.377326,
-      "t_before": 2352.327232,
-      "t_after": 2352.42742,
+      "t": 2772.634086,
+      "t_before": 2772.583995,
+      "t_after": 2772.684176,
       "purpose": "stop scored window (static_1)",
-      "elapsed_s": 28.803
+      "elapsed_s": 28.853
     },
     {
       "key": "F9",
-      "t": 2353.008405,
-      "t_before": 2352.958339,
-      "t_after": 2353.058472,
+      "t": 2773.265283,
+      "t_before": 2773.215191,
+      "t_after": 2773.315375,
       "purpose": "export scores (static_1, press 1)",
-      "elapsed_s": 29.434
+      "elapsed_s": 29.484
     },
     {
       "key": "F8",
-      "t": 2354.015952,
-      "t_before": 2353.965842,
-      "t_after": 2354.066062,
+      "t": 2774.280585,
+      "t_before": 2774.230495,
+      "t_after": 2774.330675,
       "purpose": "clear window (static_2)",
-      "elapsed_s": 30.441
+      "elapsed_s": 30.5
     },
     {
       "key": "F7",
-      "t": 2356.198499,
-      "t_before": 2356.148392,
-      "t_after": 2356.248606,
+      "t": 2776.462426,
+      "t_before": 2776.412304,
+      "t_after": 2776.512547,
       "purpose": "start scored window (static_2)",
-      "elapsed_s": 32.624
+      "elapsed_s": 32.682
     },
     {
       "key": "F7",
-      "t": 2376.329147,
-      "t_before": 2376.27906,
-      "t_after": 2376.379235,
+      "t": 2796.593268,
+      "t_before": 2796.543163,
+      "t_after": 2796.643373,
       "purpose": "stop scored window (static_2)",
-      "elapsed_s": 52.755
+      "elapsed_s": 52.812
     },
     {
       "key": "F9",
-      "t": 2376.960169,
-      "t_before": 2376.910084,
-      "t_after": 2377.010255,
+      "t": 2797.224243,
+      "t_before": 2797.17416,
+      "t_after": 2797.274326,
       "purpose": "export scores (static_2, press 1)",
-      "elapsed_s": 53.386
+      "elapsed_s": 53.443
     }
   ],
   "launches": [
@@ -126,12 +126,12 @@
       "cmd": [
         "/usr/bin/python3",
         "/home/minsu/RM/hnurmvision_edu/experiments/gt_logger.py",
-        "/home/minsu/RM/r14_final/opencv_far/gt.jsonl",
+        "/home/minsu/RM/r14b/opencv_far/gt.jsonl",
         "--seconds",
         "193.0"
       ],
-      "pid": 15635,
-      "started_monotonic": 2323.609484,
+      "pid": 17465,
+      "started_monotonic": 2743.816304,
       "started_after_run_s": 0.035
     },
     {
@@ -140,20 +140,20 @@
       "cmd": [
         "/home/minsu/RM/hnurmvision_edu/simulation/simulator/target/release/daedalus"
       ],
-      "pid": 15636,
-      "started_monotonic": 2323.609853,
-      "started_after_run_s": 0.035
+      "pid": 17466,
+      "started_monotonic": 2743.816624,
+      "started_after_run_s": 0.036
     },
     {
       "role": "training",
       "log": "training.log",
       "cmd": [
         "build/training",
-        "/home/minsu/RM/r14_final/opencv_far/simulation.yaml"
+        "/home/minsu/RM/r14b/opencv_far/simulation.yaml"
       ],
-      "pid": 15726,
-      "started_monotonic": 2324.020613,
-      "started_after_run_s": 0.446
+      "pid": 17567,
+      "started_monotonic": 2744.337139,
+      "started_after_run_s": 0.556
     }
   ],
   "attempts": [
@@ -164,21 +164,21 @@
       "status": "ok",
       "failures": [],
       "retries": [],
-      "panel_png": "/home/minsu/RM/r14_final/opencv_far/static_1_panel.png",
-      "scores_json": "/home/minsu/RM/r14_final/opencv_far/static_1_scores.json",
+      "panel_png": "/home/minsu/RM/r14b/opencv_far/static_1_panel.png",
+      "scores_json": "/home/minsu/RM/r14b/opencv_far/static_1_scores.json",
       "stem": "static_1",
-      "start": 2332.246618763,
-      "end": 2352.377326,
-      "wall_seconds": 20.130707127000278,
+      "start": 2752.503518,
+      "end": 2772.634086,
+      "wall_seconds": 20.13056759150004,
       "score": {
-        "accuracy_percent": 92.07317073170732,
-        "damage": 1510.0,
-        "dps": 75.00494279468496,
-        "hits": 151,
+        "accuracy_percent": 100.0,
+        "damage": 1820.0,
+        "dps": 90.3963288323995,
+        "hits": 182,
         "off_target": 0,
-        "shots": 164,
+        "shots": 182,
         "target": 0,
-        "test_seconds": 20.13200655500003
+        "test_seconds": 20.13356099199996
       },
       "export": {
         "damage_per_hit": 10.0
@@ -193,21 +193,21 @@
       "status": "ok",
       "failures": [],
       "retries": [],
-      "panel_png": "/home/minsu/RM/r14_final/opencv_far/static_2_panel.png",
-      "scores_json": "/home/minsu/RM/r14_final/opencv_far/static_2_scores.json",
+      "panel_png": "/home/minsu/RM/r14b/opencv_far/static_2_panel.png",
+      "scores_json": "/home/minsu/RM/r14b/opencv_far/static_2_scores.json",
       "stem": "static_2",
-      "start": 2356.1984991130003,
-      "end": 2376.329147,
-      "wall_seconds": 20.13064832300006,
+      "start": 2776.462425661,
+      "end": 2796.593268,
+      "wall_seconds": 20.130842777499765,
       "score": {
         "accuracy_percent": 100.0,
-        "damage": 1840.0,
-        "dps": 91.44919277849728,
-        "hits": 184,
+        "damage": 1850.0,
+        "dps": 91.87538433596336,
+        "hits": 185,
         "off_target": 0,
-        "shots": 184,
+        "shots": 185,
         "target": 0,
-        "test_seconds": 20.12046190999998
+        "test_seconds": 20.135970187999995
       },
       "export": {
         "damage_per_hit": 10.0
@@ -222,20 +222,20 @@
   "process_returns": [
     {
       "role": "gt_logger",
-      "pid": 15635,
-      "started_monotonic": 2323.609482,
+      "pid": 17465,
+      "started_monotonic": 2743.816302,
       "returncode": 0
     },
     {
       "role": "simulator",
-      "pid": 15636,
-      "started_monotonic": 2323.609852,
+      "pid": 17466,
+      "started_monotonic": 2743.816623,
       "returncode": -6
     },
     {
       "role": "training",
-      "pid": 15726,
-      "started_monotonic": 2324.02061,
+      "pid": 17567,
+      "started_monotonic": 2744.337137,
       "returncode": 0
     }
   ],

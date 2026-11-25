@@ -1,65 +1,33 @@
 {
- "static_near": {
-  "opencv": {
-   "attempts": [
-    {
-     "attempt": 1,
-     "shots": 185,
-     "hits": 185,
-     "accuracy_percent": 100.0,
-     "dps": 91.88170093390802,
-     "test_seconds": 20.134585899000005,
-     "status": "ok",
-     "scores_json": "static_1_scores.json"
-    },
-    {
-     "attempt": 2,
-     "shots": 182,
-     "hits": 182,
-     "accuracy_percent": 100.0,
-     "dps": 90.38911671993579,
-     "test_seconds": 20.135167441000004,
-     "status": "ok",
-     "scores_json": "static_2_scores.json"
-    }
-   ],
-   "best_dps": 91.88170093390802,
-   "mean_dps": 91.1354088269219,
-   "best_accuracy": 100.0,
-   "mean_accuracy": 100.0,
-   "run_dir": "/home/minsu/RM/r14_final/opencv_near",
-   "tracking_config_sha256": "d9991fabbd74e92c9110aa51c7e832aee9550f98f2a1d5ee0768f7fc02b905a3"
-  }
- },
  "static_far": {
   "opencv": {
    "attempts": [
     {
      "attempt": 1,
-     "shots": 164,
-     "hits": 151,
-     "accuracy_percent": 92.07317073170732,
-     "dps": 75.00494279468496,
-     "test_seconds": 20.13200655500003,
+     "shots": 182,
+     "hits": 182,
+     "accuracy_percent": 100.0,
+     "dps": 90.3963288323995,
+     "test_seconds": 20.13356099199996,
      "status": "ok",
      "scores_json": "static_1_scores.json"
     },
     {
      "attempt": 2,
-     "shots": 184,
-     "hits": 184,
+     "shots": 185,
+     "hits": 185,
      "accuracy_percent": 100.0,
-     "dps": 91.44919277849728,
-     "test_seconds": 20.12046190999998,
+     "dps": 91.87538433596336,
+     "test_seconds": 20.135970187999995,
      "status": "ok",
      "scores_json": "static_2_scores.json"
     }
    ],
-   "best_dps": 91.44919277849728,
-   "mean_dps": 83.22706778659112,
+   "best_dps": 91.87538433596336,
+   "mean_dps": 91.13585658418143,
    "best_accuracy": 100.0,
-   "mean_accuracy": 96.03658536585365,
-   "run_dir": "/home/minsu/RM/r14_final/opencv_far",
+   "mean_accuracy": 100.0,
+   "run_dir": "/home/minsu/RM/r14b/opencv_far",
    "tracking_config_sha256": "d9991fabbd74e92c9110aa51c7e832aee9550f98f2a1d5ee0768f7fc02b905a3"
   }
  },
@@ -68,60 +36,60 @@
    "attempts": [
     {
      "attempt": 1,
-     "shots": 174,
-     "hits": 126,
-     "accuracy_percent": 72.41379310344827,
-     "dps": 62.58490072364793,
-     "test_seconds": 20.13265157300001,
+     "shots": 176,
+     "hits": 142,
+     "accuracy_percent": 80.68181818181819,
+     "dps": 70.53143516301186,
+     "test_seconds": 20.13286695099999,
      "status": "ok",
      "scores_json": "translation_1_scores.json"
     },
     {
      "attempt": 2,
-     "shots": 170,
-     "hits": 109,
-     "accuracy_percent": 64.11764705882354,
-     "dps": 54.139553484117194,
-     "test_seconds": 20.133154594999958,
+     "shots": 164,
+     "hits": 78,
+     "accuracy_percent": 47.5609756097561,
+     "dps": 38.77583558001118,
+     "test_seconds": 20.11562067799997,
      "status": "ok",
      "scores_json": "translation_2_scores.json"
     }
    ],
-   "best_dps": 62.58490072364793,
-   "mean_dps": 58.36222710388256,
-   "best_accuracy": 72.41379310344827,
-   "mean_accuracy": 68.2657200811359,
-   "run_dir": "/home/minsu/RM/r14_final/opencv_motion",
+   "best_dps": 70.53143516301186,
+   "mean_dps": 54.65363537151153,
+   "best_accuracy": 80.68181818181819,
+   "mean_accuracy": 64.12139689578714,
+   "run_dir": "/home/minsu/RM/r14b/opencv_motion",
    "tracking_config_sha256": "d9991fabbd74e92c9110aa51c7e832aee9550f98f2a1d5ee0768f7fc02b905a3"
   },
   "hybrid": {
    "attempts": [
     {
      "attempt": 1,
-     "shots": 161,
-     "hits": 84,
-     "accuracy_percent": 52.17391304347826,
-     "dps": 41.7565264838217,
-     "test_seconds": 20.11661578999998,
+     "shots": 167,
+     "hits": 102,
+     "accuracy_percent": 61.07784431137725,
+     "dps": 50.66120877703252,
+     "test_seconds": 20.13374778499998,
      "status": "ok",
      "scores_json": "translation_1_scores.json"
     },
     {
      "attempt": 2,
-     "shots": 171,
-     "hits": 117,
-     "accuracy_percent": 68.42105263157895,
-     "dps": 58.1184073553197,
-     "test_seconds": 20.131315589000007,
+     "shots": 164,
+     "hits": 92,
+     "accuracy_percent": 56.09756097560975,
+     "dps": 45.73864201502241,
+     "test_seconds": 20.114283229,
      "status": "ok",
      "scores_json": "translation_2_scores.json"
     }
    ],
-   "best_dps": 58.1184073553197,
-   "mean_dps": 49.937466919570696,
-   "best_accuracy": 68.42105263157895,
-   "mean_accuracy": 60.297482837528605,
-   "run_dir": "/home/minsu/RM/r14_final/hybrid_motion",
+   "best_dps": 50.66120877703252,
+   "mean_dps": 48.19992539602747,
+   "best_accuracy": 61.07784431137725,
+   "mean_accuracy": 58.5877026434935,
+   "run_dir": "/home/minsu/RM/r14b/hybrid_motion",
    "tracking_config_sha256": "d9991fabbd74e92c9110aa51c7e832aee9550f98f2a1d5ee0768f7fc02b905a3"
   }
  },
@@ -130,60 +98,60 @@
    "attempts": [
     {
      "attempt": 1,
-     "shots": 133,
-     "hits": 84,
-     "accuracy_percent": 63.1578947368421,
-     "dps": 41.75909854633961,
-     "test_seconds": 20.115376750000035,
+     "shots": 146,
+     "hits": 83,
+     "accuracy_percent": 56.84931506849315,
+     "dps": 41.25404658793298,
+     "test_seconds": 20.119238441999997,
      "status": "ok",
      "scores_json": "rotation_1_scores.json"
     },
     {
      "attempt": 2,
-     "shots": 133,
-     "hits": 79,
-     "accuracy_percent": 59.3984962406015,
-     "dps": 39.24164640306655,
-     "test_seconds": 20.131673168999995,
+     "shots": 137,
+     "hits": 77,
+     "accuracy_percent": 56.2043795620438,
+     "dps": 38.24254544956382,
+     "test_seconds": 20.134642999000015,
      "status": "ok",
      "scores_json": "rotation_2_scores.json"
     }
    ],
-   "best_dps": 41.75909854633961,
-   "mean_dps": 40.50037247470308,
-   "best_accuracy": 63.1578947368421,
-   "mean_accuracy": 61.278195488721806,
-   "run_dir": "/home/minsu/RM/r14_final/opencv_motion",
+   "best_dps": 41.25404658793298,
+   "mean_dps": 39.748296018748405,
+   "best_accuracy": 56.84931506849315,
+   "mean_accuracy": 56.52684731526847,
+   "run_dir": "/home/minsu/RM/r14b/opencv_motion",
    "tracking_config_sha256": "d9991fabbd74e92c9110aa51c7e832aee9550f98f2a1d5ee0768f7fc02b905a3"
   },
   "hybrid": {
    "attempts": [
     {
      "attempt": 1,
-     "shots": 120,
-     "hits": 65,
-     "accuracy_percent": 54.166666666666664,
-     "dps": 32.27849101163578,
-     "test_seconds": 20.137248664000044,
+     "shots": 146,
+     "hits": 91,
+     "accuracy_percent": 62.32876712328767,
+     "dps": 45.20235446767392,
+     "test_seconds": 20.13169470300001,
      "status": "ok",
      "scores_json": "rotation_1_scores.json"
     },
     {
      "attempt": 2,
-     "shots": 141,
-     "hits": 79,
-     "accuracy_percent": 56.02836879432624,
-     "dps": 39.239781461829544,
-     "test_seconds": 20.132629962999964,
+     "shots": 130,
+     "hits": 70,
+     "accuracy_percent": 53.84615384615385,
+     "dps": 34.794219940919305,
+     "test_seconds": 20.11828404799999,
      "status": "ok",
      "scores_json": "rotation_2_scores.json"
     }
    ],
-   "best_dps": 39.239781461829544,
-   "mean_dps": 35.75913623673266,
-   "best_accuracy": 56.02836879432624,
-   "mean_accuracy": 55.09751773049645,
-   "run_dir": "/home/minsu/RM/r14_final/hybrid_motion",
+   "best_dps": 45.20235446767392,
+   "mean_dps": 39.998287204296616,
+   "best_accuracy": 62.32876712328767,
+   "mean_accuracy": 58.08746048472076,
+   "run_dir": "/home/minsu/RM/r14b/hybrid_motion",
    "tracking_config_sha256": "d9991fabbd74e92c9110aa51c7e832aee9550f98f2a1d5ee0768f7fc02b905a3"
   }
  }
