@@ -51,7 +51,30 @@ Command lesson05_aiming(const Target& target, TimePoint timestamp, double bullet
 
   double flight = 0;
   for (int i = 0; i < 30; ++i) {
-    const Eigen::Vector3d hit = target.position + target.velocity * (dt + flight);
+    // 命中时刻的板心位置：优先用运动模型库产出的模型（匀速/二次/正弦/整车旋转），
+    // 模型不可用时回退匀速外推，与旧实现行为一致。
+    const double impact_lead = dt + flight;
+    const Eigen::Vector3d linear_hit = target.position + target.velocity * impact_lead;
+    Eigen::Vector3d hit = linear_hit;
+    if (target.motion.valid) {
+      const Eigen::Vector3d model_hit = target.motion.position_at(impact_lead);
+      // 模型只允许在匀速预测附近做有界修正（<=0.8 m）。异常外推时回退匀速，
+      // 保证任何模型故障都不会把云台甩出目标视野。
+      if (model_hit.allFinite() && (model_hit - linear_hit).norm() <= 0.8) hit = model_hit;
+    }
+    // 距离用平滑值：单目 PnP 的距离抖动（旋转靶实测 3.6–5.4 m）会让弹道解算的
+    // 抬枪角逐帧跳变，既伤命中率又让"云台到位"门控大量误杀。方向（yaw）在水平
+    // 等比缩放后不变，只有距离/下坠补偿使用平滑值。
+    if (target.range_smoothed > 0 && hit.allFinite()) {
+      const double horizontal = std::hypot(hit.x(), hit.y());
+      if (horizontal > 1e-6) {
+        const double scale = target.range_smoothed / horizontal;
+        if (std::isfinite(scale) && scale > 0.5 && scale < 2.0) {
+          hit.x() *= scale;
+          hit.y() *= scale;
+        }
+      }
+    }
     const double d = std::hypot(hit.x(), hit.y());
     if (!hit.allFinite() || !std::isfinite(d) || d < 1e-6)
       return {};

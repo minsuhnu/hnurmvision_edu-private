@@ -1,5 +1,6 @@
 #pragma once
 
+#include "motion_predictor.hpp"
 #include "types.hpp"
 
 #include <array>
@@ -138,6 +139,8 @@ struct TrackingParameters {
   double aim_lead_s = 0.025;
   // 开火前要求的连续可用观测帧数（相位 TRACKING 且速度有效、无重捕）。
   int fire_stable_frames = 4;
+  // 漏检时允许用运动模型外推继续输出的最长时间（秒）；0 = 关闭。
+  double coast_s = 0.05;
   std::array<std::optional<LightbarModel>, 2> models;
 };
 struct TrackSample {
@@ -155,6 +158,12 @@ struct TrackingState {
   Eigen::Matrix3d reference_from_camera = Eigen::Matrix3d::Identity();
   Eigen::Vector3d camera_origin_reference = Eigen::Vector3d::Zero();
   std::deque<TrackSample> history;
+  // 运动模型库：用最近 1.6 s 的板心位置与板法线拟合多种模型，按"匹配提前量
+  // 的在线验证误差"选择，供第五讲按命中时刻预测板心位置。
+  MotionBank motion_bank;
+  // 水平距离的长时平滑（只用于弹道解算的距离项）。放在状态里而不是 Target 里，
+  // 这样换板/重捕清空 Target 时不会把平滑值一起丢掉。
+  double range_smoothed = 0;
   TimePoint last_call{}, last_seen{};
   std::size_t generation = 0;
   int confirmations = 0;

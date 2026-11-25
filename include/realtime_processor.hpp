@@ -26,6 +26,9 @@ class RealtimeProcessor {
   explicit RealtimeProcessor(CameraCalibration calibration);
   ~RealtimeProcessor();
   void submit(std::uint64_t sequence, const SensorData& input);
+  // 现场仿真窗口分辨率可能与 YAML 不同：按实际图像尺寸更新标定里的宽高，
+  // 避免选板中心锚点与角点边界仍按旧分辨率计算。
+  void set_resolution(unsigned width, unsigned height);
   std::shared_ptr<const ProcessedFrame> latest() const;
   std::uint64_t overwritten() const;
   void stop();

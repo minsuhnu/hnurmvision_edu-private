@@ -17,7 +17,8 @@ ament_target_dependencies(training_io rclcpp sensor_msgs hnurm_interfaces)
 target_compile_options(training_io PRIVATE -Wall -Wextra -Wpedantic)
 add_library(training_lessons lessons/lesson02_io.cpp
  lessons/lesson03_detection.cpp lessons/lesson04_tracking.cpp
- lessons/lesson05_aiming.cpp src/pose_inference.cpp src/lesson04_runtime.cpp)
+ lessons/lesson05_aiming.cpp src/pose_inference.cpp src/lesson04_runtime.cpp
+ src/motion_predictor.cpp)
 target_link_libraries(training_lessons PUBLIC training_io)
 add_executable(training src/main.cpp src/realtime_processor.cpp)
 target_link_libraries(training PRIVATE training_lessons Threads::Threads)
@@ -29,7 +30,7 @@ target_compile_options(lesson04_demo PRIVATE -Wall -Wextra -Wpedantic)
 option(BUILD_LESSON04_PNP_TEST "Build the isolated lesson 04 PnP core test" OFF)
 if(BUILD_LESSON04_PNP_TEST)
   enable_testing()
-  add_executable(lesson04_pnp_test test/lesson04_pnp_test.cpp lessons/lesson04_tracking.cpp src/lesson04_runtime.cpp)
+  add_executable(lesson04_pnp_test test/lesson04_pnp_test.cpp lessons/lesson04_tracking.cpp src/lesson04_runtime.cpp src/motion_predictor.cpp)
   target_include_directories(lesson04_pnp_test PRIVATE include ${OpenCV_INCLUDE_DIRS})
   target_link_libraries(lesson04_pnp_test PRIVATE Eigen3::Eigen yaml-cpp ${OpenCV_LIBS})
   add_test(NAME lesson04_pnp_test COMMAND lesson04_pnp_test ${CMAKE_CURRENT_SOURCE_DIR}/configs/simulation.yaml)

@@ -352,12 +352,16 @@ void IoContext::write(const Command& command) {
 
   // 最后一道安全门控：没有有效控制请求、
   // 反馈过期、模式不正确或角度非法时停止控制。
+  // 第二讲 §3.4：角度非有限数或俯仰超出机械限位时必须停止控制。
+  const bool pitch_within_limit =
+      std::isfinite(command.pitch) && std::abs(command.pitch) <= config.pitch_limit_rad;
   const bool can_control =
       command.control &&
       valid_input &&
       auto_aim_mode &&
       feedback_fresh &&
-      finite_command(command) && std::isfinite(command.target_distance) &&
+      finite_command(command) && pitch_within_limit &&
+      std::isfinite(command.target_distance) &&
       command.target_distance > 0 && command.target_distance <= std::numeric_limits<float>::max();
 
   const bool can_fire =
@@ -431,8 +435,18 @@ void IoContext::write(const Command& command) {
   msg.control_id = 0.0f;
 
   command_pub_->publish(msg);
-  if (can_control) previous_control_ = command;
-  else previous_control_.reset();
+  // 控制中断不超过 control_gap_hold_ms 时保留上一帧指令：跳变判据仍有意义，
+  // 而"每次短暂丢检都要重新等一帧才能开火"会白白损失可见的开火机会。
+  const auto now = Clock::now();
+  if (can_control) {
+    previous_control_ = command;
+    previous_control_time_ = now;
+  } else if (previous_control_ &&
+             now - previous_control_time_ >
+                 std::chrono::milliseconds(
+                     static_cast<long long>(config.control_gap_hold_ms))) {
+    previous_control_.reset();
+  }
 }
 
 void IoContext::close() {

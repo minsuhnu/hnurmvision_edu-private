@@ -226,6 +226,7 @@ int main(int argc, char** argv) {
   std::optional<training::SensorData> current;
   std::vector<Armor> lights;
   std::uint64_t sequence = 0, logged = 0, rounds = 0;
+  unsigned resolution_width = calibration.width, resolution_height = calibration.height;
   auto last_preview = training::TimePoint{};
   auto last_write = training::TimePoint{};
   auto last_flush = training::Clock::now();
@@ -235,6 +236,17 @@ int main(int argc, char** argv) {
     if (input) {
       current = *input;
       ++sequence;
+      // 现场分辨率与 YAML 不一致时按实际图像更新（只改宽高，内参仍由 YAML 决定）。
+      if (current->image.cols != static_cast<int>(resolution_width) ||
+          current->image.rows != static_cast<int>(resolution_height)) {
+        resolution_width = static_cast<unsigned>(current->image.cols);
+        resolution_height = static_cast<unsigned>(current->image.rows);
+        processor.set_resolution(resolution_width, resolution_height);
+        std::cout << "Image resolution: " << resolution_width << "x" << resolution_height
+                  << " (configured "
+                  << training::load_calibration(config).width << "x"
+                  << training::load_calibration(config).height << ")" << std::endl;
+      }
       if (backend == "hybrid" || backend == "opencv") lights = training::lesson03_lightbars(current->image);
       image_dumper.submit(current->ros_stamp_ns, current->image);
       processor.submit(sequence, *current);

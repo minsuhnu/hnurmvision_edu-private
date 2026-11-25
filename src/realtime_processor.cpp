@@ -35,6 +35,13 @@ void RealtimeProcessor::submit(std::uint64_t sequence, const SensorData& input) 
   ready_.notify_one();
 }
 
+void RealtimeProcessor::set_resolution(unsigned width, unsigned height) {
+  std::lock_guard<std::mutex> lock(mutex_);
+  if (width == 0 || height == 0) return;
+  calibration_.width = width;
+  calibration_.height = height;
+}
+
 std::shared_ptr<const ProcessedFrame> RealtimeProcessor::latest() const {
   std::lock_guard<std::mutex> lock(mutex_);
   return completed_;
@@ -76,10 +83,15 @@ void RealtimeProcessor::run() {
     result->sequence = job.sequence;
     result->input = std::move(job.input);
     const auto started = Clock::now();
+    CameraCalibration calibration;
+    {
+      std::lock_guard<std::mutex> lock(mutex_);
+      calibration = calibration_;
+    }
     try {
       result->armors = lesson03_detection(result->input.image);
       const auto target = lesson04_tracking(result->armors, result->input.timestamp,
-                                            result->input.imu_q, calibration_, tracking_);
+                                            result->input.imu_q, calibration, tracking_);
       result->tracking = tracking_;
       if (target && tracking_.observed && tracking_.velocity_valid) {
         result->command = lesson05_aiming(*target, result->input.timestamp,
@@ -117,13 +129,26 @@ void RealtimeProcessor::run() {
               << ",\"control\":" << result->command.control << ",\"shoot_request\":" << result->command.shoot
               << ",\"yaw\":" << result->command.yaw << ",\"pitch\":" << result->command.pitch
               << ",\"target_distance\":" << result->command.target_distance
-              << ",\"diagnostic\":\"" << s.diagnostic << '"';
+              << ",\"diagnostic\":\"" << s.diagnostic << '"'
+              << ",\"bank\":\"" << s.motion_bank.debug_string() << '"';
       const auto& q = result->input.imu_q.coeffs();
       aim_log << ",\"imu\":[" << q.x() << ',' << q.y() << ',' << q.z() << ',' << q.w() << ']';
       if (s.target) {
         const auto& p=s.target->position; const auto& v=s.target->velocity;
         aim_log << ",\"position\":[" << p.x() << ',' << p.y() << ',' << p.z()
                 << "],\"velocity\":[" << v.x() << ',' << v.y() << ',' << v.z() << ']';
+        const auto& m = s.target->motion;
+        aim_log << ",\"motion\":\"" << (m.valid ? motion_kind_name(m.kind) : "NONE") << '"';
+        if (m.valid) {
+          const auto predicted = m.position_at(0.20);
+          aim_log << ",\"motion_confidence\":" << m.confidence
+                  << ",\"predicted_200ms\":[" << predicted.x() << ',' << predicted.y() << ','
+                  << predicted.z() << ']';
+          if (m.kind == MotionKind::Sinusoid) aim_log << ",\"motion_omega\":" << m.omega;
+          if (m.kind == MotionKind::Turret)
+            aim_log << ",\"turn_rate\":" << m.turn_rate << ",\"radius\":" << m.radius
+                    << ",\"slot\":" << m.slot;
+        }
       }
       if (s.selected) {
         aim_log << ",\"corners\":[";

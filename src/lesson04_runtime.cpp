@@ -33,6 +33,9 @@ cv::Vec3d cvvec(const Eigen::Vector3d& a) {
   return {a.x(), a.y(), a.z()};
 }
 void lose(TrackingState& s) {
+  // 注意：不在这里清空运动模型库。换板、短暂遮挡后模型仍然有效，清空会让
+  // 旋转靶每 0.785 s 重新学习一次角速度（永远收敛不到 2 rad/s）。真正的
+  // 长时间丢失/异常输入处会显式 reset。
   s.phase = TrackPhase::Lost;
   s.selected.reset();
   s.target.reset();
@@ -44,11 +47,31 @@ void lose(TrackingState& s) {
   s.stable_frames = 0;
 }
 std::optional<Target> miss(TrackingState& s, TimePoint t) {
+  // 短时 coasting：遮挡/漏检不超过 coast_s 时用运动模型外推继续输出目标估计，
+  // 让控制与开火链路不必为 1–3 帧的漏检付出 TEMP_LOST 的代价。6 m 静止靶实测
+  // can_fire 只有 57–75%、TEMP_LOST 占 10–20%，这一项直接吃掉远处的分。
+  {
+    const double gap = seconds(t, s.last_seen);
+    if (s.phase == TrackPhase::Tracking && s.target && s.velocity_valid &&
+        std::isfinite(gap) && gap > 1e-6 && gap <= s.parameters.coast_s) {
+      Target coasted = *s.target;
+      const Eigen::Vector3d predicted =
+          coasted.motion.valid ? coasted.motion.position_at(gap)
+                               : coasted.position + coasted.velocity * gap;
+      if (predicted.allFinite()) {
+        coasted.position = predicted;
+        s.observed = true;  // 有可用的目标估计（外推），但本帧没有新观测
+        s.diagnostic = "coast";
+        return coasted;
+      }
+    }
+  }
   s.stable_frames = 0;
   if (s.phase == TrackPhase::Detecting || s.phase == TrackPhase::Lost ||
-      seconds(t, s.last_seen) > s.parameters.temp_lost_s)
+      seconds(t, s.last_seen) > s.parameters.temp_lost_s) {
     lose(s);
-  else
+    s.motion_bank.reset();
+  } else
     s.phase = TrackPhase::TempLost;
   // 保留历史供重关联，本帧不输出观测。
   return std::nullopt;
@@ -187,8 +210,44 @@ TrackingState load_tracking_state(const std::string& path) {
   p.temp_lost_s = y["temp_lost_s"].as<double>();
   p.velocity_window_s = y["velocity_window_s"].as<double>();
   p.confirm_frames = y["confirm_frames"].as<int>();
+  {
+    // 运动模型库参数（可选）：motion_model.enabled 用于 A/B 回退到匀速外推。
+    MotionBank::Configuration motion;
+    if (y["motion_model"]) {
+      const auto node = y["motion_model"];
+      motion.enabled = node["enabled"].as<bool>(true);
+      if (node["validation_horizon_ms"])
+        motion.validation_horizon_s = node["validation_horizon_ms"].as<double>() / 1000.0;
+      if (node["sinusoid_window_ms"])
+        motion.sinusoid_window_s = node["sinusoid_window_ms"].as<double>() / 1000.0;
+      if (node["quadratic_window_ms"])
+        motion.quadratic_window_s = node["quadratic_window_ms"].as<double>() / 1000.0;
+      motion.turret_enabled = node["turret"].as<bool>(false);
+      if (node["turret_min_rate_rad"])
+        motion.turret_min_rate = node["turret_min_rate_rad"].as<double>();
+      if (node["switch_gate_m"])
+        motion.switch_gate_m = node["switch_gate_m"].as<double>();
+      if (node["max_error_mm"])
+        motion.max_error_m = node["max_error_mm"].as<double>() / 1000.0;
+      motion.smooth_range = node["smooth_range"].as<bool>(false);
+    }
+    if (!std::isfinite(motion.validation_horizon_s) || motion.validation_horizon_s <= 0 ||
+        motion.validation_horizon_s > 0.5 ||
+        !std::isfinite(motion.sinusoid_window_s) || motion.sinusoid_window_s < 0.3 ||
+        motion.sinusoid_window_s > 3.0 ||
+        !std::isfinite(motion.quadratic_window_s) || motion.quadratic_window_s < 0.08 ||
+        motion.quadratic_window_s > 0.8 ||
+        !std::isfinite(motion.turret_min_rate) || motion.turret_min_rate < 0 ||
+        !std::isfinite(motion.switch_gate_m) || motion.switch_gate_m <= 0 ||
+        motion.switch_gate_m > 1.0 ||
+        !std::isfinite(motion.max_error_m) || motion.max_error_m <= 0 ||
+        motion.max_error_m > 1.0)
+      throw std::runtime_error("invalid motion model parameter");
+    s.motion_bank.configure(motion);
+  }
   if (y["aim_lead_ms"]) p.aim_lead_s = y["aim_lead_ms"].as<double>() / 1000.0;
   if (y["fire_stable_frames"]) p.fire_stable_frames = y["fire_stable_frames"].as<int>();
+  if (y["coast_ms"]) p.coast_s = y["coast_ms"].as<double>() / 1000.0;
   p.mesh_refinement_enabled = y["mesh_refinement_enabled"].as<bool>(false);
   if (y["expected_model_normal_z"]) {
     p.expected_model_normal_z = y["expected_model_normal_z"].as<double>();
@@ -207,6 +266,8 @@ TrackingState load_tracking_state(const std::string& path) {
     throw std::runtime_error("invalid aim lead");
   if (p.fire_stable_frames < 0 || p.fire_stable_frames > 100)
     throw std::runtime_error("invalid fire stable frame count");
+  if (!std::isfinite(p.coast_s) || p.coast_s < 0 || p.coast_s > 0.2)
+    throw std::runtime_error("invalid coast duration");
   for (int size = 0; size < 2; ++size) {
     auto m = y["models"][size == 0 ? "small" : "large"];
     if (!m)
@@ -291,11 +352,14 @@ std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, Ti
           1e-6 ||
       std::abs(c.camera_to_gimbal.determinant() - 1) > 1e-6) {
     lose(s);
+    s.motion_bank.reset();
     s.diagnostic = "invalid time or extrinsics";
     return std::nullopt;
   }
-  if (s.last_call != TimePoint{} && seconds(t, s.last_call) > s.parameters.max_gap_s)
+  if (s.last_call != TimePoint{} && seconds(t, s.last_call) > s.parameters.max_gap_s) {
     lose(s);
+    s.motion_bank.reset();
+  }
   s.last_call = t;
   if (s.phase != TrackPhase::Lost && seconds(t, s.last_seen) > s.parameters.temp_lost_s)
     lose(s);
@@ -423,9 +487,32 @@ std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, Ti
   next.position = R * eigen(center_pose->translation_camera_object_m) + offset;
   if (!next.position.allFinite())
     return miss(s, t);
+  {
+    // 水平距离的长时平滑（alpha=0.35，约 0.15 s 时间常数）：只用于弹道解算的距离项。
+    const double horizontal = std::hypot(next.position.x(), next.position.y());
+    s.range_smoothed =
+        s.range_smoothed > 0 ? s.range_smoothed + 0.35 * (horizontal - s.range_smoothed)
+                             : horizontal;
+    next.range_smoothed = s.motion_bank.configuration().smooth_range ? s.range_smoothed : 0.0;
+  }
+  // 灯条模型 +z 是装甲板面法线（方向量，不受正面平行假设的深度偏差影响），
+  // 作为整车旋转模型的相位观测；位置用板心。
+  const Eigen::Vector3d plate_normal =
+      R * Eigen::Vector3d(model_pose.rotation_camera_object(0, 2),
+                          model_pose.rotation_camera_object(1, 2),
+                          model_pose.rotation_camera_object(2, 2));
+  MotionObservation observation;
+  observation.t = std::chrono::duration<double>(t.time_since_epoch()).count();
+  observation.position = next.position;
+  observation.normal = plate_normal;
+  observation.has_normal = plate_normal.allFinite() && plate_normal.norm() > 0.5;
+  s.motion_bank.observe(observation);
+  const std::optional<TargetMotion> motion = s.motion_bank.current();
   // 换板/重捕获会产生超出匀速模型的位置跳变。旧实现整帧丢弃并进入
   // TEMP_LOST（旋转靶上等于每 ~0.8s 主动丢 0.3s 控制）；这里把它作为新的
   // 观测源重新初始化跟踪，位置仍以本帧 PnP 观测为准，速度需重新收敛。
+  // 注意：运动模型库不在这里清空，模型仍可用最近 1.6 s 的观测（含换板前的
+  // 那段）继续拟合；只有在长时间丢失/异常输入处才 reset。
   if (s.phase != TrackPhase::Lost && s.target) {
     const double dt = seconds(t, s.last_seen);
     if (dt <= 1e-5 ||
@@ -471,6 +558,11 @@ std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, Ti
     if (!s.velocity_valid)
       next.velocity.setZero();
   }
+  // 运动模型可用时用模型的瞬时速度替代短窗差分：换板后短窗只有 1–2 个样本，
+  // 差分速度不可信；模型速度让跟随与开火在换板瞬间保持连续。
+  // 运动模型只用于"命中时刻预测"，不改动状态机的速度估计与开火门控：
+  // 实测把模型速度接进 velocity_valid 会在换板帧抢射，旋转靶命中率反而下降。
+  if (motion && motion->valid) next.motion = *motion;
   ++s.confirmations;
   s.phase =
       s.confirmations >= s.parameters.confirm_frames ? TrackPhase::Tracking : TrackPhase::Detecting;
@@ -500,6 +592,7 @@ std::optional<Eigen::Vector3d> predict_target(const TrackingState& s, double hor
   if (!std::isfinite(horizon_ms) || horizon_ms < 0 || horizon_ms > 5000 || !s.observed ||
       !s.target || !s.velocity_valid || s.phase != TrackPhase::Tracking)
     return std::nullopt;
+  if (s.target->motion.valid) return s.target->motion.position_at(horizon_ms / 1000.0);
   return s.target->position + s.target->velocity * (horizon_ms / 1000.0);
 }
 std::vector<cv::Point2d> project_prediction(const TrackingState& s, const CameraCalibration& c,

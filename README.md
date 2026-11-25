@@ -1,5 +1,27 @@
 # 跃鹿战队算法组二阶段培训与考核
 
+双线考核补测、启动方式和光照干扰结果见[双线考核复核](docs/dual_line_assessment.md)。
+逐条验收、缺陷状态和本轮复验证据见[第二阶段双线验收清单](docs/course_acceptance_checklist.md)。
+各周提交、考核证据和历史归档的入口见[本地材料索引](submission/README.md)。
+
+## Part2B 自瞄双线优化（2026-11-25）
+
+在 Part2A 基础上做“按项提升”：4.5 m 平移靶引入匹配提前量在线验证的运动模型库（匀速/二次/正弦，
+整车旋转模型因板法线相位不可信默认关闭），并加入 50 ms 短时 coasting、俯仰限位、分辨率自适应与
+开火指令短间隙容忍。同一环境、同一协议对冻结基线 818f0cc7 的 A/B：
+
+| 考核项 | 冻结基线 | 本轮 | 变化 |
+|---|---|---|---|
+| 远静止 6 m（opencv） | 82.94 / 89.41 | 89.90 / 89.89 | 最差一次 +8%，两次均吃满上限 |
+| 中距平移 4.5 m（opencv） | 35.79 / 38.25 | 66.55 / 50.17 | +66% / +31% |
+| 中距旋转 4.5 m（opencv） | 19.87–22.35 | 23.84 / 22.85 | 最好 +7%，最差 +43% |
+| 中距平移 4.5 m（hybrid） | 37.25 / 35.76 | 61.09 / 46.73 | +64% / +31% |
+
+- 报告：[docs/part2b_optimization_report.md](docs/part2b_optimization_report.md)
+- 实验台账：[experiments/notes/round7_20261125.md](experiments/notes/round7_20261125.md)
+- 现场启动（含开火）：`bash scripts/run_realtime.sh --mode opencv --fire`
+  正式计分建议用 opencv 线（每项都不低于 hybrid，且不依赖 CUDA/权重）；hybrid 线用于答辩与自由演示。
+
 ## Part2A 自瞄双线优化（2026-11-24）
 
 在第三~五讲骨架上完成双线（OpenCV + 神经网络）自瞄优化与可复现验收。摘要（3 m 教学场景、20 s 计分窗口）：
@@ -83,6 +105,8 @@ hnurmvision-training/
 │   └── main.cpp                # 单线程顺序主循环
 ├── scripts/                    # 构建和启动入口
 ├── docs/                       # 课程讲义和仿真环境简介
+├── experiments/                # 实验及复核工具
+├── submission/                 # 作业提交、考核记录及索引
 └── simulation/
     ├── simulator/              # Bevy 仿真器源码、资产和 config.toml
     ├── ros2/                   # 仿真通信使用的 hnurm_interfaces
