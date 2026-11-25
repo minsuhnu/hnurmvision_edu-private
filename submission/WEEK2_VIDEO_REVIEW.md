@@ -1,0 +1,1 @@
+week02/WEEK2_VIDEO_REVIEW.md

@@ -1,0 +1,90 @@
+{
+  "out": "/home/minsu/RM/hnurmvision_edu/experiments/round7/rot_ab_base_16",
+  "ok": true,
+  "command": "experiments/bench.py --out experiments/round7/rot_ab_base_16 --detector opencv --scenes rotation --seconds 20 --attempts 4 --lock --binary /home/minsu/RM/frozen/final_20261124_2045/training --tracking /home/minsu/RM/frozen/final_20261124_2045/configs/lesson05_tracking.yaml --sim-yaml /home/minsu/RM/frozen/final_20261124_2045/configs/simulation.yaml --sim-set training.targets_x=-6.5 --sim-set training.rotation_speed=2.0",
+  "started_at_epoch": 1795569732.461,
+  "wall_seconds": 103.706,
+  "lock_wait_seconds": 0.0,
+  "scenes": [
+    "rotation"
+  ],
+  "attempts_per_scene": 4,
+  "seconds_per_window": 20.0,
+  "detector": "opencv",
+  "observe_only": false,
+  "attempts_total": 4,
+  "attempts_ok": 4,
+  "scores": {
+    "rotation_1": {
+      "scene": "rotation",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 137,
+      "hits": 40,
+      "accuracy_percent": 29.197080291970803,
+      "dps": 19.8667839211207,
+      "off_target": 0,
+      "test_seconds": 20.134109355000007
+    },
+    "rotation_2": {
+      "scene": "rotation",
+      "attempt": 2,
+      "status": "ok",
+      "shots": 140,
+      "hits": 45,
+      "accuracy_percent": 32.142857142857146,
+      "dps": 22.350306259131784,
+      "off_target": 0,
+      "test_seconds": 20.133952295000032
+    },
+    "rotation_3": {
+      "scene": "rotation",
+      "attempt": 3,
+      "status": "ok",
+      "shots": 137,
+      "hits": 31,
+      "accuracy_percent": 22.62773722627737,
+      "dps": 15.805371065075969,
+      "off_target": 0,
+      "test_seconds": 19.613585706
+    },
+    "rotation_4": {
+      "scene": "rotation",
+      "attempt": 4,
+      "status": "ok",
+      "shots": 140,
+      "hits": 34,
+      "accuracy_percent": 24.285714285714285,
+      "dps": 16.886813032696462,
+      "off_target": 0,
+      "test_seconds": 20.134053674999993
+    }
+  },
+  "training_restarts": [],
+  "failures": [],
+  "cleanup_killed": [],
+  "process_returns": {
+    "gt_logger@35320": 0,
+    "simulator@35321": -6,
+    "training@35414": 0
+  },
+  "notes": [
+    "simulator exited with SIGABRT during shutdown; scores were exported before this and are unaffected (known Daedalus shutdown behaviour)"
+  ],
+  "artifacts": {
+    "run_json": "/home/minsu/RM/hnurmvision_edu/experiments/round7/rot_ab_base_16/run.json",
+    "gt_jsonl": "/home/minsu/RM/hnurmvision_edu/experiments/round7/rot_ab_base_16/gt.jsonl",
+    "panel_pngs": [
+      "/home/minsu/RM/hnurmvision_edu/experiments/round7/rot_ab_base_16/rotation_1_panel.png",
+      "/home/minsu/RM/hnurmvision_edu/experiments/round7/rot_ab_base_16/rotation_2_panel.png",
+      "/home/minsu/RM/hnurmvision_edu/experiments/round7/rot_ab_base_16/rotation_3_panel.png",
+      "/home/minsu/RM/hnurmvision_edu/experiments/round7/rot_ab_base_16/rotation_4_panel.png"
+    ],
+    "scores_jsons": [
+      "/home/minsu/RM/hnurmvision_edu/experiments/round7/rot_ab_base_16/rotation_1_scores.json",
+      "/home/minsu/RM/hnurmvision_edu/experiments/round7/rot_ab_base_16/rotation_2_scores.json",
+      "/home/minsu/RM/hnurmvision_edu/experiments/round7/rot_ab_base_16/rotation_3_scores.json",
+      "/home/minsu/RM/hnurmvision_edu/experiments/round7/rot_ab_base_16/rotation_4_scores.json"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "scenarios": [
+    "rotation"
+  ],
+  "attempt_scores": [
+    {
+      "attempt": 1,
+      "wall_elapsed_s": 30.130684495999958,
+      "board": {
+        "accuracy_percent": 43.69747899159664,
+        "damage": 520.0,
+        "dps": 17.25630744553775,
+        "hits": 52,
+        "off_target": 0,
+        "shots": 119,
+        "target": 2,
+        "test_seconds": 30.133909101999976
+      },
+      "recording_returncode": 0,
+      "mp4_verified": {
+        "decoded_frames": 641,
+        "fps": 20.0,
+        "seconds": 32.05
+      }
+    },
+    {
+      "attempt": 2,
+      "wall_elapsed_s": 30.130594388499958,
+      "board": {
+        "accuracy_percent": 39.285714285714285,
+        "damage": 440.0,
+        "dps": 14.608760530822737,
+        "hits": 44,
+        "off_target": 0,
+        "shots": 112,
+        "target": 2,
+        "test_seconds": 30.118913857999974
+      },
+      "recording_returncode": 1
+    }
+  ],
+  "best": 1,
+  "prior_inputs_verified_identical": true
+}

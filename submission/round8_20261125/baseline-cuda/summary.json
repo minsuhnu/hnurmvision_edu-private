@@ -1,0 +1,581 @@
+{
+  "device": "cuda",
+  "reference_tolerance_px": 8,
+  "rounds": [
+    {
+      "round": 1,
+      "wall_seconds": 33.3465167710001,
+      "preparation_ms": 14572.520861996054,
+      "backend_timing": {
+        "opencv": {
+          "child_wall_ms": 8160.968324997157,
+          "child_fps": 41.17158486828425,
+          "first_frames": {
+            "frames": 28,
+            "read_ms": {
+              "p50": 21.971400000000003,
+              "p95": 23.72912
+            },
+            "detect_ms": {
+              "p50": 3.945495,
+              "p95": 4.1161650000000005
+            },
+            "write_ms": {
+              "p50": 0.0226545,
+              "p95": 0.026369300000000002
+            }
+          },
+          "later_frames": {
+            "frames": 308,
+            "read_ms": {
+              "p50": 19.8904,
+              "p95": 21.48424
+            },
+            "detect_ms": {
+              "p50": 2.8503100000000003,
+              "p95": 3.2259965
+            },
+            "write_ms": {
+              "p50": 0.004652999999999999,
+              "p95": 0.0087773
+            }
+          }
+        },
+        "hybrid": {
+          "child_wall_ms": 10260.287617002177,
+          "child_fps": 32.74762000270043,
+          "first_frames": {
+            "frames": 28,
+            "read_ms": {
+              "p50": 21.85325,
+              "p95": 23.43958
+            },
+            "detect_ms": {
+              "p50": 26.74865,
+              "p95": 33.965999999999994
+            },
+            "write_ms": {
+              "p50": 0.0314425,
+              "p95": 0.04058215
+            }
+          },
+          "later_frames": {
+            "frames": 308,
+            "read_ms": {
+              "p50": 19.983,
+              "p95": 21.62456
+            },
+            "detect_ms": {
+              "p50": 2.9867850000000002,
+              "p95": 29.596535
+            },
+            "write_ms": {
+              "p50": 0.0060255,
+              "p95": 0.014811949999999999
+            }
+          }
+        }
+      },
+      "conditions": {
+        "baseline": {
+          "opencv": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 12,
+            "in_background_test_regions": 0
+          },
+          "hybrid": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 12,
+            "in_background_test_regions": 0,
+            "correct_reference_class": 48
+          }
+        },
+        "dim": {
+          "opencv": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 12,
+            "in_background_test_regions": 0
+          },
+          "hybrid": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 12,
+            "in_background_test_regions": 0,
+            "correct_reference_class": 28
+          }
+        },
+        "bright": {
+          "opencv": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 12,
+            "in_background_test_regions": 0
+          },
+          "hybrid": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 12,
+            "in_background_test_regions": 0,
+            "correct_reference_class": 48
+          }
+        },
+        "shadow": {
+          "opencv": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 12,
+            "in_background_test_regions": 0
+          },
+          "hybrid": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 12,
+            "in_background_test_regions": 0,
+            "correct_reference_class": 23
+          }
+        },
+        "blur": {
+          "opencv": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 1,
+            "in_background_test_regions": 0
+          },
+          "hybrid": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 1,
+            "in_background_test_regions": 0,
+            "correct_reference_class": 44
+          }
+        },
+        "noise": {
+          "opencv": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 12,
+            "in_background_test_regions": 0
+          },
+          "hybrid": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 12,
+            "in_background_test_regions": 0,
+            "correct_reference_class": 48
+          }
+        },
+        "background_lights": {
+          "opencv": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 108,
+            "in_background_test_regions": 96
+          },
+          "hybrid": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 108,
+            "in_background_test_regions": 96,
+            "correct_reference_class": 43
+          }
+        }
+      }
+    },
+    {
+      "round": 2,
+      "wall_seconds": 33.69040966099965,
+      "preparation_ms": 14653.586793999239,
+      "backend_timing": {
+        "opencv": {
+          "child_wall_ms": 8199.125070000264,
+          "child_fps": 40.97998227022889,
+          "first_frames": {
+            "frames": 28,
+            "read_ms": {
+              "p50": 21.8762,
+              "p95": 23.410400000000003
+            },
+            "detect_ms": {
+              "p50": 4.044245,
+              "p95": 4.427395
+            },
+            "write_ms": {
+              "p50": 0.023423,
+              "p95": 0.02698155
+            }
+          },
+          "later_frames": {
+            "frames": 308,
+            "read_ms": {
+              "p50": 19.8622,
+              "p95": 21.66022
+            },
+            "detect_ms": {
+              "p50": 2.896175,
+              "p95": 3.3654055
+            },
+            "write_ms": {
+              "p50": 0.004914999999999999,
+              "p95": 0.0093382
+            }
+          }
+        },
+        "hybrid": {
+          "child_wall_ms": 10483.262402000946,
+          "child_fps": 32.05109126485926,
+          "first_frames": {
+            "frames": 28,
+            "read_ms": {
+              "p50": 22.0453,
+              "p95": 23.256565000000002
+            },
+            "detect_ms": {
+              "p50": 30.21865,
+              "p95": 33.034015
+            },
+            "write_ms": {
+              "p50": 0.029944,
+              "p95": 0.03864955
+            }
+          },
+          "later_frames": {
+            "frames": 308,
+            "read_ms": {
+              "p50": 19.98815,
+              "p95": 21.592275
+            },
+            "detect_ms": {
+              "p50": 3.006095,
+              "p95": 29.946145
+            },
+            "write_ms": {
+              "p50": 0.006366,
+              "p95": 0.01324795
+            }
+          }
+        }
+      },
+      "conditions": {
+        "baseline": {
+          "opencv": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 12,
+            "in_background_test_regions": 0
+          },
+          "hybrid": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 12,
+            "in_background_test_regions": 0,
+            "correct_reference_class": 48
+          }
+        },
+        "dim": {
+          "opencv": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 12,
+            "in_background_test_regions": 0
+          },
+          "hybrid": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 12,
+            "in_background_test_regions": 0,
+            "correct_reference_class": 28
+          }
+        },
+        "bright": {
+          "opencv": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 12,
+            "in_background_test_regions": 0
+          },
+          "hybrid": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 12,
+            "in_background_test_regions": 0,
+            "correct_reference_class": 48
+          }
+        },
+        "shadow": {
+          "opencv": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 12,
+            "in_background_test_regions": 0
+          },
+          "hybrid": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 12,
+            "in_background_test_regions": 0,
+            "correct_reference_class": 23
+          }
+        },
+        "blur": {
+          "opencv": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 1,
+            "in_background_test_regions": 0
+          },
+          "hybrid": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 1,
+            "in_background_test_regions": 0,
+            "correct_reference_class": 44
+          }
+        },
+        "noise": {
+          "opencv": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 12,
+            "in_background_test_regions": 0
+          },
+          "hybrid": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 12,
+            "in_background_test_regions": 0,
+            "correct_reference_class": 48
+          }
+        },
+        "background_lights": {
+          "opencv": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 108,
+            "in_background_test_regions": 96
+          },
+          "hybrid": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 108,
+            "in_background_test_regions": 96,
+            "correct_reference_class": 43
+          }
+        }
+      }
+    },
+    {
+      "round": 3,
+      "wall_seconds": 33.66868408400023,
+      "preparation_ms": 14647.285596001893,
+      "backend_timing": {
+        "opencv": {
+          "child_wall_ms": 8178.865529998802,
+          "child_fps": 41.081492141863,
+          "first_frames": {
+            "frames": 28,
+            "read_ms": {
+              "p50": 21.89215,
+              "p95": 23.800690000000003
+            },
+            "detect_ms": {
+              "p50": 4.181935,
+              "p95": 4.442099499999999
+            },
+            "write_ms": {
+              "p50": 0.025935,
+              "p95": 0.029709350000000002
+            }
+          },
+          "later_frames": {
+            "frames": 308,
+            "read_ms": {
+              "p50": 19.866500000000002,
+              "p95": 21.656065
+            },
+            "detect_ms": {
+              "p50": 3.005385,
+              "p95": 3.445488
+            },
+            "write_ms": {
+              "p50": 0.0058265,
+              "p95": 0.009946649999999998
+            }
+          }
+        },
+        "hybrid": {
+          "child_wall_ms": 10484.277575000306,
+          "child_fps": 32.04798781760509,
+          "first_frames": {
+            "frames": 28,
+            "read_ms": {
+              "p50": 21.6339,
+              "p95": 23.435264999999998
+            },
+            "detect_ms": {
+              "p50": 27.6581,
+              "p95": 34.056889999999996
+            },
+            "write_ms": {
+              "p50": 0.0318605,
+              "p95": 0.038385999999999997
+            }
+          },
+          "later_frames": {
+            "frames": 308,
+            "read_ms": {
+              "p50": 19.8789,
+              "p95": 21.598090000000003
+            },
+            "detect_ms": {
+              "p50": 3.20586,
+              "p95": 30.064639999999997
+            },
+            "write_ms": {
+              "p50": 0.007185,
+              "p95": 0.013452500000000001
+            }
+          }
+        }
+      },
+      "conditions": {
+        "baseline": {
+          "opencv": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 12,
+            "in_background_test_regions": 0
+          },
+          "hybrid": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 12,
+            "in_background_test_regions": 0,
+            "correct_reference_class": 48
+          }
+        },
+        "dim": {
+          "opencv": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 12,
+            "in_background_test_regions": 0
+          },
+          "hybrid": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 12,
+            "in_background_test_regions": 0,
+            "correct_reference_class": 28
+          }
+        },
+        "bright": {
+          "opencv": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 12,
+            "in_background_test_regions": 0
+          },
+          "hybrid": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 12,
+            "in_background_test_regions": 0,
+            "correct_reference_class": 48
+          }
+        },
+        "shadow": {
+          "opencv": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 12,
+            "in_background_test_regions": 0
+          },
+          "hybrid": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 12,
+            "in_background_test_regions": 0,
+            "correct_reference_class": 23
+          }
+        },
+        "blur": {
+          "opencv": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 1,
+            "in_background_test_regions": 0
+          },
+          "hybrid": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 1,
+            "in_background_test_regions": 0,
+            "correct_reference_class": 44
+          }
+        },
+        "noise": {
+          "opencv": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 12,
+            "in_background_test_regions": 0
+          },
+          "hybrid": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 12,
+            "in_background_test_regions": 0,
+            "correct_reference_class": 48
+          }
+        },
+        "background_lights": {
+          "opencv": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 108,
+            "in_background_test_regions": 96
+          },
+          "hybrid": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 108,
+            "in_background_test_regions": 96,
+            "correct_reference_class": 43
+          }
+        }
+      }
+    }
+  ],
+  "cuda_worker_ready_seconds": 2.5081382990001657,
+  "cuda_worker": {
+    "device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "dtype": "float32",
+    "weights_sha256": "e21b731f46ee78efed4e5ce046efb712d6ab00c0767bd9da9a78372e38f4fc8f",
+    "protocol": "RMP1/RMR1",
+    "heads": [
+      [
+        1,
+        26,
+        80,
+        80
+      ],
+      [
+        1,
+        26,
+        40,
+        40
+      ],
+      [
+        1,
+        26,
+        20,
+        20
+      ]
+    ],
+    "pid": 47667
+  },
+  "python_opencv_version": "4.11.0"
+}

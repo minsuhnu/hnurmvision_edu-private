@@ -1,0 +1,198 @@
+{
+  "device": "cpu",
+  "frame_interval_ms": null,
+  "compared_frames": 288,
+  "input_mismatches": 0,
+  "frame_mismatches": 0,
+  "baseline_differences_vs_first_round": {
+    "2": 0,
+    "3": 0
+  },
+  "candidate_differences_vs_first_round": {
+    "2": 0,
+    "3": 0
+  },
+  "first_mismatch_keys": [],
+  "baseline_accuracy": [
+    {
+      "round": 1,
+      "backend": "opencv",
+      "condition": "baseline",
+      "reference_located": 48,
+      "frames": 48,
+      "correct": 0,
+      "unknown": 0,
+      "wrong_class": 0,
+      "not_located": 0,
+      "outside_reference_candidates": 12,
+      "in_background_test_regions": 0
+    },
+    {
+      "round": 1,
+      "backend": "hybrid",
+      "condition": "baseline",
+      "reference_located": 48,
+      "frames": 48,
+      "correct": 48,
+      "unknown": 0,
+      "wrong_class": 0,
+      "not_located": 0,
+      "outside_reference_candidates": 12,
+      "in_background_test_regions": 0
+    },
+    {
+      "round": 2,
+      "backend": "opencv",
+      "condition": "baseline",
+      "reference_located": 48,
+      "frames": 48,
+      "correct": 0,
+      "unknown": 0,
+      "wrong_class": 0,
+      "not_located": 0,
+      "outside_reference_candidates": 12,
+      "in_background_test_regions": 0
+    },
+    {
+      "round": 2,
+      "backend": "hybrid",
+      "condition": "baseline",
+      "reference_located": 48,
+      "frames": 48,
+      "correct": 48,
+      "unknown": 0,
+      "wrong_class": 0,
+      "not_located": 0,
+      "outside_reference_candidates": 12,
+      "in_background_test_regions": 0
+    },
+    {
+      "round": 3,
+      "backend": "opencv",
+      "condition": "baseline",
+      "reference_located": 48,
+      "frames": 48,
+      "correct": 0,
+      "unknown": 0,
+      "wrong_class": 0,
+      "not_located": 0,
+      "outside_reference_candidates": 12,
+      "in_background_test_regions": 0
+    },
+    {
+      "round": 3,
+      "backend": "hybrid",
+      "condition": "baseline",
+      "reference_located": 48,
+      "frames": 48,
+      "correct": 48,
+      "unknown": 0,
+      "wrong_class": 0,
+      "not_located": 0,
+      "outside_reference_candidates": 12,
+      "in_background_test_regions": 0
+    }
+  ],
+  "candidate_accuracy": [
+    {
+      "round": 1,
+      "backend": "opencv",
+      "condition": "baseline",
+      "reference_located": 48,
+      "frames": 48,
+      "correct": 0,
+      "unknown": 0,
+      "wrong_class": 0,
+      "not_located": 0,
+      "outside_reference_candidates": 12,
+      "in_background_test_regions": 0
+    },
+    {
+      "round": 1,
+      "backend": "hybrid",
+      "condition": "baseline",
+      "reference_located": 48,
+      "frames": 48,
+      "correct": 48,
+      "unknown": 0,
+      "wrong_class": 0,
+      "not_located": 0,
+      "outside_reference_candidates": 12,
+      "in_background_test_regions": 0
+    },
+    {
+      "round": 2,
+      "backend": "opencv",
+      "condition": "baseline",
+      "reference_located": 48,
+      "frames": 48,
+      "correct": 0,
+      "unknown": 0,
+      "wrong_class": 0,
+      "not_located": 0,
+      "outside_reference_candidates": 12,
+      "in_background_test_regions": 0
+    },
+    {
+      "round": 2,
+      "backend": "hybrid",
+      "condition": "baseline",
+      "reference_located": 48,
+      "frames": 48,
+      "correct": 48,
+      "unknown": 0,
+      "wrong_class": 0,
+      "not_located": 0,
+      "outside_reference_candidates": 12,
+      "in_background_test_regions": 0
+    },
+    {
+      "round": 3,
+      "backend": "opencv",
+      "condition": "baseline",
+      "reference_located": 48,
+      "frames": 48,
+      "correct": 0,
+      "unknown": 0,
+      "wrong_class": 0,
+      "not_located": 0,
+      "outside_reference_candidates": 12,
+      "in_background_test_regions": 0
+    },
+    {
+      "round": 3,
+      "backend": "hybrid",
+      "condition": "baseline",
+      "reference_located": 48,
+      "frames": 48,
+      "correct": 48,
+      "unknown": 0,
+      "wrong_class": 0,
+      "not_located": 0,
+      "outside_reference_candidates": 12,
+      "in_background_test_regions": 0
+    }
+  ],
+  "baseline_wall_seconds": [
+    3.814255809000315,
+    3.893305307999981,
+    3.9246636650004803
+  ],
+  "candidate_wall_seconds": [
+    3.9493640269993193,
+    3.8495857620000606,
+    3.8794896019999214
+  ],
+  "baseline_preparation_ms": [
+    0.44642199918598635,
+    0.4543699997157091,
+    0.4699340006482089
+  ],
+  "candidate_preparation_ms": [
+    0.39656899934925605,
+    0.0,
+    0.0
+  ],
+  "warm_wall_reduction_percent": 1.1370422331871022,
+  "all_warm_candidate_rounds_faster": true
+}

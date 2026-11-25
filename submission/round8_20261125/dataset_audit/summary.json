@@ -1,0 +1,378 @@
+{
+  "inputs": {
+    "data_view": "/home/minsu/RM/week3/week3_submission/03_improved_pose/data_view",
+    "candidate_list_sha256": "5ee05971a8ae3302db615a869126a58cf5378aa00662480cf22ffa1c8fdb645c",
+    "replay_manifest_sha256": "f1ce9606f847e56f2b05b72f23ce168596a6c76106ca9103acca1ba1e3d9a26e"
+  },
+  "dataset": {
+    "splits": {
+      "train": {
+        "images": 2048,
+        "labels": 2048,
+        "class_instances": {
+          "0": 227,
+          "1": 272,
+          "2": 224,
+          "3": 706,
+          "4": 223,
+          "5": 84,
+          "6": 115,
+          "7": 167,
+          "8": 313,
+          "9": 163,
+          "10": 348,
+          "11": 249,
+          "12": 119,
+          "13": 92
+        },
+        "source_directories": {
+          "/home/minsu/RM/week3/dataset/train/images": 2048
+        }
+      },
+      "val": {
+        "images": 512,
+        "labels": 512,
+        "class_instances": {
+          "0": 57,
+          "1": 68,
+          "2": 38,
+          "3": 185,
+          "4": 56,
+          "5": 18,
+          "6": 25,
+          "7": 47,
+          "8": 73,
+          "9": 38,
+          "10": 120,
+          "11": 67,
+          "12": 24,
+          "13": 20
+        },
+        "source_directories": {
+          "/home/minsu/RM/week3/dataset/val/images": 512
+        }
+      }
+    },
+    "decoded_images": 2560,
+    "capture_sequence_ids": null,
+    "image_and_label_manifest_sha256": "769e24ff6ebd83fc85c0680cd5c0e4ad3d2554ee5a9de241ab976473e043a12c",
+    "label_and_file_issues": [],
+    "cross_split_identical_files": [],
+    "cross_split_identical_pixels": [],
+    "near_duplicate_candidates": {
+      "listed_pairs": 341,
+      "checked_pairs_by_phash_distance": {
+        "2": 268,
+        "0": 73
+      },
+      "training_images_checked": 229,
+      "validation_images_checked": 118,
+      "exact_decoded_pixel_pairs": [],
+      "unavailable_pairs": []
+    }
+  },
+  "replay": {
+    "unique_source_frames": 48,
+    "center_tolerance_px": 8,
+    "by_condition": {
+      "baseline": {
+        "correct": 48,
+        "unknown": 0,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "dim": {
+        "correct": 32,
+        "unknown": 16,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "bright": {
+        "correct": 48,
+        "unknown": 0,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "shadow": {
+        "correct": 21,
+        "unknown": 27,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "blur": {
+        "correct": 43,
+        "unknown": 5,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "noise": {
+        "correct": 48,
+        "unknown": 0,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "background_lights": {
+        "correct": 40,
+        "unknown": 8,
+        "wrong_class": 0,
+        "not_located": 0
+      }
+    },
+    "by_condition_and_scene": {
+      "baseline/static": {
+        "correct": 16,
+        "unknown": 0,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "dim/static": {
+        "correct": 0,
+        "unknown": 16,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "bright/static": {
+        "correct": 16,
+        "unknown": 0,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "shadow/static": {
+        "correct": 16,
+        "unknown": 0,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "blur/static": {
+        "correct": 16,
+        "unknown": 0,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "noise/static": {
+        "correct": 16,
+        "unknown": 0,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "background_lights/static": {
+        "correct": 14,
+        "unknown": 2,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "baseline/translation": {
+        "correct": 32,
+        "unknown": 0,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "dim/translation": {
+        "correct": 32,
+        "unknown": 0,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "bright/translation": {
+        "correct": 32,
+        "unknown": 0,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "shadow/translation": {
+        "correct": 5,
+        "unknown": 27,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "blur/translation": {
+        "correct": 27,
+        "unknown": 5,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "noise/translation": {
+        "correct": 32,
+        "unknown": 0,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "background_lights/translation": {
+        "correct": 26,
+        "unknown": 6,
+        "wrong_class": 0,
+        "not_located": 0
+      }
+    },
+    "by_condition_capture_and_scene": {
+      "baseline/run02/static": {
+        "correct": 8,
+        "unknown": 0,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "dim/run02/static": {
+        "correct": 0,
+        "unknown": 8,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "bright/run02/static": {
+        "correct": 8,
+        "unknown": 0,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "shadow/run02/static": {
+        "correct": 8,
+        "unknown": 0,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "blur/run02/static": {
+        "correct": 8,
+        "unknown": 0,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "noise/run02/static": {
+        "correct": 8,
+        "unknown": 0,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "background_lights/run02/static": {
+        "correct": 7,
+        "unknown": 1,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "baseline/run02/translation": {
+        "correct": 16,
+        "unknown": 0,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "dim/run02/translation": {
+        "correct": 16,
+        "unknown": 0,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "bright/run02/translation": {
+        "correct": 16,
+        "unknown": 0,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "shadow/run02/translation": {
+        "correct": 0,
+        "unknown": 16,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "blur/run02/translation": {
+        "correct": 12,
+        "unknown": 4,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "noise/run02/translation": {
+        "correct": 16,
+        "unknown": 0,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "background_lights/run02/translation": {
+        "correct": 11,
+        "unknown": 5,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "baseline/run04/static": {
+        "correct": 8,
+        "unknown": 0,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "dim/run04/static": {
+        "correct": 0,
+        "unknown": 8,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "bright/run04/static": {
+        "correct": 8,
+        "unknown": 0,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "shadow/run04/static": {
+        "correct": 8,
+        "unknown": 0,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "blur/run04/static": {
+        "correct": 8,
+        "unknown": 0,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "noise/run04/static": {
+        "correct": 8,
+        "unknown": 0,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "background_lights/run04/static": {
+        "correct": 7,
+        "unknown": 1,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "baseline/run04/translation": {
+        "correct": 16,
+        "unknown": 0,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "dim/run04/translation": {
+        "correct": 16,
+        "unknown": 0,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "bright/run04/translation": {
+        "correct": 16,
+        "unknown": 0,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "shadow/run04/translation": {
+        "correct": 5,
+        "unknown": 11,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "blur/run04/translation": {
+        "correct": 15,
+        "unknown": 1,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "noise/run04/translation": {
+        "correct": 16,
+        "unknown": 0,
+        "wrong_class": 0,
+        "not_located": 0
+      },
+      "background_lights/run04/translation": {
+        "correct": 15,
+        "unknown": 1,
+        "wrong_class": 0,
+        "not_located": 0
+      }
+    }
+  }
+}

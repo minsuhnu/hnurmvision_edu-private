@@ -1,0 +1,242 @@
+{
+  "main_head": "379eafde3a8d816039db0fe2b9beaa59a9f8408c",
+  "model_head": "506acecf1391b26fc260e8ec344402bb2059d7bc",
+  "passive_launch": {
+    "selected_release_executable": {
+      "path": "/home/minsu/RM/hnurmvision_edu/simulation/simulator/target/release/daedalus",
+      "realpath": "/home/minsu/RM/hnurmvision_edu/simulation/simulator/target/release/daedalus",
+      "bytes": 44206152,
+      "sha256": "576ab07b22da23d609dba67838a3c3d6709023a15c71ac339bb8ba35bbf02b6a"
+    },
+    "config_source": {
+      "path": "/home/minsu/RM/hnurmvision_edu/simulation/simulator/config.toml",
+      "realpath": "/home/minsu/RM/hnurmvision_edu/simulation/simulator/config.toml",
+      "bytes": 5575,
+      "sha256": "c357784f391defad62d3cedc32a5ef1938cab2d2dfd53c45d277200e960cd01b"
+    },
+    "observer_config": {
+      "path": "/home/minsu/RM/hnurmvision_edu/submission/round10_20261125/passive/runs/mixed_1/config.toml",
+      "realpath": "/home/minsu/RM/hnurmvision_edu/submission/round10_20261125/passive/runs/mixed_1/config.toml",
+      "bytes": 5576,
+      "sha256": "293ed4a34aafa269a37229a1a3c63f4ff4e006df2750366a7ad3f5064aee391d"
+    },
+    "dds_config": {
+      "path": "/home/minsu/RM/hnurmvision_edu/submission/round10_20261125/passive/runs/mixed_1/dds.xml",
+      "realpath": "/home/minsu/RM/hnurmvision_edu/submission/round10_20261125/passive/runs/mixed_1/dds.xml",
+      "bytes": 861,
+      "sha256": "5d0798633fcd8600742a7a0b7b6ef3629ff2542485f750d54800f0b5c2586701"
+    },
+    "harness": {
+      "path": "/home/minsu/RM/hnurmvision_edu/submission/round10_20261125/passive_observer.py",
+      "realpath": "/home/minsu/RM/hnurmvision_edu/submission/round10_20261125/passive_observer.py",
+      "bytes": 5743,
+      "sha256": "e86dfc4545559548e1a5f47334ab5be09f8b985838a33f92fdc3bef7831f3daa"
+    },
+    "camera_probe": {
+      "path": "/home/minsu/RM/hnurmvision_edu/experiments/camera_lifecycle.py",
+      "realpath": "/home/minsu/RM/hnurmvision_edu/experiments/camera_lifecycle.py",
+      "bytes": 13317,
+      "sha256": "a8e56290a128e31efb5efec2eb4baa959cedf343ee1147f33c18ccecffc5e4da"
+    },
+    "host_xephyr": {
+      "path": "/usr/bin/Xephyr",
+      "realpath": "/usr/bin/Xephyr",
+      "bytes": 2463360,
+      "sha256": "7209794003588262b6746dc4ecbc488fb5d30e8a55fc73d05ba0124cb40e72bc"
+    },
+    "host_ros_setup": {
+      "path": "/opt/ros/humble/setup.bash",
+      "realpath": "/opt/ros/humble/setup.bash",
+      "bytes": 349,
+      "sha256": "12556a2725a823c3841f8fbab50892c8b8c69df9654d2a74761407226ecca4df"
+    },
+    "project_interfaces_setup": {
+      "path": "/home/minsu/RM/hnurmvision_edu/simulation/install_interfaces/setup.bash",
+      "realpath": "/home/minsu/RM/hnurmvision_edu/simulation/install_interfaces/setup.bash",
+      "bytes": 1140,
+      "sha256": "2ee4dd4476d986a18711877bdee8c77dc87b58d882943c00a94c84f566c29781"
+    },
+    "linked_dependencies": "observer-ldd.txt"
+  },
+  "workspace_identities_for_read_only_audit": {
+    "normal_entry": {
+      "path": "/home/minsu/RM/hnurmvision_edu/scripts/run_simulator.sh",
+      "realpath": "/home/minsu/RM/hnurmvision_edu/scripts/run_simulator.sh",
+      "bytes": 1233,
+      "sha256": "d07539b70dccf6125b8c050a9ffb1965959df5b36b5959c5ec454a3bb33dd810"
+    },
+    "historical_score_entry": {
+      "path": "/home/minsu/RM/hnurmvision_edu/experiments/bench.py",
+      "realpath": "/home/minsu/RM/hnurmvision_edu/experiments/bench.py",
+      "bytes": 38515,
+      "sha256": "5c7bc862c7fb29c3b2d42b693081f11e45aa7d86f304e4154168cd42640b5a2f"
+    },
+    "prebuilt_simulator": {
+      "path": "/home/minsu/RM/hnurmvision_edu/simulation/simulator/bin/daedalus",
+      "realpath": "/home/minsu/RM/hnurmvision_edu/simulation/simulator/bin/daedalus",
+      "bytes": 43079280,
+      "sha256": "8bfd949940dd58e7bf9998b976dcfec0958de867647b0c48f705f78f47d2725d"
+    },
+    "application": {
+      "path": "/home/minsu/RM/hnurmvision_edu/build/training",
+      "realpath": "/home/minsu/RM/hnurmvision_edu/build/training",
+      "bytes": 1451744,
+      "sha256": "d51631233dbaad497fc5e00a7f1d69f9f1729978177115282fd5dc7d084beadc"
+    },
+    "tracking_yaml": {
+      "path": "/home/minsu/RM/hnurmvision_edu/configs/lesson05_tracking.yaml",
+      "realpath": "/home/minsu/RM/hnurmvision_edu/configs/lesson05_tracking.yaml",
+      "bytes": 4038,
+      "sha256": "01d478d8f081035ec0300398409261c377566ba82d0e5243580bf79e74976a3f"
+    },
+    "sim_yaml": {
+      "path": "/home/minsu/RM/hnurmvision_edu/configs/simulation.yaml",
+      "realpath": "/home/minsu/RM/hnurmvision_edu/configs/simulation.yaml",
+      "bytes": 1658,
+      "sha256": "b492204537201357bbd6be797ce89fa1e8a5c5bc9b96c38b2ea798c77324a9b8"
+    },
+    "current_replay_binary": {
+      "path": "/home/minsu/RM/hnurmvision_edu-model/build/replay",
+      "realpath": "/home/minsu/RM/hnurmvision_edu-model/build/replay",
+      "bytes": 98176,
+      "sha256": "d0ad1ff8b6c1505be8b4b4827410b5bc9ea321857c791331a9b5ef8b8c8e9d60"
+    },
+    "round9_replay_binary": {
+      "path": "/home/minsu/RM/hnurmvision_edu-model/build/round9-tested/replay",
+      "realpath": "/home/minsu/RM/hnurmvision_edu-model/build/round9-tested/replay",
+      "bytes": 106672,
+      "sha256": "adb0cb6f672c49484c65b0e5805846e29b6239f61b4be1a8c17e3e4fbfd06d5c"
+    },
+    "local_test_sources_absent_from_head": [
+      {
+        "path": "/home/minsu/RM/hnurmvision_edu/test/lesson04_pnp_test.cpp",
+        "realpath": "/home/minsu/RM/hnurmvision_edu/test/lesson04_pnp_test.cpp",
+        "bytes": 29981,
+        "sha256": "d5ac777f2b4f8b651e5c4fdb32f222f8beba957d7d2aa32278cde2f16516ae54"
+      },
+      {
+        "path": "/home/minsu/RM/hnurmvision_edu/test/lesson05_aiming_test.cpp",
+        "realpath": "/home/minsu/RM/hnurmvision_edu/test/lesson05_aiming_test.cpp",
+        "bytes": 4544,
+        "sha256": "8309ee20825ec24f1dbb69bbf946ab6cf37a5903da92decfc595267b8142fca2"
+      }
+    ],
+    "archived_main_test_log": {
+      "path": "/home/minsu/RM/hnurmvision_edu/submission/round8_20261125/ctest.txt",
+      "realpath": "/home/minsu/RM/hnurmvision_edu/submission/round8_20261125/ctest.txt",
+      "bytes": 498,
+      "sha256": "1ed8f12a68bf1bf1cfcc9529b85acd62bf34702c92d55c3396f9ff53b0f5226e"
+    },
+    "archived_replay_test_log": {
+      "path": "/home/minsu/RM/hnurmvision_edu/submission/round9_20261125/ctest.txt",
+      "realpath": "/home/minsu/RM/hnurmvision_edu/submission/round9_20261125/ctest.txt",
+      "bytes": 288,
+      "sha256": "7897671537e4eed94912c62b0d51850512b5b5e2e13b295122a35c917b61d926"
+    }
+  },
+  "replay_read_only": [
+    {
+      "path": "/home/minsu/RM/hnurmvision_edu-model/models/best.pt",
+      "realpath": "/home/minsu/RM/hnurmvision_edu-model/models/best.pt",
+      "bytes": 5916078,
+      "sha256": "e21b731f46ee78efed4e5ce046efb712d6ab00c0767bd9da9a78372e38f4fc8f"
+    },
+    {
+      "path": "/home/minsu/RM/hnurmvision_edu-model/models/armor_pose_640.onnx",
+      "realpath": "/home/minsu/RM/hnurmvision_edu-model/models/armor_pose_640.onnx",
+      "bytes": 9879922,
+      "sha256": "d1f6190826a6f92f94e2a58840c67c47094e194cfb535b1aa7a88479600f615b"
+    },
+    {
+      "path": "/home/minsu/RM/hnurmvision_edu-model/models/SHA256SUMS",
+      "realpath": "/home/minsu/RM/hnurmvision_edu-model/models/SHA256SUMS",
+      "bytes": 174,
+      "sha256": "e1b56dbb33d6cd104fe7d2d966d82b93ec16925609b78ed5a31779de363ffe94"
+    },
+    {
+      "path": "/home/minsu/RM/hnurmvision_edu-model/samples/manifest.json",
+      "realpath": "/home/minsu/RM/hnurmvision_edu-model/samples/manifest.json",
+      "bytes": 7936,
+      "sha256": "c7662abcc024e2c14fd6a6f1ee33edf4b023456e49ddb205762a49ceb600db44"
+    },
+    {
+      "path": "/home/minsu/RM/hnurmvision_edu-model/scripts/benchmark.py",
+      "realpath": "/home/minsu/RM/hnurmvision_edu-model/scripts/benchmark.py",
+      "bytes": 15566,
+      "sha256": "b795fb98c533ef1994db0fa48bfd6e61fbdb20c31199312a071c89d66ad3098b"
+    },
+    {
+      "path": "/home/minsu/RM/hnurmvision_edu-model/scripts/compare_benchmarks.py",
+      "realpath": "/home/minsu/RM/hnurmvision_edu-model/scripts/compare_benchmarks.py",
+      "bytes": 5668,
+      "sha256": "5cc2eb759f3f0afae69172cea7b5ff06ad5f697e5bab48c8f01304ab2a8f343c"
+    }
+  ],
+  "standalone_sign_snapshot": {
+    "path": "/home/minsu/RM/hnurmvision_edu/submission/round10_20261125/sign_experiment.py",
+    "realpath": "/home/minsu/RM/hnurmvision_edu/submission/round10_20261125/sign_experiment.py",
+    "bytes": 14397,
+    "sha256": "8396c92324c3c8c9d4821b6c8ac193dd69dab6cc6513ae411420db399472f039"
+  },
+  "course_evidence_entry": {
+    "path": "/home/minsu/RM/hnurmvision_edu/submission/README.md",
+    "realpath": "/home/minsu/RM/hnurmvision_edu/submission/README.md",
+    "bytes": 2359,
+    "sha256": "5af46fc02f4edc4c5633712337db12d7d5e9d4ea10264851475af46e6fd5dd7a"
+  },
+  "course_images_weights_curves": [
+    {
+      "path": "/home/minsu/RM/week3/week3_submission/03_improved_pose/weights/best.pt",
+      "realpath": "/home/minsu/RM/week3/week3_submission/03_improved_pose/weights/best.pt",
+      "bytes": 5916078,
+      "sha256": "e21b731f46ee78efed4e5ce046efb712d6ab00c0767bd9da9a78372e38f4fc8f"
+    },
+    {
+      "path": "/home/minsu/RM/week3/week3_submission/03_improved_pose/weights/last.pt",
+      "realpath": "/home/minsu/RM/week3/week3_submission/03_improved_pose/weights/last.pt",
+      "bytes": 5916078,
+      "sha256": "223bfd9355046bc53c13a83c0b87764e251f0fc650ab9d8ef985f5da4ce241c5"
+    },
+    {
+      "path": "/home/minsu/RM/week3/week3_submission/03_improved_pose/verification.json",
+      "realpath": "/home/minsu/RM/week3/week3_submission/03_improved_pose/verification.json",
+      "bytes": 712,
+      "sha256": "edc5eee444b06bba26de1c4fb6e3e184f31e82321805e70130a75923a4eb203b"
+    },
+    {
+      "path": "/home/minsu/RM/week3/week3_submission/03_improved_pose/inference/inference_visualization.png",
+      "realpath": "/home/minsu/RM/week3/week3_submission/03_improved_pose/inference/inference_visualization.png",
+      "bytes": 1407523,
+      "sha256": "ef2e8d0f7d78b6e67d983682fc3fb754e485f3e69c27beece799006aa8dc29e4"
+    },
+    {
+      "path": "/home/minsu/RM/week3/week3_submission/03_improved_pose/curves/loss_curve.png",
+      "realpath": "/home/minsu/RM/week3/week3_submission/03_improved_pose/curves/loss_curve.png",
+      "bytes": 110824,
+      "sha256": "424bf372cd67bd2d7bf0e1f0329f6110467dcf4fbfb98509ef880c42fcad008e"
+    },
+    {
+      "path": "/home/minsu/RM/week3/week3_submission/03_improved_pose/curves/map_curve.png",
+      "realpath": "/home/minsu/RM/week3/week3_submission/03_improved_pose/curves/map_curve.png",
+      "bytes": 106639,
+      "sha256": "f8eb9599f7325fc8692146c22933cf87895f5f783c457244298a0f529a5e1ebe"
+    }
+  ],
+  "assessment_rules": {
+    "path": "/home/minsu/桌面/总结与考核.md",
+    "realpath": "/home/minsu/桌面/总结与考核.md",
+    "bytes": 7341,
+    "sha256": "843a1e33f63e373aeabf4c0af64094e8ee8043cf8dd2d71439132e1d287300ab"
+  },
+  "actual_changes": [
+    "submission/round10_20261125/"
+  ],
+  "week2_indexed_recording": {
+    "path": "/home/minsu/RM/hnurmvision_edu/submission/week02/week2_io_demo.mp4",
+    "realpath": "/home/minsu/RM/hnurmvision_edu/submission/week02/week2_io_demo.mp4",
+    "bytes": 3922826,
+    "sha256": "3038f621be199ef1a521551e95ab38af0709e88fc1d5d6a507775eeda2b5352b",
+    "decoded_frames": 828,
+    "duration_seconds": 55.2
+  }
+}

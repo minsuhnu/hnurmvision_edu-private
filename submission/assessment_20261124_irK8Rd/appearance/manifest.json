@@ -1,0 +1,2914 @@
+[
+  {
+    "capture": "run02",
+    "scene": "static",
+    "class_id": 2,
+    "condition": "baseline",
+    "cases": [
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000001.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000001.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000011.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000011.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000021.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000021.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000031.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000031.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000041.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000041.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000051.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000051.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000061.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000061.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000071.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000071.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      }
+    ]
+  },
+  {
+    "capture": "run02",
+    "scene": "static",
+    "class_id": 2,
+    "condition": "dim",
+    "cases": [
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run02_static/1794757126741119381-32497-000000000001.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000001.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run02_static/1794757126741119381-32497-000000000011.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000011.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run02_static/1794757126741119381-32497-000000000021.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000021.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run02_static/1794757126741119381-32497-000000000031.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000031.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run02_static/1794757126741119381-32497-000000000041.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000041.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run02_static/1794757126741119381-32497-000000000051.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000051.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run02_static/1794757126741119381-32497-000000000061.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000061.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run02_static/1794757126741119381-32497-000000000071.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000071.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      }
+    ]
+  },
+  {
+    "capture": "run02",
+    "scene": "static",
+    "class_id": 2,
+    "condition": "bright",
+    "cases": [
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run02_static/1794757126741119381-32497-000000000001.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000001.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run02_static/1794757126741119381-32497-000000000011.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000011.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run02_static/1794757126741119381-32497-000000000021.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000021.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run02_static/1794757126741119381-32497-000000000031.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000031.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run02_static/1794757126741119381-32497-000000000041.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000041.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run02_static/1794757126741119381-32497-000000000051.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000051.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run02_static/1794757126741119381-32497-000000000061.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000061.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run02_static/1794757126741119381-32497-000000000071.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000071.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      }
+    ]
+  },
+  {
+    "capture": "run02",
+    "scene": "static",
+    "class_id": 2,
+    "condition": "shadow",
+    "cases": [
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run02_static/1794757126741119381-32497-000000000001.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000001.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run02_static/1794757126741119381-32497-000000000011.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000011.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run02_static/1794757126741119381-32497-000000000021.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000021.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run02_static/1794757126741119381-32497-000000000031.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000031.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run02_static/1794757126741119381-32497-000000000041.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000041.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run02_static/1794757126741119381-32497-000000000051.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000051.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run02_static/1794757126741119381-32497-000000000061.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000061.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run02_static/1794757126741119381-32497-000000000071.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000071.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      }
+    ]
+  },
+  {
+    "capture": "run02",
+    "scene": "static",
+    "class_id": 2,
+    "condition": "blur",
+    "cases": [
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run02_static/1794757126741119381-32497-000000000001.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000001.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run02_static/1794757126741119381-32497-000000000011.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000011.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run02_static/1794757126741119381-32497-000000000021.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000021.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run02_static/1794757126741119381-32497-000000000031.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000031.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run02_static/1794757126741119381-32497-000000000041.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000041.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run02_static/1794757126741119381-32497-000000000051.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000051.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run02_static/1794757126741119381-32497-000000000061.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000061.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run02_static/1794757126741119381-32497-000000000071.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000071.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      }
+    ]
+  },
+  {
+    "capture": "run02",
+    "scene": "static",
+    "class_id": 2,
+    "condition": "noise",
+    "cases": [
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run02_static/1794757126741119381-32497-000000000001.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000001.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run02_static/1794757126741119381-32497-000000000011.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000011.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run02_static/1794757126741119381-32497-000000000021.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000021.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run02_static/1794757126741119381-32497-000000000031.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000031.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run02_static/1794757126741119381-32497-000000000041.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000041.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run02_static/1794757126741119381-32497-000000000051.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000051.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run02_static/1794757126741119381-32497-000000000061.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000061.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run02_static/1794757126741119381-32497-000000000071.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000071.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      }
+    ]
+  },
+  {
+    "capture": "run02",
+    "scene": "static",
+    "class_id": 2,
+    "condition": "background_lights",
+    "cases": [
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run02_static/1794757126741119381-32497-000000000001.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000001.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run02_static/1794757126741119381-32497-000000000011.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000011.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run02_static/1794757126741119381-32497-000000000021.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000021.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run02_static/1794757126741119381-32497-000000000031.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000031.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run02_static/1794757126741119381-32497-000000000041.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000041.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run02_static/1794757126741119381-32497-000000000051.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000051.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run02_static/1794757126741119381-32497-000000000061.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000061.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run02_static/1794757126741119381-32497-000000000071.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000071.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      }
+    ]
+  },
+  {
+    "capture": "run02",
+    "scene": "translation",
+    "class_id": 3,
+    "condition": "baseline",
+    "cases": [
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000081.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000081.png",
+        "reference_center": [
+          778.5879242215831,
+          648.0860111351876
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000091.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000091.png",
+        "reference_center": [
+          772.2964563920551,
+          648.0860110419152
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000101.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000101.png",
+        "reference_center": [
+          581.5082672421373,
+          648.0860082134361
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000111.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000111.png",
+        "reference_center": [
+          934.4519269470765,
+          648.0860134459075
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000121.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000121.png",
+        "reference_center": [
+          475.43354113558314,
+          648.0860066408534
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000131.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000131.png",
+        "reference_center": [
+          948.7066567274433,
+          648.0860136572373
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000141.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000141.png",
+        "reference_center": [
+          566.0071177597652,
+          648.0860079836277
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000151.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000151.png",
+        "reference_center": [
+          772.2955899038817,
+          648.0860110419023
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000161.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000161.png",
+        "reference_center": [
+          772.2964453773749,
+          648.0860110419151
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000171.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000171.png",
+        "reference_center": [
+          571.0728423187384,
+          648.0860080587283
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000181.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000181.png",
+        "reference_center": [
+          940.6071948582944,
+          648.086013537161
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000191.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000191.png",
+        "reference_center": [
+          474.7584587860242,
+          648.0860066308451
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000201.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000201.png",
+        "reference_center": [
+          943.4597915482017,
+          648.0860135794512
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000211.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000211.png",
+        "reference_center": [
+          566.0078373854957,
+          648.0860079836385
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000221.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000221.png",
+        "reference_center": [
+          778.5870357040477,
+          648.0860111351745
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000231.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000231.png",
+        "reference_center": [
+          765.9698958024195,
+          648.0860109481224
+        ]
+      }
+    ]
+  },
+  {
+    "capture": "run02",
+    "scene": "translation",
+    "class_id": 3,
+    "condition": "dim",
+    "cases": [
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run02_translation/1794757126741119381-32497-000000000081.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000081.png",
+        "reference_center": [
+          778.5879242215831,
+          648.0860111351876
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run02_translation/1794757126741119381-32497-000000000091.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000091.png",
+        "reference_center": [
+          772.2964563920551,
+          648.0860110419152
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run02_translation/1794757126741119381-32497-000000000101.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000101.png",
+        "reference_center": [
+          581.5082672421373,
+          648.0860082134361
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run02_translation/1794757126741119381-32497-000000000111.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000111.png",
+        "reference_center": [
+          934.4519269470765,
+          648.0860134459075
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run02_translation/1794757126741119381-32497-000000000121.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000121.png",
+        "reference_center": [
+          475.43354113558314,
+          648.0860066408534
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run02_translation/1794757126741119381-32497-000000000131.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000131.png",
+        "reference_center": [
+          948.7066567274433,
+          648.0860136572373
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run02_translation/1794757126741119381-32497-000000000141.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000141.png",
+        "reference_center": [
+          566.0071177597652,
+          648.0860079836277
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run02_translation/1794757126741119381-32497-000000000151.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000151.png",
+        "reference_center": [
+          772.2955899038817,
+          648.0860110419023
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run02_translation/1794757126741119381-32497-000000000161.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000161.png",
+        "reference_center": [
+          772.2964453773749,
+          648.0860110419151
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run02_translation/1794757126741119381-32497-000000000171.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000171.png",
+        "reference_center": [
+          571.0728423187384,
+          648.0860080587283
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run02_translation/1794757126741119381-32497-000000000181.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000181.png",
+        "reference_center": [
+          940.6071948582944,
+          648.086013537161
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run02_translation/1794757126741119381-32497-000000000191.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000191.png",
+        "reference_center": [
+          474.7584587860242,
+          648.0860066308451
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run02_translation/1794757126741119381-32497-000000000201.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000201.png",
+        "reference_center": [
+          943.4597915482017,
+          648.0860135794512
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run02_translation/1794757126741119381-32497-000000000211.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000211.png",
+        "reference_center": [
+          566.0078373854957,
+          648.0860079836385
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run02_translation/1794757126741119381-32497-000000000221.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000221.png",
+        "reference_center": [
+          778.5870357040477,
+          648.0860111351745
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run02_translation/1794757126741119381-32497-000000000231.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000231.png",
+        "reference_center": [
+          765.9698958024195,
+          648.0860109481224
+        ]
+      }
+    ]
+  },
+  {
+    "capture": "run02",
+    "scene": "translation",
+    "class_id": 3,
+    "condition": "bright",
+    "cases": [
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run02_translation/1794757126741119381-32497-000000000081.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000081.png",
+        "reference_center": [
+          778.5879242215831,
+          648.0860111351876
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run02_translation/1794757126741119381-32497-000000000091.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000091.png",
+        "reference_center": [
+          772.2964563920551,
+          648.0860110419152
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run02_translation/1794757126741119381-32497-000000000101.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000101.png",
+        "reference_center": [
+          581.5082672421373,
+          648.0860082134361
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run02_translation/1794757126741119381-32497-000000000111.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000111.png",
+        "reference_center": [
+          934.4519269470765,
+          648.0860134459075
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run02_translation/1794757126741119381-32497-000000000121.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000121.png",
+        "reference_center": [
+          475.43354113558314,
+          648.0860066408534
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run02_translation/1794757126741119381-32497-000000000131.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000131.png",
+        "reference_center": [
+          948.7066567274433,
+          648.0860136572373
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run02_translation/1794757126741119381-32497-000000000141.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000141.png",
+        "reference_center": [
+          566.0071177597652,
+          648.0860079836277
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run02_translation/1794757126741119381-32497-000000000151.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000151.png",
+        "reference_center": [
+          772.2955899038817,
+          648.0860110419023
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run02_translation/1794757126741119381-32497-000000000161.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000161.png",
+        "reference_center": [
+          772.2964453773749,
+          648.0860110419151
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run02_translation/1794757126741119381-32497-000000000171.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000171.png",
+        "reference_center": [
+          571.0728423187384,
+          648.0860080587283
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run02_translation/1794757126741119381-32497-000000000181.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000181.png",
+        "reference_center": [
+          940.6071948582944,
+          648.086013537161
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run02_translation/1794757126741119381-32497-000000000191.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000191.png",
+        "reference_center": [
+          474.7584587860242,
+          648.0860066308451
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run02_translation/1794757126741119381-32497-000000000201.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000201.png",
+        "reference_center": [
+          943.4597915482017,
+          648.0860135794512
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run02_translation/1794757126741119381-32497-000000000211.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000211.png",
+        "reference_center": [
+          566.0078373854957,
+          648.0860079836385
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run02_translation/1794757126741119381-32497-000000000221.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000221.png",
+        "reference_center": [
+          778.5870357040477,
+          648.0860111351745
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run02_translation/1794757126741119381-32497-000000000231.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000231.png",
+        "reference_center": [
+          765.9698958024195,
+          648.0860109481224
+        ]
+      }
+    ]
+  },
+  {
+    "capture": "run02",
+    "scene": "translation",
+    "class_id": 3,
+    "condition": "shadow",
+    "cases": [
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run02_translation/1794757126741119381-32497-000000000081.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000081.png",
+        "reference_center": [
+          778.5879242215831,
+          648.0860111351876
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run02_translation/1794757126741119381-32497-000000000091.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000091.png",
+        "reference_center": [
+          772.2964563920551,
+          648.0860110419152
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run02_translation/1794757126741119381-32497-000000000101.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000101.png",
+        "reference_center": [
+          581.5082672421373,
+          648.0860082134361
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run02_translation/1794757126741119381-32497-000000000111.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000111.png",
+        "reference_center": [
+          934.4519269470765,
+          648.0860134459075
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run02_translation/1794757126741119381-32497-000000000121.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000121.png",
+        "reference_center": [
+          475.43354113558314,
+          648.0860066408534
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run02_translation/1794757126741119381-32497-000000000131.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000131.png",
+        "reference_center": [
+          948.7066567274433,
+          648.0860136572373
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run02_translation/1794757126741119381-32497-000000000141.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000141.png",
+        "reference_center": [
+          566.0071177597652,
+          648.0860079836277
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run02_translation/1794757126741119381-32497-000000000151.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000151.png",
+        "reference_center": [
+          772.2955899038817,
+          648.0860110419023
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run02_translation/1794757126741119381-32497-000000000161.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000161.png",
+        "reference_center": [
+          772.2964453773749,
+          648.0860110419151
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run02_translation/1794757126741119381-32497-000000000171.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000171.png",
+        "reference_center": [
+          571.0728423187384,
+          648.0860080587283
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run02_translation/1794757126741119381-32497-000000000181.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000181.png",
+        "reference_center": [
+          940.6071948582944,
+          648.086013537161
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run02_translation/1794757126741119381-32497-000000000191.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000191.png",
+        "reference_center": [
+          474.7584587860242,
+          648.0860066308451
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run02_translation/1794757126741119381-32497-000000000201.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000201.png",
+        "reference_center": [
+          943.4597915482017,
+          648.0860135794512
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run02_translation/1794757126741119381-32497-000000000211.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000211.png",
+        "reference_center": [
+          566.0078373854957,
+          648.0860079836385
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run02_translation/1794757126741119381-32497-000000000221.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000221.png",
+        "reference_center": [
+          778.5870357040477,
+          648.0860111351745
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run02_translation/1794757126741119381-32497-000000000231.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000231.png",
+        "reference_center": [
+          765.9698958024195,
+          648.0860109481224
+        ]
+      }
+    ]
+  },
+  {
+    "capture": "run02",
+    "scene": "translation",
+    "class_id": 3,
+    "condition": "blur",
+    "cases": [
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run02_translation/1794757126741119381-32497-000000000081.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000081.png",
+        "reference_center": [
+          778.5879242215831,
+          648.0860111351876
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run02_translation/1794757126741119381-32497-000000000091.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000091.png",
+        "reference_center": [
+          772.2964563920551,
+          648.0860110419152
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run02_translation/1794757126741119381-32497-000000000101.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000101.png",
+        "reference_center": [
+          581.5082672421373,
+          648.0860082134361
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run02_translation/1794757126741119381-32497-000000000111.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000111.png",
+        "reference_center": [
+          934.4519269470765,
+          648.0860134459075
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run02_translation/1794757126741119381-32497-000000000121.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000121.png",
+        "reference_center": [
+          475.43354113558314,
+          648.0860066408534
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run02_translation/1794757126741119381-32497-000000000131.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000131.png",
+        "reference_center": [
+          948.7066567274433,
+          648.0860136572373
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run02_translation/1794757126741119381-32497-000000000141.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000141.png",
+        "reference_center": [
+          566.0071177597652,
+          648.0860079836277
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run02_translation/1794757126741119381-32497-000000000151.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000151.png",
+        "reference_center": [
+          772.2955899038817,
+          648.0860110419023
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run02_translation/1794757126741119381-32497-000000000161.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000161.png",
+        "reference_center": [
+          772.2964453773749,
+          648.0860110419151
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run02_translation/1794757126741119381-32497-000000000171.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000171.png",
+        "reference_center": [
+          571.0728423187384,
+          648.0860080587283
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run02_translation/1794757126741119381-32497-000000000181.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000181.png",
+        "reference_center": [
+          940.6071948582944,
+          648.086013537161
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run02_translation/1794757126741119381-32497-000000000191.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000191.png",
+        "reference_center": [
+          474.7584587860242,
+          648.0860066308451
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run02_translation/1794757126741119381-32497-000000000201.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000201.png",
+        "reference_center": [
+          943.4597915482017,
+          648.0860135794512
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run02_translation/1794757126741119381-32497-000000000211.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000211.png",
+        "reference_center": [
+          566.0078373854957,
+          648.0860079836385
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run02_translation/1794757126741119381-32497-000000000221.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000221.png",
+        "reference_center": [
+          778.5870357040477,
+          648.0860111351745
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run02_translation/1794757126741119381-32497-000000000231.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000231.png",
+        "reference_center": [
+          765.9698958024195,
+          648.0860109481224
+        ]
+      }
+    ]
+  },
+  {
+    "capture": "run02",
+    "scene": "translation",
+    "class_id": 3,
+    "condition": "noise",
+    "cases": [
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run02_translation/1794757126741119381-32497-000000000081.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000081.png",
+        "reference_center": [
+          778.5879242215831,
+          648.0860111351876
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run02_translation/1794757126741119381-32497-000000000091.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000091.png",
+        "reference_center": [
+          772.2964563920551,
+          648.0860110419152
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run02_translation/1794757126741119381-32497-000000000101.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000101.png",
+        "reference_center": [
+          581.5082672421373,
+          648.0860082134361
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run02_translation/1794757126741119381-32497-000000000111.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000111.png",
+        "reference_center": [
+          934.4519269470765,
+          648.0860134459075
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run02_translation/1794757126741119381-32497-000000000121.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000121.png",
+        "reference_center": [
+          475.43354113558314,
+          648.0860066408534
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run02_translation/1794757126741119381-32497-000000000131.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000131.png",
+        "reference_center": [
+          948.7066567274433,
+          648.0860136572373
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run02_translation/1794757126741119381-32497-000000000141.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000141.png",
+        "reference_center": [
+          566.0071177597652,
+          648.0860079836277
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run02_translation/1794757126741119381-32497-000000000151.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000151.png",
+        "reference_center": [
+          772.2955899038817,
+          648.0860110419023
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run02_translation/1794757126741119381-32497-000000000161.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000161.png",
+        "reference_center": [
+          772.2964453773749,
+          648.0860110419151
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run02_translation/1794757126741119381-32497-000000000171.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000171.png",
+        "reference_center": [
+          571.0728423187384,
+          648.0860080587283
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run02_translation/1794757126741119381-32497-000000000181.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000181.png",
+        "reference_center": [
+          940.6071948582944,
+          648.086013537161
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run02_translation/1794757126741119381-32497-000000000191.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000191.png",
+        "reference_center": [
+          474.7584587860242,
+          648.0860066308451
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run02_translation/1794757126741119381-32497-000000000201.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000201.png",
+        "reference_center": [
+          943.4597915482017,
+          648.0860135794512
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run02_translation/1794757126741119381-32497-000000000211.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000211.png",
+        "reference_center": [
+          566.0078373854957,
+          648.0860079836385
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run02_translation/1794757126741119381-32497-000000000221.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000221.png",
+        "reference_center": [
+          778.5870357040477,
+          648.0860111351745
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run02_translation/1794757126741119381-32497-000000000231.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000231.png",
+        "reference_center": [
+          765.9698958024195,
+          648.0860109481224
+        ]
+      }
+    ]
+  },
+  {
+    "capture": "run02",
+    "scene": "translation",
+    "class_id": 3,
+    "condition": "background_lights",
+    "cases": [
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run02_translation/1794757126741119381-32497-000000000081.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000081.png",
+        "reference_center": [
+          778.5879242215831,
+          648.0860111351876
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run02_translation/1794757126741119381-32497-000000000091.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000091.png",
+        "reference_center": [
+          772.2964563920551,
+          648.0860110419152
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run02_translation/1794757126741119381-32497-000000000101.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000101.png",
+        "reference_center": [
+          581.5082672421373,
+          648.0860082134361
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run02_translation/1794757126741119381-32497-000000000111.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000111.png",
+        "reference_center": [
+          934.4519269470765,
+          648.0860134459075
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run02_translation/1794757126741119381-32497-000000000121.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000121.png",
+        "reference_center": [
+          475.43354113558314,
+          648.0860066408534
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run02_translation/1794757126741119381-32497-000000000131.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000131.png",
+        "reference_center": [
+          948.7066567274433,
+          648.0860136572373
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run02_translation/1794757126741119381-32497-000000000141.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000141.png",
+        "reference_center": [
+          566.0071177597652,
+          648.0860079836277
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run02_translation/1794757126741119381-32497-000000000151.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000151.png",
+        "reference_center": [
+          772.2955899038817,
+          648.0860110419023
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run02_translation/1794757126741119381-32497-000000000161.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000161.png",
+        "reference_center": [
+          772.2964453773749,
+          648.0860110419151
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run02_translation/1794757126741119381-32497-000000000171.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000171.png",
+        "reference_center": [
+          571.0728423187384,
+          648.0860080587283
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run02_translation/1794757126741119381-32497-000000000181.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000181.png",
+        "reference_center": [
+          940.6071948582944,
+          648.086013537161
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run02_translation/1794757126741119381-32497-000000000191.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000191.png",
+        "reference_center": [
+          474.7584587860242,
+          648.0860066308451
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run02_translation/1794757126741119381-32497-000000000201.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000201.png",
+        "reference_center": [
+          943.4597915482017,
+          648.0860135794512
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run02_translation/1794757126741119381-32497-000000000211.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000211.png",
+        "reference_center": [
+          566.0078373854957,
+          648.0860079836385
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run02_translation/1794757126741119381-32497-000000000221.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000221.png",
+        "reference_center": [
+          778.5870357040477,
+          648.0860111351745
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run02_translation/1794757126741119381-32497-000000000231.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run02/part2c2_dataset_1794757126741119381-32497/images/1794757126741119381-32497-000000000231.png",
+        "reference_center": [
+          765.9698958024195,
+          648.0860109481224
+        ]
+      }
+    ]
+  },
+  {
+    "capture": "run04",
+    "scene": "static",
+    "class_id": 2,
+    "condition": "baseline",
+    "cases": [
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000001.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000001.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000011.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000011.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000021.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000021.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000031.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000031.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000041.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000041.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000051.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000051.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000061.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000061.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000071.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000071.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      }
+    ]
+  },
+  {
+    "capture": "run04",
+    "scene": "static",
+    "class_id": 2,
+    "condition": "dim",
+    "cases": [
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run04_static/1794757461917841187-33555-000000000001.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000001.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run04_static/1794757461917841187-33555-000000000011.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000011.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run04_static/1794757461917841187-33555-000000000021.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000021.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run04_static/1794757461917841187-33555-000000000031.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000031.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run04_static/1794757461917841187-33555-000000000041.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000041.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run04_static/1794757461917841187-33555-000000000051.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000051.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run04_static/1794757461917841187-33555-000000000061.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000061.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run04_static/1794757461917841187-33555-000000000071.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000071.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      }
+    ]
+  },
+  {
+    "capture": "run04",
+    "scene": "static",
+    "class_id": 2,
+    "condition": "bright",
+    "cases": [
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run04_static/1794757461917841187-33555-000000000001.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000001.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run04_static/1794757461917841187-33555-000000000011.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000011.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run04_static/1794757461917841187-33555-000000000021.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000021.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run04_static/1794757461917841187-33555-000000000031.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000031.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run04_static/1794757461917841187-33555-000000000041.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000041.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run04_static/1794757461917841187-33555-000000000051.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000051.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run04_static/1794757461917841187-33555-000000000061.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000061.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run04_static/1794757461917841187-33555-000000000071.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000071.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      }
+    ]
+  },
+  {
+    "capture": "run04",
+    "scene": "static",
+    "class_id": 2,
+    "condition": "shadow",
+    "cases": [
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run04_static/1794757461917841187-33555-000000000001.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000001.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run04_static/1794757461917841187-33555-000000000011.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000011.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run04_static/1794757461917841187-33555-000000000021.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000021.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run04_static/1794757461917841187-33555-000000000031.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000031.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run04_static/1794757461917841187-33555-000000000041.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000041.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run04_static/1794757461917841187-33555-000000000051.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000051.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run04_static/1794757461917841187-33555-000000000061.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000061.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run04_static/1794757461917841187-33555-000000000071.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000071.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      }
+    ]
+  },
+  {
+    "capture": "run04",
+    "scene": "static",
+    "class_id": 2,
+    "condition": "blur",
+    "cases": [
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run04_static/1794757461917841187-33555-000000000001.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000001.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run04_static/1794757461917841187-33555-000000000011.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000011.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run04_static/1794757461917841187-33555-000000000021.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000021.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run04_static/1794757461917841187-33555-000000000031.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000031.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run04_static/1794757461917841187-33555-000000000041.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000041.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run04_static/1794757461917841187-33555-000000000051.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000051.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run04_static/1794757461917841187-33555-000000000061.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000061.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run04_static/1794757461917841187-33555-000000000071.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000071.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      }
+    ]
+  },
+  {
+    "capture": "run04",
+    "scene": "static",
+    "class_id": 2,
+    "condition": "noise",
+    "cases": [
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run04_static/1794757461917841187-33555-000000000001.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000001.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run04_static/1794757461917841187-33555-000000000011.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000011.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run04_static/1794757461917841187-33555-000000000021.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000021.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run04_static/1794757461917841187-33555-000000000031.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000031.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run04_static/1794757461917841187-33555-000000000041.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000041.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run04_static/1794757461917841187-33555-000000000051.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000051.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run04_static/1794757461917841187-33555-000000000061.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000061.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run04_static/1794757461917841187-33555-000000000071.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000071.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      }
+    ]
+  },
+  {
+    "capture": "run04",
+    "scene": "static",
+    "class_id": 2,
+    "condition": "background_lights",
+    "cases": [
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run04_static/1794757461917841187-33555-000000000001.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000001.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run04_static/1794757461917841187-33555-000000000011.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000011.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run04_static/1794757461917841187-33555-000000000021.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000021.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run04_static/1794757461917841187-33555-000000000031.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000031.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run04_static/1794757461917841187-33555-000000000041.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000041.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run04_static/1794757461917841187-33555-000000000051.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000051.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run04_static/1794757461917841187-33555-000000000061.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000061.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run04_static/1794757461917841187-33555-000000000071.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000071.png",
+        "reference_center": [
+          721.0682192289224,
+          648.0860102824447
+        ]
+      }
+    ]
+  },
+  {
+    "capture": "run04",
+    "scene": "translation",
+    "class_id": 3,
+    "condition": "baseline",
+    "cases": [
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000081.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000081.png",
+        "reference_center": [
+          897.5612061922305,
+          648.0860128989943
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000091.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000091.png",
+        "reference_center": [
+          617.91321539415,
+          648.0860087531479
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000101.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000101.png",
+        "reference_center": [
+          730.7412864638351,
+          648.08601042585
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000111.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000111.png",
+        "reference_center": [
+          818.3312366928534,
+          648.0860117243915
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000121.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000121.png",
+        "reference_center": [
+          558.6091009055466,
+          648.0860078739506
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000131.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000131.png",
+        "reference_center": [
+          947.4531860634705,
+          648.0860136386543
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000141.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000141.png",
+        "reference_center": [
+          475.2015573038283,
+          648.0860066374145
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000151.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000151.png",
+        "reference_center": [
+          947.4529657698565,
+          648.086013638651
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000161.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000161.png",
+        "reference_center": [
+          568.5267624229048,
+          648.0860080209823
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000171.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000171.png",
+        "reference_center": [
+          762.795046426009,
+          648.0860109010546
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000181.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000181.png",
+        "reference_center": [
+          800.2692244448262,
+          648.086011456618
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000191.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000191.png",
+        "reference_center": [
+          558.6091155917859,
+          648.0860078739507
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000201.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000201.png",
+        "reference_center": [
+          952.232984727379,
+          648.0860137095161
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000211.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000211.png",
+        "reference_center": [
+          474.8639500409789,
+          648.0860066324093
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000221.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000221.png",
+        "reference_center": [
+          947.4529657698565,
+          648.086013638651
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000231.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000231.png",
+        "reference_center": [
+          558.6095268064882,
+          648.0860078739569
+        ]
+      }
+    ]
+  },
+  {
+    "capture": "run04",
+    "scene": "translation",
+    "class_id": 3,
+    "condition": "dim",
+    "cases": [
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run04_translation/1794757461917841187-33555-000000000081.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000081.png",
+        "reference_center": [
+          897.5612061922305,
+          648.0860128989943
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run04_translation/1794757461917841187-33555-000000000091.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000091.png",
+        "reference_center": [
+          617.91321539415,
+          648.0860087531479
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run04_translation/1794757461917841187-33555-000000000101.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000101.png",
+        "reference_center": [
+          730.7412864638351,
+          648.08601042585
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run04_translation/1794757461917841187-33555-000000000111.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000111.png",
+        "reference_center": [
+          818.3312366928534,
+          648.0860117243915
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run04_translation/1794757461917841187-33555-000000000121.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000121.png",
+        "reference_center": [
+          558.6091009055466,
+          648.0860078739506
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run04_translation/1794757461917841187-33555-000000000131.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000131.png",
+        "reference_center": [
+          947.4531860634705,
+          648.0860136386543
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run04_translation/1794757461917841187-33555-000000000141.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000141.png",
+        "reference_center": [
+          475.2015573038283,
+          648.0860066374145
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run04_translation/1794757461917841187-33555-000000000151.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000151.png",
+        "reference_center": [
+          947.4529657698565,
+          648.086013638651
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run04_translation/1794757461917841187-33555-000000000161.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000161.png",
+        "reference_center": [
+          568.5267624229048,
+          648.0860080209823
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run04_translation/1794757461917841187-33555-000000000171.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000171.png",
+        "reference_center": [
+          762.795046426009,
+          648.0860109010546
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run04_translation/1794757461917841187-33555-000000000181.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000181.png",
+        "reference_center": [
+          800.2692244448262,
+          648.086011456618
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run04_translation/1794757461917841187-33555-000000000191.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000191.png",
+        "reference_center": [
+          558.6091155917859,
+          648.0860078739507
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run04_translation/1794757461917841187-33555-000000000201.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000201.png",
+        "reference_center": [
+          952.232984727379,
+          648.0860137095161
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run04_translation/1794757461917841187-33555-000000000211.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000211.png",
+        "reference_center": [
+          474.8639500409789,
+          648.0860066324093
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run04_translation/1794757461917841187-33555-000000000221.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000221.png",
+        "reference_center": [
+          947.4529657698565,
+          648.086013638651
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/dim/run04_translation/1794757461917841187-33555-000000000231.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000231.png",
+        "reference_center": [
+          558.6095268064882,
+          648.0860078739569
+        ]
+      }
+    ]
+  },
+  {
+    "capture": "run04",
+    "scene": "translation",
+    "class_id": 3,
+    "condition": "bright",
+    "cases": [
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run04_translation/1794757461917841187-33555-000000000081.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000081.png",
+        "reference_center": [
+          897.5612061922305,
+          648.0860128989943
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run04_translation/1794757461917841187-33555-000000000091.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000091.png",
+        "reference_center": [
+          617.91321539415,
+          648.0860087531479
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run04_translation/1794757461917841187-33555-000000000101.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000101.png",
+        "reference_center": [
+          730.7412864638351,
+          648.08601042585
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run04_translation/1794757461917841187-33555-000000000111.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000111.png",
+        "reference_center": [
+          818.3312366928534,
+          648.0860117243915
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run04_translation/1794757461917841187-33555-000000000121.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000121.png",
+        "reference_center": [
+          558.6091009055466,
+          648.0860078739506
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run04_translation/1794757461917841187-33555-000000000131.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000131.png",
+        "reference_center": [
+          947.4531860634705,
+          648.0860136386543
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run04_translation/1794757461917841187-33555-000000000141.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000141.png",
+        "reference_center": [
+          475.2015573038283,
+          648.0860066374145
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run04_translation/1794757461917841187-33555-000000000151.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000151.png",
+        "reference_center": [
+          947.4529657698565,
+          648.086013638651
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run04_translation/1794757461917841187-33555-000000000161.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000161.png",
+        "reference_center": [
+          568.5267624229048,
+          648.0860080209823
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run04_translation/1794757461917841187-33555-000000000171.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000171.png",
+        "reference_center": [
+          762.795046426009,
+          648.0860109010546
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run04_translation/1794757461917841187-33555-000000000181.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000181.png",
+        "reference_center": [
+          800.2692244448262,
+          648.086011456618
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run04_translation/1794757461917841187-33555-000000000191.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000191.png",
+        "reference_center": [
+          558.6091155917859,
+          648.0860078739507
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run04_translation/1794757461917841187-33555-000000000201.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000201.png",
+        "reference_center": [
+          952.232984727379,
+          648.0860137095161
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run04_translation/1794757461917841187-33555-000000000211.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000211.png",
+        "reference_center": [
+          474.8639500409789,
+          648.0860066324093
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run04_translation/1794757461917841187-33555-000000000221.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000221.png",
+        "reference_center": [
+          947.4529657698565,
+          648.086013638651
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/bright/run04_translation/1794757461917841187-33555-000000000231.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000231.png",
+        "reference_center": [
+          558.6095268064882,
+          648.0860078739569
+        ]
+      }
+    ]
+  },
+  {
+    "capture": "run04",
+    "scene": "translation",
+    "class_id": 3,
+    "condition": "shadow",
+    "cases": [
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run04_translation/1794757461917841187-33555-000000000081.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000081.png",
+        "reference_center": [
+          897.5612061922305,
+          648.0860128989943
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run04_translation/1794757461917841187-33555-000000000091.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000091.png",
+        "reference_center": [
+          617.91321539415,
+          648.0860087531479
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run04_translation/1794757461917841187-33555-000000000101.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000101.png",
+        "reference_center": [
+          730.7412864638351,
+          648.08601042585
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run04_translation/1794757461917841187-33555-000000000111.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000111.png",
+        "reference_center": [
+          818.3312366928534,
+          648.0860117243915
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run04_translation/1794757461917841187-33555-000000000121.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000121.png",
+        "reference_center": [
+          558.6091009055466,
+          648.0860078739506
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run04_translation/1794757461917841187-33555-000000000131.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000131.png",
+        "reference_center": [
+          947.4531860634705,
+          648.0860136386543
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run04_translation/1794757461917841187-33555-000000000141.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000141.png",
+        "reference_center": [
+          475.2015573038283,
+          648.0860066374145
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run04_translation/1794757461917841187-33555-000000000151.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000151.png",
+        "reference_center": [
+          947.4529657698565,
+          648.086013638651
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run04_translation/1794757461917841187-33555-000000000161.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000161.png",
+        "reference_center": [
+          568.5267624229048,
+          648.0860080209823
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run04_translation/1794757461917841187-33555-000000000171.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000171.png",
+        "reference_center": [
+          762.795046426009,
+          648.0860109010546
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run04_translation/1794757461917841187-33555-000000000181.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000181.png",
+        "reference_center": [
+          800.2692244448262,
+          648.086011456618
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run04_translation/1794757461917841187-33555-000000000191.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000191.png",
+        "reference_center": [
+          558.6091155917859,
+          648.0860078739507
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run04_translation/1794757461917841187-33555-000000000201.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000201.png",
+        "reference_center": [
+          952.232984727379,
+          648.0860137095161
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run04_translation/1794757461917841187-33555-000000000211.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000211.png",
+        "reference_center": [
+          474.8639500409789,
+          648.0860066324093
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run04_translation/1794757461917841187-33555-000000000221.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000221.png",
+        "reference_center": [
+          947.4529657698565,
+          648.086013638651
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/shadow/run04_translation/1794757461917841187-33555-000000000231.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000231.png",
+        "reference_center": [
+          558.6095268064882,
+          648.0860078739569
+        ]
+      }
+    ]
+  },
+  {
+    "capture": "run04",
+    "scene": "translation",
+    "class_id": 3,
+    "condition": "blur",
+    "cases": [
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run04_translation/1794757461917841187-33555-000000000081.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000081.png",
+        "reference_center": [
+          897.5612061922305,
+          648.0860128989943
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run04_translation/1794757461917841187-33555-000000000091.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000091.png",
+        "reference_center": [
+          617.91321539415,
+          648.0860087531479
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run04_translation/1794757461917841187-33555-000000000101.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000101.png",
+        "reference_center": [
+          730.7412864638351,
+          648.08601042585
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run04_translation/1794757461917841187-33555-000000000111.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000111.png",
+        "reference_center": [
+          818.3312366928534,
+          648.0860117243915
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run04_translation/1794757461917841187-33555-000000000121.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000121.png",
+        "reference_center": [
+          558.6091009055466,
+          648.0860078739506
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run04_translation/1794757461917841187-33555-000000000131.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000131.png",
+        "reference_center": [
+          947.4531860634705,
+          648.0860136386543
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run04_translation/1794757461917841187-33555-000000000141.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000141.png",
+        "reference_center": [
+          475.2015573038283,
+          648.0860066374145
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run04_translation/1794757461917841187-33555-000000000151.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000151.png",
+        "reference_center": [
+          947.4529657698565,
+          648.086013638651
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run04_translation/1794757461917841187-33555-000000000161.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000161.png",
+        "reference_center": [
+          568.5267624229048,
+          648.0860080209823
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run04_translation/1794757461917841187-33555-000000000171.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000171.png",
+        "reference_center": [
+          762.795046426009,
+          648.0860109010546
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run04_translation/1794757461917841187-33555-000000000181.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000181.png",
+        "reference_center": [
+          800.2692244448262,
+          648.086011456618
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run04_translation/1794757461917841187-33555-000000000191.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000191.png",
+        "reference_center": [
+          558.6091155917859,
+          648.0860078739507
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run04_translation/1794757461917841187-33555-000000000201.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000201.png",
+        "reference_center": [
+          952.232984727379,
+          648.0860137095161
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run04_translation/1794757461917841187-33555-000000000211.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000211.png",
+        "reference_center": [
+          474.8639500409789,
+          648.0860066324093
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run04_translation/1794757461917841187-33555-000000000221.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000221.png",
+        "reference_center": [
+          947.4529657698565,
+          648.086013638651
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/blur/run04_translation/1794757461917841187-33555-000000000231.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000231.png",
+        "reference_center": [
+          558.6095268064882,
+          648.0860078739569
+        ]
+      }
+    ]
+  },
+  {
+    "capture": "run04",
+    "scene": "translation",
+    "class_id": 3,
+    "condition": "noise",
+    "cases": [
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run04_translation/1794757461917841187-33555-000000000081.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000081.png",
+        "reference_center": [
+          897.5612061922305,
+          648.0860128989943
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run04_translation/1794757461917841187-33555-000000000091.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000091.png",
+        "reference_center": [
+          617.91321539415,
+          648.0860087531479
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run04_translation/1794757461917841187-33555-000000000101.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000101.png",
+        "reference_center": [
+          730.7412864638351,
+          648.08601042585
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run04_translation/1794757461917841187-33555-000000000111.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000111.png",
+        "reference_center": [
+          818.3312366928534,
+          648.0860117243915
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run04_translation/1794757461917841187-33555-000000000121.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000121.png",
+        "reference_center": [
+          558.6091009055466,
+          648.0860078739506
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run04_translation/1794757461917841187-33555-000000000131.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000131.png",
+        "reference_center": [
+          947.4531860634705,
+          648.0860136386543
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run04_translation/1794757461917841187-33555-000000000141.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000141.png",
+        "reference_center": [
+          475.2015573038283,
+          648.0860066374145
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run04_translation/1794757461917841187-33555-000000000151.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000151.png",
+        "reference_center": [
+          947.4529657698565,
+          648.086013638651
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run04_translation/1794757461917841187-33555-000000000161.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000161.png",
+        "reference_center": [
+          568.5267624229048,
+          648.0860080209823
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run04_translation/1794757461917841187-33555-000000000171.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000171.png",
+        "reference_center": [
+          762.795046426009,
+          648.0860109010546
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run04_translation/1794757461917841187-33555-000000000181.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000181.png",
+        "reference_center": [
+          800.2692244448262,
+          648.086011456618
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run04_translation/1794757461917841187-33555-000000000191.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000191.png",
+        "reference_center": [
+          558.6091155917859,
+          648.0860078739507
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run04_translation/1794757461917841187-33555-000000000201.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000201.png",
+        "reference_center": [
+          952.232984727379,
+          648.0860137095161
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run04_translation/1794757461917841187-33555-000000000211.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000211.png",
+        "reference_center": [
+          474.8639500409789,
+          648.0860066324093
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run04_translation/1794757461917841187-33555-000000000221.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000221.png",
+        "reference_center": [
+          947.4529657698565,
+          648.086013638651
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/noise/run04_translation/1794757461917841187-33555-000000000231.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000231.png",
+        "reference_center": [
+          558.6095268064882,
+          648.0860078739569
+        ]
+      }
+    ]
+  },
+  {
+    "capture": "run04",
+    "scene": "translation",
+    "class_id": 3,
+    "condition": "background_lights",
+    "cases": [
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run04_translation/1794757461917841187-33555-000000000081.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000081.png",
+        "reference_center": [
+          897.5612061922305,
+          648.0860128989943
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run04_translation/1794757461917841187-33555-000000000091.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000091.png",
+        "reference_center": [
+          617.91321539415,
+          648.0860087531479
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run04_translation/1794757461917841187-33555-000000000101.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000101.png",
+        "reference_center": [
+          730.7412864638351,
+          648.08601042585
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run04_translation/1794757461917841187-33555-000000000111.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000111.png",
+        "reference_center": [
+          818.3312366928534,
+          648.0860117243915
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run04_translation/1794757461917841187-33555-000000000121.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000121.png",
+        "reference_center": [
+          558.6091009055466,
+          648.0860078739506
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run04_translation/1794757461917841187-33555-000000000131.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000131.png",
+        "reference_center": [
+          947.4531860634705,
+          648.0860136386543
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run04_translation/1794757461917841187-33555-000000000141.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000141.png",
+        "reference_center": [
+          475.2015573038283,
+          648.0860066374145
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run04_translation/1794757461917841187-33555-000000000151.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000151.png",
+        "reference_center": [
+          947.4529657698565,
+          648.086013638651
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run04_translation/1794757461917841187-33555-000000000161.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000161.png",
+        "reference_center": [
+          568.5267624229048,
+          648.0860080209823
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run04_translation/1794757461917841187-33555-000000000171.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000171.png",
+        "reference_center": [
+          762.795046426009,
+          648.0860109010546
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run04_translation/1794757461917841187-33555-000000000181.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000181.png",
+        "reference_center": [
+          800.2692244448262,
+          648.086011456618
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run04_translation/1794757461917841187-33555-000000000191.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000191.png",
+        "reference_center": [
+          558.6091155917859,
+          648.0860078739507
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run04_translation/1794757461917841187-33555-000000000201.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000201.png",
+        "reference_center": [
+          952.232984727379,
+          648.0860137095161
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run04_translation/1794757461917841187-33555-000000000211.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000211.png",
+        "reference_center": [
+          474.8639500409789,
+          648.0860066324093
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run04_translation/1794757461917841187-33555-000000000221.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000221.png",
+        "reference_center": [
+          947.4529657698565,
+          648.086013638651
+        ]
+      },
+      {
+        "image": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/appearance/background_lights/run04_translation/1794757461917841187-33555-000000000231.png",
+        "source": "/home/minsu/RM/hnurmvision_edu/submission/lesson04_evidence/run04/part2c2_dataset_1794757461917841187-33555/images/1794757461917841187-33555-000000000231.png",
+        "reference_center": [
+          558.6095268064882,
+          648.0860078739569
+        ]
+      }
+    ]
+  }
+]

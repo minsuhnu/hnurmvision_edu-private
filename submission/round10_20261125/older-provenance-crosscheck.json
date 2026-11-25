@@ -1,0 +1,14 @@
+[
+  {
+    "artifact": "bench.py",
+    "archive": "/home/minsu/RM/work-far/experiments/bench.py",
+    "sha256": "e5255d5fcd3a467aec37269155b92afcf74e0226e88c68fe18fd6ca6c5d0e1b6",
+    "matched": true
+  },
+  {
+    "artifact": "lesson05_tracking.yaml",
+    "archive": "/home/minsu/RM/frozen/final_20261124_2045/configs/lesson05_tracking.yaml",
+    "sha256": "dbf28a283462adbd05d81c5c68fc9aa1f8bdb832f2530070d4388678423fa502",
+    "matched": true
+  }
+]

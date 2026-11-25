@@ -1,0 +1,41 @@
+{
+  "file": "submission/week2_io_demo_hands_on.mp4",
+  "bytes": 4688905,
+  "fps": 15.0,
+  "declared_frames": 1185,
+  "decoded_frames": 1185,
+  "width": 1600,
+  "height": 1000,
+  "duration_seconds": 79.0,
+  "codec": "avc1",
+  "samples": {
+    "typing": {
+      "seconds": 6.466666666666667,
+      "path": "submission/evidence/mouse_video_typing.jpg"
+    },
+    "open": {
+      "seconds": 32.333333333333336,
+      "path": "submission/evidence/mouse_video_open.jpg"
+    },
+    "read": {
+      "seconds": 44.06666666666667,
+      "path": "submission/evidence/mouse_video_read.jpg"
+    },
+    "write": {
+      "seconds": 58.0,
+      "path": "submission/evidence/mouse_video_write.jpg"
+    },
+    "close": {
+      "seconds": 70.4,
+      "path": "submission/evidence/mouse_video_close.jpg"
+    },
+    "complete": {
+      "seconds": 77.73333333333333,
+      "path": "submission/evidence/mouse_video_complete.jpg"
+    }
+  },
+  "minimum_frame_mean": 37.74205020833333,
+  "sha256": "0c24dd75c2e6275df1f688f2bc4d459479754c34bfe3e92467068dd6b29ada3c",
+  "origin": "Continuous real X11 screen capture. Codex operated actual pointer and typed shell commands. No compositing, fabricated telemetry, or cuts.",
+  "independent_safety_observer_passed": true
+}

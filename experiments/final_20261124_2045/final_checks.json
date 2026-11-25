@@ -1,0 +1,2104 @@
+{
+  "final_dir": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045",
+  "frozen_sha": {
+    "training": "818f0cc71b21b02d3aef4bdb7592d5677552227353735558bf62bbe43f03b691",
+    "configs/lesson04_lamp_meshes.json": "c1d4bc5dab3b1a5ee407a9d64cfab1ca76758b4ba8670c0c4867a4587ec2094c",
+    "configs/lesson05_tracking.yaml": "dbf28a283462adbd05d81c5c68fc9aa1f8bdb832f2530070d4388678423fa502",
+    "configs/simulation.yaml": "b492204537201357bbd6be797ce89fa1e8a5c5bc9b96c38b2ea798c77324a9b8",
+    "source/source_snapshot.tar": "82c6a652c64cd1e5e8828e886b1451ab8123b29eed550cd6100fa4e73da1ef23"
+  },
+  "checks": [
+    {
+      "run": "frozen",
+      "check": "sha training",
+      "ok": true,
+      "detail": "818f0cc71b21b02d vs 818f0cc71b21b02d"
+    },
+    {
+      "run": "frozen",
+      "check": "sha configs/lesson04_lamp_meshes.json",
+      "ok": true,
+      "detail": "c1d4bc5dab3b1a5e vs c1d4bc5dab3b1a5e"
+    },
+    {
+      "run": "frozen",
+      "check": "sha configs/lesson05_tracking.yaml",
+      "ok": true,
+      "detail": "dbf28a283462adbd vs dbf28a283462adbd"
+    },
+    {
+      "run": "frozen",
+      "check": "sha configs/simulation.yaml",
+      "ok": true,
+      "detail": "b492204537201357 vs b492204537201357"
+    },
+    {
+      "run": "frozen",
+      "check": "sha source/source_snapshot.tar",
+      "ok": true,
+      "detail": "82c6a652c64cd1e5 vs 82c6a652c64cd1e5"
+    },
+    {
+      "run": "3m_a",
+      "check": "frozen sha training",
+      "ok": true,
+      "detail": "run中=818f0cc71b21 frozen=818f0cc71b21"
+    },
+    {
+      "run": "3m_a",
+      "check": "frozen sha lesson04_lamp_meshes.json",
+      "ok": true,
+      "detail": "run provenance 未记录该输入（frozen 文件本身在校验中查）"
+    },
+    {
+      "run": "3m_a",
+      "check": "frozen sha lesson05_tracking.yaml",
+      "ok": true,
+      "detail": "run中=dbf28a283462 frozen=dbf28a283462"
+    },
+    {
+      "run": "3m_a",
+      "check": "frozen sha simulation.yaml",
+      "ok": true,
+      "detail": "run中=b49220453720 frozen=b49220453720"
+    },
+    {
+      "run": "3m_a",
+      "check": "binary 来自冻结目录",
+      "ok": true,
+      "detail": "/home/minsu/RM/frozen/final_20261124_2045/training"
+    },
+    {
+      "run": "3m_a",
+      "check": "run_summary ok",
+      "ok": true,
+      "detail": "attempts=6/6"
+    },
+    {
+      "run": "3m_a",
+      "check": "无 training 重启",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "run": "3m_a",
+      "check": "run 未中止",
+      "ok": true,
+      "detail": "None"
+    },
+    {
+      "run": "3m_a",
+      "check": "日志存在 aim.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_a/aim.jsonl"
+    },
+    {
+      "run": "3m_a",
+      "check": "日志存在 detections.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_a/detections.jsonl"
+    },
+    {
+      "run": "3m_a",
+      "check": "日志存在 io.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_a/io.jsonl"
+    },
+    {
+      "run": "3m_a",
+      "check": "日志存在 timing.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_a/timing.jsonl"
+    },
+    {
+      "run": "3m_a",
+      "check": "日志存在 gt.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_a/gt.jsonl"
+    },
+    {
+      "run": "3m_a",
+      "check": "日志存在 hits.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_a/hits.jsonl"
+    },
+    {
+      "run": "3m_a",
+      "check": "日志存在 run_summary.json",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_a/run_summary.json"
+    },
+    {
+      "run": "3m_a",
+      "check": "attempt static_1 status",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "run": "3m_a",
+      "check": "attempt static_1 off_target==0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "run": "3m_a",
+      "check": "attempt static_1 test_seconds",
+      "ok": true,
+      "detail": "20.13"
+    },
+    {
+      "run": "3m_a",
+      "check": "attempt static_1 3m 静止命中率=100%",
+      "ok": true,
+      "detail": "acc=100.00%"
+    },
+    {
+      "run": "3m_a",
+      "check": "attempt static_1 面板截图",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_a/static_1_panel.png"
+    },
+    {
+      "run": "3m_a",
+      "check": "attempt static_1 计分导出",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_a/static_1_scores.json"
+    },
+    {
+      "run": "3m_a",
+      "check": "attempt static_2 status",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "run": "3m_a",
+      "check": "attempt static_2 off_target==0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "run": "3m_a",
+      "check": "attempt static_2 test_seconds",
+      "ok": true,
+      "detail": "20.13"
+    },
+    {
+      "run": "3m_a",
+      "check": "attempt static_2 3m 静止命中率=100%",
+      "ok": true,
+      "detail": "acc=100.00%"
+    },
+    {
+      "run": "3m_a",
+      "check": "attempt static_2 面板截图",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_a/static_2_panel.png"
+    },
+    {
+      "run": "3m_a",
+      "check": "attempt static_2 计分导出",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_a/static_2_scores.json"
+    },
+    {
+      "run": "3m_a",
+      "check": "attempt translation_1 status",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "run": "3m_a",
+      "check": "attempt translation_1 off_target==0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "run": "3m_a",
+      "check": "attempt translation_1 test_seconds",
+      "ok": true,
+      "detail": "20.13"
+    },
+    {
+      "run": "3m_a",
+      "check": "attempt translation_1 面板截图",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_a/translation_1_panel.png"
+    },
+    {
+      "run": "3m_a",
+      "check": "attempt translation_1 计分导出",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_a/translation_1_scores.json"
+    },
+    {
+      "run": "3m_a",
+      "check": "attempt translation_2 status",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "run": "3m_a",
+      "check": "attempt translation_2 off_target==0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "run": "3m_a",
+      "check": "attempt translation_2 test_seconds",
+      "ok": true,
+      "detail": "20.13"
+    },
+    {
+      "run": "3m_a",
+      "check": "attempt translation_2 面板截图",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_a/translation_2_panel.png"
+    },
+    {
+      "run": "3m_a",
+      "check": "attempt translation_2 计分导出",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_a/translation_2_scores.json"
+    },
+    {
+      "run": "3m_a",
+      "check": "attempt rotation_1 status",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "run": "3m_a",
+      "check": "attempt rotation_1 off_target==0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "run": "3m_a",
+      "check": "attempt rotation_1 test_seconds",
+      "ok": true,
+      "detail": "20.12"
+    },
+    {
+      "run": "3m_a",
+      "check": "attempt rotation_1 面板截图",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_a/rotation_1_panel.png"
+    },
+    {
+      "run": "3m_a",
+      "check": "attempt rotation_1 计分导出",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_a/rotation_1_scores.json"
+    },
+    {
+      "run": "3m_a",
+      "check": "attempt rotation_2 status",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "run": "3m_a",
+      "check": "attempt rotation_2 off_target==0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "run": "3m_a",
+      "check": "attempt rotation_2 test_seconds",
+      "ok": true,
+      "detail": "20.12"
+    },
+    {
+      "run": "3m_a",
+      "check": "attempt rotation_2 面板截图",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_a/rotation_2_panel.png"
+    },
+    {
+      "run": "3m_a",
+      "check": "attempt rotation_2 计分导出",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_a/rotation_2_scores.json"
+    },
+    {
+      "run": "3m_a",
+      "check": "frozen-output 门禁",
+      "ok": true,
+      "detail": "命中 0 个 attempt"
+    },
+    {
+      "run": "3m_b",
+      "check": "frozen sha training",
+      "ok": true,
+      "detail": "run中=818f0cc71b21 frozen=818f0cc71b21"
+    },
+    {
+      "run": "3m_b",
+      "check": "frozen sha lesson04_lamp_meshes.json",
+      "ok": true,
+      "detail": "run provenance 未记录该输入（frozen 文件本身在校验中查）"
+    },
+    {
+      "run": "3m_b",
+      "check": "frozen sha lesson05_tracking.yaml",
+      "ok": true,
+      "detail": "run中=dbf28a283462 frozen=dbf28a283462"
+    },
+    {
+      "run": "3m_b",
+      "check": "frozen sha simulation.yaml",
+      "ok": true,
+      "detail": "run中=b49220453720 frozen=b49220453720"
+    },
+    {
+      "run": "3m_b",
+      "check": "binary 来自冻结目录",
+      "ok": true,
+      "detail": "/home/minsu/RM/frozen/final_20261124_2045/training"
+    },
+    {
+      "run": "3m_b",
+      "check": "run_summary ok",
+      "ok": true,
+      "detail": "attempts=6/6"
+    },
+    {
+      "run": "3m_b",
+      "check": "无 training 重启",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "run": "3m_b",
+      "check": "run 未中止",
+      "ok": true,
+      "detail": "None"
+    },
+    {
+      "run": "3m_b",
+      "check": "日志存在 aim.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/aim.jsonl"
+    },
+    {
+      "run": "3m_b",
+      "check": "日志存在 detections.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/detections.jsonl"
+    },
+    {
+      "run": "3m_b",
+      "check": "日志存在 io.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/io.jsonl"
+    },
+    {
+      "run": "3m_b",
+      "check": "日志存在 timing.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/timing.jsonl"
+    },
+    {
+      "run": "3m_b",
+      "check": "日志存在 gt.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/gt.jsonl"
+    },
+    {
+      "run": "3m_b",
+      "check": "日志存在 hits.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/hits.jsonl"
+    },
+    {
+      "run": "3m_b",
+      "check": "日志存在 run_summary.json",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/run_summary.json"
+    },
+    {
+      "run": "3m_b",
+      "check": "attempt static_1 status",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "run": "3m_b",
+      "check": "attempt static_1 off_target==0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "run": "3m_b",
+      "check": "attempt static_1 test_seconds",
+      "ok": true,
+      "detail": "20.14"
+    },
+    {
+      "run": "3m_b",
+      "check": "attempt static_1 3m 静止命中率=100%",
+      "ok": true,
+      "detail": "acc=100.00%"
+    },
+    {
+      "run": "3m_b",
+      "check": "attempt static_1 面板截图",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/static_1_panel.png"
+    },
+    {
+      "run": "3m_b",
+      "check": "attempt static_1 计分导出",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/static_1_scores.json"
+    },
+    {
+      "run": "3m_b",
+      "check": "attempt static_2 status",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "run": "3m_b",
+      "check": "attempt static_2 off_target==0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "run": "3m_b",
+      "check": "attempt static_2 test_seconds",
+      "ok": true,
+      "detail": "20.13"
+    },
+    {
+      "run": "3m_b",
+      "check": "attempt static_2 3m 静止命中率=100%",
+      "ok": true,
+      "detail": "acc=100.00%"
+    },
+    {
+      "run": "3m_b",
+      "check": "attempt static_2 面板截图",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/static_2_panel.png"
+    },
+    {
+      "run": "3m_b",
+      "check": "attempt static_2 计分导出",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/static_2_scores.json"
+    },
+    {
+      "run": "3m_b",
+      "check": "attempt translation_1 status",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "run": "3m_b",
+      "check": "attempt translation_1 off_target==0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "run": "3m_b",
+      "check": "attempt translation_1 test_seconds",
+      "ok": true,
+      "detail": "20.13"
+    },
+    {
+      "run": "3m_b",
+      "check": "attempt translation_1 面板截图",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/translation_1_panel.png"
+    },
+    {
+      "run": "3m_b",
+      "check": "attempt translation_1 计分导出",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/translation_1_scores.json"
+    },
+    {
+      "run": "3m_b",
+      "check": "attempt translation_2 status",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "run": "3m_b",
+      "check": "attempt translation_2 off_target==0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "run": "3m_b",
+      "check": "attempt translation_2 test_seconds",
+      "ok": true,
+      "detail": "20.12"
+    },
+    {
+      "run": "3m_b",
+      "check": "attempt translation_2 面板截图",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/translation_2_panel.png"
+    },
+    {
+      "run": "3m_b",
+      "check": "attempt translation_2 计分导出",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/translation_2_scores.json"
+    },
+    {
+      "run": "3m_b",
+      "check": "attempt rotation_1 status",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "run": "3m_b",
+      "check": "attempt rotation_1 off_target==0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "run": "3m_b",
+      "check": "attempt rotation_1 test_seconds",
+      "ok": true,
+      "detail": "20.13"
+    },
+    {
+      "run": "3m_b",
+      "check": "attempt rotation_1 面板截图",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/rotation_1_panel.png"
+    },
+    {
+      "run": "3m_b",
+      "check": "attempt rotation_1 计分导出",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/rotation_1_scores.json"
+    },
+    {
+      "run": "3m_b",
+      "check": "attempt rotation_2 status",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "run": "3m_b",
+      "check": "attempt rotation_2 off_target==0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "run": "3m_b",
+      "check": "attempt rotation_2 test_seconds",
+      "ok": true,
+      "detail": "20.14"
+    },
+    {
+      "run": "3m_b",
+      "check": "attempt rotation_2 面板截图",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/rotation_2_panel.png"
+    },
+    {
+      "run": "3m_b",
+      "check": "attempt rotation_2 计分导出",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/rotation_2_scores.json"
+    },
+    {
+      "run": "3m_b",
+      "check": "frozen-output 门禁",
+      "ok": true,
+      "detail": "命中 0 个 attempt"
+    },
+    {
+      "run": "far45",
+      "check": "frozen sha training",
+      "ok": true,
+      "detail": "run中=818f0cc71b21 frozen=818f0cc71b21"
+    },
+    {
+      "run": "far45",
+      "check": "frozen sha lesson04_lamp_meshes.json",
+      "ok": true,
+      "detail": "run provenance 未记录该输入（frozen 文件本身在校验中查）"
+    },
+    {
+      "run": "far45",
+      "check": "frozen sha lesson05_tracking.yaml",
+      "ok": true,
+      "detail": "run中=dbf28a283462 frozen=dbf28a283462"
+    },
+    {
+      "run": "far45",
+      "check": "frozen sha simulation.yaml",
+      "ok": true,
+      "detail": "run中=b49220453720 frozen=b49220453720"
+    },
+    {
+      "run": "far45",
+      "check": "binary 来自冻结目录",
+      "ok": true,
+      "detail": "/home/minsu/RM/frozen/final_20261124_2045/training"
+    },
+    {
+      "run": "far45",
+      "check": "run_summary ok",
+      "ok": true,
+      "detail": "attempts=2/2"
+    },
+    {
+      "run": "far45",
+      "check": "无 training 重启",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "run": "far45",
+      "check": "run 未中止",
+      "ok": true,
+      "detail": "None"
+    },
+    {
+      "run": "far45",
+      "check": "日志存在 aim.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far45/aim.jsonl"
+    },
+    {
+      "run": "far45",
+      "check": "日志存在 detections.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far45/detections.jsonl"
+    },
+    {
+      "run": "far45",
+      "check": "日志存在 io.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far45/io.jsonl"
+    },
+    {
+      "run": "far45",
+      "check": "日志存在 timing.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far45/timing.jsonl"
+    },
+    {
+      "run": "far45",
+      "check": "日志存在 gt.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far45/gt.jsonl"
+    },
+    {
+      "run": "far45",
+      "check": "日志存在 hits.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far45/hits.jsonl"
+    },
+    {
+      "run": "far45",
+      "check": "日志存在 run_summary.json",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far45/run_summary.json"
+    },
+    {
+      "run": "far45",
+      "check": "attempt static_1 status",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "run": "far45",
+      "check": "attempt static_1 off_target==0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "run": "far45",
+      "check": "attempt static_1 test_seconds",
+      "ok": true,
+      "detail": "20.14"
+    },
+    {
+      "run": "far45",
+      "check": "attempt static_1 面板截图",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far45/static_1_panel.png"
+    },
+    {
+      "run": "far45",
+      "check": "attempt static_1 计分导出",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far45/static_1_scores.json"
+    },
+    {
+      "run": "far45",
+      "check": "attempt static_2 status",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "run": "far45",
+      "check": "attempt static_2 off_target==0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "run": "far45",
+      "check": "attempt static_2 test_seconds",
+      "ok": true,
+      "detail": "20.12"
+    },
+    {
+      "run": "far45",
+      "check": "attempt static_2 面板截图",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far45/static_2_panel.png"
+    },
+    {
+      "run": "far45",
+      "check": "attempt static_2 计分导出",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far45/static_2_scores.json"
+    },
+    {
+      "run": "far45",
+      "check": "frozen-output 门禁",
+      "ok": true,
+      "detail": "命中 0 个 attempt"
+    },
+    {
+      "run": "far6",
+      "check": "frozen sha training",
+      "ok": true,
+      "detail": "run中=818f0cc71b21 frozen=818f0cc71b21"
+    },
+    {
+      "run": "far6",
+      "check": "frozen sha lesson04_lamp_meshes.json",
+      "ok": true,
+      "detail": "run provenance 未记录该输入（frozen 文件本身在校验中查）"
+    },
+    {
+      "run": "far6",
+      "check": "frozen sha lesson05_tracking.yaml",
+      "ok": true,
+      "detail": "run中=dbf28a283462 frozen=dbf28a283462"
+    },
+    {
+      "run": "far6",
+      "check": "frozen sha simulation.yaml",
+      "ok": true,
+      "detail": "run中=b49220453720 frozen=b49220453720"
+    },
+    {
+      "run": "far6",
+      "check": "binary 来自冻结目录",
+      "ok": true,
+      "detail": "/home/minsu/RM/frozen/final_20261124_2045/training"
+    },
+    {
+      "run": "far6",
+      "check": "run_summary ok",
+      "ok": false,
+      "detail": "attempts=1/2"
+    },
+    {
+      "run": "far6",
+      "check": "无 training 重启",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "run": "far6",
+      "check": "run 未中止",
+      "ok": true,
+      "detail": "None"
+    },
+    {
+      "run": "far6",
+      "check": "日志存在 aim.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6/aim.jsonl"
+    },
+    {
+      "run": "far6",
+      "check": "日志存在 detections.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6/detections.jsonl"
+    },
+    {
+      "run": "far6",
+      "check": "日志存在 io.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6/io.jsonl"
+    },
+    {
+      "run": "far6",
+      "check": "日志存在 timing.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6/timing.jsonl"
+    },
+    {
+      "run": "far6",
+      "check": "日志存在 gt.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6/gt.jsonl"
+    },
+    {
+      "run": "far6",
+      "check": "日志存在 hits.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6/hits.jsonl"
+    },
+    {
+      "run": "far6",
+      "check": "日志存在 run_summary.json",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6/run_summary.json"
+    },
+    {
+      "run": "far6",
+      "check": "attempt static_1 status",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "run": "far6",
+      "check": "attempt static_1 off_target==0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "run": "far6",
+      "check": "attempt static_1 test_seconds",
+      "ok": true,
+      "detail": "20.75"
+    },
+    {
+      "run": "far6",
+      "check": "attempt static_1 面板截图",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6/static_1_panel.png"
+    },
+    {
+      "run": "far6",
+      "check": "attempt static_1 计分导出",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6/static_1_scores.json"
+    },
+    {
+      "run": "far6",
+      "check": "attempt static_2_r1 status",
+      "ok": false,
+      "detail": "invalid_score_window"
+    },
+    {
+      "run": "far6",
+      "check": "attempt static_2_r1 off_target==0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "run": "far6",
+      "check": "attempt static_2_r1 test_seconds",
+      "ok": false,
+      "detail": "23.95"
+    },
+    {
+      "run": "far6",
+      "check": "attempt static_2_r1 面板截图",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6/static_2_r1_panel.png"
+    },
+    {
+      "run": "far6",
+      "check": "attempt static_2_r1 计分导出",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6/static_2_r1_scores.json"
+    },
+    {
+      "run": "far6",
+      "check": "frozen-output 门禁",
+      "ok": true,
+      "detail": "命中 0 个 attempt"
+    },
+    {
+      "run": "far6b",
+      "check": "frozen sha training",
+      "ok": true,
+      "detail": "run中=818f0cc71b21 frozen=818f0cc71b21"
+    },
+    {
+      "run": "far6b",
+      "check": "frozen sha lesson04_lamp_meshes.json",
+      "ok": true,
+      "detail": "run provenance 未记录该输入（frozen 文件本身在校验中查）"
+    },
+    {
+      "run": "far6b",
+      "check": "frozen sha lesson05_tracking.yaml",
+      "ok": true,
+      "detail": "run中=dbf28a283462 frozen=dbf28a283462"
+    },
+    {
+      "run": "far6b",
+      "check": "frozen sha simulation.yaml",
+      "ok": true,
+      "detail": "run中=b49220453720 frozen=b49220453720"
+    },
+    {
+      "run": "far6b",
+      "check": "binary 来自冻结目录",
+      "ok": true,
+      "detail": "/home/minsu/RM/frozen/final_20261124_2045/training"
+    },
+    {
+      "run": "far6b",
+      "check": "run_summary ok",
+      "ok": true,
+      "detail": "attempts=2/2"
+    },
+    {
+      "run": "far6b",
+      "check": "无 training 重启",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "run": "far6b",
+      "check": "run 未中止",
+      "ok": true,
+      "detail": "None"
+    },
+    {
+      "run": "far6b",
+      "check": "日志存在 aim.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6b/aim.jsonl"
+    },
+    {
+      "run": "far6b",
+      "check": "日志存在 detections.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6b/detections.jsonl"
+    },
+    {
+      "run": "far6b",
+      "check": "日志存在 io.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6b/io.jsonl"
+    },
+    {
+      "run": "far6b",
+      "check": "日志存在 timing.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6b/timing.jsonl"
+    },
+    {
+      "run": "far6b",
+      "check": "日志存在 gt.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6b/gt.jsonl"
+    },
+    {
+      "run": "far6b",
+      "check": "日志存在 hits.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6b/hits.jsonl"
+    },
+    {
+      "run": "far6b",
+      "check": "日志存在 run_summary.json",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6b/run_summary.json"
+    },
+    {
+      "run": "far6b",
+      "check": "attempt static_1 status",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "run": "far6b",
+      "check": "attempt static_1 off_target==0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "run": "far6b",
+      "check": "attempt static_1 test_seconds",
+      "ok": true,
+      "detail": "20.13"
+    },
+    {
+      "run": "far6b",
+      "check": "attempt static_1 面板截图",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6b/static_1_panel.png"
+    },
+    {
+      "run": "far6b",
+      "check": "attempt static_1 计分导出",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6b/static_1_scores.json"
+    },
+    {
+      "run": "far6b",
+      "check": "attempt static_2 status",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "run": "far6b",
+      "check": "attempt static_2 off_target==0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "run": "far6b",
+      "check": "attempt static_2 test_seconds",
+      "ok": true,
+      "detail": "20.14"
+    },
+    {
+      "run": "far6b",
+      "check": "attempt static_2 面板截图",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6b/static_2_panel.png"
+    },
+    {
+      "run": "far6b",
+      "check": "attempt static_2 计分导出",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6b/static_2_scores.json"
+    },
+    {
+      "run": "far6b",
+      "check": "frozen-output 门禁",
+      "ok": true,
+      "detail": "命中 0 个 attempt"
+    },
+    {
+      "run": "hyb3m",
+      "check": "frozen sha training",
+      "ok": true,
+      "detail": "run中=818f0cc71b21 frozen=818f0cc71b21"
+    },
+    {
+      "run": "hyb3m",
+      "check": "frozen sha lesson04_lamp_meshes.json",
+      "ok": true,
+      "detail": "run provenance 未记录该输入（frozen 文件本身在校验中查）"
+    },
+    {
+      "run": "hyb3m",
+      "check": "frozen sha lesson05_tracking.yaml",
+      "ok": true,
+      "detail": "run中=dbf28a283462 frozen=dbf28a283462"
+    },
+    {
+      "run": "hyb3m",
+      "check": "frozen sha simulation.yaml",
+      "ok": true,
+      "detail": "run中=b49220453720 frozen=b49220453720"
+    },
+    {
+      "run": "hyb3m",
+      "check": "binary 来自冻结目录",
+      "ok": true,
+      "detail": "/home/minsu/RM/frozen/final_20261124_2045/training"
+    },
+    {
+      "run": "hyb3m",
+      "check": "run_summary ok",
+      "ok": true,
+      "detail": "attempts=6/6"
+    },
+    {
+      "run": "hyb3m",
+      "check": "无 training 重启",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "run": "hyb3m",
+      "check": "run 未中止",
+      "ok": true,
+      "detail": "None"
+    },
+    {
+      "run": "hyb3m",
+      "check": "日志存在 aim.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/hyb3m/aim.jsonl"
+    },
+    {
+      "run": "hyb3m",
+      "check": "日志存在 detections.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/hyb3m/detections.jsonl"
+    },
+    {
+      "run": "hyb3m",
+      "check": "日志存在 io.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/hyb3m/io.jsonl"
+    },
+    {
+      "run": "hyb3m",
+      "check": "日志存在 timing.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/hyb3m/timing.jsonl"
+    },
+    {
+      "run": "hyb3m",
+      "check": "日志存在 gt.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/hyb3m/gt.jsonl"
+    },
+    {
+      "run": "hyb3m",
+      "check": "日志存在 hits.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/hyb3m/hits.jsonl"
+    },
+    {
+      "run": "hyb3m",
+      "check": "日志存在 run_summary.json",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/hyb3m/run_summary.json"
+    },
+    {
+      "run": "hyb3m",
+      "check": "attempt static_1_r1 status",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "run": "hyb3m",
+      "check": "attempt static_1_r1 off_target==0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "run": "hyb3m",
+      "check": "attempt static_1_r1 test_seconds",
+      "ok": true,
+      "detail": "20.13"
+    },
+    {
+      "run": "hyb3m",
+      "check": "attempt static_1_r1 面板截图",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/hyb3m/static_1_r1_panel.png"
+    },
+    {
+      "run": "hyb3m",
+      "check": "attempt static_1_r1 计分导出",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/hyb3m/static_1_r1_scores.json"
+    },
+    {
+      "run": "hyb3m",
+      "check": "attempt static_2 status",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "run": "hyb3m",
+      "check": "attempt static_2 off_target==0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "run": "hyb3m",
+      "check": "attempt static_2 test_seconds",
+      "ok": true,
+      "detail": "20.12"
+    },
+    {
+      "run": "hyb3m",
+      "check": "attempt static_2 面板截图",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/hyb3m/static_2_panel.png"
+    },
+    {
+      "run": "hyb3m",
+      "check": "attempt static_2 计分导出",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/hyb3m/static_2_scores.json"
+    },
+    {
+      "run": "hyb3m",
+      "check": "attempt translation_1 status",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "run": "hyb3m",
+      "check": "attempt translation_1 off_target==0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "run": "hyb3m",
+      "check": "attempt translation_1 test_seconds",
+      "ok": true,
+      "detail": "20.12"
+    },
+    {
+      "run": "hyb3m",
+      "check": "attempt translation_1 面板截图",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/hyb3m/translation_1_panel.png"
+    },
+    {
+      "run": "hyb3m",
+      "check": "attempt translation_1 计分导出",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/hyb3m/translation_1_scores.json"
+    },
+    {
+      "run": "hyb3m",
+      "check": "attempt translation_2 status",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "run": "hyb3m",
+      "check": "attempt translation_2 off_target==0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "run": "hyb3m",
+      "check": "attempt translation_2 test_seconds",
+      "ok": true,
+      "detail": "20.13"
+    },
+    {
+      "run": "hyb3m",
+      "check": "attempt translation_2 面板截图",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/hyb3m/translation_2_panel.png"
+    },
+    {
+      "run": "hyb3m",
+      "check": "attempt translation_2 计分导出",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/hyb3m/translation_2_scores.json"
+    },
+    {
+      "run": "hyb3m",
+      "check": "attempt rotation_1 status",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "run": "hyb3m",
+      "check": "attempt rotation_1 off_target==0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "run": "hyb3m",
+      "check": "attempt rotation_1 test_seconds",
+      "ok": true,
+      "detail": "20.14"
+    },
+    {
+      "run": "hyb3m",
+      "check": "attempt rotation_1 面板截图",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/hyb3m/rotation_1_panel.png"
+    },
+    {
+      "run": "hyb3m",
+      "check": "attempt rotation_1 计分导出",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/hyb3m/rotation_1_scores.json"
+    },
+    {
+      "run": "hyb3m",
+      "check": "attempt rotation_2 status",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "run": "hyb3m",
+      "check": "attempt rotation_2 off_target==0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "run": "hyb3m",
+      "check": "attempt rotation_2 test_seconds",
+      "ok": true,
+      "detail": "20.14"
+    },
+    {
+      "run": "hyb3m",
+      "check": "attempt rotation_2 面板截图",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/hyb3m/rotation_2_panel.png"
+    },
+    {
+      "run": "hyb3m",
+      "check": "attempt rotation_2 计分导出",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/hyb3m/rotation_2_scores.json"
+    },
+    {
+      "run": "hyb3m",
+      "check": "frozen-output 门禁",
+      "ok": true,
+      "detail": "命中 0 个 attempt"
+    },
+    {
+      "run": "rec_rot",
+      "check": "frozen sha training",
+      "ok": true,
+      "detail": "run中=818f0cc71b21 frozen=818f0cc71b21"
+    },
+    {
+      "run": "rec_rot",
+      "check": "frozen sha lesson04_lamp_meshes.json",
+      "ok": true,
+      "detail": "run provenance 未记录该输入（frozen 文件本身在校验中查）"
+    },
+    {
+      "run": "rec_rot",
+      "check": "frozen sha lesson05_tracking.yaml",
+      "ok": true,
+      "detail": "run中=dbf28a283462 frozen=dbf28a283462"
+    },
+    {
+      "run": "rec_rot",
+      "check": "frozen sha simulation.yaml",
+      "ok": true,
+      "detail": "run中=b49220453720 frozen=b49220453720"
+    },
+    {
+      "run": "rec_rot",
+      "check": "binary 来自冻结目录",
+      "ok": true,
+      "detail": "/home/minsu/RM/frozen/final_20261124_2045/training"
+    },
+    {
+      "run": "rec_rot",
+      "check": "run_summary ok",
+      "ok": true,
+      "detail": "attempts=1/1"
+    },
+    {
+      "run": "rec_rot",
+      "check": "无 training 重启",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "run": "rec_rot",
+      "check": "run 未中止",
+      "ok": true,
+      "detail": "None"
+    },
+    {
+      "run": "rec_rot",
+      "check": "日志存在 aim.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_rot/aim.jsonl"
+    },
+    {
+      "run": "rec_rot",
+      "check": "日志存在 detections.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_rot/detections.jsonl"
+    },
+    {
+      "run": "rec_rot",
+      "check": "日志存在 io.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_rot/io.jsonl"
+    },
+    {
+      "run": "rec_rot",
+      "check": "日志存在 timing.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_rot/timing.jsonl"
+    },
+    {
+      "run": "rec_rot",
+      "check": "日志存在 gt.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_rot/gt.jsonl"
+    },
+    {
+      "run": "rec_rot",
+      "check": "日志存在 hits.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_rot/hits.jsonl"
+    },
+    {
+      "run": "rec_rot",
+      "check": "日志存在 run_summary.json",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_rot/run_summary.json"
+    },
+    {
+      "run": "rec_rot",
+      "check": "attempt rotation_1 status",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "run": "rec_rot",
+      "check": "attempt rotation_1 off_target==0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "run": "rec_rot",
+      "check": "attempt rotation_1 test_seconds",
+      "ok": true,
+      "detail": "20.14"
+    },
+    {
+      "run": "rec_rot",
+      "check": "attempt rotation_1 面板截图",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_rot/rotation_1_panel.png"
+    },
+    {
+      "run": "rec_rot",
+      "check": "attempt rotation_1 计分导出",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_rot/rotation_1_scores.json"
+    },
+    {
+      "run": "rec_rot",
+      "check": "attempt rotation_1 录屏解码",
+      "ok": true,
+      "detail": "{\"ok\": true, \"frames\": 440, \"fps\": 20.0, \"width\": 1600, \"height\": 900, \"duration_s\": 22.0}"
+    },
+    {
+      "run": "rec_rot",
+      "check": "attempt rotation_1 mp4",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_rot/rotation_1.mp4 {\"ok\": true, \"frames\": 440, \"fps\": 20.0, \"width\": 1600, \"height\": 900, \"duration_s\": 22.0}"
+    },
+    {
+      "run": "rec_rot",
+      "check": "frozen-output 门禁",
+      "ok": true,
+      "detail": "命中 0 个 attempt"
+    },
+    {
+      "run": "rec_trans",
+      "check": "frozen sha training",
+      "ok": true,
+      "detail": "run中=818f0cc71b21 frozen=818f0cc71b21"
+    },
+    {
+      "run": "rec_trans",
+      "check": "frozen sha lesson04_lamp_meshes.json",
+      "ok": true,
+      "detail": "run provenance 未记录该输入（frozen 文件本身在校验中查）"
+    },
+    {
+      "run": "rec_trans",
+      "check": "frozen sha lesson05_tracking.yaml",
+      "ok": true,
+      "detail": "run中=dbf28a283462 frozen=dbf28a283462"
+    },
+    {
+      "run": "rec_trans",
+      "check": "frozen sha simulation.yaml",
+      "ok": true,
+      "detail": "run中=b49220453720 frozen=b49220453720"
+    },
+    {
+      "run": "rec_trans",
+      "check": "binary 来自冻结目录",
+      "ok": true,
+      "detail": "/home/minsu/RM/frozen/final_20261124_2045/training"
+    },
+    {
+      "run": "rec_trans",
+      "check": "run_summary ok",
+      "ok": true,
+      "detail": "attempts=2/2"
+    },
+    {
+      "run": "rec_trans",
+      "check": "无 training 重启",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "run": "rec_trans",
+      "check": "run 未中止",
+      "ok": true,
+      "detail": "None"
+    },
+    {
+      "run": "rec_trans",
+      "check": "日志存在 aim.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_trans/aim.jsonl"
+    },
+    {
+      "run": "rec_trans",
+      "check": "日志存在 detections.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_trans/detections.jsonl"
+    },
+    {
+      "run": "rec_trans",
+      "check": "日志存在 io.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_trans/io.jsonl"
+    },
+    {
+      "run": "rec_trans",
+      "check": "日志存在 timing.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_trans/timing.jsonl"
+    },
+    {
+      "run": "rec_trans",
+      "check": "日志存在 gt.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_trans/gt.jsonl"
+    },
+    {
+      "run": "rec_trans",
+      "check": "日志存在 hits.jsonl",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_trans/hits.jsonl"
+    },
+    {
+      "run": "rec_trans",
+      "check": "日志存在 run_summary.json",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_trans/run_summary.json"
+    },
+    {
+      "run": "rec_trans",
+      "check": "attempt static_1 status",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "run": "rec_trans",
+      "check": "attempt static_1 off_target==0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "run": "rec_trans",
+      "check": "attempt static_1 test_seconds",
+      "ok": true,
+      "detail": "20.14"
+    },
+    {
+      "run": "rec_trans",
+      "check": "attempt static_1 面板截图",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_trans/static_1_panel.png"
+    },
+    {
+      "run": "rec_trans",
+      "check": "attempt static_1 计分导出",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_trans/static_1_scores.json"
+    },
+    {
+      "run": "rec_trans",
+      "check": "attempt static_1 录屏解码",
+      "ok": true,
+      "detail": "{\"ok\": true, \"frames\": 439, \"fps\": 20.0, \"width\": 1600, \"height\": 900, \"duration_s\": 21.95}"
+    },
+    {
+      "run": "rec_trans",
+      "check": "attempt static_1 mp4",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_trans/static_1.mp4 {\"ok\": true, \"frames\": 439, \"fps\": 20.0, \"width\": 1600, \"height\": 900, \"duration_s\": 21.95}"
+    },
+    {
+      "run": "rec_trans",
+      "check": "attempt translation_1 status",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "run": "rec_trans",
+      "check": "attempt translation_1 off_target==0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "run": "rec_trans",
+      "check": "attempt translation_1 test_seconds",
+      "ok": true,
+      "detail": "20.13"
+    },
+    {
+      "run": "rec_trans",
+      "check": "attempt translation_1 面板截图",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_trans/translation_1_panel.png"
+    },
+    {
+      "run": "rec_trans",
+      "check": "attempt translation_1 计分导出",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_trans/translation_1_scores.json"
+    },
+    {
+      "run": "rec_trans",
+      "check": "attempt translation_1 录屏解码",
+      "ok": true,
+      "detail": "{\"ok\": true, \"frames\": 440, \"fps\": 20.0, \"width\": 1600, \"height\": 900, \"duration_s\": 22.0}"
+    },
+    {
+      "run": "rec_trans",
+      "check": "attempt translation_1 mp4",
+      "ok": true,
+      "detail": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_trans/translation_1.mp4 {\"ok\": true, \"frames\": 440, \"fps\": 20.0, \"width\": 1600, \"height\": 900, \"duration_s\": 22.0}"
+    },
+    {
+      "run": "rec_trans",
+      "check": "frozen-output 门禁",
+      "ok": true,
+      "detail": "命中 0 个 attempt"
+    }
+  ],
+  "delta_3m": [
+    {
+      "scene": "static",
+      "old": {
+        "sessions": [
+          {
+            "tag": "3m_a",
+            "mean": 88.41038094279645,
+            "best": 88.415328051443,
+            "attempts": 2,
+            "acc_mean": 100.0
+          },
+          {
+            "tag": "3m_b",
+            "mean": 89.20131150887156,
+            "best": 89.41402120627647,
+            "attempts": 2,
+            "acc_mean": 100.0
+          }
+        ],
+        "pooled_mean": 88.805846225834,
+        "pooled_std": 0.4231166916052833,
+        "pooled_attempts": 4
+      },
+      "new": {
+        "sessions": [
+          {
+            "tag": "3m_a",
+            "mean": 89.4036852387162,
+            "best": 89.89529518254169,
+            "attempts": 2,
+            "acc_mean": 100.0
+          },
+          {
+            "tag": "3m_b",
+            "mean": 89.65031827071198,
+            "best": 89.89120695575608,
+            "attempts": 2,
+            "acc_mean": 100.0
+          }
+        ],
+        "pooled_mean": 89.52700175471408,
+        "pooled_std": 0.4062767663096629,
+        "pooled_attempts": 4
+      },
+      "old_dps_best": 89.41402120627647,
+      "new_dps_best": 89.89529518254169,
+      "old_acc_best": 100.0,
+      "new_acc_best": 100.0,
+      "delta_dps_best": 0.4812739762652143,
+      "delta_pooled_mean": 0.7211555288800753,
+      "delta_acc_pooled": 0.0
+    },
+    {
+      "scene": "translation",
+      "old": {
+        "sessions": [
+          {
+            "tag": "3m_a",
+            "mean": 75.50226176099142,
+            "best": 76.50008433803956,
+            "attempts": 2,
+            "acc_mean": 92.11724948574786
+          },
+          {
+            "tag": "3m_b",
+            "mean": 77.01340707406413,
+            "best": 77.97439466447977,
+            "attempts": 2,
+            "acc_mean": 93.09604560542647
+          }
+        ],
+        "pooled_mean": 76.25783441752777,
+        "pooled_std": 1.2371190570859871,
+        "pooled_attempts": 4
+      },
+      "new": {
+        "sessions": [
+          {
+            "tag": "3m_a",
+            "mean": 78.97461878565875,
+            "best": 79.96932006539909,
+            "attempts": 2,
+            "acc_mean": 95.77935039012883
+          },
+          {
+            "tag": "3m_b",
+            "mean": 73.29084752320168,
+            "best": 76.55119438679924,
+            "attempts": 2,
+            "acc_mean": 91.85951696823795
+          }
+        ],
+        "pooled_mean": 76.13273315443021,
+        "pooled_std": 3.726387002771858,
+        "pooled_attempts": 4
+      },
+      "old_dps_best": 77.97439466447977,
+      "new_dps_best": 79.96932006539909,
+      "old_acc_best": 93.09604560542647,
+      "new_acc_best": 95.77935039012883,
+      "delta_dps_best": 1.994925400919314,
+      "delta_pooled_mean": -0.1251012630975623,
+      "delta_acc_pooled": 1.2127861335962251
+    },
+    {
+      "scene": "rotation",
+      "old": {
+        "sessions": [
+          {
+            "tag": "3m_a",
+            "mean": 17.391524325741344,
+            "best": 18.37638454017252,
+            "attempts": 2,
+            "acc_mean": 45.17982017982018
+          },
+          {
+            "tag": "3m_b",
+            "mean": 18.378030876050772,
+            "best": 18.873917613779707,
+            "attempts": 2,
+            "acc_mean": 44.30579460699943
+          }
+        ],
+        "pooled_mean": 17.884777600896058,
+        "pooled_std": 0.9226187960166883,
+        "pooled_attempts": 4
+      },
+      "new": {
+        "sessions": [
+          {
+            "tag": "3m_a",
+            "mean": 17.893667024990716,
+            "best": 18.888507192034286,
+            "attempts": 2,
+            "acc_mean": 31.746894409937887
+          },
+          {
+            "tag": "3m_b",
+            "mean": 23.837077239355963,
+            "best": 25.329295784516717,
+            "attempts": 2,
+            "acc_mean": 38.671875
+          }
+        ],
+        "pooled_mean": 20.86537213217334,
+        "pooled_std": 3.2309817109197274,
+        "pooled_attempts": 4
+      },
+      "old_dps_best": 18.873917613779707,
+      "new_dps_best": 25.329295784516717,
+      "old_acc_best": 45.17982017982018,
+      "new_acc_best": 38.671875,
+      "delta_dps_best": 6.45537817073701,
+      "delta_pooled_mean": 2.9805945312772835,
+      "delta_acc_pooled": -9.533422688440865
+    }
+  ],
+  "runs": [
+    {
+      "tag": "3m_a",
+      "dir": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_a",
+      "attempts": [
+        {
+          "stem": "static_1",
+          "scene": "static",
+          "attempt": 1,
+          "status": "ok",
+          "panel_png": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_a/static_1_panel.png",
+          "scores_json": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_a/static_1_scores.json"
+        },
+        {
+          "stem": "static_2",
+          "scene": "static",
+          "attempt": 2,
+          "status": "ok",
+          "panel_png": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_a/static_2_panel.png",
+          "scores_json": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_a/static_2_scores.json"
+        },
+        {
+          "stem": "translation_1",
+          "scene": "translation",
+          "attempt": 1,
+          "status": "ok",
+          "panel_png": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_a/translation_1_panel.png",
+          "scores_json": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_a/translation_1_scores.json"
+        },
+        {
+          "stem": "translation_2",
+          "scene": "translation",
+          "attempt": 2,
+          "status": "ok",
+          "panel_png": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_a/translation_2_panel.png",
+          "scores_json": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_a/translation_2_scores.json"
+        },
+        {
+          "stem": "rotation_1",
+          "scene": "rotation",
+          "attempt": 1,
+          "status": "ok",
+          "panel_png": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_a/rotation_1_panel.png",
+          "scores_json": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_a/rotation_1_scores.json"
+        },
+        {
+          "stem": "rotation_2",
+          "scene": "rotation",
+          "attempt": 2,
+          "status": "ok",
+          "panel_png": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_a/rotation_2_panel.png",
+          "scores_json": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_a/rotation_2_scores.json"
+        }
+      ]
+    },
+    {
+      "tag": "3m_b",
+      "dir": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b",
+      "attempts": [
+        {
+          "stem": "static_1",
+          "scene": "static",
+          "attempt": 1,
+          "status": "ok",
+          "panel_png": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/static_1_panel.png",
+          "scores_json": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/static_1_scores.json"
+        },
+        {
+          "stem": "static_2",
+          "scene": "static",
+          "attempt": 2,
+          "status": "ok",
+          "panel_png": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/static_2_panel.png",
+          "scores_json": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/static_2_scores.json"
+        },
+        {
+          "stem": "translation_1",
+          "scene": "translation",
+          "attempt": 1,
+          "status": "ok",
+          "panel_png": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/translation_1_panel.png",
+          "scores_json": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/translation_1_scores.json"
+        },
+        {
+          "stem": "translation_2",
+          "scene": "translation",
+          "attempt": 2,
+          "status": "ok",
+          "panel_png": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/translation_2_panel.png",
+          "scores_json": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/translation_2_scores.json"
+        },
+        {
+          "stem": "rotation_1",
+          "scene": "rotation",
+          "attempt": 1,
+          "status": "ok",
+          "panel_png": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/rotation_1_panel.png",
+          "scores_json": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/rotation_1_scores.json"
+        },
+        {
+          "stem": "rotation_2",
+          "scene": "rotation",
+          "attempt": 2,
+          "status": "ok",
+          "panel_png": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/rotation_2_panel.png",
+          "scores_json": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/rotation_2_scores.json"
+        }
+      ]
+    },
+    {
+      "tag": "far45",
+      "dir": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far45",
+      "attempts": [
+        {
+          "stem": "static_1",
+          "scene": "static",
+          "attempt": 1,
+          "status": "ok",
+          "panel_png": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far45/static_1_panel.png",
+          "scores_json": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far45/static_1_scores.json"
+        },
+        {
+          "stem": "static_2",
+          "scene": "static",
+          "attempt": 2,
+          "status": "ok",
+          "panel_png": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far45/static_2_panel.png",
+          "scores_json": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far45/static_2_scores.json"
+        }
+      ]
+    },
+    {
+      "tag": "far6",
+      "dir": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6",
+      "attempts": [
+        {
+          "stem": "static_1",
+          "scene": "static",
+          "attempt": 1,
+          "status": "ok",
+          "panel_png": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6/static_1_panel.png",
+          "scores_json": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6/static_1_scores.json"
+        },
+        {
+          "stem": "static_2_r1",
+          "scene": "static",
+          "attempt": 2,
+          "status": "invalid_score_window",
+          "panel_png": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6/static_2_r1_panel.png",
+          "scores_json": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6/static_2_r1_scores.json"
+        }
+      ]
+    },
+    {
+      "tag": "far6b",
+      "dir": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6b",
+      "attempts": [
+        {
+          "stem": "static_1",
+          "scene": "static",
+          "attempt": 1,
+          "status": "ok",
+          "panel_png": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6b/static_1_panel.png",
+          "scores_json": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6b/static_1_scores.json"
+        },
+        {
+          "stem": "static_2",
+          "scene": "static",
+          "attempt": 2,
+          "status": "ok",
+          "panel_png": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6b/static_2_panel.png",
+          "scores_json": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6b/static_2_scores.json"
+        }
+      ]
+    },
+    {
+      "tag": "hyb3m",
+      "dir": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/hyb3m",
+      "attempts": [
+        {
+          "stem": "static_1_r1",
+          "scene": "static",
+          "attempt": 1,
+          "status": "ok",
+          "panel_png": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/hyb3m/static_1_r1_panel.png",
+          "scores_json": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/hyb3m/static_1_r1_scores.json"
+        },
+        {
+          "stem": "static_2",
+          "scene": "static",
+          "attempt": 2,
+          "status": "ok",
+          "panel_png": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/hyb3m/static_2_panel.png",
+          "scores_json": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/hyb3m/static_2_scores.json"
+        },
+        {
+          "stem": "translation_1",
+          "scene": "translation",
+          "attempt": 1,
+          "status": "ok",
+          "panel_png": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/hyb3m/translation_1_panel.png",
+          "scores_json": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/hyb3m/translation_1_scores.json"
+        },
+        {
+          "stem": "translation_2",
+          "scene": "translation",
+          "attempt": 2,
+          "status": "ok",
+          "panel_png": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/hyb3m/translation_2_panel.png",
+          "scores_json": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/hyb3m/translation_2_scores.json"
+        },
+        {
+          "stem": "rotation_1",
+          "scene": "rotation",
+          "attempt": 1,
+          "status": "ok",
+          "panel_png": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/hyb3m/rotation_1_panel.png",
+          "scores_json": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/hyb3m/rotation_1_scores.json"
+        },
+        {
+          "stem": "rotation_2",
+          "scene": "rotation",
+          "attempt": 2,
+          "status": "ok",
+          "panel_png": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/hyb3m/rotation_2_panel.png",
+          "scores_json": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/hyb3m/rotation_2_scores.json"
+        }
+      ]
+    },
+    {
+      "tag": "rec_rot",
+      "dir": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_rot",
+      "attempts": [
+        {
+          "stem": "rotation_1",
+          "scene": "rotation",
+          "attempt": 1,
+          "status": "ok",
+          "panel_png": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_rot/rotation_1_panel.png",
+          "scores_json": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_rot/rotation_1_scores.json"
+        }
+      ]
+    },
+    {
+      "tag": "rec_trans",
+      "dir": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_trans",
+      "attempts": [
+        {
+          "stem": "static_1",
+          "scene": "static",
+          "attempt": 1,
+          "status": "ok",
+          "panel_png": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_trans/static_1_panel.png",
+          "scores_json": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_trans/static_1_scores.json"
+        },
+        {
+          "stem": "translation_1",
+          "scene": "translation",
+          "attempt": 1,
+          "status": "ok",
+          "panel_png": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_trans/translation_1_panel.png",
+          "scores_json": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_trans/translation_1_scores.json"
+        }
+      ]
+    }
+  ]
+}

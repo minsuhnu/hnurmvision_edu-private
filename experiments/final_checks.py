@@ -149,6 +149,15 @@ def run_checks(run, frozen_sha, tolerances):
         check("binary 来自冻结目录", "frozen" in str(binary), str(binary))
 
     try:
+        summary_json = json.loads((run_dir / "run_summary.json").read_text())
+        run_ok = bool(summary_json.get("ok"))
+        summary_seconds = summary_json.get("seconds_per_window")
+    except Exception:  # noqa: BLE001
+        summary_json, run_ok, summary_seconds = {}, False, None
+    check("run_summary ok", run_ok,
+          "attempts=" + str(summary_json.get("attempts_ok")) + "/"
+          + str(summary_json.get("attempts_total")))
+    try:
         run_json = json.loads((run_dir / "run.json").read_text())
         restarts = run_json.get("training_restarts") or []
         aborted = run_json.get("aborted")
@@ -227,43 +236,48 @@ def aggregate(summary, scene):
             "attempts": len(entries)}
 
 
+def _attempt_dps(summary, scene):
+    return [entry["score"]["dps"] for entry in summary.get("attempts") or []
+            if entry["scene"] == scene and entry.get("status") == "ok"]
+
+
 def build_delta(old_runs, new_runs, scenes=SCENE_ORDER):
+    """Old baseline vs final: per-session best/mean plus pooled attempt mean±std."""
     rows = []
     for scene in scenes:
-        old = [aggregate(run["summary"], scene) for run in old_runs]
-        new = [aggregate(run["summary"], scene) for run in new_runs]
-        old = [item for item in old if item]
-        new = [item for item in new if item]
+        def collect(runs, groups):
+            detail, pooled = [], []
+            for run in runs:
+                agg = aggregate(run["summary"], scene)
+                if agg:
+                    detail.append({"tag": run["tag"], "mean": agg["dps_mean"],
+                                   "best": agg["dps_best"], "attempts": agg["attempts"],
+                                   "acc_mean": agg["acc_mean"]})
+                    pooled.extend(_attempt_dps(run["summary"], scene))
+            if not detail:
+                return None
+            mean = sum(pooled) / len(pooled) if pooled else 0.0
+            variance = (sum((x - mean) ** 2 for x in pooled) / len(pooled)
+                        if pooled else 0.0)
+            return {"sessions": detail, "pooled_mean": mean,
+                    "pooled_std": variance ** 0.5, "pooled_attempts": len(pooled)}
+        old = collect(old_runs, "old")
+        new = collect(new_runs, "new")
         if not old or not new:
             continue
-        def session_best(items, key):
-            return max(item[key] for item in items)
-        def session_mean(items, key):
+        def mean_of(items, key):
             return sum(item[key] for item in items) / len(items)
         row = {"scene": scene,
-               "old_sessions": len(old), "new_sessions": len(new),
-               "old_dps_best": session_best(old, "dps_best"),
-               "new_dps_best": session_best(new, "dps_best"),
-               "old_dps_mean": session_mean(old, "dps_mean"),
-               "new_dps_mean": session_mean(new, "dps_mean"),
-               "old_upper_best": session_best(old, "upper_best"),
-               "new_upper_best": session_best(new, "upper_best"),
-               "old_acc_best": session_best(old, "acc_best"),
-               "new_acc_best": session_best(new, "acc_best"),
-               "old_can_fire": session_mean(old, "can_fire_mean"),
-               "new_can_fire": session_mean(new, "can_fire_mean"),
-               "old_launch": session_mean(old, "launch_mean"),
-               "new_launch": session_mean(new, "launch_mean"),
-               "old_hits": sum(item["hits"] for item in old),
-               "new_hits": sum(item["hits"] for item in new),
-               "old_shots": sum(item["shots"] for item in old),
-               "new_shots": sum(item["shots"] for item in new)}
-        row["delta_dps_best"] = row["new_dps_best"] - row["old_dps_best"]
-        row["delta_dps_mean"] = row["new_dps_mean"] - row["old_dps_mean"]
-        row["delta_upper_best"] = row["new_upper_best"] - row["old_upper_best"]
-        row["delta_acc_best"] = row["new_acc_best"] - row["old_acc_best"]
-        row["delta_can_fire"] = row["new_can_fire"] - row["old_can_fire"]
-        row["delta_launch"] = row["new_launch"] - row["old_launch"]
+               "old": old, "new": new,
+               "old_dps_best": max(item["best"] for item in old["sessions"]),
+               "new_dps_best": max(item["best"] for item in new["sessions"]),
+               "old_acc_best": max(item["acc_mean"] for item in old["sessions"]),
+               "new_acc_best": max(item["acc_mean"] for item in new["sessions"]),
+               "delta_dps_best": (max(item["best"] for item in new["sessions"]) -
+                                  max(item["best"] for item in old["sessions"])),
+               "delta_pooled_mean": new["pooled_mean"] - old["pooled_mean"],
+               "delta_acc_pooled": (mean_of(new["sessions"], "acc_mean") -
+                                    mean_of(old["sessions"], "acc_mean"))}
         rows.append(row)
     return rows
 
@@ -297,25 +311,25 @@ def render_checks(checks, delta_rows, final_dir):
     lines.append("")
     lines.append("## 旧冻结基线 vs 最终 3m 对照（Δ = 新 - 旧）")
     lines.append("")
-    lines.append("| 场景 | 旧 sessions | 新 sessions | DPS best 旧→新 (Δ) | "
-                 "DPS mean 旧→新 (Δ) | 上界DPS best 旧→新 (Δ) | acc best 旧→新 (Δ) | "
-                 "can_fire% 旧→新 | launch/s 旧→新 | hits/shots 旧→新 |")
-    lines.append("|---|---|---|---|---|---|---|---|---|---|")
+    lines.append("DPS 为计分面板口径；pooled 为该场景全部有效 attempt 的均值±标准差；"
+                 "每 session 列给出 session 内 attempts 的 mean(best)。")
+    lines.append("")
+    lines.append("| 场景 | 旧 session 明细 | 新 session 明细 | 旧 pooled DPS mean±std | "
+                 "新 pooled DPS mean±std | Δpooled mean | Δsession best | acc 旧→新 |")
+    lines.append("|---|---|---|---|---|---|---|---|")
     for row in delta_rows:
+        old_detail = "; ".join("%s: %.2f(%.2f)" % (item["tag"], item["mean"], item["best"])
+                               for item in row["old"]["sessions"])
+        new_detail = "; ".join("%s: %.2f(%.2f)" % (item["tag"], item["mean"], item["best"])
+                               for item in row["new"]["sessions"])
         lines.append("| " + " | ".join(str(x) for x in [
-            row["scene"], row["old_sessions"], row["new_sessions"],
-            fmt(row["old_dps_best"]) + "→" + fmt(row["new_dps_best"])
-            + " (" + fmt(row["delta_dps_best"]) + ")",
-            fmt(row["old_dps_mean"]) + "→" + fmt(row["new_dps_mean"])
-            + " (" + fmt(row["delta_dps_mean"]) + ")",
-            fmt(row["old_upper_best"]) + "→" + fmt(row["new_upper_best"])
-            + " (" + fmt(row["delta_upper_best"]) + ")",
+            row["scene"], old_detail, new_detail,
+            fmt(row["old"]["pooled_mean"]) + "±" + fmt(row["old"]["pooled_std"]),
+            fmt(row["new"]["pooled_mean"]) + "±" + fmt(row["new"]["pooled_std"]),
+            fmt(row["delta_pooled_mean"]), fmt(row["delta_dps_best"]),
             fmt(row["old_acc_best"]) + "→" + fmt(row["new_acc_best"])
-            + " (" + fmt(row["delta_acc_best"]) + ")",
-            fmt(row["old_can_fire"], 1) + "→" + fmt(row["new_can_fire"], 1),
-            fmt(row["old_launch"], 2) + "→" + fmt(row["new_launch"], 2),
-            str(row["old_hits"]) + "/" + str(row["old_shots"]) + "→"
-            + str(row["new_hits"]) + "/" + str(row["new_shots"])]) + " |")
+            + " (" + fmt(row["delta_acc_pooled"]) + ")",
+        ]) + " |")
     lines.append("")
     lines.append("---")
     lines.append("")

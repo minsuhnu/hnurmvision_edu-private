@@ -1,0 +1,90 @@
+{
+  "binary_path": "/home/minsu/RM/hnurmvision_edu/simulation/simulator/target/release/daedalus",
+  "binary_sha256": "576ab07b22da23d609dba67838a3c3d6709023a15c71ac339bb8ba35bbf02b6a",
+  "observer_mode": true,
+  "window_s": 4.0,
+  "pause_s": 1.0,
+  "results": {
+    "mixed_1": {
+      "transport": "mixed",
+      "close_method": "window_close",
+      "config_sha256": "293ed4a34aafa269a37229a1a3c63f4ff4e006df2750366a7ad3f5064aee391d",
+      "dds_profile_sha256": "5d0798633fcd8600742a7a0b7b6ef3629ff2542485f750d54800f0b5c2586701",
+      "first_frame_s": 0.842,
+      "before_interrupt": {
+        "frames": 183,
+        "rate_hz": 59.63,
+        "interval_ms_p95": 21.27,
+        "message_age_ms_p95": 31.73
+      },
+      "frames_during_pause": 0,
+      "resumed_first_frame_ms": 30.1,
+      "observed_gap_ms": 1035.5,
+      "after_interrupt": {
+        "frames": 240,
+        "rate_hz": 59.54,
+        "interval_ms_p95": 20.61,
+        "message_age_ms_p95": 31.14
+      },
+      "close_ms": 361.2,
+      "returncode": 0,
+      "invalid_frames": 0,
+      "pre_resume_frames_discarded": 1,
+      "duplicate_or_out_of_order_frames": 0
+    },
+    "mixed_2": {
+      "transport": "mixed",
+      "close_method": "window_close",
+      "config_sha256": "293ed4a34aafa269a37229a1a3c63f4ff4e006df2750366a7ad3f5064aee391d",
+      "dds_profile_sha256": "5d0798633fcd8600742a7a0b7b6ef3629ff2542485f750d54800f0b5c2586701",
+      "first_frame_s": 0.756,
+      "before_interrupt": {
+        "frames": 182,
+        "rate_hz": 59.58,
+        "interval_ms_p95": 21.38,
+        "message_age_ms_p95": 32.23
+      },
+      "frames_during_pause": 0,
+      "resumed_first_frame_ms": 35.5,
+      "observed_gap_ms": 1041.3,
+      "after_interrupt": {
+        "frames": 240,
+        "rate_hz": 59.62,
+        "interval_ms_p95": 21.41,
+        "message_age_ms_p95": 31.58
+      },
+      "close_ms": 364.9,
+      "returncode": 0,
+      "invalid_frames": 0,
+      "pre_resume_frames_discarded": 1,
+      "duplicate_or_out_of_order_frames": 1
+    },
+    "mixed_3": {
+      "transport": "mixed",
+      "close_method": "window_close",
+      "config_sha256": "293ed4a34aafa269a37229a1a3c63f4ff4e006df2750366a7ad3f5064aee391d",
+      "dds_profile_sha256": "5d0798633fcd8600742a7a0b7b6ef3629ff2542485f750d54800f0b5c2586701",
+      "first_frame_s": 0.659,
+      "before_interrupt": {
+        "frames": 178,
+        "rate_hz": 44.68,
+        "interval_ms_p95": 21.68,
+        "message_age_ms_p95": 32.41
+      },
+      "frames_during_pause": 0,
+      "resumed_first_frame_ms": 30.1,
+      "observed_gap_ms": 1035.9,
+      "after_interrupt": {
+        "frames": 240,
+        "rate_hz": 59.59,
+        "interval_ms_p95": 21.55,
+        "message_age_ms_p95": 31.32
+      },
+      "close_ms": 359.5,
+      "returncode": 0,
+      "invalid_frames": 0,
+      "pre_resume_frames_discarded": 1,
+      "duplicate_or_out_of_order_frames": 0
+    }
+  }
+}

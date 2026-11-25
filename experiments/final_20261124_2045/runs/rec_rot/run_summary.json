@@ -1,0 +1,51 @@
+{
+  "out": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_rot",
+  "ok": true,
+  "command": "experiments/bench.py --out experiments/final_20261124_2045/runs/rec_rot --scenes rotation --seconds 20 --attempts 1 --binary /home/minsu/RM/frozen/final_20261124_2045/training --tracking /home/minsu/RM/frozen/final_20261124_2045/configs/lesson05_tracking.yaml --sim-yaml /home/minsu/RM/frozen/final_20261124_2045/configs/simulation.yaml --record --lock",
+  "started_at_epoch": 1795524584.46,
+  "wall_seconds": 33.375,
+  "lock_wait_seconds": 153.832,
+  "scenes": [
+    "rotation"
+  ],
+  "attempts_per_scene": 1,
+  "seconds_per_window": 20.0,
+  "detector": "opencv",
+  "attempts_total": 1,
+  "attempts_ok": 1,
+  "scores": {
+    "rotation_1": {
+      "scene": "rotation",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 118,
+      "hits": 52,
+      "accuracy_percent": 44.067796610169495,
+      "dps": 25.82395656576894,
+      "off_target": 0,
+      "test_seconds": 20.13634117899998
+    }
+  },
+  "training_restarts": [],
+  "failures": [],
+  "cleanup_killed": [],
+  "process_returns": {
+    "gt_logger@77951": 0,
+    "simulator@77952": -6,
+    "training@78051": 0,
+    "recorder@78106": 0
+  },
+  "notes": [
+    "simulator exited with SIGABRT during shutdown; scores were exported before this and are unaffected (known Daedalus shutdown behaviour)"
+  ],
+  "artifacts": {
+    "run_json": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_rot/run.json",
+    "gt_jsonl": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_rot/gt.jsonl",
+    "panel_pngs": [
+      "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_rot/rotation_1_panel.png"
+    ],
+    "scores_jsons": [
+      "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_rot/rotation_1_scores.json"
+    ]
+  }
+}

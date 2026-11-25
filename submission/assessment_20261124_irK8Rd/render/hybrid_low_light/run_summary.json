@@ -1,0 +1,49 @@
+{
+  "out": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/render/hybrid_low_light",
+  "ok": true,
+  "command": "experiments/bench.py --out /home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/render/hybrid_low_light --detector hybrid --scenes static --seconds 7 --attempts 1 --attempt-retries 0 --binary /home/minsu/RM/hnurmvision_edu/build-final/training --observe-only --no-gt --images --image-every 90 --lock --sim-set training.targets_x=-8.0 --sim-set render.illuminance=100.0 --sim-set render.shadows=false",
+  "started_at_epoch": 1795534994.618,
+  "wall_seconds": 19.576,
+  "lock_wait_seconds": 0.0,
+  "scenes": [
+    "static"
+  ],
+  "attempts_per_scene": 1,
+  "seconds_per_window": 7.0,
+  "detector": "hybrid",
+  "observe_only": true,
+  "attempts_total": 1,
+  "attempts_ok": 1,
+  "scores": {
+    "static_1": {
+      "scene": "static",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 0,
+      "hits": 0,
+      "accuracy_percent": 0.0,
+      "dps": 0.0,
+      "off_target": 0,
+      "test_seconds": 7.135948833000007
+    }
+  },
+  "training_restarts": [],
+  "failures": [],
+  "cleanup_killed": [],
+  "process_returns": {
+    "pose_gpu@14052": 0,
+    "simulator@14106": 0,
+    "training@14181": 0
+  },
+  "notes": [],
+  "artifacts": {
+    "run_json": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/render/hybrid_low_light/run.json",
+    "gt_jsonl": null,
+    "panel_pngs": [
+      "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/render/hybrid_low_light/static_1_panel.png"
+    ],
+    "scores_jsons": [
+      "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/render/hybrid_low_light/static_1_scores.json"
+    ]
+  }
+}

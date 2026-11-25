@@ -1,0 +1,21 @@
+{
+  "scene": "rotation",
+  "attempt": 4,
+  "score_slot": 2,
+  "start": 4470.258475562499,
+  "end": 4490.389067,
+  "wall_seconds": 20.13059129100111,
+  "failures": {},
+  "score": {
+    "accuracy_percent": 27.40740740740741,
+    "damage": 370.0,
+    "dps": 18.376360293041525,
+    "hits": 37,
+    "off_target": 0,
+    "shots": 135,
+    "target": 2,
+    "test_seconds": 20.13456386899999
+  },
+  "status": "pending",
+  "training_died": false
+}

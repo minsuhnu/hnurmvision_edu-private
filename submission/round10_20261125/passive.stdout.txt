@@ -1,0 +1,44 @@
+Running read-only camera probe with input disabled
+{
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "/home/minsu/RM/hnurmvision_edu/experiments/camera_lifecycle.py",
+    "/home/minsu/RM/hnurmvision_edu/submission/round10_20261125/passive/runs",
+    "--repo",
+    "/home/minsu/RM/hnurmvision_edu",
+    "--binary",
+    "/home/minsu/RM/hnurmvision_edu/simulation/simulator/target/release/daedalus",
+    "--observer-mode",
+    "--seconds",
+    "4",
+    "--pause",
+    "1",
+    "--repeats",
+    "3",
+    "--domain",
+    "213"
+  ],
+  "display": ":0",
+  "probe_exit": 0,
+  "inputs_unchanged": true,
+  "before": [],
+  "observed": [
+    {
+      "pid": 56905,
+      "start_ticks": 1009390,
+      "cwd": "/home/minsu/RM/hnurmvision_edu/submission/round10_20261125/passive/runs/mixed_1"
+    },
+    {
+      "pid": 57023,
+      "start_ticks": 1010457,
+      "cwd": "/home/minsu/RM/hnurmvision_edu/submission/round10_20261125/passive/runs/mixed_2"
+    },
+    {
+      "pid": 57147,
+      "start_ticks": 1011488,
+      "cwd": "/home/minsu/RM/hnurmvision_edu/submission/round10_20261125/passive/runs/mixed_3"
+    }
+  ],
+  "remaining": []
+}

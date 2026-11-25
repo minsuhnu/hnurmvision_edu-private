@@ -1,0 +1,58 @@
+{
+  "binary_sha256": "576ab07b22da23d609dba67838a3c3d6709023a15c71ac339bb8ba35bbf02b6a",
+  "observer_mode": true,
+  "window_s": 4.0,
+  "pause_s": 1.0,
+  "results": {
+    "mixed_1": {
+      "transport": "mixed",
+      "close_method": "window_close",
+      "first_frame_s": 1.092,
+      "before_interrupt": {
+        "frames": 180,
+        "rate_hz": 48.26,
+        "interval_ms_p95": 20.61,
+        "message_age_ms_p95": 30.69
+      },
+      "frames_during_pause": 0,
+      "resumed_first_frame_ms": 31.0,
+      "observed_gap_ms": 1034.7,
+      "after_interrupt": {
+        "frames": 240,
+        "rate_hz": 59.62,
+        "interval_ms_p95": 19.98,
+        "message_age_ms_p95": 30.4
+      },
+      "close_ms": 364.6,
+      "returncode": 0,
+      "invalid_frames": 0,
+      "pre_resume_frames_discarded": 1,
+      "duplicate_or_out_of_order_frames": 0
+    },
+    "mixed_2": {
+      "transport": "mixed",
+      "close_method": "window_close",
+      "first_frame_s": 0.815,
+      "before_interrupt": {
+        "frames": 185,
+        "rate_hz": 59.62,
+        "interval_ms_p95": 20.74,
+        "message_age_ms_p95": 31.63
+      },
+      "frames_during_pause": 0,
+      "resumed_first_frame_ms": 31.5,
+      "observed_gap_ms": 1035.9,
+      "after_interrupt": {
+        "frames": 240,
+        "rate_hz": 59.47,
+        "interval_ms_p95": 20.72,
+        "message_age_ms_p95": 30.78
+      },
+      "close_ms": 374.4,
+      "returncode": 0,
+      "invalid_frames": 0,
+      "pre_resume_frames_discarded": 1,
+      "duplicate_or_out_of_order_frames": 0
+    }
+  }
+}

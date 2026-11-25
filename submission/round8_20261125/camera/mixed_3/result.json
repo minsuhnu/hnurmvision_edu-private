@@ -1,0 +1,25 @@
+{
+  "transport": "mixed",
+  "close_method": "window_close",
+  "first_frame_s": 0.753,
+  "before_interrupt": {
+    "frames": 185,
+    "rate_hz": 59.74,
+    "interval_ms_p95": 20.02,
+    "message_age_ms_p95": 31.22
+  },
+  "frames_during_pause": 0,
+  "resumed_first_frame_ms": 29.7,
+  "observed_gap_ms": 1035.8,
+  "after_interrupt": {
+    "frames": 240,
+    "rate_hz": 59.6,
+    "interval_ms_p95": 21.13,
+    "message_age_ms_p95": 31.46
+  },
+  "close_ms": 359.1,
+  "returncode": 0,
+  "invalid_frames": 0,
+  "pre_resume_frames_discarded": 1,
+  "duplicate_or_out_of_order_frames": 0
+}

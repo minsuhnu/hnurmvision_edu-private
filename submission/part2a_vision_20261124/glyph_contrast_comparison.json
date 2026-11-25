@@ -1,0 +1,319 @@
+{
+  "purpose": "Offline written-digit classification in reference-supplied crops. Aggregate outputs only.",
+  "model_sha256": "07460da150c8404d484f0690032237bd62de06212b712dad90636ad0226082fb",
+  "opencv_version": "4.5.4",
+  "unique_image_file_hashes": 480,
+  "notes": [
+    "Both methods use the same saved ANN weights and reference crop.",
+    "Contrast retry runs only when the original reader abstains.",
+    "The two recordings were already part of earlier project evaluations.",
+    "Dim, blur, downsampled and blank inputs are synthetic stress conditions, not new captures.",
+    "Digit and motion are confounded: 3 is static, 4 translates in both captures.",
+    "No coordinates, detector output, or live control interfaces are exported."
+  ],
+  "captures": {
+    "run02": {
+      "images": 240,
+      "counts": {
+        "original": {
+          "3": {
+            "original": {
+              "samples": 80,
+              "correct": 80
+            },
+            "contrast_retry": {
+              "samples": 80,
+              "correct": 80
+            }
+          },
+          "4": {
+            "original": {
+              "samples": 160,
+              "correct": 160
+            },
+            "contrast_retry": {
+              "samples": 160,
+              "correct": 160
+            }
+          }
+        },
+        "dim_45": {
+          "3": {
+            "original": {
+              "samples": 80,
+              "correct": 80
+            },
+            "contrast_retry": {
+              "samples": 80,
+              "correct": 80
+            }
+          },
+          "4": {
+            "original": {
+              "samples": 160,
+              "correct": 156,
+              "abstained": 4,
+              "abstained_glyph_geometry": 4,
+              "missed": 4
+            },
+            "contrast_retry": {
+              "samples": 160,
+              "correct": 160
+            }
+          }
+        },
+        "dim_25": {
+          "3": {
+            "original": {
+              "samples": 80,
+              "correct": 80
+            },
+            "contrast_retry": {
+              "samples": 80,
+              "correct": 80
+            }
+          },
+          "4": {
+            "original": {
+              "samples": 160,
+              "abstained": 44,
+              "abstained_glyph_geometry": 44,
+              "missed": 44,
+              "correct": 116
+            },
+            "contrast_retry": {
+              "samples": 160,
+              "correct": 160
+            }
+          }
+        },
+        "horizontal_blur": {
+          "3": {
+            "original": {
+              "samples": 80,
+              "correct": 80
+            },
+            "contrast_retry": {
+              "samples": 80,
+              "correct": 80
+            }
+          },
+          "4": {
+            "original": {
+              "samples": 160,
+              "correct": 160
+            },
+            "contrast_retry": {
+              "samples": 160,
+              "correct": 160
+            }
+          }
+        },
+        "small_blurred": {
+          "3": {
+            "original": {
+              "samples": 80,
+              "correct": 80
+            },
+            "contrast_retry": {
+              "samples": 80,
+              "correct": 80
+            }
+          },
+          "4": {
+            "original": {
+              "samples": 160,
+              "correct": 160
+            },
+            "contrast_retry": {
+              "samples": 160,
+              "correct": 160
+            }
+          }
+        },
+        "blank": {
+          "3": {
+            "original": {
+              "samples": 80,
+              "abstained": 80,
+              "abstained_contrast": 80,
+              "correct": 80
+            },
+            "contrast_retry": {
+              "samples": 80,
+              "abstained": 80,
+              "abstained_contrast": 80,
+              "correct": 80
+            }
+          },
+          "4": {
+            "original": {
+              "samples": 160,
+              "abstained": 160,
+              "abstained_contrast": 160,
+              "correct": 160
+            },
+            "contrast_retry": {
+              "samples": 160,
+              "abstained": 160,
+              "abstained_contrast": 160,
+              "correct": 160
+            }
+          }
+        }
+      },
+      "manifest_sha256": "8d77acee1638b88a61ac5b4b6143de3b357e187de9007789185017762a8309c8",
+      "reference_sha256": "0fb085c62a878a3d3ed4008b623ba30d8b79f5cda45d0f49f63e45bbdf846bc6"
+    },
+    "run04": {
+      "images": 240,
+      "counts": {
+        "original": {
+          "3": {
+            "original": {
+              "samples": 80,
+              "correct": 80
+            },
+            "contrast_retry": {
+              "samples": 80,
+              "correct": 80
+            }
+          },
+          "4": {
+            "original": {
+              "samples": 160,
+              "correct": 160
+            },
+            "contrast_retry": {
+              "samples": 160,
+              "correct": 160
+            }
+          }
+        },
+        "dim_45": {
+          "3": {
+            "original": {
+              "samples": 80,
+              "correct": 80
+            },
+            "contrast_retry": {
+              "samples": 80,
+              "correct": 80
+            }
+          },
+          "4": {
+            "original": {
+              "samples": 160,
+              "correct": 160
+            },
+            "contrast_retry": {
+              "samples": 160,
+              "correct": 160
+            }
+          }
+        },
+        "dim_25": {
+          "3": {
+            "original": {
+              "samples": 80,
+              "correct": 80
+            },
+            "contrast_retry": {
+              "samples": 80,
+              "correct": 80
+            }
+          },
+          "4": {
+            "original": {
+              "samples": 160,
+              "abstained": 45,
+              "abstained_glyph_geometry": 45,
+              "missed": 45,
+              "correct": 115
+            },
+            "contrast_retry": {
+              "samples": 160,
+              "correct": 160
+            }
+          }
+        },
+        "horizontal_blur": {
+          "3": {
+            "original": {
+              "samples": 80,
+              "correct": 80
+            },
+            "contrast_retry": {
+              "samples": 80,
+              "correct": 80
+            }
+          },
+          "4": {
+            "original": {
+              "samples": 160,
+              "correct": 160
+            },
+            "contrast_retry": {
+              "samples": 160,
+              "correct": 160
+            }
+          }
+        },
+        "small_blurred": {
+          "3": {
+            "original": {
+              "samples": 80,
+              "correct": 80
+            },
+            "contrast_retry": {
+              "samples": 80,
+              "correct": 80
+            }
+          },
+          "4": {
+            "original": {
+              "samples": 160,
+              "correct": 160
+            },
+            "contrast_retry": {
+              "samples": 160,
+              "correct": 160
+            }
+          }
+        },
+        "blank": {
+          "3": {
+            "original": {
+              "samples": 80,
+              "abstained": 80,
+              "abstained_contrast": 80,
+              "correct": 80
+            },
+            "contrast_retry": {
+              "samples": 80,
+              "abstained": 80,
+              "abstained_contrast": 80,
+              "correct": 80
+            }
+          },
+          "4": {
+            "original": {
+              "samples": 160,
+              "abstained": 160,
+              "abstained_contrast": 160,
+              "correct": 160
+            },
+            "contrast_retry": {
+              "samples": 160,
+              "abstained": 160,
+              "abstained_contrast": 160,
+              "correct": 160
+            }
+          }
+        }
+      },
+      "manifest_sha256": "7993850212d4cc383adef94ef387e152a9057bc76483252c6968dbdc383cf4f5",
+      "reference_sha256": "04bfb21c8066777327a00281f0acad3cf8a06ef0c9c062e967248a35955b9c99"
+    }
+  }
+}

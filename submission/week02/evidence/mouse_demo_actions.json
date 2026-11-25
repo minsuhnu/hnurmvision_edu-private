@@ -1,0 +1,220 @@
+[
+  {
+    "seconds": 0.0,
+    "action": "recording started",
+    "operator": "Codex through actual X11 mouse and keyboard events"
+  },
+  {
+    "seconds": 2.606,
+    "action": "mouse click terminal",
+    "x": 600,
+    "y": 350
+  },
+  {
+    "seconds": 2.818,
+    "action": "typed command",
+    "text": "pwd"
+  },
+  {
+    "seconds": 5.297,
+    "action": "mouse click terminal",
+    "x": 600,
+    "y": 350
+  },
+  {
+    "seconds": 7.13,
+    "action": "typed command",
+    "text": "./scripts/run_simulator.sh"
+  },
+  {
+    "seconds": 8.0,
+    "action": "simulator scene opened"
+  },
+  {
+    "seconds": 11.294,
+    "action": "mouse click terminal",
+    "x": 1850,
+    "y": 430
+  },
+  {
+    "seconds": 13.051,
+    "action": "typed command",
+    "text": "./scripts/run_training.sh"
+  },
+  {
+    "seconds": 13.727,
+    "action": "camera window opened"
+  },
+  {
+    "seconds": 17.021,
+    "action": "mouse click terminal",
+    "x": 1800,
+    "y": 1140
+  },
+  {
+    "seconds": 19.34,
+    "action": "typed command",
+    "text": "source /opt/ros/humble/setup.bash"
+  },
+  {
+    "seconds": 21.194,
+    "action": "mouse click terminal",
+    "x": 1800,
+    "y": 1140
+  },
+  {
+    "seconds": 24.497,
+    "action": "typed command",
+    "text": "source simulation/install_interfaces/setup.bash"
+  },
+  {
+    "seconds": 26.353,
+    "action": "mouse click terminal",
+    "x": 1800,
+    "y": 1140
+  },
+  {
+    "seconds": 27.969,
+    "action": "typed command",
+    "text": "export ROS_DOMAIN_ID=89"
+  },
+  {
+    "seconds": 29.824,
+    "action": "mouse click terminal",
+    "x": 1800,
+    "y": 1140
+  },
+  {
+    "seconds": 30.808,
+    "action": "typed command",
+    "text": "ros2 node list"
+  },
+  {
+    "seconds": 34.174,
+    "action": "mouse click terminal",
+    "x": 1800,
+    "y": 1140
+  },
+  {
+    "seconds": 35.227,
+    "action": "typed command",
+    "text": "ros2 topic list"
+  },
+  {
+    "seconds": 39.093,
+    "action": "mouse click simulator",
+    "x": 1050,
+    "y": 690
+  },
+  {
+    "seconds": 39.173,
+    "action": "simulator key",
+    "key": "F5",
+    "hold_seconds": 0.08
+  },
+  {
+    "seconds": 40.975,
+    "action": "simulator key",
+    "key": "Right",
+    "hold_seconds": 0.1
+  },
+  {
+    "seconds": 42.747,
+    "action": "simulator key",
+    "key": "Up",
+    "hold_seconds": 0.07
+  },
+  {
+    "seconds": 45.595,
+    "action": "mouse click live camera",
+    "x": 430,
+    "y": 1100
+  },
+  {
+    "seconds": 48.294,
+    "action": "mouse click simulator",
+    "x": 1050,
+    "y": 690
+  },
+  {
+    "seconds": 48.395,
+    "action": "simulator key",
+    "key": "Left",
+    "hold_seconds": 0.1
+  },
+  {
+    "seconds": 50.168,
+    "action": "simulator key",
+    "key": "Down",
+    "hold_seconds": 0.07
+  },
+  {
+    "seconds": 53.162,
+    "action": "mouse click terminal",
+    "x": 1800,
+    "y": 1140
+  },
+  {
+    "seconds": 55.973,
+    "action": "typed command",
+    "text": "ros2 topic echo /vision_send_data --once"
+  },
+  {
+    "seconds": 61.34,
+    "action": "mouse click simulator",
+    "x": 1050,
+    "y": 690
+  },
+  {
+    "seconds": 61.396,
+    "action": "simulator key",
+    "key": "Right",
+    "hold_seconds": 0.055
+  },
+  {
+    "seconds": 63.153,
+    "action": "simulator key",
+    "key": "Left",
+    "hold_seconds": 0.055
+  },
+  {
+    "seconds": 66.001,
+    "action": "mouse click camera to close",
+    "x": 430,
+    "y": 1100
+  },
+  {
+    "seconds": 66.834,
+    "action": "camera q exit"
+  },
+  {
+    "seconds": 69.627,
+    "action": "mouse click terminal",
+    "x": 1850,
+    "y": 430
+  },
+  {
+    "seconds": 70.12,
+    "action": "typed command",
+    "text": "echo $?"
+  },
+  {
+    "seconds": 73.476,
+    "action": "mouse click terminal",
+    "x": 1800,
+    "y": 1140
+  },
+  {
+    "seconds": 74.461,
+    "action": "typed command",
+    "text": "ros2 node list"
+  },
+  {
+    "seconds": 77.026,
+    "action": "independent exit observer passed"
+  },
+  {
+    "seconds": 79.23,
+    "action": "recording finished"
+  }
+]

@@ -1,0 +1,4 @@
+  Model checksum mismatch: models/armor_pose_640.onnx
+RM_REPLAY_FRAME_INTERVAL_MS must be an integer from 1 to 10000
+Default CPU wall-clock replay matches all 288 original-image cases from Round 8
+A/B comparator rejects mismatched replay time bases

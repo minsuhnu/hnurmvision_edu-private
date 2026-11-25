@@ -1,0 +1,18 @@
+df560335c5c7b2de6588aeaa23b2b4430fdcbb5a33ffb14eebdced74ddffa7e7  course-evidence.json
+d35c53d516f8f43050caaaa8433a56ad066e499a7abbf5e842ff677aa260faf2  signs/geometry.csv
+f848f0b30e9aea5b162c0cbf67808c509803a21cd1fcc3785498f903d584adc0  signs/digits.csv
+86c27ae0740147e3f91f30330b48c266dba3d759e907571aac466ddc183d7cba  signs/summary.json
+a00e155fd0aa3f1dbde35d9ac3867211c5769378cb63ea18b173544b9606bbe5  audit/replay-audit.json
+a5d16b561058beea75b97a5e884b1a7f37a58ad334a06ee37f2ed2c39d78535b  audit/fixture-hashes.csv
+9bddca1ca6922aa1cc5288148aa28f968d5e842fe397c1506ec6f9b378637310  audit/historical-latency.csv
+6b1c43057f45e112f0abda947261e2a6db2c36f800352cac67fcf90225c16407  audit/historical-panels.csv
+432719c7780b9cc43f5c12325b716075d6664a2df8eee36bc1a0e9a44dfd0eb5  audit/historical-exits.csv
+6936f6943219ca2a167685f779751c081785f55f3bcfa8a360776ba57680f998  audit/exit-counts.json
+8f3a699327e851256579f8a61afecbe97b79caf44475fb6ef607032884568f57  audit/background-centers.png
+7d8ec2d352a880776799d2cf29e5b93f6997e2bba25745a3999a07d3e2ca4198  audit/shadow-unknown.png
+Same per-image results after sorting: initial-run/geometry.csv
+Same per-image results after sorting: initial-run/digits.csv
+Same per-image results after sorting: timing-protocol-run/geometry.csv
+Same per-image results after sorting: timing-protocol-run/digits.csv
+Git status matched for main
+Git status matched for model

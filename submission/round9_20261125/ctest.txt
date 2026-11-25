@@ -1,0 +1,8 @@
+Internal ctest changing into directory: /tmp/rm-round9.xIMfmU/build
+Test project /tmp/rm-round9.xIMfmU/build
+    Start 1: packaged_replay
+1/1 Test #1: packaged_replay ..................   Passed    0.73 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.73 sec

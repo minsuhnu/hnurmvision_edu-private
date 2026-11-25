@@ -1,0 +1,117 @@
+{
+  "scope": "Saved teaching simulator images only, given reference crop, classification counts only.",
+  "model_sha256": "07460da150c8404d484f0690032237bd62de06212b712dad90636ad0226082fb",
+  "opencv_version": "4.5.4",
+  "original_capture_sessions": [
+    "run02",
+    "run04"
+  ],
+  "notes": [
+    "Fixed image crop, not a localization or end-to-end test.",
+    "No retraining. Frames within each recording are temporally correlated.",
+    "Dim and blur are synthetic perturbations, not new camera captures."
+  ],
+  "runs": {
+    "run02": {
+      "counts": {
+        "plain": {
+          "3": {
+            "n": 80,
+            "correct": 80,
+            "wrong": 0,
+            "abstain": 0
+          },
+          "4": {
+            "n": 160,
+            "correct": 160,
+            "wrong": 0,
+            "abstain": 0
+          }
+        },
+        "dim": {
+          "3": {
+            "n": 80,
+            "correct": 80,
+            "wrong": 0,
+            "abstain": 0
+          },
+          "4": {
+            "n": 160,
+            "correct": 156,
+            "wrong": 0,
+            "abstain": 4,
+            "abstain_glyph_geometry": 4
+          }
+        },
+        "blur": {
+          "3": {
+            "n": 80,
+            "correct": 80,
+            "wrong": 0,
+            "abstain": 0
+          },
+          "4": {
+            "n": 160,
+            "correct": 160,
+            "wrong": 0,
+            "abstain": 0
+          }
+        }
+      },
+      "verified_image_count": 240,
+      "unique_image_file_hashes": 240,
+      "manifest_sha256": "8d77acee1638b88a61ac5b4b6143de3b357e187de9007789185017762a8309c8",
+      "validation_sha256": "0fb085c62a878a3d3ed4008b623ba30d8b79f5cda45d0f49f63e45bbdf846bc6"
+    },
+    "run04": {
+      "counts": {
+        "plain": {
+          "3": {
+            "n": 80,
+            "correct": 80,
+            "wrong": 0,
+            "abstain": 0
+          },
+          "4": {
+            "n": 160,
+            "correct": 160,
+            "wrong": 0,
+            "abstain": 0
+          }
+        },
+        "dim": {
+          "3": {
+            "n": 80,
+            "correct": 80,
+            "wrong": 0,
+            "abstain": 0
+          },
+          "4": {
+            "n": 160,
+            "correct": 160,
+            "wrong": 0,
+            "abstain": 0
+          }
+        },
+        "blur": {
+          "3": {
+            "n": 80,
+            "correct": 80,
+            "wrong": 0,
+            "abstain": 0
+          },
+          "4": {
+            "n": 160,
+            "correct": 160,
+            "wrong": 0,
+            "abstain": 0
+          }
+        }
+      },
+      "verified_image_count": 240,
+      "unique_image_file_hashes": 240,
+      "manifest_sha256": "7993850212d4cc383adef94ef387e152a9057bc76483252c6968dbdc383cf4f5",
+      "validation_sha256": "04bfb21c8066777327a00281f0acad3cf8a06ef0c9c062e967248a35955b9c99"
+    }
+  }
+}

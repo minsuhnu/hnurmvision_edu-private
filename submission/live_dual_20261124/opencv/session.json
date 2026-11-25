@@ -1,0 +1,97 @@
+{
+  "actions": [
+    {
+      "key": "F8",
+      "monotonic_before": 1689.922697203,
+      "monotonic_after": 1690.022980627
+    },
+    {
+      "key": "F7",
+      "monotonic_before": 1691.25529461,
+      "monotonic_after": 1691.355645455
+    },
+    {
+      "key": "F7",
+      "monotonic_before": 1721.385957559,
+      "monotonic_after": 1721.486071757
+    },
+    {
+      "key": "F9",
+      "monotonic_before": 1722.016861626,
+      "monotonic_after": 1722.117115153
+    },
+    {
+      "key": "F8",
+      "monotonic_before": 1722.990080367,
+      "monotonic_after": 1723.090234733
+    },
+    {
+      "key": "F7",
+      "monotonic_before": 1724.2725299,
+      "monotonic_after": 1724.372728654
+    },
+    {
+      "key": "F7",
+      "monotonic_before": 1754.403136158,
+      "monotonic_after": 1754.503322214
+    },
+    {
+      "key": "F9",
+      "monotonic_before": 1755.034329132,
+      "monotonic_after": 1755.134530048
+    },
+    {
+      "key": "F6",
+      "monotonic_before": 1756.006571494,
+      "monotonic_after": 1756.106761931
+    },
+    {
+      "key": "F8",
+      "monotonic_before": 1757.688339395,
+      "monotonic_after": 1757.788675024
+    },
+    {
+      "key": "F7",
+      "monotonic_before": 1759.021455791,
+      "monotonic_after": 1759.12164475
+    },
+    {
+      "key": "F7",
+      "monotonic_before": 1789.151996592,
+      "monotonic_after": 1789.252198954
+    },
+    {
+      "key": "F9",
+      "monotonic_before": 1789.783149305,
+      "monotonic_after": 1789.883325816
+    },
+    {
+      "key": "F8",
+      "monotonic_before": 1790.813773397,
+      "monotonic_after": 1790.913966766
+    },
+    {
+      "key": "F7",
+      "monotonic_before": 1792.146733678,
+      "monotonic_after": 1792.246953869
+    },
+    {
+      "key": "F7",
+      "monotonic_before": 1822.277118281,
+      "monotonic_after": 1822.37728522
+    },
+    {
+      "key": "F9",
+      "monotonic_before": 1822.908482992,
+      "monotonic_after": 1823.008659355
+    }
+  ],
+  "process_returns": {
+    "translation_2_record.log": 0,
+    "translation_1_record.log": 0,
+    "static_2_record.log": 0,
+    "static_1_record.log": 0,
+    "training.log": 0,
+    "simulator.log": 0
+  }
+}

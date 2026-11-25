@@ -1,0 +1,27 @@
+{
+  "device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "dtype": "float32",
+  "weights_sha256": "e21b731f46ee78efed4e5ce046efb712d6ab00c0767bd9da9a78372e38f4fc8f",
+  "protocol": "RMP1/RMR1",
+  "heads": [
+    [
+      1,
+      26,
+      80,
+      80
+    ],
+    [
+      1,
+      26,
+      40,
+      40
+    ],
+    [
+      1,
+      26,
+      20,
+      20
+    ]
+  ],
+  "pid": 40851
+}

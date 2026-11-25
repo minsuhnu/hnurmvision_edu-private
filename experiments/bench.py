@@ -296,6 +296,8 @@ def main():
     p.add_argument("--sim-yaml", type=Path, default=ROOT / "configs/simulation.yaml",
                    help="IO/calibration config handed to the training binary (freeze a copy for "
                         "baseline matrices so later repo edits cannot change the measured setup)")
+    p.add_argument("--observe-only", action="store_true",
+                   help="collect timed camera and detector evidence with simulated firing disabled")
     p.add_argument("--sim-set", action="append", default=[],
                    help="section.key=value override for simulation config.toml")
     p.add_argument("--env", action="append", default=[], help="extra env KEY=VALUE")
@@ -349,8 +351,14 @@ def main():
         overrides[key.strip()] = value.strip()
     sim_config = patch_toml((ROOT / "simulation/simulator/config.toml").read_text(), overrides)
     (out / "config.toml").write_text(sim_config)
-    training_yaml = args.sim_yaml.read_text().replace(
-        "allow_fire: false", "allow_fire: true")
+    training_yaml = args.sim_yaml.read_text()
+    if args.observe_only:
+        training_yaml, matches = re.subn(r"^allow_fire:[^\n]*$", "allow_fire: false",
+                                        training_yaml, flags=re.MULTILINE)
+        if matches != 1:
+            raise SystemExit("--observe-only needs exactly one top-level allow_fire setting")
+    else:
+        training_yaml = training_yaml.replace("allow_fire: false", "allow_fire: true")
     (out / "simulation.yaml").write_text(training_yaml)
     shutil.copyfile(args.tracking, out / "tracking_config.yaml")
     inputs = [SIM, args.binary, args.tracking, args.sim_yaml,
@@ -370,6 +378,7 @@ def main():
         "binary": str(args.binary),
         "tracking_config": str(args.tracking),
         "training_config_template": str(args.sim_yaml),
+        "observe_only": args.observe_only,
     }, indent=2))
 
     # ---- environment ----
@@ -718,6 +727,7 @@ def main():
             "lock_wait_seconds": round(lock_wait_seconds, 3),
             "scenes": args.scenes, "attempts_per_scene": args.attempts,
             "seconds_per_window": args.seconds, "detector": args.detector,
+            "observe_only": args.observe_only,
             "attempts_total": len(attempts),
             "attempts_ok": len(ok_attempts),
             "scores": {a.get("stem", f"attempt_{i}"): {
@@ -756,6 +766,7 @@ def main():
             "seconds_per_window": args.seconds,
             "settle_seconds": args.settle,
             "detector": args.detector,
+            "observe_only": args.observe_only,
             "sim_overrides": overrides,
             "ok": summary["ok"],
             "aborted": session["aborted"],

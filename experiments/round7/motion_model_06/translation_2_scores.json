@@ -1,0 +1,35 @@
+{
+  "damage_per_hit": 10.0,
+  "targets": [
+    {
+      "accuracy_percent": 0.0,
+      "damage": 0.0,
+      "dps": 0.0,
+      "hits": 0,
+      "off_target": 0,
+      "shots": 0,
+      "target": 0,
+      "test_seconds": 0.0
+    },
+    {
+      "accuracy_percent": 73.2394366197183,
+      "damage": 1040.0,
+      "dps": 51.656978805931395,
+      "hits": 104,
+      "off_target": 0,
+      "shots": 142,
+      "target": 1,
+      "test_seconds": 20.132807299999982
+    },
+    {
+      "accuracy_percent": 0.0,
+      "damage": 0.0,
+      "dps": 0.0,
+      "hits": 0,
+      "off_target": 0,
+      "shots": 0,
+      "target": 2,
+      "test_seconds": 0.0
+    }
+  ]
+}

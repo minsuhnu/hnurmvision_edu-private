@@ -1,0 +1,50 @@
+{
+  "out": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/render/opencv_shadows",
+  "ok": true,
+  "command": "experiments/bench.py --out /home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/render/opencv_shadows --detector opencv --scenes static --seconds 7 --attempts 1 --attempt-retries 0 --binary /home/minsu/RM/hnurmvision_edu/build-final/training --observe-only --no-gt --images --image-every 90 --lock --sim-set training.targets_x=-8.0 --sim-set render.illuminance=500.0 --sim-set render.shadows=true",
+  "started_at_epoch": 1795535070.098,
+  "wall_seconds": 17.802,
+  "lock_wait_seconds": 0.0,
+  "scenes": [
+    "static"
+  ],
+  "attempts_per_scene": 1,
+  "seconds_per_window": 7.0,
+  "detector": "opencv",
+  "observe_only": true,
+  "attempts_total": 1,
+  "attempts_ok": 1,
+  "scores": {
+    "static_1": {
+      "scene": "static",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 0,
+      "hits": 0,
+      "accuracy_percent": 0.0,
+      "dps": 0.0,
+      "off_target": 0,
+      "test_seconds": 7.134546382999996
+    }
+  },
+  "training_restarts": [],
+  "failures": [],
+  "cleanup_killed": [],
+  "process_returns": {
+    "simulator@14883": -6,
+    "training@14964": 0
+  },
+  "notes": [
+    "simulator exited with SIGABRT during shutdown; scores were exported before this and are unaffected (known Daedalus shutdown behaviour)"
+  ],
+  "artifacts": {
+    "run_json": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/render/opencv_shadows/run.json",
+    "gt_jsonl": null,
+    "panel_pngs": [
+      "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/render/opencv_shadows/static_1_panel.png"
+    ],
+    "scores_jsons": [
+      "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/render/opencv_shadows/static_1_scores.json"
+    ]
+  }
+}

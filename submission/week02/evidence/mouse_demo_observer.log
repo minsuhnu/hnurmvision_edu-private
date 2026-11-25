@@ -1,0 +1,26 @@
+{
+  "observed_command_count": 6013,
+  "all_states": [
+    0
+  ],
+  "last_command": [
+    66.46400721100008,
+    0,
+    0.0
+  ],
+  "publishers_at_end": 0,
+  "seconds_since_last_command": 7.056515791000038,
+  "yaw_range_deg": [
+    -105.03910827636719,
+    -90.0
+  ],
+  "pitch_range_deg": [
+    15.593088150024414,
+    26.170658111572266
+  ],
+  "bullet_speed_values": [
+    25
+  ],
+  "commands_after_publisher_gone": 0,
+  "passed": true
+}

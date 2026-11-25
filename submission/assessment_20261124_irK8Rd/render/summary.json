@@ -1,0 +1,88 @@
+{
+  "measurements": [
+    {
+      "condition": "hybrid_baseline",
+      "reported_overrides": {
+        "training.targets_x": "-8.0",
+        "render.illuminance": "500.0",
+        "render.shadows": "false"
+      },
+      "frames": 373,
+      "with_detection": 373,
+      "with_B3": 373,
+      "screenshot_count": 9,
+      "mean_gray_median": 35.79,
+      "processing_p95_ms": 15.76
+    },
+    {
+      "condition": "hybrid_low_light",
+      "reported_overrides": {
+        "training.targets_x": "-8.0",
+        "render.illuminance": "100.0",
+        "render.shadows": "false"
+      },
+      "frames": 375,
+      "with_detection": 375,
+      "with_B3": 375,
+      "screenshot_count": 9,
+      "mean_gray_median": 30.22,
+      "processing_p95_ms": 14.91
+    },
+    {
+      "condition": "hybrid_shadows",
+      "reported_overrides": {
+        "training.targets_x": "-8.0",
+        "render.illuminance": "500.0",
+        "render.shadows": "true"
+      },
+      "frames": 379,
+      "with_detection": 379,
+      "with_B3": 379,
+      "screenshot_count": 9,
+      "mean_gray_median": 35.75,
+      "processing_p95_ms": 16.24
+    },
+    {
+      "condition": "opencv_baseline",
+      "reported_overrides": {
+        "training.targets_x": "-8.0",
+        "render.illuminance": "500.0",
+        "render.shadows": "false"
+      },
+      "frames": 369,
+      "with_detection": 369,
+      "with_B3": 0,
+      "screenshot_count": 9,
+      "mean_gray_median": 35.75,
+      "processing_p95_ms": 14.97
+    },
+    {
+      "condition": "opencv_low_light",
+      "reported_overrides": {
+        "training.targets_x": "-8.0",
+        "render.illuminance": "100.0",
+        "render.shadows": "false"
+      },
+      "frames": 368,
+      "with_detection": 368,
+      "with_B3": 0,
+      "screenshot_count": 9,
+      "mean_gray_median": 30.2,
+      "processing_p95_ms": 16.2
+    },
+    {
+      "condition": "opencv_shadows",
+      "reported_overrides": {
+        "training.targets_x": "-8.0",
+        "render.illuminance": "500.0",
+        "render.shadows": "true"
+      },
+      "frames": 411,
+      "with_detection": 411,
+      "with_B3": 0,
+      "screenshot_count": 9,
+      "mean_gray_median": 35.74,
+      "processing_p95_ms": 18.22
+    }
+  ]
+}

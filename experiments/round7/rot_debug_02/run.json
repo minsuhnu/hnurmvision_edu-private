@@ -1,0 +1,198 @@
+{
+  "argv": [
+    "experiments/bench.py",
+    "--out",
+    "experiments/round7/rot_debug_02",
+    "--detector",
+    "opencv",
+    "--scenes",
+    "rotation",
+    "--seconds",
+    "20",
+    "--attempts",
+    "1",
+    "--lock",
+    "--binary",
+    "build/training",
+    "--tracking",
+    "configs/lesson05_tracking.yaml",
+    "--sim-yaml",
+    "configs/simulation.yaml",
+    "--sim-set",
+    "training.targets_x=-6.5",
+    "--sim-set",
+    "training.rotation_speed=2.0"
+  ],
+  "out": "/home/minsu/RM/hnurmvision_edu/experiments/round7/rot_debug_02",
+  "started_at_epoch": 1795567872.389,
+  "finished_at_epoch": 1795567904.611,
+  "started_monotonic": 2413.300678,
+  "finished_monotonic": 2445.522524,
+  "wall_seconds": 32.222,
+  "lock_wait_seconds": 0.0,
+  "scenes": [
+    "rotation"
+  ],
+  "attempts_per_scene": 1,
+  "seconds_per_window": 20.0,
+  "settle_seconds": 2.0,
+  "detector": "opencv",
+  "observe_only": false,
+  "sim_overrides": {
+    "training.targets_x": "-6.5",
+    "training.rotation_speed": "2.0"
+  },
+  "ok": true,
+  "aborted": null,
+  "actions": [
+    {
+      "key": "F8",
+      "t": 2418.157618,
+      "t_before": 2418.10742,
+      "t_after": 2418.207815,
+      "purpose": "initial clear",
+      "elapsed_s": 4.857
+    },
+    {
+      "key": "F6",
+      "t": 2418.338189,
+      "t_before": 2418.288103,
+      "t_after": 2418.388276,
+      "purpose": "cycle target to rotation",
+      "elapsed_s": 5.038
+    },
+    {
+      "key": "F6",
+      "t": 2418.919296,
+      "t_before": 2418.869198,
+      "t_after": 2418.969394,
+      "purpose": "cycle target to rotation",
+      "elapsed_s": 5.619
+    },
+    {
+      "key": "F8",
+      "t": 2421.001626,
+      "t_before": 2420.951542,
+      "t_after": 2421.051709,
+      "purpose": "clear window (rotation_1)",
+      "elapsed_s": 7.701
+    },
+    {
+      "key": "F7",
+      "t": 2423.18365,
+      "t_before": 2423.133545,
+      "t_after": 2423.233754,
+      "purpose": "start scored window (rotation_1)",
+      "elapsed_s": 9.883
+    },
+    {
+      "key": "F7",
+      "t": 2443.314387,
+      "t_before": 2443.264288,
+      "t_after": 2443.364486,
+      "purpose": "stop scored window (rotation_1)",
+      "elapsed_s": 30.014
+    },
+    {
+      "key": "F9",
+      "t": 2443.945474,
+      "t_before": 2443.895382,
+      "t_after": 2443.995567,
+      "purpose": "export scores (rotation_1, press 1)",
+      "elapsed_s": 30.645
+    }
+  ],
+  "launches": [
+    {
+      "role": "gt_logger",
+      "log": "gt_logger.log",
+      "cmd": [
+        "/usr/bin/python3",
+        "/home/minsu/RM/hnurmvision_edu/experiments/gt_logger.py",
+        "/home/minsu/RM/hnurmvision_edu/experiments/round7/rot_debug_02/gt.jsonl",
+        "--seconds",
+        "193.0"
+      ],
+      "pid": 24505,
+      "started_monotonic": 2413.346436,
+      "started_after_run_s": 0.046
+    },
+    {
+      "role": "simulator",
+      "log": "simulator.log",
+      "cmd": [
+        "/home/minsu/RM/hnurmvision_edu/simulation/simulator/target/release/daedalus"
+      ],
+      "pid": 24506,
+      "started_monotonic": 2413.346768,
+      "started_after_run_s": 0.046
+    },
+    {
+      "role": "training",
+      "log": "training.log",
+      "cmd": [
+        "build/training",
+        "/home/minsu/RM/hnurmvision_edu/experiments/round7/rot_debug_02/simulation.yaml"
+      ],
+      "pid": 24596,
+      "started_monotonic": 2413.860411,
+      "started_after_run_s": 0.56
+    }
+  ],
+  "attempts": [
+    {
+      "scene": "rotation",
+      "attempt": 1,
+      "score_slot": 2,
+      "status": "ok",
+      "failures": [],
+      "retries": [],
+      "panel_png": "/home/minsu/RM/hnurmvision_edu/experiments/round7/rot_debug_02/rotation_1_panel.png",
+      "scores_json": "/home/minsu/RM/hnurmvision_edu/experiments/round7/rot_debug_02/rotation_1_scores.json",
+      "stem": "rotation_1",
+      "start": 2423.1836495435,
+      "end": 2443.314387,
+      "wall_seconds": 20.130737700999816,
+      "score": {
+        "accuracy_percent": 29.45205479452055,
+        "damage": 430.0,
+        "dps": 21.37562790126502,
+        "hits": 43,
+        "off_target": 0,
+        "shots": 146,
+        "target": 2,
+        "test_seconds": 20.11636813599999
+      },
+      "export": {
+        "damage_per_hit": 10.0
+      },
+      "scored_ok": true,
+      "other_slots_clean": true
+    }
+  ],
+  "failures": [],
+  "training_restarts": [],
+  "cleanup_killed": [],
+  "process_returns": [
+    {
+      "role": "gt_logger",
+      "pid": 24505,
+      "started_monotonic": 2413.346434,
+      "returncode": 0
+    },
+    {
+      "role": "simulator",
+      "pid": 24506,
+      "started_monotonic": 2413.346767,
+      "returncode": 0
+    },
+    {
+      "role": "training",
+      "pid": 24596,
+      "started_monotonic": 2413.860408,
+      "returncode": 0
+    }
+  ],
+  "notes": [],
+  "provenance": "provenance.json"
+}

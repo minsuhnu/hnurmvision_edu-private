@@ -1,0 +1,498 @@
+{
+  "argv": [
+    "experiments/bench.py",
+    "--out",
+    "experiments/baselines/20261124_2001/runs/3m_b",
+    "--scenes",
+    "static,translation,rotation",
+    "--seconds",
+    "20",
+    "--attempts",
+    "2",
+    "--binary",
+    "/home/minsu/RM/frozen/baseline_20261124_1934/training",
+    "--tracking",
+    "/home/minsu/RM/frozen/baseline_20261124_1934/configs/lesson05_tracking.yaml",
+    "--sim-yaml",
+    "/home/minsu/RM/frozen/baseline_20261124_1934/configs/simulation.yaml",
+    "--lock",
+    "--images"
+  ],
+  "out": "/home/minsu/RM/hnurmvision_edu/experiments/baselines/20261124_2001/runs/3m_b",
+  "started_at_epoch": 1795522196.648,
+  "finished_at_epoch": 1795522350.906,
+  "started_monotonic": 4808.973644,
+  "finished_monotonic": 4963.231831,
+  "wall_seconds": 154.258,
+  "lock_wait_seconds": 171.406,
+  "scenes": [
+    "static",
+    "translation",
+    "rotation"
+  ],
+  "attempts_per_scene": 2,
+  "seconds_per_window": 20.0,
+  "settle_seconds": 2.0,
+  "detector": "opencv",
+  "sim_overrides": {},
+  "ok": true,
+  "aborted": null,
+  "actions": [
+    {
+      "key": "F8",
+      "t": 4813.833689,
+      "t_before": 4813.783484,
+      "t_after": 4813.883894,
+      "purpose": "initial clear",
+      "elapsed_s": 4.86
+    },
+    {
+      "key": "F8",
+      "t": 4815.515584,
+      "t_before": 4815.465477,
+      "t_after": 4815.565691,
+      "purpose": "clear window (static_1)",
+      "elapsed_s": 6.542
+    },
+    {
+      "key": "F7",
+      "t": 4817.697627,
+      "t_before": 4817.647519,
+      "t_after": 4817.747736,
+      "purpose": "start scored window (static_1)",
+      "elapsed_s": 8.724
+    },
+    {
+      "key": "F7",
+      "t": 4837.828213,
+      "t_before": 4837.778119,
+      "t_after": 4837.878308,
+      "purpose": "stop scored window (static_1)",
+      "elapsed_s": 28.855
+    },
+    {
+      "key": "F9",
+      "t": 4838.459241,
+      "t_before": 4838.409161,
+      "t_after": 4838.509321,
+      "purpose": "export scores (static_1, press 1)",
+      "elapsed_s": 29.486
+    },
+    {
+      "key": "F8",
+      "t": 4839.636161,
+      "t_before": 4839.586067,
+      "t_after": 4839.686254,
+      "purpose": "clear window (static_2)",
+      "elapsed_s": 30.663
+    },
+    {
+      "key": "F7",
+      "t": 4841.818423,
+      "t_before": 4841.76833,
+      "t_after": 4841.868515,
+      "purpose": "start scored window (static_2)",
+      "elapsed_s": 32.845
+    },
+    {
+      "key": "F7",
+      "t": 4861.94897,
+      "t_before": 4861.898882,
+      "t_after": 4861.999057,
+      "purpose": "stop scored window (static_2)",
+      "elapsed_s": 52.975
+    },
+    {
+      "key": "F9",
+      "t": 4862.580122,
+      "t_before": 4862.530034,
+      "t_after": 4862.63021,
+      "purpose": "export scores (static_2, press 1)",
+      "elapsed_s": 53.606
+    },
+    {
+      "key": "F6",
+      "t": 4863.441429,
+      "t_before": 4863.39134,
+      "t_after": 4863.491518,
+      "purpose": "cycle target to translation",
+      "elapsed_s": 54.468
+    },
+    {
+      "key": "F8",
+      "t": 4865.523518,
+      "t_before": 4865.473397,
+      "t_after": 4865.573638,
+      "purpose": "clear window (translation_1)",
+      "elapsed_s": 56.55
+    },
+    {
+      "key": "F7",
+      "t": 4867.705424,
+      "t_before": 4867.655338,
+      "t_after": 4867.755509,
+      "purpose": "start scored window (translation_1)",
+      "elapsed_s": 58.732
+    },
+    {
+      "key": "F7",
+      "t": 4887.836133,
+      "t_before": 4887.786039,
+      "t_after": 4887.886228,
+      "purpose": "stop scored window (translation_1)",
+      "elapsed_s": 78.862
+    },
+    {
+      "key": "F9",
+      "t": 4888.467412,
+      "t_before": 4888.417322,
+      "t_after": 4888.517503,
+      "purpose": "export scores (translation_1, press 1)",
+      "elapsed_s": 79.494
+    },
+    {
+      "key": "F8",
+      "t": 4889.338693,
+      "t_before": 4889.288597,
+      "t_after": 4889.388788,
+      "purpose": "clear window (translation_2)",
+      "elapsed_s": 80.365
+    },
+    {
+      "key": "F7",
+      "t": 4891.520539,
+      "t_before": 4891.470425,
+      "t_after": 4891.570653,
+      "purpose": "start scored window (translation_2)",
+      "elapsed_s": 82.547
+    },
+    {
+      "key": "F7",
+      "t": 4911.651183,
+      "t_before": 4911.601097,
+      "t_after": 4911.70127,
+      "purpose": "stop scored window (translation_2)",
+      "elapsed_s": 102.678
+    },
+    {
+      "key": "F9",
+      "t": 4912.282236,
+      "t_before": 4912.232145,
+      "t_after": 4912.332328,
+      "purpose": "export scores (translation_2, press 1)",
+      "elapsed_s": 103.309
+    },
+    {
+      "key": "F6",
+      "t": 4913.144866,
+      "t_before": 4913.094767,
+      "t_after": 4913.194965,
+      "purpose": "cycle target to rotation",
+      "elapsed_s": 104.171
+    },
+    {
+      "key": "F8",
+      "t": 4915.2265,
+      "t_before": 4915.176408,
+      "t_after": 4915.276592,
+      "purpose": "clear window (rotation_1)",
+      "elapsed_s": 106.253
+    },
+    {
+      "key": "F7",
+      "t": 4917.408594,
+      "t_before": 4917.358498,
+      "t_after": 4917.45869,
+      "purpose": "start scored window (rotation_1)",
+      "elapsed_s": 108.435
+    },
+    {
+      "key": "F7",
+      "t": 4937.539164,
+      "t_before": 4937.489064,
+      "t_after": 4937.589263,
+      "purpose": "stop scored window (rotation_1)",
+      "elapsed_s": 128.566
+    },
+    {
+      "key": "F9",
+      "t": 4938.17021,
+      "t_before": 4938.120121,
+      "t_after": 4938.220298,
+      "purpose": "export scores (rotation_1, press 1)",
+      "elapsed_s": 129.197
+    },
+    {
+      "key": "F8",
+      "t": 4939.022467,
+      "t_before": 4938.972368,
+      "t_after": 4939.072566,
+      "purpose": "clear window (rotation_2)",
+      "elapsed_s": 130.049
+    },
+    {
+      "key": "F7",
+      "t": 4941.204419,
+      "t_before": 4941.154329,
+      "t_after": 4941.254509,
+      "purpose": "start scored window (rotation_2)",
+      "elapsed_s": 132.231
+    },
+    {
+      "key": "F7",
+      "t": 4961.334995,
+      "t_before": 4961.284913,
+      "t_after": 4961.385077,
+      "purpose": "stop scored window (rotation_2)",
+      "elapsed_s": 152.361
+    },
+    {
+      "key": "F9",
+      "t": 4961.966082,
+      "t_before": 4961.915985,
+      "t_after": 4962.016179,
+      "purpose": "export scores (rotation_2, press 1)",
+      "elapsed_s": 152.992
+    }
+  ],
+  "launches": [
+    {
+      "role": "gt_logger",
+      "log": "gt_logger.log",
+      "cmd": [
+        "/usr/bin/python3",
+        "/home/minsu/RM/hnurmvision_edu/experiments/gt_logger.py",
+        "/home/minsu/RM/hnurmvision_edu/experiments/baselines/20261124_2001/runs/3m_b/gt.jsonl",
+        "--seconds",
+        "371.0"
+      ],
+      "pid": 49035,
+      "started_monotonic": 4809.021631,
+      "started_after_run_s": 0.048
+    },
+    {
+      "role": "simulator",
+      "log": "simulator.log",
+      "cmd": [
+        "/home/minsu/RM/hnurmvision_edu/simulation/simulator/target/release/daedalus"
+      ],
+      "pid": 49036,
+      "started_monotonic": 4809.022206,
+      "started_after_run_s": 0.049
+    },
+    {
+      "role": "training",
+      "log": "training.log",
+      "cmd": [
+        "/home/minsu/RM/frozen/baseline_20261124_1934/training",
+        "/home/minsu/RM/hnurmvision_edu/experiments/baselines/20261124_2001/runs/3m_b/simulation.yaml"
+      ],
+      "pid": 49122,
+      "started_monotonic": 4809.437934,
+      "started_after_run_s": 0.464
+    }
+  ],
+  "attempts": [
+    {
+      "scene": "static",
+      "attempt": 1,
+      "score_slot": 0,
+      "status": "ok",
+      "failures": [],
+      "retries": [],
+      "panel_png": "/home/minsu/RM/hnurmvision_edu/experiments/baselines/20261124_2001/runs/3m_b/static_1_panel.png",
+      "scores_json": "/home/minsu/RM/hnurmvision_edu/experiments/baselines/20261124_2001/runs/3m_b/static_1_scores.json",
+      "stem": "static_1",
+      "start": 4817.6976271785,
+      "end": 4837.828213,
+      "wall_seconds": 20.130586260500422,
+      "score": {
+        "accuracy_percent": 100.0,
+        "damage": 1800.0,
+        "dps": 89.41402120627647,
+        "hits": 180,
+        "off_target": 0,
+        "shots": 180,
+        "target": 0,
+        "test_seconds": 20.13107089600001
+      },
+      "export": {
+        "damage_per_hit": 10.0
+      },
+      "scored_ok": true,
+      "other_slots_clean": true
+    },
+    {
+      "scene": "static",
+      "attempt": 2,
+      "score_slot": 0,
+      "status": "ok",
+      "failures": [],
+      "retries": [],
+      "panel_png": "/home/minsu/RM/hnurmvision_edu/experiments/baselines/20261124_2001/runs/3m_b/static_2_panel.png",
+      "scores_json": "/home/minsu/RM/hnurmvision_edu/experiments/baselines/20261124_2001/runs/3m_b/static_2_scores.json",
+      "stem": "static_2",
+      "start": 4841.818422724,
+      "end": 4861.94897,
+      "wall_seconds": 20.130546835000132,
+      "score": {
+        "accuracy_percent": 100.0,
+        "damage": 1790.0,
+        "dps": 88.98860181146664,
+        "hits": 179,
+        "off_target": 0,
+        "shots": 179,
+        "target": 0,
+        "test_seconds": 20.114935661000008
+      },
+      "export": {
+        "damage_per_hit": 10.0
+      },
+      "scored_ok": true,
+      "other_slots_clean": true
+    },
+    {
+      "scene": "translation",
+      "attempt": 1,
+      "score_slot": 1,
+      "status": "ok",
+      "failures": [],
+      "retries": [],
+      "panel_png": "/home/minsu/RM/hnurmvision_edu/experiments/baselines/20261124_2001/runs/3m_b/translation_1_panel.png",
+      "scores_json": "/home/minsu/RM/hnurmvision_edu/experiments/baselines/20261124_2001/runs/3m_b/translation_1_scores.json",
+      "stem": "translation_1",
+      "start": 4867.7054238155,
+      "end": 4887.836133,
+      "wall_seconds": 20.130709644499802,
+      "score": {
+        "accuracy_percent": 92.89940828402366,
+        "damage": 1570.0,
+        "dps": 77.97439466447977,
+        "hits": 157,
+        "off_target": 0,
+        "shots": 169,
+        "target": 1,
+        "test_seconds": 20.134814855
+      },
+      "export": {
+        "damage_per_hit": 10.0
+      },
+      "scored_ok": true,
+      "other_slots_clean": true
+    },
+    {
+      "scene": "translation",
+      "attempt": 2,
+      "score_slot": 1,
+      "status": "ok",
+      "failures": [],
+      "retries": [],
+      "panel_png": "/home/minsu/RM/hnurmvision_edu/experiments/baselines/20261124_2001/runs/3m_b/translation_2_panel.png",
+      "scores_json": "/home/minsu/RM/hnurmvision_edu/experiments/baselines/20261124_2001/runs/3m_b/translation_2_scores.json",
+      "stem": "translation_2",
+      "start": 4891.5205389075,
+      "end": 4911.651183,
+      "wall_seconds": 20.13064448049954,
+      "score": {
+        "accuracy_percent": 93.29268292682927,
+        "damage": 1530.0,
+        "dps": 76.0524194836485,
+        "hits": 153,
+        "off_target": 0,
+        "shots": 164,
+        "target": 1,
+        "test_seconds": 20.117703163000023
+      },
+      "export": {
+        "damage_per_hit": 10.0
+      },
+      "scored_ok": true,
+      "other_slots_clean": true
+    },
+    {
+      "scene": "rotation",
+      "attempt": 1,
+      "score_slot": 2,
+      "status": "ok",
+      "failures": [],
+      "retries": [],
+      "panel_png": "/home/minsu/RM/hnurmvision_edu/experiments/baselines/20261124_2001/runs/3m_b/rotation_1_panel.png",
+      "scores_json": "/home/minsu/RM/hnurmvision_edu/experiments/baselines/20261124_2001/runs/3m_b/rotation_1_scores.json",
+      "stem": "rotation_1",
+      "start": 4917.408593773,
+      "end": 4937.539164,
+      "wall_seconds": 20.130569851000473,
+      "score": {
+        "accuracy_percent": 43.373493975903614,
+        "damage": 360.0,
+        "dps": 17.88214413832184,
+        "hits": 36,
+        "off_target": 0,
+        "shots": 83,
+        "target": 2,
+        "test_seconds": 20.131814016000007
+      },
+      "export": {
+        "damage_per_hit": 10.0
+      },
+      "scored_ok": true,
+      "other_slots_clean": true
+    },
+    {
+      "scene": "rotation",
+      "attempt": 2,
+      "score_slot": 2,
+      "status": "ok",
+      "failures": [],
+      "retries": [],
+      "panel_png": "/home/minsu/RM/hnurmvision_edu/experiments/baselines/20261124_2001/runs/3m_b/rotation_2_panel.png",
+      "scores_json": "/home/minsu/RM/hnurmvision_edu/experiments/baselines/20261124_2001/runs/3m_b/rotation_2_scores.json",
+      "stem": "rotation_2",
+      "start": 4941.2044191115,
+      "end": 4961.334995,
+      "wall_seconds": 20.130576104500506,
+      "score": {
+        "accuracy_percent": 45.23809523809524,
+        "damage": 380.0,
+        "dps": 18.873917613779707,
+        "hits": 38,
+        "off_target": 0,
+        "shots": 84,
+        "target": 2,
+        "test_seconds": 20.133604891999997
+      },
+      "export": {
+        "damage_per_hit": 10.0
+      },
+      "scored_ok": true,
+      "other_slots_clean": true
+    }
+  ],
+  "failures": [],
+  "training_restarts": [],
+  "cleanup_killed": [],
+  "process_returns": [
+    {
+      "role": "gt_logger",
+      "pid": 49035,
+      "started_monotonic": 4809.021628,
+      "returncode": 0
+    },
+    {
+      "role": "simulator",
+      "pid": 49036,
+      "started_monotonic": 4809.022204,
+      "returncode": -6
+    },
+    {
+      "role": "training",
+      "pid": 49122,
+      "started_monotonic": 4809.437931,
+      "returncode": 0
+    }
+  ],
+  "notes": [
+    "simulator exited with SIGABRT during shutdown; scores were exported before this and are unaffected (known Daedalus shutdown behaviour)"
+  ],
+  "provenance": "provenance.json"
+}

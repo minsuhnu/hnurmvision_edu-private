@@ -1,0 +1,838 @@
+{
+  "attempts": [
+    {
+      "backend": "opencv",
+      "scene": "static",
+      "attempt": 1,
+      "score": {
+        "accuracy_percent": 100.0,
+        "damage": 2770.0,
+        "dps": 91.92600079419991,
+        "hits": 277,
+        "off_target": 0,
+        "shots": 277,
+        "target": 0,
+        "test_seconds": 30.132932751000016
+      },
+      "timed_wall_s": 30.13054462549985,
+      "score_verified": true,
+      "failures": {},
+      "processed_frames": 1806,
+      "processed_fps": 59.93917542637314,
+      "observed_frames": 1806,
+      "observed_ratio": 1.0,
+      "velocity_valid_frames": 1806,
+      "control_frames": 1806,
+      "max_interval_without_control_s": 0.03589302999989741,
+      "processing_ms": {
+        "n": 1806,
+        "mean": 14.12884730564784,
+        "p50": 13.750925500000001,
+        "p95": 16.6966675,
+        "p99": 20.291016250000013,
+        "max": 24.992843
+      },
+      "processed_age_ms": {
+        "n": 1806,
+        "mean": 44.773327300664455,
+        "p50": 44.277283,
+        "p95": 52.444970250000004,
+        "p99": 55.8022405,
+        "max": 65.856298
+      },
+      "preview_sampled_latest_result_age_ms": {
+        "n": 1383,
+        "mean": 55.393032455531454,
+        "p50": 56.690267,
+        "p95": 62.9929957,
+        "p99": 65.53496470000002,
+        "max": 77.00941
+      },
+      "result_ages_over_150_count": 0,
+      "preview_ages_over_150_count": 0,
+      "preview_samples": 1383,
+      "detection_objects_per_logged_frame": {
+        "1": 1601,
+        "2": 4
+      },
+      "detection_frames": 1605,
+      "detection_classes": {
+        "unknown": 1609
+      },
+      "overwritten_delta": 2,
+      "video": {
+        "frames": 642,
+        "width": 1600,
+        "height": 900,
+        "fps": 20.0,
+        "duration_s": 32.1,
+        "wall_duration_s": 32.12827142999981,
+        "sha256": "c349fa7f2320e03ac5dd50ce46eb559fda364ede224d7e6dec119b9058b8ac0b"
+      }
+    },
+    {
+      "backend": "opencv",
+      "scene": "static",
+      "attempt": 2,
+      "score": {
+        "accuracy_percent": 100.0,
+        "damage": 2730.0,
+        "dps": 90.59787870614386,
+        "hits": 273,
+        "off_target": 0,
+        "shots": 273,
+        "target": 0,
+        "test_seconds": 30.133155864000003
+      },
+      "timed_wall_s": 30.13059990900001,
+      "score_verified": true,
+      "failures": {},
+      "processed_frames": 1806,
+      "processed_fps": 59.93906545022185,
+      "observed_frames": 1806,
+      "observed_ratio": 1.0,
+      "velocity_valid_frames": 1806,
+      "control_frames": 1806,
+      "max_interval_without_control_s": 0.03246827999987545,
+      "processing_ms": {
+        "n": 1806,
+        "mean": 14.18206104097453,
+        "p50": 13.870572,
+        "p95": 16.07210225,
+        "p99": 20.514658250000014,
+        "max": 26.129829
+      },
+      "processed_age_ms": {
+        "n": 1806,
+        "mean": 44.58487088261351,
+        "p50": 44.196686,
+        "p95": 51.7203655,
+        "p99": 55.35366285,
+        "max": 62.51045
+      },
+      "preview_sampled_latest_result_age_ms": {
+        "n": 1383,
+        "mean": 55.10971137093276,
+        "p50": 56.521378,
+        "p95": 62.19735549999999,
+        "p99": 66.14784280000005,
+        "max": 76.936838
+      },
+      "result_ages_over_150_count": 0,
+      "preview_ages_over_150_count": 0,
+      "preview_samples": 1383,
+      "detection_objects_per_logged_frame": {
+        "1": 1599,
+        "2": 1
+      },
+      "detection_frames": 1600,
+      "detection_classes": {
+        "unknown": 1601
+      },
+      "overwritten_delta": 1,
+      "video": {
+        "frames": 641,
+        "width": 1600,
+        "height": 900,
+        "fps": 20.0,
+        "duration_s": 32.05,
+        "wall_duration_s": 32.074343907999946,
+        "sha256": "6b928e7bebc638ec4a3778b23125f6184b8e5f7f1eecaa585f8dd0608ee02e87"
+      }
+    },
+    {
+      "backend": "opencv",
+      "scene": "translation",
+      "attempt": 1,
+      "score": {
+        "accuracy_percent": 98.06201550387597,
+        "damage": 2530.0,
+        "dps": 83.95300945189088,
+        "hits": 253,
+        "off_target": 0,
+        "shots": 258,
+        "target": 1,
+        "test_seconds": 30.135905985
+      },
+      "timed_wall_s": 30.130547502499667,
+      "score_verified": true,
+      "failures": {},
+      "processed_frames": 1788,
+      "processed_fps": 59.34176934062235,
+      "observed_frames": 1788,
+      "observed_ratio": 1.0,
+      "velocity_valid_frames": 1788,
+      "control_frames": 1788,
+      "max_interval_without_control_s": 0.04366970000000947,
+      "processing_ms": {
+        "n": 1788,
+        "mean": 14.52470548769575,
+        "p50": 13.977280499999999,
+        "p95": 18.834087949999986,
+        "p99": 23.557626879999987,
+        "max": 27.878312
+      },
+      "processed_age_ms": {
+        "n": 1788,
+        "mean": 46.33899863646533,
+        "p50": 45.5965415,
+        "p95": 55.29202409999999,
+        "p99": 61.596499349999995,
+        "max": 72.834208
+      },
+      "preview_sampled_latest_result_age_ms": {
+        "n": 1373,
+        "mean": 56.99432407064822,
+        "p50": 58.125055,
+        "p95": 65.5806466,
+        "p99": 73.95761975999999,
+        "max": 82.441383
+      },
+      "result_ages_over_150_count": 0,
+      "preview_ages_over_150_count": 0,
+      "preview_samples": 1373,
+      "detection_objects_per_logged_frame": {
+        "2": 577,
+        "3": 93,
+        "1": 941
+      },
+      "detection_frames": 1611,
+      "detection_classes": {
+        "unknown": 2374
+      },
+      "overwritten_delta": 17,
+      "video": {
+        "frames": 642,
+        "width": 1600,
+        "height": 900,
+        "fps": 20.0,
+        "duration_s": 32.1,
+        "wall_duration_s": 32.18707663299983,
+        "sha256": "c6b251d272433217f9981e100e5d1764224c582cf8bdc05e7c8851d414bc8664"
+      }
+    },
+    {
+      "backend": "opencv",
+      "scene": "translation",
+      "attempt": 2,
+      "score": {
+        "accuracy_percent": 93.91634980988593,
+        "damage": 2470.0,
+        "dps": 81.9658995931248,
+        "hits": 247,
+        "off_target": 0,
+        "shots": 263,
+        "target": 1,
+        "test_seconds": 30.134482904
+      },
+      "timed_wall_s": 30.13035797700013,
+      "score_verified": true,
+      "failures": {},
+      "processed_frames": 1802,
+      "processed_fps": 59.80679026035961,
+      "observed_frames": 1802,
+      "observed_ratio": 1.0,
+      "velocity_valid_frames": 1802,
+      "control_frames": 1802,
+      "max_interval_without_control_s": 0.034894499999836626,
+      "processing_ms": {
+        "n": 1802,
+        "mean": 14.458607750277471,
+        "p50": 14.181597499999999,
+        "p95": 16.359568899999996,
+        "p99": 20.82575459,
+        "max": 27.322642
+      },
+      "processed_age_ms": {
+        "n": 1802,
+        "mean": 45.861649253607105,
+        "p50": 45.545353500000004,
+        "p95": 52.978580599999994,
+        "p99": 57.26422418,
+        "max": 64.626713
+      },
+      "preview_sampled_latest_result_age_ms": {
+        "n": 1383,
+        "mean": 56.35207208749097,
+        "p50": 57.73535,
+        "p95": 64.226122,
+        "p99": 70.21009336000002,
+        "max": 77.223959
+      },
+      "result_ages_over_150_count": 0,
+      "preview_ages_over_150_count": 0,
+      "preview_samples": 1383,
+      "detection_objects_per_logged_frame": {
+        "1": 1008,
+        "2": 578,
+        "3": 71
+      },
+      "detection_frames": 1657,
+      "detection_classes": {
+        "unknown": 2377
+      },
+      "overwritten_delta": 3,
+      "video": {
+        "frames": 642,
+        "width": 1600,
+        "height": 900,
+        "fps": 20.0,
+        "duration_s": 32.1,
+        "wall_duration_s": 32.176917670999956,
+        "sha256": "eb3f2bb15751bf4eb35a5dadfcba513b02723ce8cdd6ebbcb52b4ad437887c3c"
+      }
+    },
+    {
+      "backend": "hybrid",
+      "scene": "static",
+      "attempt": 1,
+      "score": {
+        "accuracy_percent": 100.0,
+        "damage": 2700.0,
+        "dps": 89.60141659547583,
+        "hits": 270,
+        "off_target": 0,
+        "shots": 270,
+        "target": 0,
+        "test_seconds": 30.13345215500007
+      },
+      "timed_wall_s": 30.13054731599982,
+      "score_verified": true,
+      "failures": {},
+      "processed_frames": 1202,
+      "processed_fps": 39.89306889761402,
+      "observed_frames": 1202,
+      "observed_ratio": 1.0,
+      "velocity_valid_frames": 1202,
+      "control_frames": 1202,
+      "max_interval_without_control_s": 0.05730934999996862,
+      "processing_ms": {
+        "n": 1202,
+        "mean": 24.853472701331114,
+        "p50": 23.422134,
+        "p95": 34.680100700000004,
+        "p99": 40.11659416,
+        "max": 51.539294
+      },
+      "processed_age_ms": {
+        "n": 1202,
+        "mean": 63.48303216638935,
+        "p50": 62.399847,
+        "p95": 77.5663639,
+        "p99": 87.86947796,
+        "max": 100.379904
+      },
+      "preview_sampled_latest_result_age_ms": {
+        "n": 1331,
+        "mean": 76.28952228174305,
+        "p50": 76.214007,
+        "p95": 95.83439849999999,
+        "p99": 112.2146175,
+        "max": 135.115236
+      },
+      "result_ages_over_150_count": 0,
+      "preview_ages_over_150_count": 0,
+      "preview_samples": 1331,
+      "detection_objects_per_logged_frame": {
+        "1": 1200
+      },
+      "detection_frames": 1200,
+      "detection_classes": {
+        "B3": 1200
+      },
+      "overwritten_delta": 586,
+      "video": {
+        "frames": 642,
+        "width": 1600,
+        "height": 900,
+        "fps": 20.0,
+        "duration_s": 32.1,
+        "wall_duration_s": 32.134557891999975,
+        "sha256": "bc3c1c45d978fc5aa38064cb7b55228a6160ace1385cfae3c9dac72d474a5778"
+      }
+    },
+    {
+      "backend": "hybrid",
+      "scene": "static",
+      "attempt": 2,
+      "score": {
+        "accuracy_percent": 100.0,
+        "damage": 2670.0,
+        "dps": 88.58160989331888,
+        "hits": 267,
+        "off_target": 0,
+        "shots": 267,
+        "target": 0,
+        "test_seconds": 30.141696490000008
+      },
+      "timed_wall_s": 30.130659307000087,
+      "score_verified": true,
+      "failures": {},
+      "processed_frames": 1168,
+      "processed_fps": 38.7645019015115,
+      "observed_frames": 1166,
+      "observed_ratio": 0.9982876712328768,
+      "velocity_valid_frames": 1168,
+      "control_frames": 1166,
+      "max_interval_without_control_s": 0.09763234999991255,
+      "processing_ms": {
+        "n": 1168,
+        "mean": 25.62439157962329,
+        "p50": 23.970477000000002,
+        "p95": 35.9814217,
+        "p99": 42.12185814999999,
+        "max": 97.550089
+      },
+      "processed_age_ms": {
+        "n": 1168,
+        "mean": 64.04335426969178,
+        "p50": 62.9224795,
+        "p95": 78.64999479999999,
+        "p99": 85.23297408999998,
+        "max": 186.478074
+      },
+      "preview_sampled_latest_result_age_ms": {
+        "n": 1352,
+        "mean": 77.8291450443787,
+        "p50": 76.815043,
+        "p95": 97.05807620000002,
+        "p99": 117.00744678000001,
+        "max": 236.548732
+      },
+      "result_ages_over_150_count": 2,
+      "preview_ages_over_150_count": 7,
+      "preview_samples": 1352,
+      "detection_objects_per_logged_frame": {
+        "1": 1165,
+        "0": 2
+      },
+      "detection_frames": 1167,
+      "detection_classes": {
+        "B3": 1165
+      },
+      "overwritten_delta": 609,
+      "video": {
+        "frames": 642,
+        "width": 1600,
+        "height": 900,
+        "fps": 20.0,
+        "duration_s": 32.1,
+        "wall_duration_s": 32.12629218100005,
+        "sha256": "7cc8196b1aae47b9b7025f14c5829011598eae1ba919c40b169b801854efcc65"
+      }
+    },
+    {
+      "backend": "hybrid",
+      "scene": "translation",
+      "attempt": 1,
+      "score": {
+        "accuracy_percent": 0.0,
+        "damage": 0.0,
+        "dps": 0.0,
+        "hits": 0,
+        "off_target": 0,
+        "shots": 0,
+        "target": 1,
+        "test_seconds": 30.131448542000072
+      },
+      "timed_wall_s": 30.13068978399997,
+      "score_verified": true,
+      "failures": {},
+      "processed_frames": 1214,
+      "processed_fps": 40.29114529746543,
+      "observed_frames": 0,
+      "observed_ratio": 0.0,
+      "velocity_valid_frames": 0,
+      "control_frames": 0,
+      "max_interval_without_control_s": 30.13068978399997,
+      "processing_ms": {
+        "n": 1214,
+        "mean": 24.607784241350906,
+        "p50": 20.1828185,
+        "p95": 42.298133799999995,
+        "p99": 51.566925569999995,
+        "max": 62.443496
+      },
+      "processed_age_ms": {
+        "n": 1214,
+        "mean": 62.49220758896211,
+        "p50": 60.4291955,
+        "p95": 81.86625445,
+        "p99": 94.49895052999993,
+        "max": 106.293248
+      },
+      "preview_sampled_latest_result_age_ms": {
+        "n": 1369,
+        "mean": 79.05941235208182,
+        "p50": 76.234756,
+        "p95": 111.452881,
+        "p99": 127.09193227999998,
+        "max": 146.018909
+      },
+      "result_ages_over_150_count": 0,
+      "preview_ages_over_150_count": 0,
+      "preview_samples": 1369,
+      "detection_objects_per_logged_frame": {
+        "0": 1211
+      },
+      "detection_frames": 1211,
+      "detection_classes": {},
+      "overwritten_delta": 593,
+      "video": {
+        "frames": 641,
+        "width": 1600,
+        "height": 900,
+        "fps": 20.0,
+        "duration_s": 32.05,
+        "wall_duration_s": 32.09029420799993,
+        "sha256": "a1ab447a6b62a51a8e0411f041dfb23b4ebb1dac7596ac8f4a76b13d3ce1580d"
+      }
+    },
+    {
+      "backend": "hybrid",
+      "scene": "translation",
+      "attempt": 2,
+      "score": {
+        "accuracy_percent": 0.0,
+        "damage": 0.0,
+        "dps": 0.0,
+        "hits": 0,
+        "off_target": 0,
+        "shots": 0,
+        "target": 1,
+        "test_seconds": 30.132827638000006
+      },
+      "timed_wall_s": 30.13208415149984,
+      "score_verified": true,
+      "failures": {},
+      "processed_frames": 1241,
+      "processed_fps": 41.185335662824656,
+      "observed_frames": 0,
+      "observed_ratio": 0.0,
+      "velocity_valid_frames": 0,
+      "control_frames": 0,
+      "max_interval_without_control_s": 30.13208415149984,
+      "processing_ms": {
+        "n": 1241,
+        "mean": 24.05406162771958,
+        "p50": 19.956086,
+        "p95": 40.930086,
+        "p99": 50.712531799999944,
+        "max": 61.098098
+      },
+      "processed_age_ms": {
+        "n": 1241,
+        "mean": 61.61801474456084,
+        "p50": 59.255487,
+        "p95": 82.73222,
+        "p99": 93.10803259999989,
+        "max": 105.987599
+      },
+      "preview_sampled_latest_result_age_ms": {
+        "n": 1364,
+        "mean": 77.12232177859238,
+        "p50": 73.723718,
+        "p95": 111.1700759,
+        "p99": 125.51923701999998,
+        "max": 142.761498
+      },
+      "result_ages_over_150_count": 0,
+      "preview_ages_over_150_count": 0,
+      "preview_samples": 1364,
+      "detection_objects_per_logged_frame": {
+        "0": 1238
+      },
+      "detection_frames": 1238,
+      "detection_classes": {},
+      "overwritten_delta": 563,
+      "video": {
+        "frames": 642,
+        "width": 1600,
+        "height": 900,
+        "fps": 20.0,
+        "duration_s": 32.1,
+        "wall_duration_s": 32.135340095000174,
+        "sha256": "25df419168a51e5289cfaf2f39b65300140d00562e74427447d4abc5a9c605da"
+      }
+    }
+  ],
+  "best": [
+    {
+      "backend": "opencv",
+      "scene": "static",
+      "attempt": 1,
+      "score": {
+        "accuracy_percent": 100.0,
+        "damage": 2770.0,
+        "dps": 91.92600079419991,
+        "hits": 277,
+        "off_target": 0,
+        "shots": 277,
+        "target": 0,
+        "test_seconds": 30.132932751000016
+      },
+      "timed_wall_s": 30.13054462549985,
+      "score_verified": true,
+      "failures": {},
+      "processed_frames": 1806,
+      "processed_fps": 59.93917542637314,
+      "observed_frames": 1806,
+      "observed_ratio": 1.0,
+      "velocity_valid_frames": 1806,
+      "control_frames": 1806,
+      "max_interval_without_control_s": 0.03589302999989741,
+      "processing_ms": {
+        "n": 1806,
+        "mean": 14.12884730564784,
+        "p50": 13.750925500000001,
+        "p95": 16.6966675,
+        "p99": 20.291016250000013,
+        "max": 24.992843
+      },
+      "processed_age_ms": {
+        "n": 1806,
+        "mean": 44.773327300664455,
+        "p50": 44.277283,
+        "p95": 52.444970250000004,
+        "p99": 55.8022405,
+        "max": 65.856298
+      },
+      "preview_sampled_latest_result_age_ms": {
+        "n": 1383,
+        "mean": 55.393032455531454,
+        "p50": 56.690267,
+        "p95": 62.9929957,
+        "p99": 65.53496470000002,
+        "max": 77.00941
+      },
+      "result_ages_over_150_count": 0,
+      "preview_ages_over_150_count": 0,
+      "preview_samples": 1383,
+      "detection_objects_per_logged_frame": {
+        "1": 1601,
+        "2": 4
+      },
+      "detection_frames": 1605,
+      "detection_classes": {
+        "unknown": 1609
+      },
+      "overwritten_delta": 2,
+      "video": {
+        "frames": 642,
+        "width": 1600,
+        "height": 900,
+        "fps": 20.0,
+        "duration_s": 32.1,
+        "wall_duration_s": 32.12827142999981,
+        "sha256": "c349fa7f2320e03ac5dd50ce46eb559fda364ede224d7e6dec119b9058b8ac0b"
+      }
+    },
+    {
+      "backend": "opencv",
+      "scene": "translation",
+      "attempt": 1,
+      "score": {
+        "accuracy_percent": 98.06201550387597,
+        "damage": 2530.0,
+        "dps": 83.95300945189088,
+        "hits": 253,
+        "off_target": 0,
+        "shots": 258,
+        "target": 1,
+        "test_seconds": 30.135905985
+      },
+      "timed_wall_s": 30.130547502499667,
+      "score_verified": true,
+      "failures": {},
+      "processed_frames": 1788,
+      "processed_fps": 59.34176934062235,
+      "observed_frames": 1788,
+      "observed_ratio": 1.0,
+      "velocity_valid_frames": 1788,
+      "control_frames": 1788,
+      "max_interval_without_control_s": 0.04366970000000947,
+      "processing_ms": {
+        "n": 1788,
+        "mean": 14.52470548769575,
+        "p50": 13.977280499999999,
+        "p95": 18.834087949999986,
+        "p99": 23.557626879999987,
+        "max": 27.878312
+      },
+      "processed_age_ms": {
+        "n": 1788,
+        "mean": 46.33899863646533,
+        "p50": 45.5965415,
+        "p95": 55.29202409999999,
+        "p99": 61.596499349999995,
+        "max": 72.834208
+      },
+      "preview_sampled_latest_result_age_ms": {
+        "n": 1373,
+        "mean": 56.99432407064822,
+        "p50": 58.125055,
+        "p95": 65.5806466,
+        "p99": 73.95761975999999,
+        "max": 82.441383
+      },
+      "result_ages_over_150_count": 0,
+      "preview_ages_over_150_count": 0,
+      "preview_samples": 1373,
+      "detection_objects_per_logged_frame": {
+        "2": 577,
+        "3": 93,
+        "1": 941
+      },
+      "detection_frames": 1611,
+      "detection_classes": {
+        "unknown": 2374
+      },
+      "overwritten_delta": 17,
+      "video": {
+        "frames": 642,
+        "width": 1600,
+        "height": 900,
+        "fps": 20.0,
+        "duration_s": 32.1,
+        "wall_duration_s": 32.18707663299983,
+        "sha256": "c6b251d272433217f9981e100e5d1764224c582cf8bdc05e7c8851d414bc8664"
+      }
+    },
+    {
+      "backend": "hybrid",
+      "scene": "static",
+      "attempt": 1,
+      "score": {
+        "accuracy_percent": 100.0,
+        "damage": 2700.0,
+        "dps": 89.60141659547583,
+        "hits": 270,
+        "off_target": 0,
+        "shots": 270,
+        "target": 0,
+        "test_seconds": 30.13345215500007
+      },
+      "timed_wall_s": 30.13054731599982,
+      "score_verified": true,
+      "failures": {},
+      "processed_frames": 1202,
+      "processed_fps": 39.89306889761402,
+      "observed_frames": 1202,
+      "observed_ratio": 1.0,
+      "velocity_valid_frames": 1202,
+      "control_frames": 1202,
+      "max_interval_without_control_s": 0.05730934999996862,
+      "processing_ms": {
+        "n": 1202,
+        "mean": 24.853472701331114,
+        "p50": 23.422134,
+        "p95": 34.680100700000004,
+        "p99": 40.11659416,
+        "max": 51.539294
+      },
+      "processed_age_ms": {
+        "n": 1202,
+        "mean": 63.48303216638935,
+        "p50": 62.399847,
+        "p95": 77.5663639,
+        "p99": 87.86947796,
+        "max": 100.379904
+      },
+      "preview_sampled_latest_result_age_ms": {
+        "n": 1331,
+        "mean": 76.28952228174305,
+        "p50": 76.214007,
+        "p95": 95.83439849999999,
+        "p99": 112.2146175,
+        "max": 135.115236
+      },
+      "result_ages_over_150_count": 0,
+      "preview_ages_over_150_count": 0,
+      "preview_samples": 1331,
+      "detection_objects_per_logged_frame": {
+        "1": 1200
+      },
+      "detection_frames": 1200,
+      "detection_classes": {
+        "B3": 1200
+      },
+      "overwritten_delta": 586,
+      "video": {
+        "frames": 642,
+        "width": 1600,
+        "height": 900,
+        "fps": 20.0,
+        "duration_s": 32.1,
+        "wall_duration_s": 32.134557891999975,
+        "sha256": "bc3c1c45d978fc5aa38064cb7b55228a6160ace1385cfae3c9dac72d474a5778"
+      }
+    },
+    {
+      "backend": "hybrid",
+      "scene": "translation",
+      "attempt": 1,
+      "score": {
+        "accuracy_percent": 0.0,
+        "damage": 0.0,
+        "dps": 0.0,
+        "hits": 0,
+        "off_target": 0,
+        "shots": 0,
+        "target": 1,
+        "test_seconds": 30.131448542000072
+      },
+      "timed_wall_s": 30.13068978399997,
+      "score_verified": true,
+      "failures": {},
+      "processed_frames": 1214,
+      "processed_fps": 40.29114529746543,
+      "observed_frames": 0,
+      "observed_ratio": 0.0,
+      "velocity_valid_frames": 0,
+      "control_frames": 0,
+      "max_interval_without_control_s": 30.13068978399997,
+      "processing_ms": {
+        "n": 1214,
+        "mean": 24.607784241350906,
+        "p50": 20.1828185,
+        "p95": 42.298133799999995,
+        "p99": 51.566925569999995,
+        "max": 62.443496
+      },
+      "processed_age_ms": {
+        "n": 1214,
+        "mean": 62.49220758896211,
+        "p50": 60.4291955,
+        "p95": 81.86625445,
+        "p99": 94.49895052999993,
+        "max": 106.293248
+      },
+      "preview_sampled_latest_result_age_ms": {
+        "n": 1369,
+        "mean": 79.05941235208182,
+        "p50": 76.234756,
+        "p95": 111.452881,
+        "p99": 127.09193227999998,
+        "max": 146.018909
+      },
+      "result_ages_over_150_count": 0,
+      "preview_ages_over_150_count": 0,
+      "preview_samples": 1369,
+      "detection_objects_per_logged_frame": {
+        "0": 1211
+      },
+      "detection_frames": 1211,
+      "detection_classes": {},
+      "overwritten_delta": 593,
+      "video": {
+        "frames": 641,
+        "width": 1600,
+        "height": 900,
+        "fps": 20.0,
+        "duration_s": 32.05,
+        "wall_duration_s": 32.09029420799993,
+        "sha256": "a1ab447a6b62a51a8e0411f041dfb23b4ebb1dac7596ac8f4a76b13d3ce1580d"
+      }
+    }
+  ]
+}

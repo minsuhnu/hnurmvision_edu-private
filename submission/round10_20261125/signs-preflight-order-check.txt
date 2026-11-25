@@ -1,0 +1,6 @@
+snapshot_directory=/tmp/tmp.nru7BUj0iJ
+8396c92324c3c8c9d4821b6c8ac193dd69dab6cc6513ae411420db399472f039  sign_experiment.py
+python3 -B -m py_compile sign_experiment.py
+python3 -B sign_experiment.py <output>
+Generated 360 held-out sign images; wrote 720 geometry and 540 digit rows.
+initial-run/geometry.csv /home/minsu/RM/hnurmvision_edu/submission/round10_20261125/signs/geometry.csv 不同：第 438 字节（第 3 行）

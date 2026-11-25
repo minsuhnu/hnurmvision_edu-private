@@ -1,0 +1,53 @@
+Script started on 2026-11-01 18:05:02+08:00 [TERM="xterm-256color" TTY="/dev/pts/21" COLUMNS="129" LINES="19"]
+[?2004h]0;minsu@minsu-Legion-Y7000P-IRX10: ~/RM/hnurmvision_edu[01;32mminsu@minsu-Legion-Y7000P-IRX10[00m:[01;34m~/RM/hnurmvision_edu[00m$ [?2004l
+exit
+umble/setup.bash
+[?2004l[?2004h]0;minsu@minsu-Legion-Y7000P-IRX10: ~/RM/hnurmvision_edu[01;32mminsu@minsu-Legion-Y7000P-IRX10[00m:[01;34m~/RM/hnurmvision_edu[00m$ source simulation/install_interfaces/setup.bash
+[?2004l[?2004h]0;minsu@minsu-Legion-Y7000P-IRX10: ~/RM/hnurmvision_edu[01;32mminsu@minsu-Legion-Y7000P-IRX10[00m:[01;34m~/RM/hnurmvision_edu[00m$ export ROS_DOMAIN_ID=89
+[?2004l[?2004h]0;minsu@minsu-Legion-Y7000P-IRX10: ~/RM/hnurmvision_edu[01;32mminsu@minsu-Legion-Y7000P-IRX10[00m:[01;34m~/RM/hnurmvision_edu[00m$ ros2 node list
+[?2004l/robomaster/simulator
+/training_io
+/week2_mouse_demo_observer
+[?2004h]0;minsu@minsu-Legion-Y7000P-IRX10: ~/RM/hnurmvision_edu[01;32mminsu@minsu-Legion-Y7000P-IRX10[00m:[01;34m~/RM/hnurmvision_edu[00m$ ros2 topic list
+[?2004l/camera_info
+/camera_pose
+/gimbal_pose
+/image_compressed
+/image_raw
+/livox/lidar
+/muzzle_pose
+/odom_pose
+/parameter_events
+/rosout
+/simulator/marker
+/simulator/power_rune/hit
+/simulator/power_rune/state
+/simulator/tech_core/state
+/tf
+/vision_receive_data
+/vision_send_data
+[?2004h]0;minsu@minsu-Legion-Y7000P-IRX10: ~/RM/hnurmvision_edu[01;32mminsu@minsu-Legion-Y7000P-IRX10[00m:[01;34m~/RM/hnurmvision_edu[00m$ ros2 topic echo /vision_send_data --once
+[?2004lheader:
+  stamp:
+    sec: 1793527559
+    nanosec: 993283064
+  frame_id: gimbal_link
+target_state:
+  data: 0
+target_type:
+  data: 0
+pitch: 0.0
+yaw: 0.0
+delta_pitch: 0.0
+delta_yaw: 0.0
+target_distance: 0.0
+original_yout: 0.0
+vel_x: 0.0
+vel_y: 0.0
+vel_yaw: 0.0
+control_id: 0.0
+---
+[?2004h]0;minsu@minsu-Legion-Y7000P-IRX10: ~/RM/hnurmvision_edu[01;32mminsu@minsu-Legion-Y7000P-IRX10[00m:[01;34m~/RM/hnurmvision_edu[00m$ ros2 node list
+[?2004l/robomaster/simulator
+[?2004h]0;minsu@minsu-Legion-Y7000P-IRX10: ~/RM/hnurmvision_edu[01;32mminsu@minsu-Legion-Y7000P-IRX10[00m:[01;34m~/RM/hnurmvision_edu[00m$ [?2004l
+exit

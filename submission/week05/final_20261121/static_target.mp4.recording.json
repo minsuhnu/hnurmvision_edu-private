@@ -1,0 +1,9 @@
+{
+  "method": "actual X11 window pixels via GStreamer ximagesrc",
+  "xid": 62914564,
+  "frames": 619,
+  "fps": 20,
+  "wall_duration_s": 30.97913241599997,
+  "width": 1600,
+  "height": 900
+}

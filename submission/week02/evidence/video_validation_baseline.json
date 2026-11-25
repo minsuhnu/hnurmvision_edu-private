@@ -1,0 +1,31 @@
+{
+  "bytes": 4527530,
+  "fps": 15.0,
+  "declared_frames": 1231,
+  "decoded_frames": 1231,
+  "width": 1600,
+  "height": 1000,
+  "duration_seconds": 82.06666666666666,
+  "samples": {
+    "open": {
+      "seconds": 12.0,
+      "path": "submission/evidence/video_open.jpg"
+    },
+    "read": {
+      "seconds": 18,
+      "path": "submission/evidence/video_read.jpg"
+    },
+    "write": {
+      "seconds": 28,
+      "path": "submission/evidence/video_write.jpg"
+    },
+    "close": {
+      "seconds": 65.0,
+      "path": "submission/evidence/video_close.jpg"
+    }
+  },
+  "minimum_frame_mean": 48.26282041666666,
+  "sha256": "3366beb8274b7d4be65d0881b7f4b00d06e5e1419016ff84435e1850cd32d3bd",
+  "codec": "avc1",
+  "origin": "Real X11 desktop recording; all 1231 original frames transcoded to H264 without cuts."
+}

@@ -1,0 +1,62 @@
+{
+  "out": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/hybrid_near",
+  "ok": true,
+  "command": "experiments/bench.py --out /home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/hybrid_near --detector hybrid --seconds 20 --attempts 2 --attempt-retries 0 --binary /home/minsu/RM/hnurmvision_edu/build-final/training --tracking /home/minsu/RM/hnurmvision_edu/configs/lesson05_tracking.yaml --sim-yaml /home/minsu/RM/hnurmvision_edu/configs/simulation.yaml --lock --scenes static",
+  "started_at_epoch": 1795534474.2,
+  "wall_seconds": 58.478,
+  "lock_wait_seconds": 0.0,
+  "scenes": [
+    "static"
+  ],
+  "attempts_per_scene": 2,
+  "seconds_per_window": 20.0,
+  "detector": "hybrid",
+  "attempts_total": 2,
+  "attempts_ok": 2,
+  "scores": {
+    "static_1": {
+      "scene": "static",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 182,
+      "hits": 182,
+      "accuracy_percent": 100.0,
+      "dps": 90.39519148218525,
+      "off_target": 0,
+      "test_seconds": 20.133814311999977
+    },
+    "static_2": {
+      "scene": "static",
+      "attempt": 2,
+      "status": "ok",
+      "shots": 182,
+      "hits": 182,
+      "accuracy_percent": 100.0,
+      "dps": 90.39885056812474,
+      "off_target": 0,
+      "test_seconds": 20.13299935300001
+    }
+  },
+  "training_restarts": [],
+  "failures": [],
+  "cleanup_killed": [],
+  "process_returns": {
+    "pose_gpu@10639": 0,
+    "gt_logger@10695": 0,
+    "simulator@10696": 0,
+    "training@10794": 0
+  },
+  "notes": [],
+  "artifacts": {
+    "run_json": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/hybrid_near/run.json",
+    "gt_jsonl": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/hybrid_near/gt.jsonl",
+    "panel_pngs": [
+      "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/hybrid_near/static_1_panel.png",
+      "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/hybrid_near/static_2_panel.png"
+    ],
+    "scores_jsons": [
+      "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/hybrid_near/static_1_scores.json",
+      "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/hybrid_near/static_2_scores.json"
+    ]
+  }
+}

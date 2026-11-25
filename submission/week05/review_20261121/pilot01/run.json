@@ -1,0 +1,40 @@
+{
+  "actions": [
+    {
+      "key": "F8",
+      "monotonic": 184.93863384
+    },
+    {
+      "key": "F7",
+      "monotonic": 185.119100292
+    },
+    {
+      "key": "F7",
+      "monotonic": 200.3144658
+    },
+    {
+      "key": "F9",
+      "monotonic": 201.115763724
+    },
+    {
+      "key": "F6",
+      "monotonic": 201.296735811
+    },
+    {
+      "key": "F7",
+      "monotonic": 203.478751953
+    },
+    {
+      "key": "F7",
+      "monotonic": 218.67361725
+    },
+    {
+      "key": "F9",
+      "monotonic": 219.237094349
+    }
+  ],
+  "simulator_returncode": 0,
+  "training_returncode": 0,
+  "seconds_per_scene": 15.0,
+  "recorded": false
+}

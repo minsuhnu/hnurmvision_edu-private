@@ -1,0 +1,138 @@
+{
+  "event_count": 4,
+  "attempts_per_event": 2,
+  "runs": [
+    {
+      "backend": "opencv",
+      "phase": "near",
+      "dps": {
+        "static": [
+          90.39695025202327,
+          90.89140211927882
+        ]
+      },
+      "test_seconds_range": [
+        20.13342258699999,
+        20.13391759099997
+      ],
+      "simulator_shutdown_returncode": -6,
+      "input_sha256": {
+        "daedalus": "8a83c8cbd454523f24285e0bbb087097149fc238e7af67afe12efe9065adfa4c",
+        "training": "818f0cc71b21b02d3aef4bdb7592d5677552227353735558bf62bbe43f03b691",
+        "config.toml": "c357784f391defad62d3cedc32a5ef1938cab2d2dfd53c45d277200e960cd01b"
+      }
+    },
+    {
+      "backend": "opencv",
+      "phase": "far",
+      "dps": {
+        "static": [
+          76.48931829766804,
+          90.96618690955214
+        ]
+      },
+      "test_seconds_range": [
+        20.11736516799998,
+        20.13353020099998
+      ],
+      "simulator_shutdown_returncode": -6,
+      "input_sha256": {
+        "daedalus": "8a83c8cbd454523f24285e0bbb087097149fc238e7af67afe12efe9065adfa4c",
+        "training": "818f0cc71b21b02d3aef4bdb7592d5677552227353735558bf62bbe43f03b691",
+        "config.toml": "c357784f391defad62d3cedc32a5ef1938cab2d2dfd53c45d277200e960cd01b"
+      }
+    },
+    {
+      "backend": "opencv",
+      "phase": "motion",
+      "dps": {
+        "translation": [
+          42.25389099498777,
+          44.74041278737287
+        ],
+        "rotation": [
+          18.376379316907766,
+          21.85317340985812
+        ]
+      },
+      "test_seconds_range": [
+        20.116041492,
+        20.134543025000028
+      ],
+      "simulator_shutdown_returncode": -6,
+      "input_sha256": {
+        "daedalus": "8a83c8cbd454523f24285e0bbb087097149fc238e7af67afe12efe9065adfa4c",
+        "training": "818f0cc71b21b02d3aef4bdb7592d5677552227353735558bf62bbe43f03b691",
+        "config.toml": "c357784f391defad62d3cedc32a5ef1938cab2d2dfd53c45d277200e960cd01b"
+      }
+    },
+    {
+      "backend": "hybrid",
+      "phase": "near",
+      "dps": {
+        "static": [
+          90.39519148218525,
+          90.39885056812474
+        ]
+      },
+      "test_seconds_range": [
+        20.13299935300001,
+        20.133814311999977
+      ],
+      "simulator_shutdown_returncode": 0,
+      "input_sha256": {
+        "daedalus": "8a83c8cbd454523f24285e0bbb087097149fc238e7af67afe12efe9065adfa4c",
+        "training": "818f0cc71b21b02d3aef4bdb7592d5677552227353735558bf62bbe43f03b691",
+        "config.toml": "c357784f391defad62d3cedc32a5ef1938cab2d2dfd53c45d277200e960cd01b",
+        "best.pt": "e21b731f46ee78efed4e5ce046efb712d6ab00c0767bd9da9a78372e38f4fc8f"
+      }
+    },
+    {
+      "backend": "hybrid",
+      "phase": "far",
+      "dps": {
+        "static": [
+          67.10918071028084,
+          84.43226214488246
+        ]
+      },
+      "test_seconds_range": [
+        20.116472674999976,
+        20.134483629999945
+      ],
+      "simulator_shutdown_returncode": -6,
+      "input_sha256": {
+        "daedalus": "8a83c8cbd454523f24285e0bbb087097149fc238e7af67afe12efe9065adfa4c",
+        "training": "818f0cc71b21b02d3aef4bdb7592d5677552227353735558bf62bbe43f03b691",
+        "config.toml": "c357784f391defad62d3cedc32a5ef1938cab2d2dfd53c45d277200e960cd01b",
+        "best.pt": "e21b731f46ee78efed4e5ce046efb712d6ab00c0767bd9da9a78372e38f4fc8f"
+      }
+    },
+    {
+      "backend": "hybrid",
+      "phase": "motion",
+      "dps": {
+        "translation": [
+          42.21548449746238,
+          40.23468088041661
+        ],
+        "rotation": [
+          26.843806471968122,
+          23.342720231479856
+        ]
+      },
+      "test_seconds_range": [
+        20.116372116000004,
+        20.134792011000005
+      ],
+      "simulator_shutdown_returncode": 0,
+      "input_sha256": {
+        "daedalus": "8a83c8cbd454523f24285e0bbb087097149fc238e7af67afe12efe9065adfa4c",
+        "training": "818f0cc71b21b02d3aef4bdb7592d5677552227353735558bf62bbe43f03b691",
+        "config.toml": "c357784f391defad62d3cedc32a5ef1938cab2d2dfd53c45d277200e960cd01b",
+        "best.pt": "e21b731f46ee78efed4e5ce046efb712d6ab00c0767bd9da9a78372e38f4fc8f"
+      }
+    }
+  ],
+  "valid_attempts": 16
+}

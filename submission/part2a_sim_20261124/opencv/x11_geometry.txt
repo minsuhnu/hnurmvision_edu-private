@@ -1,0 +1,24 @@
+
+xwininfo: Window id: 0x4000004 "daedalus"
+
+  Absolute upper-left X:  100
+  Absolute upper-left Y:  192
+  Relative upper-left X:  10
+  Relative upper-left Y:  40
+  Width: 1600
+  Height: 900
+  Depth: 24
+  Visual: 0x21
+  Visual Class: TrueColor
+  Border width: 0
+  Class: InputOutput
+  Colormap: 0x20 (installed)
+  Bit Gravity State: ForgetGravity
+  Window Gravity State: NorthWestGravity
+  Backing Store State: NotUseful
+  Save Under State: no
+  Map State: IsViewable
+  Override Redirect State: no
+  Corners:  +100+192  -860+192  -860-508  +100-508
+  -geometry 1600x900+90+152
+

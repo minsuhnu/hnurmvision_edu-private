@@ -1,0 +1,36 @@
+{
+  "actions": [
+    {
+      "key": "F8",
+      "monotonic_before": 1831.232457444,
+      "monotonic_after": 1831.332633538
+    },
+    {
+      "key": "F7",
+      "monotonic_before": 1832.56579142,
+      "monotonic_after": 1832.666037798
+    },
+    {
+      "key": "F7",
+      "monotonic_before": 1862.69653286,
+      "monotonic_after": 1862.796743277
+    },
+    {
+      "key": "F9",
+      "monotonic_before": 1863.327541802,
+      "monotonic_after": 1863.427799207
+    },
+    {
+      "key": "F8",
+      "monotonic_before": 1864.135015557,
+      "monotonic_after": 1864.235197987
+    }
+  ],
+  "process_returns": {
+    "static_2_record.log": 1,
+    "static_1_record.log": 1,
+    "training.log": 0,
+    "simulator.log": 0,
+    "pose_gpu.log": 0
+  }
+}

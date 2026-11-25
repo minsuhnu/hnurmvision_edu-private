@@ -1,0 +1,1 @@
+Generated 360 held-out sign images; wrote 720 geometry and 540 digit rows.

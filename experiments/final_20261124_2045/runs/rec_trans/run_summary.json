@@ -1,0 +1,66 @@
+{
+  "out": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_trans",
+  "ok": true,
+  "command": "experiments/bench.py --out experiments/final_20261124_2045/runs/rec_trans --scenes translation,static --seconds 20 --attempts 1 --binary /home/minsu/RM/frozen/final_20261124_2045/training --tracking /home/minsu/RM/frozen/final_20261124_2045/configs/lesson05_tracking.yaml --sim-yaml /home/minsu/RM/frozen/final_20261124_2045/configs/simulation.yaml --record --lock",
+  "started_at_epoch": 1795524672.709,
+  "wall_seconds": 60.348,
+  "lock_wait_seconds": 54.629,
+  "scenes": [
+    "translation",
+    "static"
+  ],
+  "attempts_per_scene": 1,
+  "seconds_per_window": 20.0,
+  "detector": "opencv",
+  "attempts_total": 2,
+  "attempts_ok": 2,
+  "scores": {
+    "translation_1": {
+      "scene": "translation",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 156,
+      "hits": 142,
+      "accuracy_percent": 91.02564102564102,
+      "dps": 70.5304500948782,
+      "off_target": 0,
+      "test_seconds": 20.133148138000013
+    },
+    "static_1": {
+      "scene": "static",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 168,
+      "hits": 163,
+      "accuracy_percent": 97.02380952380952,
+      "dps": 80.94526848436597,
+      "off_target": 0,
+      "test_seconds": 20.137063358000024
+    }
+  },
+  "training_restarts": [],
+  "failures": [],
+  "cleanup_killed": [],
+  "process_returns": {
+    "gt_logger@78711": 0,
+    "simulator@78712": -6,
+    "training@78811": 0,
+    "recorder@78916": 0,
+    "recorder@79148": 0
+  },
+  "notes": [
+    "simulator exited with SIGABRT during shutdown; scores were exported before this and are unaffected (known Daedalus shutdown behaviour)"
+  ],
+  "artifacts": {
+    "run_json": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_trans/run.json",
+    "gt_jsonl": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_trans/gt.jsonl",
+    "panel_pngs": [
+      "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_trans/translation_1_panel.png",
+      "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_trans/static_1_panel.png"
+    ],
+    "scores_jsons": [
+      "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_trans/translation_1_scores.json",
+      "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/rec_trans/static_1_scores.json"
+    ]
+  }
+}

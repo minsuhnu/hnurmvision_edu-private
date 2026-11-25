@@ -1,0 +1,117 @@
+{
+  "out": "/home/minsu/RM/hnurmvision_edu/experiments/baselines/20261124_2001/runs/3m_a",
+  "ok": true,
+  "command": "experiments/bench.py --out experiments/baselines/20261124_2001/runs/3m_a --scenes static,translation,rotation --seconds 20 --attempts 2 --binary /home/minsu/RM/frozen/baseline_20261124_1934/training --tracking /home/minsu/RM/frozen/baseline_20261124_1934/configs/lesson05_tracking.yaml --sim-yaml /home/minsu/RM/frozen/baseline_20261124_1934/configs/simulation.yaml --lock --images",
+  "started_at_epoch": 1795521863.894,
+  "wall_seconds": 154.682,
+  "lock_wait_seconds": 160.735,
+  "scenes": [
+    "static",
+    "translation",
+    "rotation"
+  ],
+  "attempts_per_scene": 2,
+  "seconds_per_window": 20.0,
+  "detector": "opencv",
+  "attempts_total": 6,
+  "attempts_ok": 6,
+  "scores": {
+    "static_1": {
+      "scene": "static",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 178,
+      "hits": 178,
+      "accuracy_percent": 100.0,
+      "dps": 88.40543383414989,
+      "off_target": 0,
+      "test_seconds": 20.134508964000002
+    },
+    "static_2": {
+      "scene": "static",
+      "attempt": 2,
+      "status": "ok",
+      "shots": 178,
+      "hits": 178,
+      "accuracy_percent": 100.0,
+      "dps": 88.415328051443,
+      "off_target": 0,
+      "test_seconds": 20.13225578900003
+    },
+    "translation_1": {
+      "scene": "translation",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 166,
+      "hits": 154,
+      "accuracy_percent": 92.7710843373494,
+      "dps": 76.50008433803956,
+      "off_target": 0,
+      "test_seconds": 20.130696761000003
+    },
+    "translation_2": {
+      "scene": "translation",
+      "attempt": 2,
+      "status": "ok",
+      "shots": 164,
+      "hits": 150,
+      "accuracy_percent": 91.46341463414635,
+      "dps": 74.50443918394329,
+      "off_target": 0,
+      "test_seconds": 20.133028534000026
+    },
+    "rotation_1": {
+      "scene": "rotation",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 78,
+      "hits": 33,
+      "accuracy_percent": 42.30769230769231,
+      "dps": 16.40666411131017,
+      "off_target": 0,
+      "test_seconds": 20.113778020999998
+    },
+    "rotation_2": {
+      "scene": "rotation",
+      "attempt": 2,
+      "status": "ok",
+      "shots": 77,
+      "hits": 37,
+      "accuracy_percent": 48.05194805194805,
+      "dps": 18.37638454017252,
+      "off_target": 0,
+      "test_seconds": 20.134537302000016
+    }
+  },
+  "training_restarts": [],
+  "failures": [],
+  "cleanup_killed": [],
+  "process_returns": {
+    "gt_logger@45099": 0,
+    "simulator@45100": -6,
+    "training@45269": 0
+  },
+  "notes": [
+    "simulator exited with SIGABRT during shutdown; scores were exported before this and are unaffected (known Daedalus shutdown behaviour)"
+  ],
+  "artifacts": {
+    "run_json": "/home/minsu/RM/hnurmvision_edu/experiments/baselines/20261124_2001/runs/3m_a/run.json",
+    "gt_jsonl": "/home/minsu/RM/hnurmvision_edu/experiments/baselines/20261124_2001/runs/3m_a/gt.jsonl",
+    "panel_pngs": [
+      "/home/minsu/RM/hnurmvision_edu/experiments/baselines/20261124_2001/runs/3m_a/static_1_panel.png",
+      "/home/minsu/RM/hnurmvision_edu/experiments/baselines/20261124_2001/runs/3m_a/static_2_panel.png",
+      "/home/minsu/RM/hnurmvision_edu/experiments/baselines/20261124_2001/runs/3m_a/translation_1_panel.png",
+      "/home/minsu/RM/hnurmvision_edu/experiments/baselines/20261124_2001/runs/3m_a/translation_2_panel.png",
+      "/home/minsu/RM/hnurmvision_edu/experiments/baselines/20261124_2001/runs/3m_a/rotation_1_panel.png",
+      "/home/minsu/RM/hnurmvision_edu/experiments/baselines/20261124_2001/runs/3m_a/rotation_2_panel.png"
+    ],
+    "scores_jsons": [
+      "/home/minsu/RM/hnurmvision_edu/experiments/baselines/20261124_2001/runs/3m_a/static_1_scores.json",
+      "/home/minsu/RM/hnurmvision_edu/experiments/baselines/20261124_2001/runs/3m_a/static_2_scores.json",
+      "/home/minsu/RM/hnurmvision_edu/experiments/baselines/20261124_2001/runs/3m_a/translation_1_scores.json",
+      "/home/minsu/RM/hnurmvision_edu/experiments/baselines/20261124_2001/runs/3m_a/translation_2_scores.json",
+      "/home/minsu/RM/hnurmvision_edu/experiments/baselines/20261124_2001/runs/3m_a/rotation_1_scores.json",
+      "/home/minsu/RM/hnurmvision_edu/experiments/baselines/20261124_2001/runs/3m_a/rotation_2_scores.json"
+    ]
+  }
+}

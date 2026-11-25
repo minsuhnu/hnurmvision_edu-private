@@ -1,0 +1,66 @@
+## part2a/optimization-20261124
+ M .gitignore
+ M experiments/bench.py
+ M experiments/final_checks.py
+ M experiments/final_report.py
+ M experiments/notes/README.md
+ M scripts/run_simulator.sh
+ M simulation/simulator/config.toml
+ M simulation/simulator/src/capture/driver.rs
+ M simulation/simulator/src/config.rs
+ M simulation/simulator/src/main.rs
+ M simulation/simulator/src/ros2/capture.rs
+ M simulation/simulator/src/ros2/topic.rs
+ M simulation/simulator/src/vision_fidelity.rs
+?? docs/codex_next_round_prompt.md
+?? docs/course_acceptance_checklist.md
+?? docs/dual_line_assessment.md
+?? experiments/appearance_check.py
+?? experiments/audit_course_evidence.py
+?? experiments/baselines/
+?? experiments/camera_lifecycle.py
+?? experiments/final_20261124_2045/final_checks.json
+?? experiments/final_20261124_2045/final_report.json
+?? experiments/final_20261124_2045/final_report/
+?? experiments/final_20261124_2045/runs/
+?? experiments/hybrid_offline_audit.py
+?? experiments/record_x11.py
+?? experiments/replay_detection.cpp
+?? experiments/round7/
+?? experiments/run_assessment.sh
+?? simulation/simulator/src/capture_audit.rs
+?? submission/.gitignore
+?? submission/README.md
+?? submission/WEEK2_IO_AUDIT.md
+?? submission/WEEK2_IO_VERIFICATION.md
+?? submission/WEEK2_RECORDING_GUIDE.md
+?? submission/WEEK2_SUBMISSION_CHECKLIST.md
+?? submission/WEEK2_VIDEO_REVIEW.md
+?? submission/acceptance_audit_20261125/
+?? submission/assessment_20261124_irK8Rd/
+?? submission/evidence
+?? submission/learning_summary.md
+?? submission/lesson04_delivery_manifest.json
+?? submission/lesson04_demo.mp4
+?? submission/lesson04_demo.mp4.recording.json
+?? submission/lesson04_evidence/
+?? submission/lesson04_ready/
+?? submission/lesson04_weekly_report.md
+?? submission/live_dual_20261124/
+?? submission/neural_replay_round5/
+?? submission/part2a_sim_20261124/
+?? submission/part2a_vision_20261124/
+?? submission/round10_20261125/
+?? submission/round8_20261125/
+?? submission/round9_20261125/
+?? submission/screenshots/
+?? submission/specialization_20261125/
+?? submission/tools/
+?? submission/week02/
+?? submission/week05/
+?? submission/week2_io_demo.mp4
+?? submission/week2_io_demo_baseline.mp4
+?? submission/week2_io_demo_hands_on.mp4
+?? submission/week2_io_demo_paste.mp4
+?? test/lesson04_pnp_test.cpp
+?? test/lesson05_aiming_test.cpp

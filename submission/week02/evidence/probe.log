@@ -1,0 +1,76 @@
+-- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)
+-- Found rclcpp: 16.0.21 (/opt/ros/humble/share/rclcpp/cmake)
+-- Found rosidl_generator_c: 3.1.9 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+-- Found rosidl_adapter: 3.1.9 (/opt/ros/humble/share/rosidl_adapter/cmake)
+-- Found rosidl_generator_cpp: 3.1.9 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found rmw_implementation_cmake: 6.1.4 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+-- Found rmw_fastrtps_cpp: 6.2.10 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+-- Using RMW implementation 'rmw_fastrtps_cpp' as default
+-- Found sensor_msgs: 4.9.2 (/opt/ros/humble/share/sensor_msgs/cmake)
+-- Found hnurm_interfaces: 0.0.0 (/home/minsu/RM/hnurmvision_edu/simulation/install_interfaces/hnurm_interfaces/share/hnurm_interfaces/cmake)
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/minsu/RM/hnurmvision_edu/build/week2_probe
+Consolidate compiler generated dependencies of target week2_io_probe
+[ 33%] Building CXX object CMakeFiles/week2_io_probe.dir/io_probe.cpp.o
+[ 66%] Linking CXX executable week2_io_probe
+[100%] Built target week2_io_probe
+[WARN] [1793526268.237553123] [rclcpp]: logging was initialized more than once
+[INFO] [1793526268.243986159] [training_io]: IO opened: subscribed to image and feedback topics.
+PASS Open DDS discovery
+PASS no data returns nullopt
+PASS Read bounded wait <100ms
+PASS Write delivered
+PASS no input -> STOP
+PASS Write delivered
+PASS feedback alone -> STOP
+[INFO] [1793526268.619272864] [training_io]: yaw=30.00 deg pitch=-15.00 deg bullet_speed=25.0 m/s image_age=30.3 ms feedback_rx_delta=0.0 ms
+PASS Read receives new pair
+PASS RGB padded stride -> BGR8
+PASS image owns pixels independently
+PASS quaternion agrees with simulator YXZ + M_ALIGN (including roll sign), bullet m/s
+PASS ROS stamp mapped to steady acquisition time
+PASS Write delivered
+PASS absolute rad -> deg; unknown distance=-1; fire denied
+PASS ROS header time and frame
+PASS Write delivered
+PASS control=false -> STOP distance=0
+PASS Write delivered
+PASS NaN command -> STOP
+PASS Write delivered
+PASS float overflow command -> STOP
+PASS same delivered frame not reused
+PASS Write delivered
+PASS no new frame -> STOP
+PASS repeated nonzero frame stamp not reused
+PASS BGR clone
+PASS mono -> BGR
+PASS Write delivered
+PASS non AUTO_AIM -> STOP
+PASS Write delivered
+PASS stale sensors -> STOP
+[WARN] [1793526269.365847936] [training_io]: Unsupported image encoding: rgba8
+PASS Write delivered
+PASS unsupported encoding -> nullopt and STOP
+[WARN] [1793526269.398352931] [training_io]: Invalid image buffer.
+PASS truncated image rejected
+PASS one-second-old image rejected
+[WARN] [1793526269.458869338] [training_io]: Invalid gimbal angles or bullet speed.
+PASS invalid feedback rejected
+PASS zero bullet speed rejected
+PASS Write delivered
+PASS negative ROS stamp rejected safely
+PASS invalid ROS nanosecond field rejected safely
+[INFO] [1793526269.551824392] [training_io]: IO closing: STOP published (state=0 distance=0).
+IO closed: executor joined; ROS resources released.
+PASS Close repeated and bounded
+PASS Close final STOP independently received
+PASS after Close no further publication
+[WARN] [1793526269.685640663] [rclcpp]: logging was initialized more than once
+[INFO] [1793526269.690710278] [training_io]: IO opened: subscribed to image and feedback topics.
+[INFO] [1793526269.890881763] [training_io]: IO closing: STOP published (state=0 distance=0).
+IO closed: executor joined; ROS resources released.
+PASS same IoContext can reopen and close
+ALL CHECKS PASSED; allow_fire=false throughout; no FIRE emitted.

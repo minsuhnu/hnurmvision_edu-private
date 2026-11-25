@@ -40,6 +40,35 @@
 | full_new03 | `/tmp/full_new03`（lead 临时，**失败实验：检测放宽**） | 2026-11-24 | 3m | 3 场景×2×20s | 48b7ba8c | ffc9d28f | 灯条配对 horizontal 下限 1.2→0.9 后把场地围栏/立柱竖直灯带配成「近距离伪装甲」（PnP ~1.38m，位置 (-0.18,-1.38,0.05) 全窗口冻结），跟踪锁死假目标 → rotation 179/178 发全 Environment、0 命中，translation LOST 52-62%。**该改动已回退**（恢复 1.2 + 大板拒绝 RM_ARMOR_SIZE_POLICY=small）。结论：检测阈值对背景伪配极敏感，列入报告风险/失败实验。证据：`experiments/notes/evidence/full_new03_regression_20261124.json` |
 | 旋转 A/B 对比 | `experiments/baselines/20261124_2001/rotation_ab_compare/compare.md` | 2026-11-24 | 3m | rotation | — | — | frozen01/new01/new02 三 run 同口径对比（`analyze_run.py --compare` 生成） |
 
+## 最终验收证据（final freeze 2026-11-24 20:45，v3）
+
+冻结目录：`/home/minsu/RM/frozen/final_20261124_2045/`（training **818f0cc71b21b02d3aef4bdb7592d5677552227353735558bf62bbe43f03b691**；
+tracking **dbf28a283462adbd05d81c5c68fc9aa1f8bdb832f2530070d4388678423fa502**（aim_lead_ms 5 / fire_stable_frames 0 / confirm_frames 2）；
+simulation.yaml **b492204537201357bbd6be797ce89fa1e8a5c5bc9b96c38b2ea798c77324a9b8**（c2g 修正）；含 SHA256SUMS + source snapshot）。
+最终证据目录：`experiments/final_20261124_2045/`
+- `final_report.md / final_report.json`：条件×场景最终报表（含每 attempt、弹道、验收检查、面板/录屏证据清单、口径备注）
+- `final_checks.md / final_checks.json`：验收检查（278 项）与旧基线 Δ 表
+- `runs/<tag>/`：每个 run 的完整日志、每 attempt 面板 PNG、scores/timing、provenance、run.json
+- 录屏：`runs/rec_rot/rotation_1.mp4`（44.07%/DPS 25.82）、`runs/rec_trans/static_1.mp4`（97.02%/DPS 80.95）、`runs/rec_trans/translation_1.mp4`（91.03%/DPS 70.53）；OpenCV 解码校验通过（1600×900、20fps、约22s）
+
+| run | 场景/距离/后端 | attempts(ok) | 每 session best/mean DPS | 备注 |
+|---|---|---|---|---|
+| 3m_a | 3m 三场景 / opencv | 6/6 | static 89.90/89.40；translation 79.97/78.97；rotation 18.89/17.89 | 100/100 静止无回归 |
+| 3m_b | 3m 三场景 / opencv | 6/6 | static 89.89/89.65；translation 76.55/73.29；rotation 25.33/23.84 | rotation 跨 session 方差大 |
+| far45 | 4.5m static / opencv | 2/2 | 88.49/87.20（acc 100/98.6） | — |
+| far6 (far6b) | 6m static / opencv | 2/2 | 69.52/65.55（acc 94.59/90.51，can_fire 57%） | 首个 far6 run 因 scoreboard 计时 24.6s 被判无效，已由 far6b 替代；far6 保留为失败证据 |
+| hyb3m | 3m 三场景 / hybrid | 6/6 | static 89.98/89.20；translation 83.51/82.98（98.2%）；rotation 29.30/27.81（46.5/41.4%） | static_1 首窗口计时异常被重试；hybrid 需 CUDA pose worker |
+| rec_rot | 3m rotation / 录屏 | 1/1 | 25.82/25.82 | 演示证据（1 attempt） |
+| rec_trans | translation+static / 录屏 | 2/2 | translation 70.53；static 80.95 | 演示证据（每场景 1 attempt） |
+
+关键结论（报告引用）：
+- 旧冻结基线（baselines/20261124_2001，4 attempts/场景）→ 最终 opencv（3m_a+3m_b，4 attempts）pooled DPS：
+  static 88.81±0.42 → 89.53±0.41（+0.72）；translation 76.26±1.24 → 76.13±3.73（基本持平，acc 93.10→95.78）；
+  rotation 17.88±0.92 → 20.87±3.23（+2.98，但方差增大、acc 45.18→38.67%）。
+- hybrid 明显优于 opencv final：translation 98.2% vs 91.9-95.8%、rotation 46.5/41.4% vs 33.9-39.8%，DPS rotation 29.3/27.8 vs 18.9-25.3。
+- 旋转机制：QF 仍是主要损失（final opencv rotation 每 attempt QF 约 50-70 发，可转化上界 DPS 30-39 vs 实际 18-25）；提升主要来自持续输出（can_fire%/launch/s）而非单发精度。
+- 6m 静止：can_fire 仅 57%、launch/s 7.1，是远距离主要瓶颈之一（检测/火控门限）。
+
 ## 失败实验 / 风险（报告需要对读者如实记录）
 
 | 实验 | 日期 | 改动 | 观测 | 结论 |

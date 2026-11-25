@@ -1,0 +1,5 @@
+Exit triggered: q
+Traceback (most recent call last):
+  File "/home/minsu/RM/hnurmvision_edu/submission/tools/check_close.py", line 25, in <module>
+    result={'trigger':sys.argv[1],'trigger_at_seconds':3,'observed_messages':len(events),'last_events':events[-10:],'last_message':events[-1] if events else None,'messages_after_4s':sum(x[0]>4 for x in events),'publishers_after_exit':sub.get_publisher_count()}
+AttributeError: 'Subscription' object has no attribute 'get_publisher_count'

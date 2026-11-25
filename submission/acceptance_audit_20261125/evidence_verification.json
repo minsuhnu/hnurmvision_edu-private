@@ -1,0 +1,489 @@
+{
+  "historical_assessment": {
+    "sessions": {
+      "opencv_near": {
+        "attempts": {
+          "static": [
+            {
+              "dps": 90.39695025202327,
+              "seconds": 20.13342258699999,
+              "hits": 182,
+              "shots": 182,
+              "panel": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/opencv_near/static_1_scores.json",
+              "panel_sha256": "985b7c69d824073c86012961cb4b5eee7b628be18eded8db5b365da0637b858b"
+            },
+            {
+              "dps": 90.89140211927882,
+              "seconds": 20.13391759099997,
+              "hits": 183,
+              "shots": 183,
+              "panel": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/opencv_near/static_2_scores.json",
+              "panel_sha256": "519f32c6384a8e6970c82fd48ac7e592c7a29561138ff2b2614b70894699a93b"
+            }
+          ]
+        },
+        "process_returncodes": {
+          "gt_logger": 0,
+          "simulator": -6,
+          "training": 0
+        },
+        "config_sha256": {
+          "config.toml": "c357784f391defad62d3cedc32a5ef1938cab2d2dfd53c45d277200e960cd01b",
+          "simulation.yaml": "df87730a063f6fc90156d7280bb6022b0df397683773aeb81c898a03905dc74f",
+          "tracking_config.yaml": "dbf28a283462adbd05d81c5c68fc9aa1f8bdb832f2530070d4388678423fa502"
+        },
+        "local_conditions": {
+          "longitudinal_distance_m": 3.0
+        },
+        "best_dps": {
+          "static": 90.89140211927882
+        }
+      },
+      "opencv_far": {
+        "attempts": {
+          "static": [
+            {
+              "dps": 76.48931829766804,
+              "seconds": 20.13353020099998,
+              "hits": 154,
+              "shots": 158,
+              "panel": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/opencv_far/static_1_scores.json",
+              "panel_sha256": "9ede22665d88354eaaee9c714d618e6b880a43145fe62334e8f6524f8796071d"
+            },
+            {
+              "dps": 90.96618690955214,
+              "seconds": 20.11736516799998,
+              "hits": 183,
+              "shots": 183,
+              "panel": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/opencv_far/static_2_scores.json",
+              "panel_sha256": "24d075616e1ed9cb48ab919b16ab4346706235daa46ec90a94df1ac6e079be56"
+            }
+          ]
+        },
+        "process_returncodes": {
+          "gt_logger": 0,
+          "simulator": -6,
+          "training": 0
+        },
+        "config_sha256": {
+          "config.toml": "6041915f4b1794a502b07e27cc732072dd2a7578cbe426a9a93b5f6adaff8a6b",
+          "simulation.yaml": "df87730a063f6fc90156d7280bb6022b0df397683773aeb81c898a03905dc74f",
+          "tracking_config.yaml": "dbf28a283462adbd05d81c5c68fc9aa1f8bdb832f2530070d4388678423fa502"
+        },
+        "local_conditions": {
+          "longitudinal_distance_m": 6.0
+        },
+        "best_dps": {
+          "static": 90.96618690955214
+        }
+      },
+      "opencv_motion": {
+        "attempts": {
+          "translation": [
+            {
+              "dps": 42.25389099498777,
+              "seconds": 20.116490575999936,
+              "hits": 85,
+              "shots": 160,
+              "panel": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/opencv_motion/translation_1_scores.json",
+              "panel_sha256": "7dc69da36c55711fd264894a2ea341331dc8ae24127e3af40db0b1cd74d50f46"
+            },
+            {
+              "dps": 44.74041278737287,
+              "seconds": 20.116041492,
+              "hits": 90,
+              "shots": 161,
+              "panel": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/opencv_motion/translation_2_scores.json",
+              "panel_sha256": "2019402b8f7186fd6acf500f9fb3a1c650064d80ca32387e4a1b4977a5a3a482"
+            }
+          ],
+          "rotation": [
+            {
+              "dps": 18.376379316907766,
+              "seconds": 20.134543025000028,
+              "hits": 37,
+              "shots": 157,
+              "panel": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/opencv_motion/rotation_1_scores.json",
+              "panel_sha256": "55d4e56b71ed66bae5f0d4f7ead93403ff0e63ae502970cd912361927a89dcaf"
+            },
+            {
+              "dps": 21.85317340985812,
+              "seconds": 20.134375531999986,
+              "hits": 44,
+              "shots": 156,
+              "panel": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/opencv_motion/rotation_2_scores.json",
+              "panel_sha256": "d57dd8875411f405da35685a64b5c15c3bd6dc07b4dd2f0bd45fef02d215fe93"
+            }
+          ]
+        },
+        "process_returncodes": {
+          "gt_logger": 0,
+          "simulator": -6,
+          "training": 0
+        },
+        "config_sha256": {
+          "config.toml": "9d80736d569c6b83936e3a6722456270f40c63bf0b69b67665a33c68ead489de",
+          "simulation.yaml": "df87730a063f6fc90156d7280bb6022b0df397683773aeb81c898a03905dc74f",
+          "tracking_config.yaml": "dbf28a283462adbd05d81c5c68fc9aa1f8bdb832f2530070d4388678423fa502"
+        },
+        "local_conditions": {
+          "longitudinal_distance_m": 4.5,
+          "translation_peak_m_s": 1.0000000011426666,
+          "rotation_rad_s": 2.0
+        },
+        "best_dps": {
+          "translation": 44.74041278737287,
+          "rotation": 21.85317340985812
+        }
+      },
+      "hybrid_near": {
+        "attempts": {
+          "static": [
+            {
+              "dps": 90.39519148218525,
+              "seconds": 20.133814311999977,
+              "hits": 182,
+              "shots": 182,
+              "panel": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/hybrid_near/static_1_scores.json",
+              "panel_sha256": "080634971ea22ae7d7565cae9f2714cbeae4b075d32fb370ddec07feec12799f"
+            },
+            {
+              "dps": 90.39885056812474,
+              "seconds": 20.13299935300001,
+              "hits": 182,
+              "shots": 182,
+              "panel": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/hybrid_near/static_2_scores.json",
+              "panel_sha256": "e8dc6f2af1ff92e58d0cb700974f4a3c3c5f0fcfb12eb7dccb08eb2bf45b4d55"
+            }
+          ]
+        },
+        "process_returncodes": {
+          "pose_gpu": 0,
+          "gt_logger": 0,
+          "simulator": 0,
+          "training": 0
+        },
+        "config_sha256": {
+          "config.toml": "c357784f391defad62d3cedc32a5ef1938cab2d2dfd53c45d277200e960cd01b",
+          "simulation.yaml": "df87730a063f6fc90156d7280bb6022b0df397683773aeb81c898a03905dc74f",
+          "tracking_config.yaml": "dbf28a283462adbd05d81c5c68fc9aa1f8bdb832f2530070d4388678423fa502"
+        },
+        "local_conditions": {
+          "longitudinal_distance_m": 3.0
+        },
+        "best_dps": {
+          "static": 90.39885056812474
+        }
+      },
+      "hybrid_far": {
+        "attempts": {
+          "static": [
+            {
+              "dps": 67.10918071028084,
+              "seconds": 20.116472674999976,
+              "hits": 135,
+              "shots": 143,
+              "panel": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/hybrid_far/static_1_scores.json",
+              "panel_sha256": "f84e248015f2dd4151937cd33dca8abf933847338d94d764c6e92743c7a2e2dd"
+            },
+            {
+              "dps": 84.43226214488246,
+              "seconds": 20.134483629999945,
+              "hits": 170,
+              "shots": 171,
+              "panel": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/hybrid_far/static_2_scores.json",
+              "panel_sha256": "5bdfabc7e992b180deb8a18888d761e83edf501a551d11846417d4ded31b4afc"
+            }
+          ]
+        },
+        "process_returncodes": {
+          "pose_gpu": 0,
+          "gt_logger": 0,
+          "simulator": -6,
+          "training": 0
+        },
+        "config_sha256": {
+          "config.toml": "6041915f4b1794a502b07e27cc732072dd2a7578cbe426a9a93b5f6adaff8a6b",
+          "simulation.yaml": "df87730a063f6fc90156d7280bb6022b0df397683773aeb81c898a03905dc74f",
+          "tracking_config.yaml": "dbf28a283462adbd05d81c5c68fc9aa1f8bdb832f2530070d4388678423fa502"
+        },
+        "local_conditions": {
+          "longitudinal_distance_m": 6.0
+        },
+        "best_dps": {
+          "static": 84.43226214488246
+        }
+      },
+      "hybrid_motion": {
+        "attempts": {
+          "translation": [
+            {
+              "dps": 42.21548449746238,
+              "seconds": 20.134792011000005,
+              "hits": 85,
+              "shots": 159,
+              "panel": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/hybrid_motion/translation_1_scores.json",
+              "panel_sha256": "ce060ce99d9cbce223a37da5e4660bf4350ee220c3b4b60431faa810581ff6b8"
+            },
+            {
+              "dps": 40.23468088041661,
+              "seconds": 20.131885782999973,
+              "hits": 81,
+              "shots": 156,
+              "panel": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/hybrid_motion/translation_2_scores.json",
+              "panel_sha256": "77bb45c5a5d56847505fa156521f82498c508eca03eb42facd6b01f88e4b5b06"
+            }
+          ],
+          "rotation": [
+            {
+              "dps": 26.843806471968122,
+              "seconds": 20.116372116000004,
+              "hits": 54,
+              "shots": 148,
+              "panel": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/hybrid_motion/rotation_1_scores.json",
+              "panel_sha256": "c14187c98e5366d9b3d6c976d29e5d236fef1af9fb87b2e4e4dab524d77ff984"
+            },
+            {
+              "dps": 23.342720231479856,
+              "seconds": 20.134757018000016,
+              "hits": 47,
+              "shots": 148,
+              "panel": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/hybrid_motion/rotation_2_scores.json",
+              "panel_sha256": "af6c14116c945503f7d57560f2594fdec01bddd36d9f3d452ab746d1e436e8ee"
+            }
+          ]
+        },
+        "process_returncodes": {
+          "pose_gpu": 0,
+          "gt_logger": 0,
+          "simulator": 0,
+          "training": 0
+        },
+        "config_sha256": {
+          "config.toml": "9d80736d569c6b83936e3a6722456270f40c63bf0b69b67665a33c68ead489de",
+          "simulation.yaml": "df87730a063f6fc90156d7280bb6022b0df397683773aeb81c898a03905dc74f",
+          "tracking_config.yaml": "dbf28a283462adbd05d81c5c68fc9aa1f8bdb832f2530070d4388678423fa502"
+        },
+        "local_conditions": {
+          "longitudinal_distance_m": 4.5,
+          "translation_peak_m_s": 1.0000000011426666,
+          "rotation_rad_s": 2.0
+        },
+        "best_dps": {
+          "translation": 42.21548449746238,
+          "rotation": 26.843806471968122
+        }
+      }
+    },
+    "valid_attempts": 16,
+    "provenance": [
+      {
+        "recorded_path": "/home/minsu/RM/hnurmvision_edu/build-final/training",
+        "recorded_sha256": "818f0cc71b21b02d3aef4bdb7592d5677552227353735558bf62bbe43f03b691",
+        "current_sha256": "818f0cc71b21b02d3aef4bdb7592d5677552227353735558bf62bbe43f03b691",
+        "status": "verified"
+      },
+      {
+        "recorded_path": "/home/minsu/RM/hnurmvision_edu/configs/lesson05_tracking.yaml",
+        "recorded_sha256": "dbf28a283462adbd05d81c5c68fc9aa1f8bdb832f2530070d4388678423fa502",
+        "current_sha256": "dbf28a283462adbd05d81c5c68fc9aa1f8bdb832f2530070d4388678423fa502",
+        "status": "verified"
+      },
+      {
+        "recorded_path": "/home/minsu/RM/hnurmvision_edu/configs/simulation.yaml",
+        "recorded_sha256": "b492204537201357bbd6be797ce89fa1e8a5c5bc9b96c38b2ea798c77324a9b8",
+        "current_sha256": "b492204537201357bbd6be797ce89fa1e8a5c5bc9b96c38b2ea798c77324a9b8",
+        "status": "verified"
+      },
+      {
+        "recorded_path": "/home/minsu/RM/hnurmvision_edu/experiments/bench.py",
+        "recorded_sha256": "e5255d5fcd3a467aec37269155b92afcf74e0226e88c68fe18fd6ca6c5d0e1b6",
+        "current_sha256": "5c7bc862c7fb29c3b2d42b693081f11e45aa7d86f304e4154168cd42640b5a2f",
+        "status": "verified_at_archive_path",
+        "archive_path": "/home/minsu/RM/work-far/experiments/bench.py"
+      },
+      {
+        "recorded_path": "/home/minsu/RM/hnurmvision_edu/include/ballistics.hpp",
+        "recorded_sha256": "5bb2896c8e2dbf4f0289fcb32294067ca5ac1d8071e7139cee4ae1590cff0771",
+        "current_sha256": "5bb2896c8e2dbf4f0289fcb32294067ca5ac1d8071e7139cee4ae1590cff0771",
+        "status": "verified"
+      },
+      {
+        "recorded_path": "/home/minsu/RM/hnurmvision_edu/include/fire_control.hpp",
+        "recorded_sha256": "16b48155aef0ccce549c0abeb3a678ad8ee1f26134b5444e0f6c0fe38fbb6e6e",
+        "current_sha256": "16b48155aef0ccce549c0abeb3a678ad8ee1f26134b5444e0f6c0fe38fbb6e6e",
+        "status": "verified"
+      },
+      {
+        "recorded_path": "/home/minsu/RM/hnurmvision_edu/include/lessons.hpp",
+        "recorded_sha256": "29b68f2095901de9d35d2c08fd546239eb372b196683f2c1d81b3c25b6591996",
+        "current_sha256": "29b68f2095901de9d35d2c08fd546239eb372b196683f2c1d81b3c25b6591996",
+        "status": "verified"
+      },
+      {
+        "recorded_path": "/home/minsu/RM/hnurmvision_edu/include/pose_history.hpp",
+        "recorded_sha256": "253caa30db344b0800b24306e6cbe34511ae075463d80630c0b9c8df59c79640",
+        "current_sha256": "253caa30db344b0800b24306e6cbe34511ae075463d80630c0b9c8df59c79640",
+        "status": "verified"
+      },
+      {
+        "recorded_path": "/home/minsu/RM/hnurmvision_edu/include/pose_inference.hpp",
+        "recorded_sha256": "f0e030952bdefef00b17db5e98f21580d37eb9d8aeb5c493ce8004c8f776b588",
+        "current_sha256": "f0e030952bdefef00b17db5e98f21580d37eb9d8aeb5c493ce8004c8f776b588",
+        "status": "verified"
+      },
+      {
+        "recorded_path": "/home/minsu/RM/hnurmvision_edu/include/realtime_processor.hpp",
+        "recorded_sha256": "a6bee4215f988631f93eff60af06db8ebd74f08774d9d33547d3c5b7c2265529",
+        "current_sha256": "a6bee4215f988631f93eff60af06db8ebd74f08774d9d33547d3c5b7c2265529",
+        "status": "verified"
+      },
+      {
+        "recorded_path": "/home/minsu/RM/hnurmvision_edu/include/tracking_state.hpp",
+        "recorded_sha256": "a108c47846dd769841e7b08f34d0ee7923eca532a2c4f0bbd8426b68f4983e83",
+        "current_sha256": "a108c47846dd769841e7b08f34d0ee7923eca532a2c4f0bbd8426b68f4983e83",
+        "status": "verified"
+      },
+      {
+        "recorded_path": "/home/minsu/RM/hnurmvision_edu/include/types.hpp",
+        "recorded_sha256": "00ec07a09abffeb56f2bdc3b99d7b162695d5e9aae726a62f4f31ac1741e6734",
+        "current_sha256": "00ec07a09abffeb56f2bdc3b99d7b162695d5e9aae726a62f4f31ac1741e6734",
+        "status": "verified"
+      },
+      {
+        "recorded_path": "/home/minsu/RM/hnurmvision_edu/io/config.cpp",
+        "recorded_sha256": "f3e88966c0f9e2a2c38d44ffb97feed3aa9aab0baee5e7875c2c5774f4ba612b",
+        "current_sha256": "f3e88966c0f9e2a2c38d44ffb97feed3aa9aab0baee5e7875c2c5774f4ba612b",
+        "status": "verified"
+      },
+      {
+        "recorded_path": "/home/minsu/RM/hnurmvision_edu/io/config.hpp",
+        "recorded_sha256": "86a647e524b022641c529d6393ecab43d953fc8c18e16d45bce6f2bb6133bb54",
+        "current_sha256": "86a647e524b022641c529d6393ecab43d953fc8c18e16d45bce6f2bb6133bb54",
+        "status": "verified"
+      },
+      {
+        "recorded_path": "/home/minsu/RM/hnurmvision_edu/io/io_context.hpp",
+        "recorded_sha256": "e9bf7e89f97888be802dda2a27a38962936939b43bca7e43870a4ea772babacd",
+        "current_sha256": "e9bf7e89f97888be802dda2a27a38962936939b43bca7e43870a4ea772babacd",
+        "status": "verified"
+      },
+      {
+        "recorded_path": "/home/minsu/RM/hnurmvision_edu/lessons/lesson02_io.cpp",
+        "recorded_sha256": "5ccba224b5c39d1309c0afdecb64894ce021161a910f1b64447755aa18f3612d",
+        "current_sha256": "5ccba224b5c39d1309c0afdecb64894ce021161a910f1b64447755aa18f3612d",
+        "status": "verified"
+      },
+      {
+        "recorded_path": "/home/minsu/RM/hnurmvision_edu/lessons/lesson03_detection.cpp",
+        "recorded_sha256": "7959ddd951faa2672b0251a0db1a712e8b36c14156b5bf7875736bf2dd3c3d10",
+        "current_sha256": "7959ddd951faa2672b0251a0db1a712e8b36c14156b5bf7875736bf2dd3c3d10",
+        "status": "verified"
+      },
+      {
+        "recorded_path": "/home/minsu/RM/hnurmvision_edu/lessons/lesson04_tracking.cpp",
+        "recorded_sha256": "854ff53d3af2497c9893c0b759eda2952753118ac2a3a87e7627215e85322424",
+        "current_sha256": "854ff53d3af2497c9893c0b759eda2952753118ac2a3a87e7627215e85322424",
+        "status": "verified"
+      },
+      {
+        "recorded_path": "/home/minsu/RM/hnurmvision_edu/lessons/lesson05_aiming.cpp",
+        "recorded_sha256": "5787d51defb35d342aad4e9d6723dc4704effdec146ad24ed6b45f292b001962",
+        "current_sha256": "5787d51defb35d342aad4e9d6723dc4704effdec146ad24ed6b45f292b001962",
+        "status": "verified"
+      },
+      {
+        "recorded_path": "/home/minsu/RM/hnurmvision_edu/scripts/pose_gpu_server.py",
+        "recorded_sha256": "57548b3540186576ad86a33595af8e3cba0c1d4201578ae91230028f8ce633ee",
+        "current_sha256": "57548b3540186576ad86a33595af8e3cba0c1d4201578ae91230028f8ce633ee",
+        "status": "verified"
+      },
+      {
+        "recorded_path": "/home/minsu/RM/hnurmvision_edu/simulation/simulator/config.toml",
+        "recorded_sha256": "c357784f391defad62d3cedc32a5ef1938cab2d2dfd53c45d277200e960cd01b",
+        "current_sha256": "c357784f391defad62d3cedc32a5ef1938cab2d2dfd53c45d277200e960cd01b",
+        "status": "verified"
+      },
+      {
+        "recorded_path": "/home/minsu/RM/hnurmvision_edu/simulation/simulator/target/release/daedalus",
+        "recorded_sha256": "8a83c8cbd454523f24285e0bbb087097149fc238e7af67afe12efe9065adfa4c",
+        "current_sha256": "576ab07b22da23d609dba67838a3c3d6709023a15c71ac339bb8ba35bbf02b6a",
+        "status": "historical_file_unresolved"
+      },
+      {
+        "recorded_path": "/home/minsu/RM/hnurmvision_edu/src/lesson04_demo.cpp",
+        "recorded_sha256": "674e7b4f7527b7a0cc55972916e7a9746bb2f3f6c810cd65cc2746a7a787f9e8",
+        "current_sha256": "674e7b4f7527b7a0cc55972916e7a9746bb2f3f6c810cd65cc2746a7a787f9e8",
+        "status": "verified"
+      },
+      {
+        "recorded_path": "/home/minsu/RM/hnurmvision_edu/src/lesson04_runtime.cpp",
+        "recorded_sha256": "171eed0c07db25aa7c42f15ca9e6d4bec7f5f13cee0b11f10fb866723801b606",
+        "current_sha256": "171eed0c07db25aa7c42f15ca9e6d4bec7f5f13cee0b11f10fb866723801b606",
+        "status": "verified"
+      },
+      {
+        "recorded_path": "/home/minsu/RM/hnurmvision_edu/src/main.cpp",
+        "recorded_sha256": "1176900d713bbc0353753c8c983ee8048d4cdc67070b5c09cbe1e6d0ff6e5d7a",
+        "current_sha256": "1176900d713bbc0353753c8c983ee8048d4cdc67070b5c09cbe1e6d0ff6e5d7a",
+        "status": "verified"
+      },
+      {
+        "recorded_path": "/home/minsu/RM/hnurmvision_edu/src/pose_inference.cpp",
+        "recorded_sha256": "64d31b99cf56852c5d962f2f9854fade34fd8255a00426c7d31be20cb65b8eb0",
+        "current_sha256": "64d31b99cf56852c5d962f2f9854fade34fd8255a00426c7d31be20cb65b8eb0",
+        "status": "verified"
+      },
+      {
+        "recorded_path": "/home/minsu/RM/hnurmvision_edu/src/realtime_processor.cpp",
+        "recorded_sha256": "4ff89eeefd17dc6b5be056f30f458829d0c444c398a957eb7b3edb49ef4e00f9",
+        "current_sha256": "4ff89eeefd17dc6b5be056f30f458829d0c444c398a957eb7b3edb49ef4e00f9",
+        "status": "verified"
+      },
+      {
+        "recorded_path": "/home/minsu/RM/week3/week3_submission/03_improved_pose/weights/best.pt",
+        "recorded_sha256": "e21b731f46ee78efed4e5ce046efb712d6ab00c0767bd9da9a78372e38f4fc8f",
+        "current_sha256": "e21b731f46ee78efed4e5ce046efb712d6ab00c0767bd9da9a78372e38f4fc8f",
+        "status": "verified"
+      }
+    ],
+    "official_normalized_score": null
+  },
+  "coursework": {
+    "manifest_files_verified": {
+      "lesson04_ready": 10,
+      "final_20261121": 15
+    },
+    "videos": {
+      "/home/minsu/RM/hnurmvision_edu/submission/week2_io_demo_paste.mp4": {
+        "frames": 828,
+        "seconds": 55.2,
+        "sha256": "3038f621be199ef1a521551e95ab38af0709e88fc1d5d6a507775eeda2b5352b"
+      },
+      "/home/minsu/RM/week3/week3_submission/01_recording/armor_tracking_demo.mp4": {
+        "frames": 480,
+        "seconds": 19.2,
+        "sha256": "a4c4fe80acbd3f3ab849201b8f4b1843a8bdc13bfc53d8ad0d546e4f0058e811"
+      },
+      "/home/minsu/RM/hnurmvision_edu/submission/lesson04_ready/lesson04_demo.mp4": {
+        "frames": 884,
+        "seconds": 44.2,
+        "sha256": "d16bd180a54a1e6827311e686989e9426684762eda302bf90af14f47b28a7e27"
+      },
+      "/home/minsu/RM/hnurmvision_edu/submission/week05/final_20261121/static_target.mp4": {
+        "frames": 619,
+        "seconds": 30.95,
+        "sha256": "f04aca21ecf0123a6d23eab3c3f77b520ff32bc533231dd8689d503d352ccdd8"
+      },
+      "/home/minsu/RM/hnurmvision_edu/submission/week05/final_20261121/moving_target.mp4": {
+        "frames": 617,
+        "seconds": 30.85,
+        "sha256": "fe0360be28a9cbc9242c6235d478dc7085fce3a75aaf8109dc04af1de1724056"
+      }
+    },
+    "week3_weights_verified": [
+      "best.pt",
+      "last.pt"
+    ]
+  }
+}

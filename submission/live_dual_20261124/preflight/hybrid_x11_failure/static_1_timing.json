@@ -1,0 +1,14 @@
+{
+  "scene": "static",
+  "attempt": 1,
+  "score_slot": 0,
+  "start": 1832.615914609,
+  "stop": 1862.7466380685,
+  "failures": {
+    "recorder": {
+      "returncode": 1,
+      "at": 1835.970718443
+    }
+  },
+  "recording_returncode": 1
+}

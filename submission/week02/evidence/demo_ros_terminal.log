@@ -1,0 +1,112 @@
+WEEK 2 IO | REAL SIMULATION | allow_fire=false
+Open -> Read (keyboard) -> Write (STOP) -> Close
+/home/minsu/RM/hnurmvision_edu
+feature/minsuhnu-agent-practice
+
+[1/4 OPEN] $ ros2 node list
+/robomaster/simulator
+/training_io
+
+$ ros2 topic list (IO topics)
+/image_raw
+/vision_receive_data
+/vision_send_data
+
+[2/4 READ] Live camera + keyboard gimbal motion
+Simulator: F5 disables auto-aim; arrows move gimbal. No Space.
+
+[3/4 WRITE] $ ros2 topic echo /vision_send_data --once
+header:
+  stamp:
+    sec: 1793526801
+    nanosec: 482217579
+  frame_id: gimbal_link
+target_state:
+  data: 0
+target_type:
+  data: 0
+pitch: 0.0
+yaw: 0.0
+delta_pitch: 0.0
+delta_yaw: 0.0
+target_distance: 0.0
+original_yout: 0.0
+vel_x: 0.0
+vel_y: 0.0
+vel_yaw: 0.0
+control_id: 0.0
+---
+Expected: target_state=0, target_distance=0, frame=gimbal_link
+
+[4/4 CLOSE] Press q in camera; independent subscriber verifies STOP + silence
+Exit triggered: q
+{
+  "trigger": "q",
+  "trigger_at_seconds": 3,
+  "observed_messages": 431,
+  "last_events": [
+    [
+      2.9827251950000573,
+      0,
+      0.0
+    ],
+    [
+      2.984981480999977,
+      0,
+      0.0
+    ],
+    [
+      2.993323829000019,
+      0,
+      0.0
+    ],
+    [
+      2.997259144000054,
+      0,
+      0.0
+    ],
+    [
+      3.001083471000129,
+      0,
+      0.0
+    ],
+    [
+      3.350366681000196,
+      0,
+      0.0
+    ],
+    [
+      3.3505529960002605,
+      0,
+      0.0
+    ],
+    [
+      3.350721693000196,
+      0,
+      0.0
+    ],
+    [
+      3.350886186000025,
+      0,
+      0.0
+    ],
+    [
+      3.351047344000108,
+      0,
+      0.0
+    ]
+  ],
+  "last_message": [
+    3.351047344000108,
+    0,
+    0.0
+  ],
+  "messages_after_4s": 0,
+  "publishers_after_exit": 0
+}
+
+$ ros2 node list (training_io should be absent)
+/robomaster/simulator
+
+PASS: final STOP; no messages after exit; publisher count=0.
+See training terminal: IO closed / Training-exit=0

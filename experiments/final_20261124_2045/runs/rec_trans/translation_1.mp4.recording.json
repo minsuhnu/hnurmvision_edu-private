@@ -1,0 +1,9 @@
+{
+  "method": "actual X11 window pixels via GStreamer ximagesrc, remote readback",
+  "xid": 35651588,
+  "frames": 440,
+  "fps": 20,
+  "wall_duration_s": 22.140651426999284,
+  "width": 1600,
+  "height": 900
+}

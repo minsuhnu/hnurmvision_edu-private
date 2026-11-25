@@ -1,0 +1,89 @@
+{
+  "out": "/home/minsu/RM/hnurmvision_edu/experiments/round7/motion_model_06",
+  "ok": true,
+  "command": "experiments/bench.py --out experiments/round7/motion_model_06 --detector opencv --scenes translation,rotation --seconds 20 --attempts 2 --lock --binary build/training --tracking configs/lesson05_tracking.yaml --sim-yaml configs/simulation.yaml --sim-set training.targets_x=-6.5 --sim-set training.translation_period=3.14159265",
+  "started_at_epoch": 1795568473.473,
+  "wall_seconds": 105.046,
+  "lock_wait_seconds": 0.0,
+  "scenes": [
+    "translation",
+    "rotation"
+  ],
+  "attempts_per_scene": 2,
+  "seconds_per_window": 20.0,
+  "detector": "opencv",
+  "observe_only": false,
+  "attempts_total": 4,
+  "attempts_ok": 4,
+  "scores": {
+    "translation_1": {
+      "scene": "translation",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 151,
+      "hits": 127,
+      "accuracy_percent": 84.10596026490066,
+      "dps": 63.08062063671616,
+      "off_target": 0,
+      "test_seconds": 20.132966150000033
+    },
+    "translation_2": {
+      "scene": "translation",
+      "attempt": 2,
+      "status": "ok",
+      "shots": 142,
+      "hits": 104,
+      "accuracy_percent": 73.2394366197183,
+      "dps": 51.656978805931395,
+      "off_target": 0,
+      "test_seconds": 20.132807299999982
+    },
+    "rotation_1": {
+      "scene": "rotation",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 100,
+      "hits": 14,
+      "accuracy_percent": 14.0,
+      "dps": 6.952562124931221,
+      "off_target": 0,
+      "test_seconds": 20.136461564000044
+    },
+    "rotation_2": {
+      "scene": "rotation",
+      "attempt": 2,
+      "status": "ok",
+      "shots": 115,
+      "hits": 17,
+      "accuracy_percent": 14.782608695652174,
+      "dps": 8.443604805495259,
+      "off_target": 0,
+      "test_seconds": 20.133580847999987
+    }
+  },
+  "training_restarts": [],
+  "failures": [],
+  "cleanup_killed": [],
+  "process_returns": {
+    "gt_logger@28368": 0,
+    "simulator@28369": -11,
+    "training@28459": 0
+  },
+  "notes": [],
+  "artifacts": {
+    "run_json": "/home/minsu/RM/hnurmvision_edu/experiments/round7/motion_model_06/run.json",
+    "gt_jsonl": "/home/minsu/RM/hnurmvision_edu/experiments/round7/motion_model_06/gt.jsonl",
+    "panel_pngs": [
+      "/home/minsu/RM/hnurmvision_edu/experiments/round7/motion_model_06/translation_1_panel.png",
+      "/home/minsu/RM/hnurmvision_edu/experiments/round7/motion_model_06/translation_2_panel.png",
+      "/home/minsu/RM/hnurmvision_edu/experiments/round7/motion_model_06/rotation_1_panel.png",
+      "/home/minsu/RM/hnurmvision_edu/experiments/round7/motion_model_06/rotation_2_panel.png"
+    ],
+    "scores_jsons": [
+      "/home/minsu/RM/hnurmvision_edu/experiments/round7/motion_model_06/translation_1_scores.json",
+      "/home/minsu/RM/hnurmvision_edu/experiments/round7/motion_model_06/translation_2_scores.json",
+      "/home/minsu/RM/hnurmvision_edu/experiments/round7/motion_model_06/rotation_1_scores.json",
+      "/home/minsu/RM/hnurmvision_edu/experiments/round7/motion_model_06/rotation_2_scores.json"
+    ]
+  }
+}

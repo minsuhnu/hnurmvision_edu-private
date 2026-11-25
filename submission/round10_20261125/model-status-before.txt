@@ -1,0 +1,9 @@
+## main
+ M CMakeLists.txt
+ M README.md
+ M include/detection.hpp
+ M scripts/benchmark.py
+ M src/lesson03_detection.cpp
+ M src/replay.cpp
+?? scripts/compare_benchmarks.py
+?? tests/

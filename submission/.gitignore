@@ -1,0 +1,5 @@
+# Keep the evidence referenced by the verification report.
+!week02/evidence/*.log
+# Python helper runtime cache is not a submission artifact.
+__pycache__/
+*.pyc

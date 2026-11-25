@@ -1,0 +1,170 @@
+{
+  "argv": [
+    "experiments/bench.py",
+    "--out",
+    "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/render/opencv_baseline",
+    "--detector",
+    "opencv",
+    "--scenes",
+    "static",
+    "--seconds",
+    "7",
+    "--attempts",
+    "1",
+    "--attempt-retries",
+    "0",
+    "--binary",
+    "/home/minsu/RM/hnurmvision_edu/build-final/training",
+    "--observe-only",
+    "--no-gt",
+    "--images",
+    "--image-every",
+    "90",
+    "--lock",
+    "--sim-set",
+    "training.targets_x=-8.0",
+    "--sim-set",
+    "render.illuminance=500.0",
+    "--sim-set",
+    "render.shadows=false"
+  ],
+  "out": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/render/opencv_baseline",
+  "started_at_epoch": 1795535034.271,
+  "finished_at_epoch": 1795535052.016,
+  "started_monotonic": 1363.466307,
+  "finished_monotonic": 1381.21175,
+  "wall_seconds": 17.745,
+  "lock_wait_seconds": 0.0,
+  "scenes": [
+    "static"
+  ],
+  "attempts_per_scene": 1,
+  "seconds_per_window": 7.0,
+  "settle_seconds": 2.0,
+  "detector": "opencv",
+  "observe_only": true,
+  "sim_overrides": {
+    "training.targets_x": "-8.0",
+    "render.illuminance": "500.0",
+    "render.shadows": "false"
+  },
+  "ok": true,
+  "aborted": null,
+  "actions": [
+    {
+      "key": "F8",
+      "t": 1368.30174,
+      "t_before": 1368.251528,
+      "t_after": 1368.351953,
+      "purpose": "initial clear",
+      "elapsed_s": 4.835
+    },
+    {
+      "key": "F8",
+      "t": 1369.983843,
+      "t_before": 1369.933733,
+      "t_after": 1370.033952,
+      "purpose": "clear window (static_1)",
+      "elapsed_s": 6.518
+    },
+    {
+      "key": "F7",
+      "t": 1372.165478,
+      "t_before": 1372.115365,
+      "t_after": 1372.215591,
+      "purpose": "start scored window (static_1)",
+      "elapsed_s": 8.699
+    },
+    {
+      "key": "F7",
+      "t": 1379.29601,
+      "t_before": 1379.24591,
+      "t_after": 1379.346111,
+      "purpose": "stop scored window (static_1)",
+      "elapsed_s": 15.83
+    },
+    {
+      "key": "F9",
+      "t": 1379.927469,
+      "t_before": 1379.877386,
+      "t_after": 1379.977552,
+      "purpose": "export scores (static_1, press 1)",
+      "elapsed_s": 16.461
+    }
+  ],
+  "launches": [
+    {
+      "role": "simulator",
+      "log": "simulator.log",
+      "cmd": [
+        "/home/minsu/RM/hnurmvision_edu/simulation/simulator/target/release/daedalus"
+      ],
+      "pid": 14518,
+      "started_monotonic": 1363.498535,
+      "started_after_run_s": 0.032
+    },
+    {
+      "role": "training",
+      "log": "training.log",
+      "cmd": [
+        "/home/minsu/RM/hnurmvision_edu/build-final/training",
+        "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/render/opencv_baseline/simulation.yaml"
+      ],
+      "pid": 14594,
+      "started_monotonic": 1364.007824,
+      "started_after_run_s": 0.542
+    }
+  ],
+  "attempts": [
+    {
+      "scene": "static",
+      "attempt": 1,
+      "score_slot": 0,
+      "status": "ok",
+      "failures": [],
+      "retries": [],
+      "panel_png": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/render/opencv_baseline/static_1_panel.png",
+      "scores_json": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/render/opencv_baseline/static_1_scores.json",
+      "stem": "static_1",
+      "start": 1372.165477891,
+      "end": 1379.29601,
+      "wall_seconds": 7.130532559500125,
+      "score": {
+        "accuracy_percent": 0.0,
+        "damage": 0.0,
+        "dps": 0.0,
+        "hits": 0,
+        "off_target": 0,
+        "shots": 0,
+        "target": 0,
+        "test_seconds": 7.131994872000006
+      },
+      "export": {
+        "damage_per_hit": 10.0
+      },
+      "scored_ok": true,
+      "other_slots_clean": true
+    }
+  ],
+  "failures": [],
+  "training_restarts": [],
+  "cleanup_killed": [],
+  "process_returns": [
+    {
+      "role": "simulator",
+      "pid": 14518,
+      "started_monotonic": 1363.498534,
+      "returncode": -6
+    },
+    {
+      "role": "training",
+      "pid": 14594,
+      "started_monotonic": 1364.007823,
+      "returncode": 0
+    }
+  ],
+  "notes": [
+    "simulator exited with SIGABRT during shutdown; scores were exported before this and are unaffected (known Daedalus shutdown behaviour)"
+  ],
+  "provenance": "provenance.json"
+}

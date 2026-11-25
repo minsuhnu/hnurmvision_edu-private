@@ -1,0 +1,17 @@
+group,session,exported_panels,sim_exit,training_exit,notes,raw_exit
+historical_assessment,opencv_near,2,-6,0,simulator exited with SIGABRT during shutdown; scores were exported before this and are unaffected (known Daedalus shutdown behaviour),submission/assessment_20261124_irK8Rd/opencv_near/process_returns.json
+historical_assessment,opencv_far,2,-6,0,simulator exited with SIGABRT during shutdown; scores were exported before this and are unaffected (known Daedalus shutdown behaviour),submission/assessment_20261124_irK8Rd/opencv_far/process_returns.json
+historical_assessment,opencv_motion,4,-6,0,simulator exited with SIGABRT during shutdown; scores were exported before this and are unaffected (known Daedalus shutdown behaviour),submission/assessment_20261124_irK8Rd/opencv_motion/process_returns.json
+historical_assessment,hybrid_near,2,0,0,,submission/assessment_20261124_irK8Rd/hybrid_near/process_returns.json
+historical_assessment,hybrid_far,2,-6,0,simulator exited with SIGABRT during shutdown; scores were exported before this and are unaffected (known Daedalus shutdown behaviour),submission/assessment_20261124_irK8Rd/hybrid_far/process_returns.json
+historical_assessment,hybrid_motion,4,0,0,,submission/assessment_20261124_irK8Rd/hybrid_motion/process_returns.json
+round7,final_sweep_18/near,2,-6,0,simulator exited with SIGABRT during shutdown; scores were exported before this and are unaffected (known Daedalus shutdown behaviour),experiments/round7/final_sweep_18/near/process_returns.json
+round7,final_config_check_21,2,-6,0,simulator exited with SIGABRT during shutdown; scores were exported before this and are unaffected (known Daedalus shutdown behaviour),experiments/round7/final_config_check_21/process_returns.json
+round7,control_frozen_11,4,0,0,,experiments/round7/control_frozen_11/process_returns.json
+round7,base_hybrid_motion_19,4,-6,0,simulator exited with SIGABRT during shutdown; scores were exported before this and are unaffected (known Daedalus shutdown behaviour),experiments/round7/base_hybrid_motion_19/process_returns.json
+round7,final_coast_20/far_opencv_base,2,0,0,,experiments/round7/final_coast_20/far_opencv_base/process_returns.json
+round7,final_coast_20/far_hybrid_base,2,-6,0,simulator exited with SIGABRT during shutdown; scores were exported before this and are unaffected (known Daedalus shutdown behaviour),experiments/round7/final_coast_20/far_hybrid_base/process_returns.json
+round7,final_coast_20/far_opencv_new,2,-6,0,simulator exited with SIGABRT during shutdown; scores were exported before this and are unaffected (known Daedalus shutdown behaviour),experiments/round7/final_coast_20/far_opencv_new/process_returns.json
+round7,final_coast_20/far_hybrid_new,2,-6,0,simulator exited with SIGABRT during shutdown; scores were exported before this and are unaffected (known Daedalus shutdown behaviour),experiments/round7/final_coast_20/far_hybrid_new/process_returns.json
+round7,final_coast_20/motion_opencv_new,4,-6,0,simulator exited with SIGABRT during shutdown; scores were exported before this and are unaffected (known Daedalus shutdown behaviour),experiments/round7/final_coast_20/motion_opencv_new/process_returns.json
+round7,final_coast_20/motion_hybrid_new,4,-6,0,simulator exited with SIGABRT during shutdown; scores were exported before this and are unaffected (known Daedalus shutdown behaviour),experiments/round7/final_coast_20/motion_hybrid_new/process_returns.json

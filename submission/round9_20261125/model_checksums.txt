@@ -1,0 +1,2 @@
+models/best.pt: 成功
+models/armor_pose_640.onnx: 成功

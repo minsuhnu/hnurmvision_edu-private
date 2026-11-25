@@ -1,0 +1,21 @@
+{
+  "scene": "static",
+  "attempt": 1,
+  "score_slot": 0,
+  "start": 5672.121442985001,
+  "end": 5692.252133,
+  "wall_seconds": 20.130690462999155,
+  "failures": {},
+  "score": {
+    "accuracy_percent": 100.0,
+    "damage": 1810.0,
+    "dps": 89.8786920958316,
+    "hits": 181,
+    "off_target": 0,
+    "shots": 181,
+    "target": 0,
+    "test_seconds": 20.138254772000007
+  },
+  "status": "pending",
+  "training_died": false
+}

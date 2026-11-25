@@ -1,0 +1,58 @@
+{
+  "review_date": "2026-11-16",
+  "weekly_report": "completed_using_user_supplied_phase1_reports",
+  "source_archive_files": 65,
+  "files": [
+    {
+      "path": "learning_summary.md",
+      "bytes": 604,
+      "sha256": "f2d4e088ab866882e0f4d959ce949fc6afba1ec7692792d4f877283517194a01"
+    },
+    {
+      "path": "lesson04_acceptance_report.md",
+      "bytes": 9369,
+      "sha256": "36a156a99436558325c37aa7e3d0568c55126fee84f4a46703754b4b6b5795f3"
+    },
+    {
+      "path": "lesson04_algorithm_notes.md",
+      "bytes": 4985,
+      "sha256": "89162365c15666bafa15ce6281821da01775a9bd9fe7798f0915cb8b26dda70b"
+    },
+    {
+      "path": "lesson04_code.zip",
+      "bytes": 133989,
+      "sha256": "d23696c8a6ab0d4ec6955726aee6cd33957f311a54adfe559a6cf8d1eb6c758d"
+    },
+    {
+      "path": "lesson04_demo.mp4",
+      "bytes": 2027576,
+      "sha256": "d16bd180a54a1e6827311e686989e9426684762eda302bf90af14f47b28a7e27"
+    },
+    {
+      "path": "lesson04_open_source_comparison.md",
+      "bytes": 3833,
+      "sha256": "7d10c0d46447a9e9ef6c0bd97775bbda225698fabd349559cb7d1e0c7b386b94"
+    },
+    {
+      "path": "lesson04_weekly_report.md",
+      "bytes": 7825,
+      "sha256": "e90e820ced95ae8af0dbdffbc02fd520fa0a60a134922e36bc178f5d8fb477c8"
+    },
+    {
+      "path": "screenshots/lesson04_static.png",
+      "bytes": 619864,
+      "sha256": "cda7e41e8be326daaa6d2dd6a2a0056fcb6f91b08c7bb97d1a0ec27ab93f114a"
+    },
+    {
+      "path": "screenshots/lesson04_translation.png",
+      "bytes": 624933,
+      "sha256": "39e14949cec9ef1cd27c6f1297f5b4a094a8f61cdf853c0a8ba7c9d2085cb391"
+    },
+    {
+      "path": "submission_checklist.md",
+      "bytes": 843,
+      "sha256": "c7571637c73a3b08108fb0642fbe379967ffa72a6d6d011cd2ed30aa92067a86"
+    }
+  ],
+  "weekly_report_date": "2026-11-16"
+}

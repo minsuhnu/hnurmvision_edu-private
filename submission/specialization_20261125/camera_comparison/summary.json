@@ -1,0 +1,91 @@
+{
+  "binary_sha256": "8a83c8cbd454523f24285e0bbb087097149fc238e7af67afe12efe9065adfa4c",
+  "window_s": 3.0,
+  "pause_s": 1.0,
+  "results": {
+    "mixed_1": {
+      "transport": "mixed",
+      "close_method": "window_close",
+      "first_frame_s": 0.891,
+      "before_interrupt": {
+        "frames": 3,
+        "rate_hz": 1.02,
+        "interval_ms_p95": 999.37,
+        "message_age_ms_p95": 1017.57
+      },
+      "frames_during_pause": 0,
+      "resumed_first_frame_ms": 18.2,
+      "observed_gap_ms": 1130.4,
+      "after_interrupt": {
+        "frames": 4,
+        "rate_hz": 1.04,
+        "interval_ms_p95": 1002.51,
+        "message_age_ms_p95": 1123.02
+      },
+      "close_ms": 2315.1,
+      "returncode": 0,
+      "invalid_frames": 0
+    },
+    "udp_1": {
+      "transport": "udp",
+      "close_method": "window_close",
+      "first_frame_s": 4.597,
+      "before_interrupt": {
+        "frames": 0,
+        "rate_hz": null,
+        "interval_ms_p95": null,
+        "message_age_ms_p95": null
+      },
+      "error": "Camera stopped during the first observation window",
+      "close_ms": 2414.0,
+      "returncode": 0,
+      "invalid_frames": 0
+    },
+    "mixed_2": {
+      "transport": "mixed",
+      "close_method": "window_close",
+      "first_frame_s": 0.687,
+      "before_interrupt": {
+        "frames": 3,
+        "rate_hz": 1.01,
+        "interval_ms_p95": 1001.78,
+        "message_age_ms_p95": 1019.75
+      },
+      "frames_during_pause": 0,
+      "resumed_first_frame_ms": 19.7,
+      "observed_gap_ms": 1080.5,
+      "after_interrupt": {
+        "frames": 4,
+        "rate_hz": 1.03,
+        "interval_ms_p95": 1001.65,
+        "message_age_ms_p95": 1085.25
+      },
+      "close_ms": 2362.9,
+      "returncode": 0,
+      "invalid_frames": 0
+    },
+    "udp_2": {
+      "transport": "udp",
+      "close_method": "window_close",
+      "first_frame_s": 6.573,
+      "before_interrupt": {
+        "frames": 2,
+        "rate_hz": 1.0,
+        "interval_ms_p95": null,
+        "message_age_ms_p95": 1015.55
+      },
+      "frames_during_pause": 0,
+      "resumed_first_frame_ms": 57.1,
+      "observed_gap_ms": 1069.5,
+      "after_interrupt": {
+        "frames": 2,
+        "rate_hz": 1.08,
+        "interval_ms_p95": null,
+        "message_age_ms_p95": 1077.4
+      },
+      "close_ms": 2317.1,
+      "returncode": 0,
+      "invalid_frames": 0
+    }
+  }
+}

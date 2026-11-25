@@ -1,0 +1,278 @@
+[
+  {
+    "seconds": 0.0,
+    "action": "recording started",
+    "operator": "Codex through real X11 mouse events and individual clipboard paste operations"
+  },
+  {
+    "seconds": 1.832,
+    "action": "mouse click terminal",
+    "x": 600,
+    "y": 350
+  },
+  {
+    "seconds": 2.034,
+    "action": "pasted command",
+    "text": "pwd",
+    "paste_method": "Ctrl+Shift+V",
+    "shell_commands": 1,
+    "newline_count": 0
+  },
+  {
+    "seconds": 2.548,
+    "action": "executed command",
+    "text": "pwd"
+  },
+  {
+    "seconds": 3.86,
+    "action": "pasted command",
+    "text": "./scripts/run_simulator.sh",
+    "paste_method": "Ctrl+Shift+V",
+    "shell_commands": 1,
+    "newline_count": 0
+  },
+  {
+    "seconds": 4.373,
+    "action": "executed command",
+    "text": "./scripts/run_simulator.sh"
+  },
+  {
+    "seconds": 5.181,
+    "action": "simulator scene opened"
+  },
+  {
+    "seconds": 7.682,
+    "action": "mouse click terminal",
+    "x": 1850,
+    "y": 430
+  },
+  {
+    "seconds": 7.889,
+    "action": "pasted command",
+    "text": "./scripts/run_training.sh",
+    "paste_method": "Ctrl+Shift+V",
+    "shell_commands": 1,
+    "newline_count": 0
+  },
+  {
+    "seconds": 8.402,
+    "action": "executed command",
+    "text": "./scripts/run_training.sh"
+  },
+  {
+    "seconds": 8.908,
+    "action": "camera window opened"
+  },
+  {
+    "seconds": 11.377,
+    "action": "mouse click terminal",
+    "x": 1800,
+    "y": 1140
+  },
+  {
+    "seconds": 11.58,
+    "action": "pasted command",
+    "text": "source /opt/ros/humble/setup.bash",
+    "paste_method": "Ctrl+Shift+V",
+    "shell_commands": 1,
+    "newline_count": 0
+  },
+  {
+    "seconds": 12.093,
+    "action": "executed command",
+    "text": "source /opt/ros/humble/setup.bash"
+  },
+  {
+    "seconds": 13.197,
+    "action": "pasted command",
+    "text": "source simulation/install_interfaces/setup.bash",
+    "paste_method": "Ctrl+Shift+V",
+    "shell_commands": 1,
+    "newline_count": 0
+  },
+  {
+    "seconds": 13.71,
+    "action": "executed command",
+    "text": "source simulation/install_interfaces/setup.bash"
+  },
+  {
+    "seconds": 14.814,
+    "action": "pasted command",
+    "text": "export ROS_DOMAIN_ID=89",
+    "paste_method": "Ctrl+Shift+V",
+    "shell_commands": 1,
+    "newline_count": 0
+  },
+  {
+    "seconds": 15.326,
+    "action": "executed command",
+    "text": "export ROS_DOMAIN_ID=89"
+  },
+  {
+    "seconds": 16.433,
+    "action": "pasted command",
+    "text": "ros2 node list",
+    "paste_method": "Ctrl+Shift+V",
+    "shell_commands": 1,
+    "newline_count": 0
+  },
+  {
+    "seconds": 16.947,
+    "action": "executed command",
+    "text": "ros2 node list"
+  },
+  {
+    "seconds": 19.157,
+    "action": "pasted command",
+    "text": "ros2 topic list",
+    "paste_method": "Ctrl+Shift+V",
+    "shell_commands": 1,
+    "newline_count": 0
+  },
+  {
+    "seconds": 19.67,
+    "action": "executed command",
+    "text": "ros2 topic list"
+  },
+  {
+    "seconds": 22.785,
+    "action": "mouse click simulator",
+    "x": 1050,
+    "y": 690
+  },
+  {
+    "seconds": 22.866,
+    "action": "simulator key",
+    "key": "F5",
+    "hold_seconds": 0.08
+  },
+  {
+    "seconds": 24.668,
+    "action": "simulator key",
+    "key": "Right",
+    "hold_seconds": 0.1
+  },
+  {
+    "seconds": 26.44,
+    "action": "simulator key",
+    "key": "Up",
+    "hold_seconds": 0.07
+  },
+  {
+    "seconds": 28.604,
+    "action": "mouse click live camera",
+    "x": 430,
+    "y": 1100
+  },
+  {
+    "seconds": 30.617,
+    "action": "mouse click simulator",
+    "x": 1050,
+    "y": 690
+  },
+  {
+    "seconds": 30.718,
+    "action": "simulator key",
+    "key": "Left",
+    "hold_seconds": 0.1
+  },
+  {
+    "seconds": 32.491,
+    "action": "simulator key",
+    "key": "Down",
+    "hold_seconds": 0.07
+  },
+  {
+    "seconds": 34.658,
+    "action": "mouse click terminal",
+    "x": 1800,
+    "y": 1140
+  },
+  {
+    "seconds": 34.86,
+    "action": "pasted command",
+    "text": "ros2 topic echo /vision_send_data --once",
+    "paste_method": "Ctrl+Shift+V",
+    "shell_commands": 1,
+    "newline_count": 0
+  },
+  {
+    "seconds": 35.374,
+    "action": "executed command",
+    "text": "ros2 topic echo /vision_send_data --once"
+  },
+  {
+    "seconds": 40.0,
+    "action": "mouse click simulator",
+    "x": 1050,
+    "y": 690
+  },
+  {
+    "seconds": 40.056,
+    "action": "simulator key",
+    "key": "Right",
+    "hold_seconds": 0.055
+  },
+  {
+    "seconds": 41.813,
+    "action": "simulator key",
+    "key": "Left",
+    "hold_seconds": 0.055
+  },
+  {
+    "seconds": 43.976,
+    "action": "mouse click camera to close",
+    "x": 430,
+    "y": 1100
+  },
+  {
+    "seconds": 44.805,
+    "action": "camera q exit"
+  },
+  {
+    "seconds": 46.854,
+    "action": "mouse click terminal",
+    "x": 1850,
+    "y": 430
+  },
+  {
+    "seconds": 47.056,
+    "action": "pasted command",
+    "text": "echo $?",
+    "paste_method": "Ctrl+Shift+V",
+    "shell_commands": 1,
+    "newline_count": 0
+  },
+  {
+    "seconds": 47.57,
+    "action": "executed command",
+    "text": "echo $?"
+  },
+  {
+    "seconds": 50.038,
+    "action": "mouse click terminal",
+    "x": 1800,
+    "y": 1140
+  },
+  {
+    "seconds": 50.241,
+    "action": "pasted command",
+    "text": "ros2 node list",
+    "paste_method": "Ctrl+Shift+V",
+    "shell_commands": 1,
+    "newline_count": 0
+  },
+  {
+    "seconds": 50.753,
+    "action": "executed command",
+    "text": "ros2 node list"
+  },
+  {
+    "seconds": 53.256,
+    "action": "independent exit observer passed"
+  },
+  {
+    "seconds": 55.797,
+    "action": "recording finished"
+  }
+]

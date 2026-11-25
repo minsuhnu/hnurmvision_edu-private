@@ -1,0 +1,21 @@
+Main repository HEAD
+379eafde3a8d816039db0fe2b9beaa59a9f8408c
+Independent model repository HEAD
+506acecf1391b26fc260e8ec344402bb2059d7bc
+Git tree test entries (empty; both local files exist)
+?? test/lesson04_pnp_test.cpp
+?? test/lesson05_aiming_test.cpp
+Local package versions
+cmake	3.22.1-1ubuntu1.22.04.2
+fonts-dejavu-core	2.37-2build1
+fonts-freefont-ttf	20120503-10build1
+fonts-liberation2	2.1.5-1
+fonts-urw-base35	20200910-1
+python3-numpy	1:1.21.5-1ubuntu22.04.1
+python3-opencv	4.5.4+dfsg-9ubuntu4
+python3-pil	9.0.1-1ubuntu0.6
+ros-humble-rclpy	3.3.22-1jammy.20260907.213431
+ros-humble-sensor-msgs	4.9.2-1jammy.20260907.212033
+x11-utils	7.7+5build2
+xinput	1.6.3-1build2
+xserver-xephyr	2:21.1.4-2ubuntu1.7~22.04.16

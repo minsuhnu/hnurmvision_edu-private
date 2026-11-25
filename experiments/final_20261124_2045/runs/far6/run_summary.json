@@ -1,0 +1,73 @@
+{
+  "out": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6",
+  "ok": false,
+  "command": "experiments/bench.py --out experiments/final_20261124_2045/runs/far6 --scenes static --seconds 20 --attempts 2 --binary /home/minsu/RM/frozen/final_20261124_2045/training --tracking /home/minsu/RM/frozen/final_20261124_2045/configs/lesson05_tracking.yaml --sim-yaml /home/minsu/RM/frozen/final_20261124_2045/configs/simulation.yaml --sim-set training.targets_x=-5.0 --lock",
+  "started_at_epoch": 1795524733.058,
+  "wall_seconds": 81.727,
+  "lock_wait_seconds": 60.072,
+  "scenes": [
+    "static"
+  ],
+  "attempts_per_scene": 2,
+  "seconds_per_window": 20.0,
+  "detector": "opencv",
+  "attempts_total": 2,
+  "attempts_ok": 1,
+  "scores": {
+    "static_1": {
+      "scene": "static",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 144,
+      "hits": 141,
+      "accuracy_percent": 97.91666666666667,
+      "dps": 67.95240867159129,
+      "off_target": 0,
+      "test_seconds": 20.749816343000003
+    },
+    "static_2_r1": {
+      "scene": "static",
+      "attempt": 2,
+      "status": "invalid_score_window",
+      "shots": 216,
+      "hits": 214,
+      "accuracy_percent": 99.07407407407408,
+      "dps": 89.35585489248908,
+      "off_target": 0,
+      "test_seconds": 23.949186122999986
+    }
+  },
+  "training_restarts": [],
+  "failures": [
+    {
+      "kind": "invalid_score_window",
+      "stem": "static_2",
+      "test_seconds": 24.60319797600002
+    },
+    {
+      "kind": "attempt_invalid_score_window",
+      "stem": "static_2_r1"
+    }
+  ],
+  "cleanup_killed": [],
+  "process_returns": {
+    "gt_logger@79258": 0,
+    "simulator@79259": -6,
+    "training@79349": 0
+  },
+  "notes": [
+    "simulator exited with SIGABRT during shutdown; scores were exported before this and are unaffected (known Daedalus shutdown behaviour)"
+  ],
+  "artifacts": {
+    "run_json": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6/run.json",
+    "gt_jsonl": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6/gt.jsonl",
+    "panel_pngs": [
+      "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6/static_1_panel.png",
+      "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6/static_2_r1_panel.png"
+    ],
+    "scores_jsons": [
+      "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6/static_1_scores.json",
+      "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6/static_2_r1_scores.json"
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "out": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6b",
+  "ok": true,
+  "command": "experiments/bench.py --out experiments/final_20261124_2045/runs/far6b --scenes static --seconds 20 --attempts 2 --binary /home/minsu/RM/frozen/final_20261124_2045/training --tracking /home/minsu/RM/frozen/final_20261124_2045/configs/lesson05_tracking.yaml --sim-yaml /home/minsu/RM/frozen/final_20261124_2045/configs/simulation.yaml --sim-set training.targets_x=-5.0 --lock",
+  "started_at_epoch": 1795525073.702,
+  "wall_seconds": 55.151,
+  "lock_wait_seconds": 0.0,
+  "scenes": [
+    "static"
+  ],
+  "attempts_per_scene": 2,
+  "seconds_per_window": 20.0,
+  "detector": "opencv",
+  "attempts_total": 2,
+  "attempts_ok": 2,
+  "scores": {
+    "static_1": {
+      "scene": "static",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 137,
+      "hits": 124,
+      "accuracy_percent": 90.51094890510949,
+      "dps": 61.5874148560179,
+      "off_target": 0,
+      "test_seconds": 20.133983589000014
+    },
+    "static_2": {
+      "scene": "static",
+      "attempt": 2,
+      "status": "ok",
+      "shots": 148,
+      "hits": 140,
+      "accuracy_percent": 94.5945945945946,
+      "dps": 69.51965943300843,
+      "off_target": 0,
+      "test_seconds": 20.138188412000048
+    }
+  },
+  "training_restarts": [],
+  "failures": [],
+  "cleanup_killed": [],
+  "process_returns": {
+    "gt_logger@82216": 0,
+    "simulator@82218": -11,
+    "training@82319": 0
+  },
+  "notes": [],
+  "artifacts": {
+    "run_json": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6b/run.json",
+    "gt_jsonl": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6b/gt.jsonl",
+    "panel_pngs": [
+      "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6b/static_1_panel.png",
+      "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6b/static_2_panel.png"
+    ],
+    "scores_jsons": [
+      "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6b/static_1_scores.json",
+      "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/far6b/static_2_scores.json"
+    ]
+  }
+}

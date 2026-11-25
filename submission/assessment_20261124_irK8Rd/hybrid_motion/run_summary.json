@@ -1,0 +1,89 @@
+{
+  "out": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/hybrid_motion",
+  "ok": true,
+  "command": "experiments/bench.py --out /home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/hybrid_motion --detector hybrid --seconds 20 --attempts 2 --attempt-retries 0 --binary /home/minsu/RM/hnurmvision_edu/build-final/training --tracking /home/minsu/RM/hnurmvision_edu/configs/lesson05_tracking.yaml --sim-yaml /home/minsu/RM/hnurmvision_edu/configs/simulation.yaml --lock --scenes translation,rotation --sim-set training.targets_x=-6.5 --sim-set training.translation_period=3.14159265",
+  "started_at_epoch": 1795534590.251,
+  "wall_seconds": 106.893,
+  "lock_wait_seconds": 0.0,
+  "scenes": [
+    "translation",
+    "rotation"
+  ],
+  "attempts_per_scene": 2,
+  "seconds_per_window": 20.0,
+  "detector": "hybrid",
+  "attempts_total": 4,
+  "attempts_ok": 4,
+  "scores": {
+    "translation_1": {
+      "scene": "translation",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 159,
+      "hits": 85,
+      "accuracy_percent": 53.459119496855344,
+      "dps": 42.21548449746238,
+      "off_target": 0,
+      "test_seconds": 20.134792011000005
+    },
+    "translation_2": {
+      "scene": "translation",
+      "attempt": 2,
+      "status": "ok",
+      "shots": 156,
+      "hits": 81,
+      "accuracy_percent": 51.92307692307692,
+      "dps": 40.23468088041661,
+      "off_target": 0,
+      "test_seconds": 20.131885782999973
+    },
+    "rotation_1": {
+      "scene": "rotation",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 148,
+      "hits": 54,
+      "accuracy_percent": 36.486486486486484,
+      "dps": 26.843806471968122,
+      "off_target": 0,
+      "test_seconds": 20.116372116000004
+    },
+    "rotation_2": {
+      "scene": "rotation",
+      "attempt": 2,
+      "status": "ok",
+      "shots": 148,
+      "hits": 47,
+      "accuracy_percent": 31.756756756756758,
+      "dps": 23.342720231479856,
+      "off_target": 0,
+      "test_seconds": 20.134757018000016
+    }
+  },
+  "training_restarts": [],
+  "failures": [],
+  "cleanup_killed": [],
+  "process_returns": {
+    "pose_gpu@11562": 0,
+    "gt_logger@11611": 0,
+    "simulator@11612": 0,
+    "training@11702": 0
+  },
+  "notes": [],
+  "artifacts": {
+    "run_json": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/hybrid_motion/run.json",
+    "gt_jsonl": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/hybrid_motion/gt.jsonl",
+    "panel_pngs": [
+      "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/hybrid_motion/translation_1_panel.png",
+      "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/hybrid_motion/translation_2_panel.png",
+      "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/hybrid_motion/rotation_1_panel.png",
+      "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/hybrid_motion/rotation_2_panel.png"
+    ],
+    "scores_jsons": [
+      "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/hybrid_motion/translation_1_scores.json",
+      "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/hybrid_motion/translation_2_scores.json",
+      "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/hybrid_motion/rotation_1_scores.json",
+      "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/hybrid_motion/rotation_2_scores.json"
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "actions": [
+    {
+      "key": "F6",
+      "monotonic_before": 764.637204248,
+      "monotonic_after": 764.737762982
+    },
+    {
+      "key": "F6",
+      "monotonic_before": 765.218458597,
+      "monotonic_after": 765.318720012
+    },
+    {
+      "key": "F8",
+      "monotonic_before": 767.3003499,
+      "monotonic_after": 767.400532148
+    },
+    {
+      "key": "F7",
+      "monotonic_before": 768.633158282,
+      "monotonic_after": 768.733367734
+    },
+    {
+      "key": "F7",
+      "monotonic_before": 798.763796136,
+      "monotonic_after": 798.864098872
+    },
+    {
+      "key": "F9",
+      "monotonic_before": 799.395133827,
+      "monotonic_after": 799.495422606
+    },
+    {
+      "key": "F8",
+      "monotonic_before": 800.578423172,
+      "monotonic_after": 800.678631981
+    },
+    {
+      "key": "F7",
+      "monotonic_before": 802.011279405,
+      "monotonic_after": 802.111537498
+    },
+    {
+      "key": "F7",
+      "monotonic_before": 832.141898116,
+      "monotonic_after": 832.242107564
+    },
+    {
+      "key": "F9",
+      "monotonic_before": 832.772997126,
+      "monotonic_after": 832.873312338
+    }
+  ],
+  "process_returns": {
+    "rotation_2_record.log": 1,
+    "rotation_1_record.log": 0,
+    "training.log": 0,
+    "simulator.log": -6
+  }
+}

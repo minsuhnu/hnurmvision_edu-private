@@ -1,0 +1,32 @@
+2026-11-25T02:59:23.664389Z  WARN winit::platform_impl::linux::x11::xdisplay: error setting XSETTINGS; Xft options won't reload automatically
+2026-11-25T02:59:24.141713Z  WARN bevy_gltf::loader: Unknown vertex attribute COLOR_1
+2026-11-25T02:59:24.141741Z  WARN bevy_gltf::loader: Unknown vertex attribute COLOR_1
+2026-11-25T02:59:24.141747Z  WARN bevy_gltf::loader: Unknown vertex attribute COLOR_1
+2026-11-25T02:59:24.142366Z  WARN bevy_gltf::loader: Unknown vertex attribute COLOR_1
+2026-11-25T02:59:24.142374Z  WARN bevy_gltf::loader: Unknown vertex attribute COLOR_1
+2026-11-25T02:59:24.142377Z  WARN bevy_gltf::loader: Unknown vertex attribute COLOR_1
+2026-11-25T02:59:24.142970Z  WARN bevy_gltf::loader: Unknown vertex attribute COLOR_1
+2026-11-25T02:59:24.142979Z  WARN bevy_gltf::loader: Unknown vertex attribute COLOR_1
+2026-11-25T02:59:24.142985Z  WARN bevy_gltf::loader: Unknown vertex attribute COLOR_1
+2026-11-25T02:59:24.143484Z  WARN bevy_gltf::loader: Unknown vertex attribute COLOR_1
+2026-11-25T02:59:24.143490Z  WARN bevy_gltf::loader: Unknown vertex attribute COLOR_1
+2026-11-25T02:59:24.143494Z  WARN bevy_gltf::loader: Unknown vertex attribute COLOR_1
+2026-11-25T02:59:24.144030Z  WARN bevy_gltf::loader: Unknown vertex attribute COLOR_1
+2026-11-25T02:59:24.144037Z  WARN bevy_gltf::loader: Unknown vertex attribute COLOR_1
+2026-11-25T02:59:24.144041Z  WARN bevy_gltf::loader: Unknown vertex attribute COLOR_1
+2026-11-25T02:59:24.146241Z  WARN bevy_gltf::loader: Unknown vertex attribute COLOR_1
+2026-11-25T02:59:24.146249Z  WARN bevy_gltf::loader: Unknown vertex attribute COLOR_1
+2026-11-25T02:59:24.146252Z  WARN bevy_gltf::loader: Unknown vertex attribute COLOR_1
+2026-11-25T02:59:24.146582Z  WARN bevy_gltf::loader: Unknown vertex attribute COLOR_1
+2026-11-25T02:59:24.146586Z  WARN bevy_gltf::loader: Unknown vertex attribute COLOR_1
+2026-11-25T02:59:24.146589Z  WARN bevy_gltf::loader: Unknown vertex attribute COLOR_1
+2026-11-25T02:59:24.146932Z  WARN bevy_gltf::loader: Unknown vertex attribute COLOR_1
+2026-11-25T02:59:24.146938Z  WARN bevy_gltf::loader: Unknown vertex attribute COLOR_1
+2026-11-25T02:59:24.146941Z  WARN bevy_gltf::loader: Unknown vertex attribute COLOR_1
+2026-11-25T02:59:24.147263Z  WARN bevy_gltf::loader: Unknown vertex attribute COLOR_1
+2026-11-25T02:59:24.147268Z  WARN bevy_gltf::loader: Unknown vertex attribute COLOR_1
+2026-11-25T02:59:24.147270Z  WARN bevy_gltf::loader: Unknown vertex attribute COLOR_1
+2026-11-25T02:59:24.147600Z  WARN bevy_gltf::loader: Unknown vertex attribute COLOR_1
+2026-11-25T02:59:24.147608Z  WARN bevy_gltf::loader: Unknown vertex attribute COLOR_1
+2026-11-25T02:59:24.147611Z  WARN bevy_gltf::loader: Unknown vertex attribute COLOR_1
+2026-11-25T02:59:29.356134Z ERROR rodio::stream: audio stream error: Buffer underrun/overrun occurred.

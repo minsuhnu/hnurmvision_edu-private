@@ -1,0 +1,61 @@
+[INFO] [1793526290.457264454] [training_io]: IO opened: subscribed to image and feedback topics.
+[INFO] [1793526290.504227466] [training_io]: yaw=-115.72 deg pitch=7.89 deg bullet_speed=25.0 m/s image_age=26.3 ms feedback_rx_delta=12.9 ms
+IO rounds=100 frames=72 input=ready control=0 allow_fire=0
+[INFO] [1793526291.504856802] [training_io]: yaw=-115.72 deg pitch=7.89 deg bullet_speed=25.0 m/s image_age=26.6 ms feedback_rx_delta=22.7 ms
+IO rounds=200 frames=167 input=ready control=0 allow_fire=0
+IO rounds=300 frames=238 input=ready control=0 allow_fire=0
+[INFO] [1793526292.507074214] [training_io]: yaw=-115.72 deg pitch=7.89 deg bullet_speed=25.0 m/s image_age=30.1 ms feedback_rx_delta=21.3 ms
+IO rounds=400 frames=315 input=ready control=0 allow_fire=0
+[INFO] [1793526293.515256075] [training_io]: yaw=-115.72 deg pitch=7.89 deg bullet_speed=25.0 m/s image_age=24.4 ms feedback_rx_delta=19.0 ms
+IO rounds=500 frames=394 input=ready control=0 allow_fire=0
+IO rounds=600 frames=465 input=waiting control=0 allow_fire=0
+[INFO] [1793526294.538249071] [training_io]: yaw=-115.72 deg pitch=7.89 deg bullet_speed=25.0 m/s image_age=19.6 ms feedback_rx_delta=15.6 ms
+IO rounds=700 frames=533 input=waiting control=0 allow_fire=0
+[INFO] [1793526295.541113304] [training_io]: yaw=-115.72 deg pitch=7.89 deg bullet_speed=25.0 m/s image_age=23.4 ms feedback_rx_delta=15.5 ms
+IO rounds=800 frames=601 input=waiting control=0 allow_fire=0
+IO rounds=900 frames=678 input=ready control=0 allow_fire=0
+[INFO] [1793526296.609264025] [training_io]: yaw=-115.72 deg pitch=7.89 deg bullet_speed=25.0 m/s image_age=21.8 ms feedback_rx_delta=12.7 ms
+IO rounds=1000 frames=745 input=waiting control=0 allow_fire=0
+[INFO] [1793526297.611955860] [training_io]: yaw=-115.72 deg pitch=7.89 deg bullet_speed=25.0 m/s image_age=24.6 ms feedback_rx_delta=22.8 ms
+IO rounds=1100 frames=822 input=ready control=0 allow_fire=0
+IO rounds=1200 frames=881 input=ready control=0 allow_fire=0
+[INFO] [1793526298.616502335] [training_io]: yaw=-115.72 deg pitch=7.89 deg bullet_speed=25.0 m/s image_age=27.5 ms feedback_rx_delta=19.9 ms
+IO rounds=1300 frames=947 input=ready control=0 allow_fire=0
+[INFO] [1793526299.628836773] [training_io]: yaw=-115.72 deg pitch=7.89 deg bullet_speed=25.0 m/s image_age=25.4 ms feedback_rx_delta=21.0 ms
+IO rounds=1400 frames=1006 input=waiting control=0 allow_fire=0
+[INFO] [1793526300.629751694] [training_io]: yaw=-115.72 deg pitch=7.89 deg bullet_speed=25.0 m/s image_age=24.6 ms feedback_rx_delta=22.4 ms
+IO rounds=1500 frames=1060 input=waiting control=0 allow_fire=0
+IO rounds=1600 frames=1129 input=ready control=0 allow_fire=0
+[INFO] [1793526301.636869057] [training_io]: yaw=-115.72 deg pitch=7.89 deg bullet_speed=25.0 m/s image_age=31.8 ms feedback_rx_delta=26.6 ms
+IO rounds=1700 frames=1190 input=waiting control=0 allow_fire=0
+[INFO] [1793526302.644044316] [training_io]: yaw=-115.72 deg pitch=7.89 deg bullet_speed=25.0 m/s image_age=26.4 ms feedback_rx_delta=23.4 ms
+IO rounds=1800 frames=1261 input=ready control=0 allow_fire=0
+IO rounds=1900 frames=1323 input=ready control=0 allow_fire=0
+[INFO] [1793526303.657540434] [training_io]: yaw=-115.72 deg pitch=7.89 deg bullet_speed=25.0 m/s image_age=21.8 ms feedback_rx_delta=13.8 ms
+IO rounds=2000 frames=1398 input=waiting control=0 allow_fire=0
+[INFO] [1793526304.663863511] [training_io]: yaw=-115.72 deg pitch=7.89 deg bullet_speed=25.0 m/s image_age=24.0 ms feedback_rx_delta=18.4 ms
+IO rounds=2100 frames=1472 input=waiting control=0 allow_fire=0
+IO rounds=2200 frames=1533 input=waiting control=0 allow_fire=0
+[INFO] [1793526305.731675499] [training_io]: yaw=-115.72 deg pitch=7.89 deg bullet_speed=25.0 m/s image_age=24.0 ms feedback_rx_delta=18.1 ms
+IO rounds=2300 frames=1587 input=ready control=0 allow_fire=0
+[INFO] [1793526306.734487211] [training_io]: yaw=-115.72 deg pitch=7.89 deg bullet_speed=25.0 m/s image_age=26.4 ms feedback_rx_delta=23.8 ms
+IO rounds=2400 frames=1660 input=ready control=0 allow_fire=0
+IO rounds=2500 frames=1740 input=ready control=0 allow_fire=0
+[INFO] [1793526307.737978863] [training_io]: yaw=-115.72 deg pitch=7.89 deg bullet_speed=25.0 m/s image_age=27.9 ms feedback_rx_delta=23.2 ms
+IO rounds=2600 frames=1819 input=waiting control=0 allow_fire=0
+[INFO] [1793526308.815378741] [training_io]: yaw=-115.72 deg pitch=7.89 deg bullet_speed=25.0 m/s image_age=27.7 ms feedback_rx_delta=23.0 ms
+IO rounds=2700 frames=1885 input=waiting control=0 allow_fire=0
+IO rounds=2800 frames=1961 input=ready control=0 allow_fire=0
+[INFO] [1793526309.819338037] [training_io]: yaw=-115.72 deg pitch=7.89 deg bullet_speed=25.0 m/s image_age=27.1 ms feedback_rx_delta=23.8 ms
+IO rounds=2900 frames=2036 input=ready control=0 allow_fire=0
+[INFO] [1793526310.831762356] [training_io]: yaw=-115.72 deg pitch=7.89 deg bullet_speed=25.0 m/s image_age=21.2 ms feedback_rx_delta=14.0 ms
+IO rounds=3000 frames=2111 input=waiting control=0 allow_fire=0
+IO rounds=3100 frames=2196 input=waiting control=0 allow_fire=0
+[INFO] [1793526311.837963015] [training_io]: yaw=-115.72 deg pitch=7.89 deg bullet_speed=25.0 m/s image_age=29.0 ms feedback_rx_delta=22.6 ms
+IO rounds=3200 frames=2259 input=ready control=0 allow_fire=0
+[INFO] [1793526312.845795060] [training_io]: yaw=-115.72 deg pitch=7.89 deg bullet_speed=25.0 m/s image_age=26.6 ms feedback_rx_delta=23.0 ms
+IO rounds=3300 frames=2327 input=ready control=0 allow_fire=0
+IO rounds=3400 frames=2398 input=ready control=0 allow_fire=0
+[INFO] [1793526313.848861544] [training_io]: yaw=-115.72 deg pitch=7.89 deg bullet_speed=25.0 m/s image_age=24.0 ms feedback_rx_delta=19.9 ms
+[INFO] [1793526313.890932116] [training_io]: IO closing: STOP published (state=0 distance=0).
+IO closed: executor joined; ROS resources released.

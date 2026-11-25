@@ -1,0 +1,7 @@
+{
+  "actions": [],
+  "process_returns": {
+    "training.log": -6,
+    "simulator.log": 0
+  }
+}

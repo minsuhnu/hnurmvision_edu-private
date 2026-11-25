@@ -1,0 +1,23 @@
+{
+  "transport": "udp",
+  "close_method": "window_close",
+  "first_frame_s": 6.573,
+  "before_interrupt": {
+    "frames": 2,
+    "rate_hz": 1.0,
+    "interval_ms_p95": null,
+    "message_age_ms_p95": 1015.55
+  },
+  "frames_during_pause": 0,
+  "resumed_first_frame_ms": 57.1,
+  "observed_gap_ms": 1069.5,
+  "after_interrupt": {
+    "frames": 2,
+    "rate_hz": 1.08,
+    "interval_ms_p95": null,
+    "message_age_ms_p95": 1077.4
+  },
+  "close_ms": 2317.1,
+  "returncode": 0,
+  "invalid_frames": 0
+}

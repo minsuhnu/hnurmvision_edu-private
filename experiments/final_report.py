@@ -208,10 +208,28 @@ def render(report, runs):
             if entry.get("scores_json"):
                 lines.append("  - 计分导出：" + entry["scores_json"])
     lines.append("")
+    lines.append("## 7. 口径与备注（必读）")
+    lines.append("")
+    lines.append("- 全部数据为 Daedalus 仿真闭环、计分面板口径；ground truth 仅用于离线评估，"
+                 "不参与在线控制。")
+    lines.append("- 计分：DPS = 有效命中伤害 / 统计时长；每次 attempt 另有计分面板截图"
+                 "（见第 6 节证据文件清单）。单轮 DPS 方差较大（尤其旋转靶），结论用多 attempt"
+                 "的 best/mean、跨 session 的 mean±std，以及「可转化上界 DPS」。")
+    lines.append("- 后端：默认 opencv；hybrid 需要额外的 CUDA pose worker（独立进程 + 权重文件），"
+                 "两种后端各自独立可运行，本报告中 hybrid 结果依赖 GPU/权重（见 provenance）。")
+    lines.append("- 可转化上界 DPS = (Armor 命中 + QueryFailure 可转化 + Body 可转化) × 单发伤害 / "
+                 "统计时长；QF 是仿真 swept 命中判定在旋转板上的数值失败（其轨迹终点到 GT 装甲板"
+                 "中心距离与真实命中相当），计入上界属推断，报告同时给出实际 DPS。")
+    lines.append("- GT 口径：gt /tf 已是 map 系；GT armor CENTER 与真实板面中心存在约 6cm 系统"
+                 "几何差，绝对位置/距离仅作参考，相对运动与时序可信。")
+    lines.append("- 失败/异常结果保留：见 experiments/notes/README.md 的失败实验一节与"
+                 " final_checks.md 的失败项（如 scoreboard 计时异常的 attempt 已被判无效并重试）。")
+    lines.append("")
     lines.append("---")
     lines.append("")
     lines.append("生成：python3 experiments/final_report.py --out <dir> label=run_dir ...；"
-                 "单 run 指标由 experiments/analyze_run.py 产出。")
+                 "单 run 指标由 experiments/analyze_run.py 产出，验收检查由 "
+                 "experiments/final_checks.py 产出。")
     return "\n".join(lines) + "\n"
 
 

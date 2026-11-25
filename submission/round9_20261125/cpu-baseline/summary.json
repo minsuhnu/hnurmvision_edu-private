@@ -1,0 +1,293 @@
+{
+  "device": "cpu",
+  "reference_tolerance_px": 8,
+  "rounds": [
+    {
+      "round": 1,
+      "wall_seconds": 3.814255809000315,
+      "preparation_ms": 0.44642199918598635,
+      "backend_timing": {
+        "opencv": {
+          "child_wall_ms": 833.4061870000369,
+          "child_fps": 57.594964794757246,
+          "first_frames": {
+            "frames": 4,
+            "read_ms": {
+              "p50": 14.292850000000001,
+              "p95": 16.184095
+            },
+            "detect_ms": {
+              "p50": 4.407305,
+              "p95": 4.595496
+            },
+            "write_ms": {
+              "p50": 0.025132,
+              "p95": 0.02902095
+            }
+          },
+          "later_frames": {
+            "frames": 44,
+            "read_ms": {
+              "p50": 10.25405,
+              "p95": 15.122334999999998
+            },
+            "detect_ms": {
+              "p50": 2.9729799999999997,
+              "p95": 3.3846760000000002
+            },
+            "write_ms": {
+              "p50": 0.005452,
+              "p95": 0.0100774
+            }
+          }
+        },
+        "hybrid": {
+          "child_wall_ms": 2954.7039309991305,
+          "child_fps": 16.245282478697906,
+          "first_frames": {
+            "frames": 4,
+            "read_ms": {
+              "p50": 14.1299,
+              "p95": 16.440835
+            },
+            "detect_ms": {
+              "p50": 129.50395,
+              "p95": 223.82604999999998
+            },
+            "write_ms": {
+              "p50": 0.032104,
+              "p95": 0.034969650000000005
+            }
+          },
+          "later_frames": {
+            "frames": 44,
+            "read_ms": {
+              "p50": 10.791,
+              "p95": 11.148990000000001
+            },
+            "detect_ms": {
+              "p50": 2.511035,
+              "p95": 212.84285
+            },
+            "write_ms": {
+              "p50": 0.0055905,
+              "p95": 0.01133625
+            }
+          }
+        }
+      },
+      "conditions": {
+        "baseline": {
+          "opencv": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 12,
+            "in_background_test_regions": 0
+          },
+          "hybrid": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 12,
+            "in_background_test_regions": 0,
+            "correct_reference_class": 48
+          }
+        }
+      }
+    },
+    {
+      "round": 2,
+      "wall_seconds": 3.893305307999981,
+      "preparation_ms": 0.4543699997157091,
+      "backend_timing": {
+        "opencv": {
+          "child_wall_ms": 912.3003069998958,
+          "child_fps": 52.61425391584953,
+          "first_frames": {
+            "frames": 4,
+            "read_ms": {
+              "p50": 16.20845,
+              "p95": 16.93697
+            },
+            "detect_ms": {
+              "p50": 4.227955,
+              "p95": 4.5085175
+            },
+            "write_ms": {
+              "p50": 0.0242205,
+              "p95": 0.027383849999999998
+            }
+          },
+          "later_frames": {
+            "frames": 44,
+            "read_ms": {
+              "p50": 14.505,
+              "p95": 14.989285
+            },
+            "detect_ms": {
+              "p50": 2.8774100000000002,
+              "p95": 3.2805800000000005
+            },
+            "write_ms": {
+              "p50": 0.003945000000000001,
+              "p95": 0.0066112
+            }
+          }
+        },
+        "hybrid": {
+          "child_wall_ms": 2953.211541998826,
+          "child_fps": 16.25349194169548,
+          "first_frames": {
+            "frames": 4,
+            "read_ms": {
+              "p50": 12.0277,
+              "p95": 12.70702
+            },
+            "detect_ms": {
+              "p50": 133.1475,
+              "p95": 225.64409999999998
+            },
+            "write_ms": {
+              "p50": 0.033672,
+              "p95": 0.03724625
+            }
+          },
+          "later_frames": {
+            "frames": 44,
+            "read_ms": {
+              "p50": 10.79275,
+              "p95": 11.09032
+            },
+            "detect_ms": {
+              "p50": 2.449805,
+              "p95": 212.82530000000003
+            },
+            "write_ms": {
+              "p50": 0.005307,
+              "p95": 0.0117178
+            }
+          }
+        }
+      },
+      "conditions": {
+        "baseline": {
+          "opencv": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 12,
+            "in_background_test_regions": 0
+          },
+          "hybrid": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 12,
+            "in_background_test_regions": 0,
+            "correct_reference_class": 48
+          }
+        }
+      }
+    },
+    {
+      "round": 3,
+      "wall_seconds": 3.9246636650004803,
+      "preparation_ms": 0.4699340006482089,
+      "backend_timing": {
+        "opencv": {
+          "child_wall_ms": 906.5651969995088,
+          "child_fps": 52.947102049435955,
+          "first_frames": {
+            "frames": 4,
+            "read_ms": {
+              "p50": 14.347949999999999,
+              "p95": 17.06507
+            },
+            "detect_ms": {
+              "p50": 4.47716,
+              "p95": 4.571413
+            },
+            "write_ms": {
+              "p50": 0.025711,
+              "p95": 0.02628005
+            }
+          },
+          "later_frames": {
+            "frames": 44,
+            "read_ms": {
+              "p50": 14.34445,
+              "p95": 14.90789
+            },
+            "detect_ms": {
+              "p50": 2.913385,
+              "p95": 3.4587665000000003
+            },
+            "write_ms": {
+              "p50": 0.0042734999999999995,
+              "p95": 0.00957815
+            }
+          }
+        },
+        "hybrid": {
+          "child_wall_ms": 2992.103068000688,
+          "child_fps": 16.042228128215324,
+          "first_frames": {
+            "frames": 4,
+            "read_ms": {
+              "p50": 15.6892,
+              "p95": 16.626985
+            },
+            "detect_ms": {
+              "p50": 142.6775,
+              "p95": 222.89205
+            },
+            "write_ms": {
+              "p50": 0.032188499999999995,
+              "p95": 0.03262775
+            }
+          },
+          "later_frames": {
+            "frames": 44,
+            "read_ms": {
+              "p50": 10.74775,
+              "p95": 11.085835
+            },
+            "detect_ms": {
+              "p50": 2.5774049999999997,
+              "p95": 212.4106
+            },
+            "write_ms": {
+              "p50": 0.005816,
+              "p95": 0.0116091
+            }
+          }
+        }
+      },
+      "conditions": {
+        "baseline": {
+          "opencv": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 12,
+            "in_background_test_regions": 0
+          },
+          "hybrid": {
+            "frames": 48,
+            "reference_located": 48,
+            "outside_reference_candidates": 12,
+            "in_background_test_regions": 0,
+            "correct_reference_class": 48
+          }
+        }
+      }
+    }
+  ],
+  "cuda_worker_ready_seconds": null,
+  "cuda_worker": null,
+  "model_sha256": {
+    "models/best.pt": "e21b731f46ee78efed4e5ce046efb712d6ab00c0767bd9da9a78372e38f4fc8f",
+    "models/armor_pose_640.onnx": "d1f6190826a6f92f94e2a58840c67c47094e194cfb535b1aa7a88479600f615b"
+  },
+  "python_opencv_version": "4.5.4",
+  "reuse_prepared": false,
+  "frame_interval_ms": null,
+  "replay_sha256": "adb0cb6f672c49484c65b0e5805846e29b6239f61b4be1a8c17e3e4fbfd06d5c",
+  "manifest_sha256": "c7662abcc024e2c14fd6a6f1ee33edf4b023456e49ddb205762a49ceb600db44"
+}

@@ -1,0 +1,148 @@
+{
+  "checks": [
+    {
+      "type": "deliverable",
+      "path": "/home/minsu/RM/hnurmvision_edu/submission/week05/final_20261121/static_target.mp4",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "type": "deliverable",
+      "path": "/home/minsu/RM/hnurmvision_edu/submission/week05/final_20261121/moving_target.mp4",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "type": "deliverable",
+      "path": "/home/minsu/RM/hnurmvision_edu/submission/week05/final_20261121/static_target.png",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "type": "deliverable",
+      "path": "/home/minsu/RM/hnurmvision_edu/submission/week05/final_20261121/moving_target.png",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "type": "deliverable",
+      "path": "/home/minsu/RM/hnurmvision_edu/submission/week05/final_20261121/static_target_detection.png",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "type": "deliverable",
+      "path": "/home/minsu/RM/hnurmvision_edu/submission/week05/final_20261121/moving_target_detection.png",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "type": "deliverable",
+      "path": "/home/minsu/RM/hnurmvision_edu/submission/week05/final_20261121/learning_summary.md",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "type": "deliverable",
+      "path": "/home/minsu/RM/hnurmvision_edu/submission/week05/final_20261121/acceptance_report.md",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "type": "deliverable",
+      "path": "/home/minsu/RM/hnurmvision_edu/submission/week05/final_20261121/verification.json",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "type": "deliverable",
+      "path": "/home/minsu/RM/hnurmvision_edu/submission/week05/final_20261121/prediction_evidence.json",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "type": "deliverable",
+      "path": "/home/minsu/RM/hnurmvision_edu/submission/week05/final_20261121/static_target_scores.json",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "type": "deliverable",
+      "path": "/home/minsu/RM/hnurmvision_edu/submission/week05/final_20261121/moving_target_scores.json",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "type": "deliverable",
+      "path": "/home/minsu/RM/hnurmvision_edu/submission/week05/final_20261121/config.toml",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "type": "deliverable",
+      "path": "/home/minsu/RM/hnurmvision_edu/submission/week05/final_20261121/simulation.yaml",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "type": "deliverable",
+      "path": "/home/minsu/RM/hnurmvision_edu/submission/week05/final_20261121/run.json",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "type": "source_or_binary",
+      "path": "/home/minsu/RM/hnurmvision_edu/lessons/lesson05_aiming.cpp",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "type": "source_or_binary",
+      "path": "/home/minsu/RM/hnurmvision_edu/lessons/lesson02_io.cpp",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "type": "source_or_binary",
+      "path": "/home/minsu/RM/hnurmvision_edu/src/realtime_processor.cpp",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "type": "source_or_binary",
+      "path": "/home/minsu/RM/hnurmvision_edu/src/main.cpp",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "type": "source_or_binary",
+      "path": "/home/minsu/RM/hnurmvision_edu/configs/lesson05_tracking.yaml",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "type": "source_or_binary",
+      "path": "/home/minsu/RM/hnurmvision_edu/simulation/simulator/config.toml",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "type": "source_or_binary",
+      "path": "/home/minsu/RM/hnurmvision_edu/simulation/simulator/target/release/daedalus",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "type": "source_or_binary",
+      "path": "/home/minsu/RM/hnurmvision_edu/build-week05/training",
+      "exists": true,
+      "sha256_match": true
+    }
+  ],
+  "result_age_in_preview_all_session": {
+    "median_ms": 56.799546,
+    "p95_ms": 64.042103,
+    "max_ms": 85.085624
+  },
+  "scope": "Integrity recheck; no new hit-rate experiment and no video rewrite"
+}

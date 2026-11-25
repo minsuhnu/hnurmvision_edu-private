@@ -1,0 +1,54 @@
+{
+  "source": "/home/minsu/RM/hnurmvision_edu-model/samples/run04_translation_08.jpg",
+  "source_sha256": "88b8861ad417b4123595d5aae5f63999de896b5770dd5d5268de22e6ff14790a",
+  "backends": {
+    "opencv": {
+      "frame": 1,
+      "detections": [
+        {
+          "center": [
+            946.8878784,
+            647.7561646
+          ],
+          "class_id": -1,
+          "label": "unknown",
+          "confidence": 0.9478712678
+        },
+        {
+          "center": [
+            898.5819702,
+            483.7636719
+          ],
+          "class_id": -1,
+          "label": "unknown",
+          "confidence": 0.7289053202
+        }
+      ],
+      "image": "opencv/1.png"
+    },
+    "hybrid": {
+      "frame": 1,
+      "detections": [
+        {
+          "center": [
+            946.8878784,
+            647.7561646
+          ],
+          "class_id": 3,
+          "label": "B4",
+          "confidence": 0.6551279426
+        },
+        {
+          "center": [
+            898.5819702,
+            483.7636719
+          ],
+          "class_id": -1,
+          "label": "unknown",
+          "confidence": 0.7289053202
+        }
+      ],
+      "image": "hybrid/1.png"
+    }
+  }
+}

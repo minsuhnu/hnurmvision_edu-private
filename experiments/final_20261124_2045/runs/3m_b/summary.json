@@ -1,0 +1,7058 @@
+{
+  "run": {
+    "out": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b",
+    "argv": [
+      "experiments/bench.py",
+      "--out",
+      "experiments/final_20261124_2045/runs/3m_b",
+      "--scenes",
+      "static,translation,rotation",
+      "--seconds",
+      "20",
+      "--attempts",
+      "2",
+      "--binary",
+      "/home/minsu/RM/frozen/final_20261124_2045/training",
+      "--tracking",
+      "/home/minsu/RM/frozen/final_20261124_2045/configs/lesson05_tracking.yaml",
+      "--sim-yaml",
+      "/home/minsu/RM/frozen/final_20261124_2045/configs/simulation.yaml",
+      "--lock"
+    ],
+    "provenance": {
+      "argv": [
+        "experiments/bench.py",
+        "--out",
+        "experiments/final_20261124_2045/runs/3m_b",
+        "--scenes",
+        "static,translation,rotation",
+        "--seconds",
+        "20",
+        "--attempts",
+        "2",
+        "--binary",
+        "/home/minsu/RM/frozen/final_20261124_2045/training",
+        "--tracking",
+        "/home/minsu/RM/frozen/final_20261124_2045/configs/lesson05_tracking.yaml",
+        "--sim-yaml",
+        "/home/minsu/RM/frozen/final_20261124_2045/configs/simulation.yaml",
+        "--lock"
+      ],
+      "started_at_epoch": 1795524430.3762412,
+      "sim_overrides": {},
+      "inputs_sha256": {
+        "/home/minsu/RM/hnurmvision_edu/simulation/simulator/target/release/daedalus": "8a83c8cbd454523f24285e0bbb087097149fc238e7af67afe12efe9065adfa4c",
+        "/home/minsu/RM/frozen/final_20261124_2045/training": "818f0cc71b21b02d3aef4bdb7592d5677552227353735558bf62bbe43f03b691",
+        "/home/minsu/RM/frozen/final_20261124_2045/configs/lesson05_tracking.yaml": "dbf28a283462adbd05d81c5c68fc9aa1f8bdb832f2530070d4388678423fa502",
+        "/home/minsu/RM/frozen/final_20261124_2045/configs/simulation.yaml": "b492204537201357bbd6be797ce89fa1e8a5c5bc9b96c38b2ea798c77324a9b8",
+        "/home/minsu/RM/hnurmvision_edu/simulation/simulator/config.toml": "c357784f391defad62d3cedc32a5ef1938cab2d2dfd53c45d277200e960cd01b",
+        "/home/minsu/RM/hnurmvision_edu/experiments/bench.py": "e5255d5fcd3a467aec37269155b92afcf74e0226e88c68fe18fd6ca6c5d0e1b6",
+        "experiments/bench.py": "e5255d5fcd3a467aec37269155b92afcf74e0226e88c68fe18fd6ca6c5d0e1b6",
+        "/home/minsu/RM/hnurmvision_edu/src/lesson04_demo.cpp": "674e7b4f7527b7a0cc55972916e7a9746bb2f3f6c810cd65cc2746a7a787f9e8",
+        "/home/minsu/RM/hnurmvision_edu/src/lesson04_runtime.cpp": "171eed0c07db25aa7c42f15ca9e6d4bec7f5f13cee0b11f10fb866723801b606",
+        "/home/minsu/RM/hnurmvision_edu/src/main.cpp": "1176900d713bbc0353753c8c983ee8048d4cdc67070b5c09cbe1e6d0ff6e5d7a",
+        "/home/minsu/RM/hnurmvision_edu/src/pose_inference.cpp": "64d31b99cf56852c5d962f2f9854fade34fd8255a00426c7d31be20cb65b8eb0",
+        "/home/minsu/RM/hnurmvision_edu/src/realtime_processor.cpp": "4ff89eeefd17dc6b5be056f30f458829d0c444c398a957eb7b3edb49ef4e00f9",
+        "/home/minsu/RM/hnurmvision_edu/lessons/lesson02_io.cpp": "5ccba224b5c39d1309c0afdecb64894ce021161a910f1b64447755aa18f3612d",
+        "/home/minsu/RM/hnurmvision_edu/lessons/lesson03_detection.cpp": "7959ddd951faa2672b0251a0db1a712e8b36c14156b5bf7875736bf2dd3c3d10",
+        "/home/minsu/RM/hnurmvision_edu/lessons/lesson04_tracking.cpp": "854ff53d3af2497c9893c0b759eda2952753118ac2a3a87e7627215e85322424",
+        "/home/minsu/RM/hnurmvision_edu/lessons/lesson05_aiming.cpp": "5787d51defb35d342aad4e9d6723dc4704effdec146ad24ed6b45f292b001962",
+        "/home/minsu/RM/hnurmvision_edu/io/config.cpp": "f3e88966c0f9e2a2c38d44ffb97feed3aa9aab0baee5e7875c2c5774f4ba612b",
+        "/home/minsu/RM/hnurmvision_edu/io/config.hpp": "86a647e524b022641c529d6393ecab43d953fc8c18e16d45bce6f2bb6133bb54",
+        "/home/minsu/RM/hnurmvision_edu/io/io_context.hpp": "e9bf7e89f97888be802dda2a27a38962936939b43bca7e43870a4ea772babacd",
+        "/home/minsu/RM/hnurmvision_edu/include/ballistics.hpp": "5bb2896c8e2dbf4f0289fcb32294067ca5ac1d8071e7139cee4ae1590cff0771",
+        "/home/minsu/RM/hnurmvision_edu/include/fire_control.hpp": "16b48155aef0ccce549c0abeb3a678ad8ee1f26134b5444e0f6c0fe38fbb6e6e",
+        "/home/minsu/RM/hnurmvision_edu/include/lessons.hpp": "29b68f2095901de9d35d2c08fd546239eb372b196683f2c1d81b3c25b6591996",
+        "/home/minsu/RM/hnurmvision_edu/include/pose_history.hpp": "253caa30db344b0800b24306e6cbe34511ae075463d80630c0b9c8df59c79640",
+        "/home/minsu/RM/hnurmvision_edu/include/pose_inference.hpp": "f0e030952bdefef00b17db5e98f21580d37eb9d8aeb5c493ce8004c8f776b588",
+        "/home/minsu/RM/hnurmvision_edu/include/realtime_processor.hpp": "a6bee4215f988631f93eff60af06db8ebd74f08774d9d33547d3c5b7c2265529",
+        "/home/minsu/RM/hnurmvision_edu/include/tracking_state.hpp": "a108c47846dd769841e7b08f34d0ee7923eca532a2c4f0bbd8426b68f4983e83",
+        "/home/minsu/RM/hnurmvision_edu/include/types.hpp": "00ec07a09abffeb56f2bdc3b99d7b162695d5e9aae726a62f4f31ac1741e6734"
+      },
+      "scenes": [
+        "static",
+        "translation",
+        "rotation"
+      ],
+      "attempts": 2,
+      "seconds": 20.0,
+      "detector": "opencv",
+      "binary": "/home/minsu/RM/frozen/final_20261124_2045/training",
+      "tracking_config": "/home/minsu/RM/frozen/final_20261124_2045/configs/lesson05_tracking.yaml",
+      "training_config_template": "/home/minsu/RM/frozen/final_20261124_2045/configs/simulation.yaml"
+    },
+    "scenes": [
+      "static",
+      "translation",
+      "rotation"
+    ],
+    "attempts_per_scene": 2,
+    "targets_x_m": -8.0,
+    "target_distance_m": 3.0,
+    "detector": "opencv",
+    "seconds_per_window": 20.0,
+    "config": {
+      "training": {
+        "hit_detection": "swept",
+        "hit_debug": false,
+        "damage_per_hit": 10.0,
+        "enabled": true,
+        "observer": "[-11.0, 0.01, 0.0]",
+        "targets_x": -8.0,
+        "targets_y": 0.0,
+        "lane_spacing": 2.0,
+        "solo_target": true,
+        "translation_amplitude": 0.5,
+        "translation_period": 4.0,
+        "rotation_speed": 2.0
+      }
+    }
+  },
+  "timebase": {
+    "mono_at_sim_zero": 7043.948356919607,
+    "source": "armor_impact_minimisation",
+    "pitch_convention": 0.47901321156826954,
+    "yaw_convention": -0.0002689299799172318,
+    "muzzle_z": 0.08478360623121262,
+    "bullet_speed": 25.000000559578645,
+    "refine_delta_s": -0.058,
+    "refine_mean_dist_cm": 4.97,
+    "refine_samples": 411,
+    "yaw_convention_std_deg": 1.1652589586427051,
+    "pitch_convention_std_deg": 0.7004260480505657
+  },
+  "calibration": {
+    "pitch_convention": 0.47901321156826954,
+    "yaw_convention": -0.0002689299799172318,
+    "muzzle_z": 0.08478360623121262,
+    "bullet_speed": 25.000000559578645,
+    "yaw_convention_std_deg": 1.1652589586427051,
+    "pitch_convention_std_deg": 0.7004260480505657
+  },
+  "fire_config": {
+    "fire_tolerance_rad": 0.016,
+    "fire_pitch_tolerance_rad": 0.007,
+    "fire_command_jump_rad": 0.05,
+    "source": "simulation.yaml"
+  },
+  "attempts": [
+    {
+      "scene": "static",
+      "attempt": 1,
+      "stem": "static_1",
+      "status": "ok",
+      "start": 7051.3734802295,
+      "end": 7071.504103,
+      "wall_seconds": 20.13062277049994,
+      "boards": [
+        "armor_10",
+        "armor_11",
+        "armor_12",
+        "armor_13"
+      ],
+      "score": {
+        "accuracy_percent": 100.0,
+        "damage": 1810.0,
+        "dps": 89.89120695575608,
+        "hits": 181,
+        "off_target": 0,
+        "shots": 181,
+        "target": 0,
+        "test_seconds": 20.135451078000003
+      },
+      "panel_png": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/static_1_panel.png",
+      "scores_json": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/static_1_scores.json",
+      "failures": [],
+      "coverage": {
+        "frames": 894,
+        "target_position_frames": 894,
+        "target_position_unique": 24,
+        "target_position_span_m": 0.02438334590000002,
+        "command_frames": 894,
+        "command_unique": 34,
+        "control": 894,
+        "observed": 894,
+        "shoot_request": 894,
+        "velocity_valid": 894,
+        "reacquired": 0,
+        "reacquire_diagnostic": 0,
+        "control_percent": 100.0,
+        "observed_percent": 100.0,
+        "shoot_request_percent": 100.0,
+        "phase_counts": {
+          "TRACKING": 894
+        },
+        "phase_percent": {
+          "TRACKING": 100.0
+        },
+        "diagnostic_counts": {
+          "PnP + statistical mesh observable fit; mounting assumed": 894
+        },
+        "diagnostic_percent": {
+          "PnP + statistical mesh observable fit; mounting assumed": 100.0
+        },
+        "detections_hist": {
+          "0": 0,
+          "1": 894,
+          "2": 0,
+          "3": 0
+        },
+        "detections_mean": 1.0,
+        "processing_ms": {
+          "n": 894,
+          "mean": 22.276337457494407,
+          "p50": 20.368426,
+          "p90": 30.560266400000003,
+          "std": 4.252476865568071
+        },
+        "age_ms": {
+          "n": 894,
+          "mean": 66.80411610402685,
+          "p50": 65.696666,
+          "p90": 79.2985496,
+          "std": 9.72412039711305
+        },
+        "phase_transitions": {},
+        "temp_lost_episodes": 0,
+        "temp_lost_mean_s": null
+      },
+      "io": {
+        "write_frames": 1158,
+        "cmd_control": 1158,
+        "cmd_control_percent": 100.0,
+        "cmd_shoot": 1158,
+        "cmd_shoot_percent": 100.0,
+        "can_control": 1158,
+        "can_control_percent": 100.0,
+        "can_fire": 1156,
+        "can_fire_percent": 99.82728842832469,
+        "denied": {
+          "unsettled": 2
+        },
+        "settled_sub_reasons": {
+          "measured_pitch_lag": 2
+        },
+        "settled_tolerances": {
+          "fire_tolerance_rad": 0.016,
+          "fire_pitch_tolerance_rad": 0.007,
+          "fire_command_jump_rad": 0.05,
+          "source": "simulation.yaml"
+        }
+      },
+      "overwritten": {
+        "frames": 917,
+        "processed": 917,
+        "overwritten": 264,
+        "overwritten_final": 319,
+        "result_age_ms": {
+          "n": 917,
+          "mean": 79.77127658996729,
+          "p50": 78.884245,
+          "p90": 98.3326466,
+          "std": 13.513506111856396
+        },
+        "capture_age_ms": {
+          "n": 917,
+          "mean": 37.682329523446015,
+          "p50": 37.063813,
+          "p90": 46.241980999999996,
+          "std": 6.36594940341073
+        }
+      },
+      "launches_actual": 181,
+      "shots_from_score": 181,
+      "gt_aim": {
+        "n": 894,
+        "bias_m": [
+          -0.000633102911022,
+          0.18547077525000066,
+          -0.042339137429
+        ],
+        "bias_norm_m": 0.1902430336421388,
+        "residual_norm_p50_m": 0.1902430336421388,
+        "residual_norm_p90_m": 0.1902430336421388,
+        "corrected_norm_p50_m": 0.0,
+        "corrected_norm_p90_m": 9.999596636833807e-16,
+        "corrected_std_m": [
+          0.00011849559027866641,
+          0.004286159777503261,
+          0.0004226055420727401
+        ],
+        "yaw_error": {
+          "median_deg": -0.029608943295574147,
+          "p90_abs_deg": 0.029608943295574147,
+          "std_deg": 0.008093020437705352
+        },
+        "pitch_error": {
+          "median_deg": -1.1147784118578148,
+          "p90_abs_deg": 1.1147784118578148,
+          "std_deg": 0.006883026759286016
+        },
+        "calibration": {
+          "pitch_convention": 0.47901321156826954,
+          "yaw_convention": -0.0002689299799172318,
+          "muzzle_z": 0.08478360623121262
+        }
+      },
+      "ballistics": {
+        "launches": 181,
+        "kinds": {
+          "Armor": 181
+        },
+        "miss_classes_bias_corrected": {},
+        "miss_classes_raw": {},
+        "impact_offset_m": [
+          0.0004,
+          -0.0112,
+          0.0416
+        ],
+        "impact_offset_norm_cm": 4.31,
+        "hit_zone_radius_cm": 0.0,
+        "armor_hit_min_dist_p50_cm": 0.0,
+        "armor_hit_min_dist_p90_cm": 0.0,
+        "convertible_by_kind": {},
+        "convertible_total": 0,
+        "convertible_qf": 0,
+        "upper_bound_hits": 181,
+        "note": "QueryFailure is counted as a potential hit only as an inference: the swept trajectory stops as close to the armor as real hits do.",
+        "shots": [
+          {
+            "shot_id": 60,
+            "kind": "Armor",
+            "min_dist_cm": 4.61,
+            "corrected_min_cm": 0.32
+          },
+          {
+            "shot_id": 61,
+            "kind": "Armor",
+            "min_dist_cm": 4.32,
+            "corrected_min_cm": 0.1
+          },
+          {
+            "shot_id": 62,
+            "kind": "Armor",
+            "min_dist_cm": 5.75,
+            "corrected_min_cm": 1.51
+          },
+          {
+            "shot_id": 63,
+            "kind": "Armor",
+            "min_dist_cm": 3.34,
+            "corrected_min_cm": 1.08
+          },
+          {
+            "shot_id": 64,
+            "kind": "Armor",
+            "min_dist_cm": 3.32,
+            "corrected_min_cm": 1.0
+          },
+          {
+            "shot_id": 65,
+            "kind": "Armor",
+            "min_dist_cm": 4.94,
+            "corrected_min_cm": 0.69
+          },
+          {
+            "shot_id": 66,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 67,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 68,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 69,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 70,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 71,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 72,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 73,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 74,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 75,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 76,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 77,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 78,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 79,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 80,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 81,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 82,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 83,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 84,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 85,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 86,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 87,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 88,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 89,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 90,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 91,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 92,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 93,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 94,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 95,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 96,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 97,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 98,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 99,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 100,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 101,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 102,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 103,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 104,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 105,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 106,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 107,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 108,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 109,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 110,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 111,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 112,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 113,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 114,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 115,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 116,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 117,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 118,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 119,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 120,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 121,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 122,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 123,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 124,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 125,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 126,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 127,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 128,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 129,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 130,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 131,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 132,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 133,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 134,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 135,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 136,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 137,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 138,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 139,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 140,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 141,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 142,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 143,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 144,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 145,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 146,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 147,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 148,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 149,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 150,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 151,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 152,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 153,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 154,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 155,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 156,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 157,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 158,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 159,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 160,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 161,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 162,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 163,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 164,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 165,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 166,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 167,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 168,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 169,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 170,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 171,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 172,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 173,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 174,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 175,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 176,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 177,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 178,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 179,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 180,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 181,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 182,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 183,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 184,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 185,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 186,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 187,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 188,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 189,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 190,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 191,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 192,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 193,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 194,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 195,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 196,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 197,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 198,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 199,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 200,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 201,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 202,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 203,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 204,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 205,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 206,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 207,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 208,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 209,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 210,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 211,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 212,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 213,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 214,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 215,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 216,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 217,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 218,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 219,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 220,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 221,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 222,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 223,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 224,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 225,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 226,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 227,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 228,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 229,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 230,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 231,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 232,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 233,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 234,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 235,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 236,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 237,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 238,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 239,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 240,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          }
+        ]
+      },
+      "launches_per_second": 8.989120695575608,
+      "hit_rate_percent": 100.0,
+      "hit_rate_incl_qf_percent": 100.0,
+      "convertible": {
+        "qf": 0,
+        "body": 0,
+        "environment": 0,
+        "total": 0
+      },
+      "upper_bound_dps": 89.89120695575608,
+      "upper_bound_hits": 181
+    },
+    {
+      "scene": "static",
+      "attempt": 2,
+      "stem": "static_2",
+      "status": "ok",
+      "start": 7075.354448378501,
+      "end": 7095.48539,
+      "wall_seconds": 20.130941621499005,
+      "boards": [
+        "armor_10",
+        "armor_11",
+        "armor_12",
+        "armor_13"
+      ],
+      "score": {
+        "accuracy_percent": 100.0,
+        "damage": 1800.0,
+        "dps": 89.40942958566787,
+        "hits": 180,
+        "off_target": 0,
+        "shots": 180,
+        "target": 0,
+        "test_seconds": 20.132104727000026
+      },
+      "panel_png": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/static_2_panel.png",
+      "scores_json": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/static_2_scores.json",
+      "failures": [],
+      "coverage": {
+        "frames": 1013,
+        "target_position_frames": 1013,
+        "target_position_unique": 1,
+        "target_position_span_m": 9.999596636833807e-16,
+        "command_frames": 1013,
+        "command_unique": 1,
+        "control": 1013,
+        "observed": 1013,
+        "shoot_request": 1013,
+        "velocity_valid": 1013,
+        "reacquired": 0,
+        "reacquire_diagnostic": 0,
+        "control_percent": 100.0,
+        "observed_percent": 100.0,
+        "shoot_request_percent": 100.0,
+        "phase_counts": {
+          "TRACKING": 1013
+        },
+        "phase_percent": {
+          "TRACKING": 100.0
+        },
+        "diagnostic_counts": {
+          "PnP + statistical mesh observable fit; mounting assumed": 1013
+        },
+        "diagnostic_percent": {
+          "PnP + statistical mesh observable fit; mounting assumed": 100.0
+        },
+        "detections_hist": {
+          "0": 0,
+          "1": 1013,
+          "2": 0,
+          "3": 0
+        },
+        "detections_mean": 1.0,
+        "processing_ms": {
+          "n": 1013,
+          "mean": 19.406135759131296,
+          "p50": 18.824678,
+          "p90": 20.630853600000002,
+          "std": 2.2819292389811876
+        },
+        "age_ms": {
+          "n": 1013,
+          "mean": 60.93975477196446,
+          "p50": 60.711148,
+          "p90": 70.29461140000001,
+          "std": 7.470178185453784
+        },
+        "phase_transitions": {},
+        "temp_lost_episodes": 0,
+        "temp_lost_mean_s": null
+      },
+      "io": {
+        "write_frames": 1181,
+        "cmd_control": 1181,
+        "cmd_control_percent": 100.0,
+        "cmd_shoot": 1181,
+        "cmd_shoot_percent": 100.0,
+        "can_control": 1181,
+        "can_control_percent": 100.0,
+        "can_fire": 1181,
+        "can_fire_percent": 100.0,
+        "denied": {},
+        "settled_sub_reasons": {},
+        "settled_tolerances": {
+          "fire_tolerance_rad": 0.016,
+          "fire_pitch_tolerance_rad": 0.007,
+          "fire_command_jump_rad": 0.05,
+          "source": "simulation.yaml"
+        }
+      },
+      "overwritten": {
+        "frames": 914,
+        "processed": 914,
+        "overwritten": 167,
+        "overwritten_final": 519,
+        "result_age_ms": {
+          "n": 914,
+          "mean": 71.45302497483588,
+          "p50": 70.5517665,
+          "p90": 83.8354527,
+          "std": 9.517628749195113
+        },
+        "capture_age_ms": {
+          "n": 914,
+          "mean": 36.47115558862144,
+          "p50": 36.250962,
+          "p90": 45.3957487,
+          "std": 6.310220253113588
+        }
+      },
+      "launches_actual": 180,
+      "shots_from_score": 180,
+      "gt_aim": {
+        "n": 1013,
+        "bias_m": [
+          -0.000633102911022,
+          0.18547077525000066,
+          -0.042339137429
+        ],
+        "bias_norm_m": 0.1902430336421388,
+        "residual_norm_p50_m": 0.1902430336421388,
+        "residual_norm_p90_m": 0.1902430336421388,
+        "corrected_norm_p50_m": 0.0,
+        "corrected_norm_p90_m": 9.999596636833807e-16,
+        "corrected_std_m": [
+          3.0350905164709695e-16,
+          0.0,
+          0.0
+        ],
+        "yaw_error": {
+          "median_deg": -0.029608943295574147,
+          "p90_abs_deg": 0.029608943295574147,
+          "std_deg": 0.0
+        },
+        "pitch_error": {
+          "median_deg": -1.1147784118578148,
+          "p90_abs_deg": 1.1147784118578148,
+          "std_deg": 3.975693351829396e-16
+        },
+        "calibration": {
+          "pitch_convention": 0.47901321156826954,
+          "yaw_convention": -0.0002689299799172318,
+          "muzzle_z": 0.08478360623121262
+        }
+      },
+      "ballistics": {
+        "launches": 180,
+        "kinds": {
+          "Armor": 180
+        },
+        "miss_classes_bias_corrected": {},
+        "miss_classes_raw": {},
+        "impact_offset_m": [
+          0.0004,
+          -0.0112,
+          0.0416
+        ],
+        "impact_offset_norm_cm": 4.31,
+        "hit_zone_radius_cm": 0.0,
+        "armor_hit_min_dist_p50_cm": 0.0,
+        "armor_hit_min_dist_p90_cm": 0.0,
+        "convertible_by_kind": {},
+        "convertible_total": 0,
+        "convertible_qf": 0,
+        "upper_bound_hits": 180,
+        "note": "QueryFailure is counted as a potential hit only as an inference: the swept trajectory stops as close to the armor as real hits do.",
+        "shots": [
+          {
+            "shot_id": 276,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 277,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 278,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 279,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 280,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 281,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 282,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 283,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 284,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 285,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 286,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 287,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 288,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 289,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 290,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 291,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 292,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 293,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 294,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 295,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 296,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 297,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 298,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 299,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 300,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 301,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 302,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 303,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 304,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 305,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 306,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 307,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 308,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 309,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 310,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 311,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 312,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 313,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 314,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 315,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 316,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 317,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 318,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 319,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 320,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 321,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 322,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 323,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 324,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 325,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 326,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 327,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 328,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 329,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 330,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 331,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 332,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 333,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 334,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 335,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 336,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 337,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 338,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 339,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 340,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 341,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 342,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 343,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 344,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 345,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 346,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 347,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 348,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 349,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 350,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 351,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 352,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 353,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 354,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 355,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 356,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 357,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 358,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 359,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 360,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 361,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 362,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 363,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 364,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 365,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 366,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 367,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 368,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 369,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 370,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 371,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 372,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 373,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 374,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 375,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 376,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 377,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 378,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 379,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 380,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 381,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 382,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 383,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 384,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 385,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 386,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 387,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 388,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 389,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 390,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 391,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 392,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 393,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 394,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 395,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 396,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 397,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 398,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 399,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 400,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 401,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 402,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 403,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 404,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 405,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 406,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 407,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 408,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 409,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 410,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 411,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 412,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 413,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 414,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 415,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 416,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 417,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 418,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 419,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 420,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 421,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 422,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 423,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 424,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 425,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 426,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 427,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 428,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 429,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 430,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 431,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 432,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 433,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 434,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 435,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 436,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 437,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 438,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 439,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 440,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 441,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 442,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 443,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 444,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 445,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 446,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 447,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 448,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 449,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 450,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 451,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 452,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 453,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 454,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          },
+          {
+            "shot_id": 455,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.0
+          }
+        ]
+      },
+      "launches_per_second": 8.940942958566787,
+      "hit_rate_percent": 100.0,
+      "hit_rate_incl_qf_percent": 100.0,
+      "convertible": {
+        "qf": 0,
+        "body": 0,
+        "environment": 0,
+        "total": 0
+      },
+      "upper_bound_dps": 89.40942958566787,
+      "upper_bound_hits": 180
+    },
+    {
+      "scene": "translation",
+      "attempt": 1,
+      "stem": "translation_1",
+      "status": "ok",
+      "start": 7101.2313605665,
+      "end": 7121.362021,
+      "wall_seconds": 20.130660433499543,
+      "boards": [
+        "armor_14",
+        "armor_15",
+        "armor_16",
+        "armor_17"
+      ],
+      "score": {
+        "accuracy_percent": 89.24050632911393,
+        "damage": 1410.0,
+        "dps": 70.0305006596041,
+        "hits": 141,
+        "off_target": 0,
+        "shots": 158,
+        "target": 1,
+        "test_seconds": 20.134084245000043
+      },
+      "panel_png": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/translation_1_panel.png",
+      "scores_json": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/translation_1_scores.json",
+      "failures": [],
+      "coverage": {
+        "frames": 1061,
+        "target_position_frames": 1061,
+        "target_position_unique": 1028,
+        "target_position_span_m": 1.077795573707,
+        "command_frames": 1027,
+        "command_unique": 1015,
+        "control": 1027,
+        "observed": 1040,
+        "shoot_request": 1027,
+        "velocity_valid": 1048,
+        "reacquired": 8,
+        "reacquire_diagnostic": 8,
+        "control_percent": 96.79547596606974,
+        "observed_percent": 98.02073515551366,
+        "shoot_request_percent": 96.79547596606974,
+        "phase_counts": {
+          "TRACKING": 1032,
+          "TEMP_LOST": 21,
+          "DETECTING": 8
+        },
+        "phase_percent": {
+          "TRACKING": 97.26672950047126,
+          "TEMP_LOST": 1.9792648444863337,
+          "DETECTING": 0.7540056550424128
+        },
+        "diagnostic_counts": {
+          "PnP + statistical mesh observable fit; mounting assumed": 1032,
+          "mesh observable refinement rejected": 21,
+          "reacquire:innovation; PnP + statistical mesh observable fit; mounting assumed": 8
+        },
+        "diagnostic_percent": {
+          "PnP + statistical mesh observable fit; mounting assumed": 97.26672950047126,
+          "mesh observable refinement rejected": 1.9792648444863337,
+          "reacquire:innovation; PnP + statistical mesh observable fit; mounting assumed": 0.7540056550424128
+        },
+        "detections_hist": {
+          "0": 0,
+          "1": 683,
+          "2": 355,
+          "3": 23
+        },
+        "detections_mean": 1.3779453345900095,
+        "processing_ms": {
+          "n": 1061,
+          "mean": 18.40228505466541,
+          "p50": 18.197736,
+          "p90": 19.166921,
+          "std": 1.50374908275741
+        },
+        "age_ms": {
+          "n": 1061,
+          "mean": 58.332466922714424,
+          "p50": 58.633141,
+          "p90": 65.601408,
+          "std": 6.231463078106531
+        },
+        "phase_transitions": {
+          "TRACKING->TEMP_LOST": 16,
+          "TEMP_LOST->TRACKING": 16,
+          "TRACKING->DETECTING": 7,
+          "DETECTING->TRACKING": 7
+        },
+        "temp_lost_episodes": 16,
+        "temp_lost_mean_s": 0.024993336249906406
+      },
+      "io": {
+        "write_frames": 1196,
+        "cmd_control": 1161,
+        "cmd_control_percent": 97.07357859531773,
+        "cmd_shoot": 1161,
+        "cmd_shoot_percent": 97.07357859531773,
+        "can_control": 1161,
+        "can_control_percent": 97.07357859531773,
+        "can_fire": 773,
+        "can_fire_percent": 64.63210702341136,
+        "denied": {
+          "unsettled": 370,
+          "no_previous_command": 18
+        },
+        "settled_sub_reasons": {
+          "measured_yaw_lag": 359,
+          "measured_pitch_lag": 67,
+          "command_yaw_jump": 20
+        },
+        "settled_tolerances": {
+          "fire_tolerance_rad": 0.016,
+          "fire_pitch_tolerance_rad": 0.007,
+          "fire_command_jump_rad": 0.05,
+          "source": "simulation.yaml"
+        }
+      },
+      "overwritten": {
+        "frames": 902,
+        "processed": 902,
+        "overwritten": 135,
+        "overwritten_final": 708,
+        "result_age_ms": {
+          "n": 902,
+          "mean": 67.78959915964523,
+          "p50": 66.4020775,
+          "p90": 78.30565849999999,
+          "std": 7.927693701645246
+        },
+        "capture_age_ms": {
+          "n": 902,
+          "mean": 35.19625820731707,
+          "p50": 34.013023,
+          "p90": 44.5704516,
+          "std": 6.213691009584412
+        }
+      },
+      "launches_actual": 158,
+      "shots_from_score": 158,
+      "gt_aim": {
+        "n": 1040,
+        "bias_m": [
+          -0.0020330074945,
+          0.15373460609500067,
+          -0.0446765572905
+        ],
+        "bias_norm_m": 0.16010764192251736,
+        "residual_norm_p50_m": 0.16221733247593484,
+        "residual_norm_p90_m": 0.18052471431338085,
+        "corrected_norm_p50_m": 0.024811660874485414,
+        "corrected_norm_p90_m": 0.03759397730598601,
+        "corrected_std_m": [
+          0.02480252275613315,
+          0.019250190642240414,
+          0.0030597002406933752
+        ],
+        "yaw_error": {
+          "median_deg": 0.03023558039773104,
+          "p90_abs_deg": 2.8319037226837978,
+          "std_deg": 2.093110090695344
+        },
+        "pitch_error": {
+          "median_deg": -1.1150070558307208,
+          "p90_abs_deg": 1.145915176288853,
+          "std_deg": 0.032772975457158175
+        },
+        "calibration": {
+          "pitch_convention": 0.47901321156826954,
+          "yaw_convention": -0.0002689299799172318,
+          "muzzle_z": 0.08478360623121262
+        }
+      },
+      "ballistics": {
+        "launches": 158,
+        "kinds": {
+          "Armor": 141,
+          "Body": 16,
+          "Environment": 1
+        },
+        "miss_classes_bias_corrected": {
+          "edge_4_8cm": 6,
+          "near_lt4cm": 1,
+          "far_gt8cm": 10
+        },
+        "miss_classes_raw": {
+          "edge_4_8cm": 7,
+          "far_gt8cm": 10
+        },
+        "impact_offset_m": [
+          -0.0013,
+          -0.011,
+          0.041
+        ],
+        "impact_offset_norm_cm": 4.25,
+        "hit_zone_radius_cm": 4.38,
+        "armor_hit_min_dist_p50_cm": 2.33,
+        "armor_hit_min_dist_p90_cm": 4.38,
+        "convertible_by_kind": {
+          "Body": 1
+        },
+        "convertible_total": 1,
+        "convertible_qf": 0,
+        "upper_bound_hits": 142,
+        "note": "QueryFailure is counted as a potential hit only as an inference: the swept trajectory stops as close to the armor as real hits do.",
+        "shots": [
+          {
+            "shot_id": 501,
+            "kind": "Armor",
+            "min_dist_cm": 5.76,
+            "corrected_min_cm": 3.42
+          },
+          {
+            "shot_id": 502,
+            "kind": "Body",
+            "min_dist_cm": 7.49,
+            "corrected_min_cm": 5.91
+          },
+          {
+            "shot_id": 503,
+            "kind": "Armor",
+            "min_dist_cm": 5.26,
+            "corrected_min_cm": 2.91
+          },
+          {
+            "shot_id": 504,
+            "kind": "Armor",
+            "min_dist_cm": 3.0,
+            "corrected_min_cm": 1.25
+          },
+          {
+            "shot_id": 505,
+            "kind": "Armor",
+            "min_dist_cm": 5.2,
+            "corrected_min_cm": 2.71
+          },
+          {
+            "shot_id": 506,
+            "kind": "Armor",
+            "min_dist_cm": 4.78,
+            "corrected_min_cm": 1.13
+          },
+          {
+            "shot_id": 507,
+            "kind": "Armor",
+            "min_dist_cm": 6.08,
+            "corrected_min_cm": 1.85
+          },
+          {
+            "shot_id": 508,
+            "kind": "Body",
+            "min_dist_cm": 5.28,
+            "corrected_min_cm": 1.2
+          },
+          {
+            "shot_id": 509,
+            "kind": "Armor",
+            "min_dist_cm": 5.07,
+            "corrected_min_cm": 1.45
+          },
+          {
+            "shot_id": 510,
+            "kind": "Armor",
+            "min_dist_cm": 4.41,
+            "corrected_min_cm": 0.29
+          },
+          {
+            "shot_id": 511,
+            "kind": "Armor",
+            "min_dist_cm": 4.84,
+            "corrected_min_cm": 2.58
+          },
+          {
+            "shot_id": 512,
+            "kind": "Armor",
+            "min_dist_cm": 5.6,
+            "corrected_min_cm": 4.02
+          },
+          {
+            "shot_id": 513,
+            "kind": "Armor",
+            "min_dist_cm": 5.65,
+            "corrected_min_cm": 3.75
+          },
+          {
+            "shot_id": 514,
+            "kind": "Armor",
+            "min_dist_cm": 4.51,
+            "corrected_min_cm": 2.33
+          },
+          {
+            "shot_id": 515,
+            "kind": "Armor",
+            "min_dist_cm": 4.55,
+            "corrected_min_cm": 1.68
+          },
+          {
+            "shot_id": 516,
+            "kind": "Armor",
+            "min_dist_cm": 4.92,
+            "corrected_min_cm": 2.53
+          },
+          {
+            "shot_id": 517,
+            "kind": "Armor",
+            "min_dist_cm": 5.07,
+            "corrected_min_cm": 3.14
+          },
+          {
+            "shot_id": 518,
+            "kind": "Armor",
+            "min_dist_cm": 6.32,
+            "corrected_min_cm": 4.63
+          },
+          {
+            "shot_id": 519,
+            "kind": "Armor",
+            "min_dist_cm": 4.48,
+            "corrected_min_cm": 1.31
+          },
+          {
+            "shot_id": 520,
+            "kind": "Armor",
+            "min_dist_cm": 4.53,
+            "corrected_min_cm": 1.67
+          },
+          {
+            "shot_id": 521,
+            "kind": "Armor",
+            "min_dist_cm": 4.21,
+            "corrected_min_cm": 1.81
+          },
+          {
+            "shot_id": 522,
+            "kind": "Armor",
+            "min_dist_cm": 4.35,
+            "corrected_min_cm": 1.1
+          },
+          {
+            "shot_id": 523,
+            "kind": "Armor",
+            "min_dist_cm": 5.01,
+            "corrected_min_cm": 2.0
+          },
+          {
+            "shot_id": 524,
+            "kind": "Armor",
+            "min_dist_cm": 5.41,
+            "corrected_min_cm": 2.92
+          },
+          {
+            "shot_id": 525,
+            "kind": "Armor",
+            "min_dist_cm": 5.63,
+            "corrected_min_cm": 3.06
+          },
+          {
+            "shot_id": 526,
+            "kind": "Armor",
+            "min_dist_cm": 4.47,
+            "corrected_min_cm": 0.77
+          },
+          {
+            "shot_id": 527,
+            "kind": "Armor",
+            "min_dist_cm": 4.09,
+            "corrected_min_cm": 1.04
+          },
+          {
+            "shot_id": 528,
+            "kind": "Armor",
+            "min_dist_cm": 5.02,
+            "corrected_min_cm": 1.6
+          },
+          {
+            "shot_id": 529,
+            "kind": "Armor",
+            "min_dist_cm": 7.38,
+            "corrected_min_cm": 4.52
+          },
+          {
+            "shot_id": 530,
+            "kind": "Armor",
+            "min_dist_cm": 5.11,
+            "corrected_min_cm": 2.48
+          },
+          {
+            "shot_id": 531,
+            "kind": "Armor",
+            "min_dist_cm": 4.03,
+            "corrected_min_cm": 1.32
+          },
+          {
+            "shot_id": 532,
+            "kind": "Armor",
+            "min_dist_cm": 5.39,
+            "corrected_min_cm": 2.26
+          },
+          {
+            "shot_id": 533,
+            "kind": "Armor",
+            "min_dist_cm": 5.57,
+            "corrected_min_cm": 3.84
+          },
+          {
+            "shot_id": 534,
+            "kind": "Armor",
+            "min_dist_cm": 5.24,
+            "corrected_min_cm": 2.9
+          },
+          {
+            "shot_id": 535,
+            "kind": "Armor",
+            "min_dist_cm": 5.22,
+            "corrected_min_cm": 2.54
+          },
+          {
+            "shot_id": 536,
+            "kind": "Armor",
+            "min_dist_cm": 5.53,
+            "corrected_min_cm": 3.19
+          },
+          {
+            "shot_id": 537,
+            "kind": "Armor",
+            "min_dist_cm": 5.14,
+            "corrected_min_cm": 2.48
+          },
+          {
+            "shot_id": 538,
+            "kind": "Armor",
+            "min_dist_cm": 4.47,
+            "corrected_min_cm": 0.54
+          },
+          {
+            "shot_id": 539,
+            "kind": "Armor",
+            "min_dist_cm": 4.38,
+            "corrected_min_cm": 0.48
+          },
+          {
+            "shot_id": 540,
+            "kind": "Armor",
+            "min_dist_cm": 4.21,
+            "corrected_min_cm": 0.92
+          },
+          {
+            "shot_id": 541,
+            "kind": "Armor",
+            "min_dist_cm": 5.31,
+            "corrected_min_cm": 2.81
+          },
+          {
+            "shot_id": 542,
+            "kind": "Armor",
+            "min_dist_cm": 4.47,
+            "corrected_min_cm": 1.44
+          },
+          {
+            "shot_id": 543,
+            "kind": "Armor",
+            "min_dist_cm": 4.11,
+            "corrected_min_cm": 0.85
+          },
+          {
+            "shot_id": 544,
+            "kind": "Armor",
+            "min_dist_cm": 4.87,
+            "corrected_min_cm": 2.35
+          },
+          {
+            "shot_id": 545,
+            "kind": "Armor",
+            "min_dist_cm": 4.98,
+            "corrected_min_cm": 2.89
+          },
+          {
+            "shot_id": 546,
+            "kind": "Armor",
+            "min_dist_cm": 4.52,
+            "corrected_min_cm": 2.25
+          },
+          {
+            "shot_id": 547,
+            "kind": "Armor",
+            "min_dist_cm": 6.51,
+            "corrected_min_cm": 4.99
+          },
+          {
+            "shot_id": 548,
+            "kind": "Armor",
+            "min_dist_cm": 7.34,
+            "corrected_min_cm": 6.1
+          },
+          {
+            "shot_id": 549,
+            "kind": "Armor",
+            "min_dist_cm": 4.49,
+            "corrected_min_cm": 1.5
+          },
+          {
+            "shot_id": 550,
+            "kind": "Armor",
+            "min_dist_cm": 3.84,
+            "corrected_min_cm": 0.58
+          },
+          {
+            "shot_id": 551,
+            "kind": "Armor",
+            "min_dist_cm": 5.88,
+            "corrected_min_cm": 4.38
+          },
+          {
+            "shot_id": 552,
+            "kind": "Armor",
+            "min_dist_cm": 4.23,
+            "corrected_min_cm": 1.35
+          },
+          {
+            "shot_id": 553,
+            "kind": "Body",
+            "min_dist_cm": 6.81,
+            "corrected_min_cm": 5.32
+          },
+          {
+            "shot_id": 554,
+            "kind": "Body",
+            "min_dist_cm": 6.41,
+            "corrected_min_cm": 4.68
+          },
+          {
+            "shot_id": 555,
+            "kind": "Armor",
+            "min_dist_cm": 5.19,
+            "corrected_min_cm": 2.67
+          },
+          {
+            "shot_id": 556,
+            "kind": "Armor",
+            "min_dist_cm": 6.97,
+            "corrected_min_cm": 5.53
+          },
+          {
+            "shot_id": 557,
+            "kind": "Environment",
+            "min_dist_cm": 17.13,
+            "corrected_min_cm": 18.62
+          },
+          {
+            "shot_id": 558,
+            "kind": "Body",
+            "min_dist_cm": 14.91,
+            "corrected_min_cm": 14.38
+          },
+          {
+            "shot_id": 559,
+            "kind": "Body",
+            "min_dist_cm": 13.76,
+            "corrected_min_cm": 12.7
+          },
+          {
+            "shot_id": 560,
+            "kind": "Armor",
+            "min_dist_cm": 7.04,
+            "corrected_min_cm": 5.89
+          },
+          {
+            "shot_id": 561,
+            "kind": "Body",
+            "min_dist_cm": 8.95,
+            "corrected_min_cm": 8.31
+          },
+          {
+            "shot_id": 562,
+            "kind": "Armor",
+            "min_dist_cm": 5.18,
+            "corrected_min_cm": 2.79
+          },
+          {
+            "shot_id": 563,
+            "kind": "Armor",
+            "min_dist_cm": 6.88,
+            "corrected_min_cm": 5.02
+          },
+          {
+            "shot_id": 564,
+            "kind": "Body",
+            "min_dist_cm": 11.33,
+            "corrected_min_cm": 10.47
+          },
+          {
+            "shot_id": 565,
+            "kind": "Body",
+            "min_dist_cm": 7.65,
+            "corrected_min_cm": 6.34
+          },
+          {
+            "shot_id": 566,
+            "kind": "Armor",
+            "min_dist_cm": 4.91,
+            "corrected_min_cm": 2.89
+          },
+          {
+            "shot_id": 567,
+            "kind": "Armor",
+            "min_dist_cm": 4.04,
+            "corrected_min_cm": 0.8
+          },
+          {
+            "shot_id": 568,
+            "kind": "Armor",
+            "min_dist_cm": 5.37,
+            "corrected_min_cm": 3.74
+          },
+          {
+            "shot_id": 569,
+            "kind": "Armor",
+            "min_dist_cm": 7.05,
+            "corrected_min_cm": 6.07
+          },
+          {
+            "shot_id": 570,
+            "kind": "Armor",
+            "min_dist_cm": 4.42,
+            "corrected_min_cm": 1.55
+          },
+          {
+            "shot_id": 571,
+            "kind": "Body",
+            "min_dist_cm": 12.16,
+            "corrected_min_cm": 10.79
+          },
+          {
+            "shot_id": 572,
+            "kind": "Armor",
+            "min_dist_cm": 5.29,
+            "corrected_min_cm": 2.56
+          },
+          {
+            "shot_id": 573,
+            "kind": "Body",
+            "min_dist_cm": 9.82,
+            "corrected_min_cm": 8.24
+          },
+          {
+            "shot_id": 574,
+            "kind": "Armor",
+            "min_dist_cm": 5.73,
+            "corrected_min_cm": 2.9
+          },
+          {
+            "shot_id": 575,
+            "kind": "Armor",
+            "min_dist_cm": 6.51,
+            "corrected_min_cm": 4.03
+          },
+          {
+            "shot_id": 576,
+            "kind": "Armor",
+            "min_dist_cm": 4.74,
+            "corrected_min_cm": 1.99
+          },
+          {
+            "shot_id": 577,
+            "kind": "Armor",
+            "min_dist_cm": 4.44,
+            "corrected_min_cm": 2.11
+          },
+          {
+            "shot_id": 578,
+            "kind": "Armor",
+            "min_dist_cm": 4.86,
+            "corrected_min_cm": 2.74
+          },
+          {
+            "shot_id": 579,
+            "kind": "Armor",
+            "min_dist_cm": 4.86,
+            "corrected_min_cm": 3.2
+          },
+          {
+            "shot_id": 580,
+            "kind": "Armor",
+            "min_dist_cm": 5.05,
+            "corrected_min_cm": 0.82
+          },
+          {
+            "shot_id": 581,
+            "kind": "Armor",
+            "min_dist_cm": 7.46,
+            "corrected_min_cm": 5.98
+          },
+          {
+            "shot_id": 582,
+            "kind": "Armor",
+            "min_dist_cm": 5.21,
+            "corrected_min_cm": 3.42
+          },
+          {
+            "shot_id": 583,
+            "kind": "Body",
+            "min_dist_cm": 9.72,
+            "corrected_min_cm": 9.67
+          },
+          {
+            "shot_id": 584,
+            "kind": "Body",
+            "min_dist_cm": 12.8,
+            "corrected_min_cm": 11.85
+          },
+          {
+            "shot_id": 585,
+            "kind": "Armor",
+            "min_dist_cm": 7.86,
+            "corrected_min_cm": 6.65
+          },
+          {
+            "shot_id": 586,
+            "kind": "Armor",
+            "min_dist_cm": 5.81,
+            "corrected_min_cm": 3.88
+          },
+          {
+            "shot_id": 587,
+            "kind": "Armor",
+            "min_dist_cm": 5.0,
+            "corrected_min_cm": 2.62
+          },
+          {
+            "shot_id": 588,
+            "kind": "Armor",
+            "min_dist_cm": 4.92,
+            "corrected_min_cm": 2.18
+          },
+          {
+            "shot_id": 589,
+            "kind": "Armor",
+            "min_dist_cm": 5.24,
+            "corrected_min_cm": 3.19
+          },
+          {
+            "shot_id": 590,
+            "kind": "Armor",
+            "min_dist_cm": 4.88,
+            "corrected_min_cm": 2.27
+          },
+          {
+            "shot_id": 591,
+            "kind": "Armor",
+            "min_dist_cm": 4.85,
+            "corrected_min_cm": 2.24
+          },
+          {
+            "shot_id": 592,
+            "kind": "Armor",
+            "min_dist_cm": 4.95,
+            "corrected_min_cm": 2.63
+          },
+          {
+            "shot_id": 593,
+            "kind": "Armor",
+            "min_dist_cm": 4.47,
+            "corrected_min_cm": 1.24
+          },
+          {
+            "shot_id": 594,
+            "kind": "Armor",
+            "min_dist_cm": 4.49,
+            "corrected_min_cm": 1.64
+          },
+          {
+            "shot_id": 595,
+            "kind": "Armor",
+            "min_dist_cm": 5.21,
+            "corrected_min_cm": 2.56
+          },
+          {
+            "shot_id": 596,
+            "kind": "Armor",
+            "min_dist_cm": 4.93,
+            "corrected_min_cm": 2.02
+          },
+          {
+            "shot_id": 597,
+            "kind": "Armor",
+            "min_dist_cm": 4.11,
+            "corrected_min_cm": 1.01
+          },
+          {
+            "shot_id": 598,
+            "kind": "Armor",
+            "min_dist_cm": 4.27,
+            "corrected_min_cm": 1.17
+          },
+          {
+            "shot_id": 599,
+            "kind": "Armor",
+            "min_dist_cm": 4.48,
+            "corrected_min_cm": 1.52
+          },
+          {
+            "shot_id": 600,
+            "kind": "Armor",
+            "min_dist_cm": 3.96,
+            "corrected_min_cm": 1.49
+          },
+          {
+            "shot_id": 601,
+            "kind": "Armor",
+            "min_dist_cm": 5.3,
+            "corrected_min_cm": 3.6
+          },
+          {
+            "shot_id": 602,
+            "kind": "Armor",
+            "min_dist_cm": 4.61,
+            "corrected_min_cm": 1.15
+          },
+          {
+            "shot_id": 603,
+            "kind": "Armor",
+            "min_dist_cm": 4.23,
+            "corrected_min_cm": 0.42
+          },
+          {
+            "shot_id": 604,
+            "kind": "Armor",
+            "min_dist_cm": 5.65,
+            "corrected_min_cm": 4.22
+          },
+          {
+            "shot_id": 605,
+            "kind": "Armor",
+            "min_dist_cm": 6.11,
+            "corrected_min_cm": 4.92
+          },
+          {
+            "shot_id": 606,
+            "kind": "Armor",
+            "min_dist_cm": 5.27,
+            "corrected_min_cm": 3.63
+          },
+          {
+            "shot_id": 607,
+            "kind": "Armor",
+            "min_dist_cm": 4.78,
+            "corrected_min_cm": 2.19
+          },
+          {
+            "shot_id": 608,
+            "kind": "Armor",
+            "min_dist_cm": 4.79,
+            "corrected_min_cm": 2.56
+          },
+          {
+            "shot_id": 609,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 1.4
+          },
+          {
+            "shot_id": 610,
+            "kind": "Armor",
+            "min_dist_cm": 5.31,
+            "corrected_min_cm": 3.61
+          },
+          {
+            "shot_id": 611,
+            "kind": "Armor",
+            "min_dist_cm": 4.69,
+            "corrected_min_cm": 1.6
+          },
+          {
+            "shot_id": 612,
+            "kind": "Armor",
+            "min_dist_cm": 4.0,
+            "corrected_min_cm": 1.66
+          },
+          {
+            "shot_id": 613,
+            "kind": "Armor",
+            "min_dist_cm": 3.97,
+            "corrected_min_cm": 1.64
+          },
+          {
+            "shot_id": 614,
+            "kind": "Armor",
+            "min_dist_cm": 4.51,
+            "corrected_min_cm": 0.88
+          },
+          {
+            "shot_id": 615,
+            "kind": "Armor",
+            "min_dist_cm": 4.98,
+            "corrected_min_cm": 0.74
+          },
+          {
+            "shot_id": 616,
+            "kind": "Armor",
+            "min_dist_cm": 4.87,
+            "corrected_min_cm": 1.7
+          },
+          {
+            "shot_id": 617,
+            "kind": "Armor",
+            "min_dist_cm": 3.83,
+            "corrected_min_cm": 1.2
+          },
+          {
+            "shot_id": 618,
+            "kind": "Armor",
+            "min_dist_cm": 2.96,
+            "corrected_min_cm": 1.85
+          },
+          {
+            "shot_id": 619,
+            "kind": "Armor",
+            "min_dist_cm": 5.03,
+            "corrected_min_cm": 3.16
+          },
+          {
+            "shot_id": 620,
+            "kind": "Armor",
+            "min_dist_cm": 6.62,
+            "corrected_min_cm": 3.64
+          },
+          {
+            "shot_id": 621,
+            "kind": "Armor",
+            "min_dist_cm": 8.29,
+            "corrected_min_cm": 6.05
+          },
+          {
+            "shot_id": 622,
+            "kind": "Armor",
+            "min_dist_cm": 5.9,
+            "corrected_min_cm": 3.38
+          },
+          {
+            "shot_id": 623,
+            "kind": "Armor",
+            "min_dist_cm": 3.7,
+            "corrected_min_cm": 0.97
+          },
+          {
+            "shot_id": 624,
+            "kind": "Armor",
+            "min_dist_cm": 4.51,
+            "corrected_min_cm": 2.33
+          },
+          {
+            "shot_id": 625,
+            "kind": "Armor",
+            "min_dist_cm": 5.04,
+            "corrected_min_cm": 2.4
+          },
+          {
+            "shot_id": 626,
+            "kind": "Armor",
+            "min_dist_cm": 5.19,
+            "corrected_min_cm": 2.36
+          },
+          {
+            "shot_id": 627,
+            "kind": "Armor",
+            "min_dist_cm": 5.11,
+            "corrected_min_cm": 2.83
+          },
+          {
+            "shot_id": 628,
+            "kind": "Armor",
+            "min_dist_cm": 4.35,
+            "corrected_min_cm": 0.83
+          },
+          {
+            "shot_id": 629,
+            "kind": "Armor",
+            "min_dist_cm": 4.8,
+            "corrected_min_cm": 0.97
+          },
+          {
+            "shot_id": 630,
+            "kind": "Armor",
+            "min_dist_cm": 5.09,
+            "corrected_min_cm": 1.51
+          },
+          {
+            "shot_id": 631,
+            "kind": "Armor",
+            "min_dist_cm": 5.01,
+            "corrected_min_cm": 2.08
+          },
+          {
+            "shot_id": 632,
+            "kind": "Armor",
+            "min_dist_cm": 4.24,
+            "corrected_min_cm": 0.02
+          },
+          {
+            "shot_id": 633,
+            "kind": "Armor",
+            "min_dist_cm": 5.35,
+            "corrected_min_cm": 3.24
+          },
+          {
+            "shot_id": 634,
+            "kind": "Armor",
+            "min_dist_cm": 3.37,
+            "corrected_min_cm": 1.26
+          },
+          {
+            "shot_id": 635,
+            "kind": "Armor",
+            "min_dist_cm": 3.99,
+            "corrected_min_cm": 0.91
+          },
+          {
+            "shot_id": 636,
+            "kind": "Armor",
+            "min_dist_cm": 5.09,
+            "corrected_min_cm": 4.23
+          },
+          {
+            "shot_id": 637,
+            "kind": "Armor",
+            "min_dist_cm": 4.37,
+            "corrected_min_cm": 2.85
+          },
+          {
+            "shot_id": 638,
+            "kind": "Body",
+            "min_dist_cm": 8.84,
+            "corrected_min_cm": 8.92
+          },
+          {
+            "shot_id": 639,
+            "kind": "Body",
+            "min_dist_cm": 7.83,
+            "corrected_min_cm": 7.75
+          },
+          {
+            "shot_id": 640,
+            "kind": "Armor",
+            "min_dist_cm": 7.02,
+            "corrected_min_cm": 7.11
+          },
+          {
+            "shot_id": 641,
+            "kind": "Armor",
+            "min_dist_cm": 3.88,
+            "corrected_min_cm": 0.5
+          },
+          {
+            "shot_id": 642,
+            "kind": "Armor",
+            "min_dist_cm": 4.21,
+            "corrected_min_cm": 1.13
+          },
+          {
+            "shot_id": 643,
+            "kind": "Armor",
+            "min_dist_cm": 5.57,
+            "corrected_min_cm": 3.59
+          },
+          {
+            "shot_id": 644,
+            "kind": "Armor",
+            "min_dist_cm": 4.53,
+            "corrected_min_cm": 1.77
+          },
+          {
+            "shot_id": 645,
+            "kind": "Armor",
+            "min_dist_cm": 4.28,
+            "corrected_min_cm": 0.31
+          },
+          {
+            "shot_id": 646,
+            "kind": "Armor",
+            "min_dist_cm": 5.83,
+            "corrected_min_cm": 2.99
+          },
+          {
+            "shot_id": 647,
+            "kind": "Armor",
+            "min_dist_cm": 6.46,
+            "corrected_min_cm": 4.22
+          },
+          {
+            "shot_id": 648,
+            "kind": "Armor",
+            "min_dist_cm": 5.15,
+            "corrected_min_cm": 2.29
+          },
+          {
+            "shot_id": 649,
+            "kind": "Armor",
+            "min_dist_cm": 4.36,
+            "corrected_min_cm": 0.19
+          },
+          {
+            "shot_id": 650,
+            "kind": "Armor",
+            "min_dist_cm": 5.12,
+            "corrected_min_cm": 3.79
+          },
+          {
+            "shot_id": 651,
+            "kind": "Body",
+            "min_dist_cm": 6.94,
+            "corrected_min_cm": 6.44
+          },
+          {
+            "shot_id": 652,
+            "kind": "Armor",
+            "min_dist_cm": 4.47,
+            "corrected_min_cm": 1.94
+          },
+          {
+            "shot_id": 653,
+            "kind": "Armor",
+            "min_dist_cm": 6.17,
+            "corrected_min_cm": 4.53
+          },
+          {
+            "shot_id": 654,
+            "kind": "Armor",
+            "min_dist_cm": 4.47,
+            "corrected_min_cm": 1.86
+          },
+          {
+            "shot_id": 655,
+            "kind": "Armor",
+            "min_dist_cm": 4.71,
+            "corrected_min_cm": 1.71
+          },
+          {
+            "shot_id": 656,
+            "kind": "Armor",
+            "min_dist_cm": 5.18,
+            "corrected_min_cm": 2.97
+          },
+          {
+            "shot_id": 657,
+            "kind": "Armor",
+            "min_dist_cm": 4.27,
+            "corrected_min_cm": 2.03
+          },
+          {
+            "shot_id": 658,
+            "kind": "Armor",
+            "min_dist_cm": 5.82,
+            "corrected_min_cm": 3.36
+          }
+        ]
+      },
+      "launches_per_second": 7.847389435615211,
+      "hit_rate_percent": 89.24050632911393,
+      "hit_rate_incl_qf_percent": 89.24050632911393,
+      "convertible": {
+        "qf": 0,
+        "body": 1,
+        "environment": 0,
+        "total": 1
+      },
+      "upper_bound_dps": 70.52717087704809,
+      "upper_bound_hits": 142
+    },
+    {
+      "scene": "translation",
+      "attempt": 2,
+      "stem": "translation_2",
+      "status": "ok",
+      "start": 7125.0254019485,
+      "end": 7145.155946,
+      "wall_seconds": 20.130544051499783,
+      "boards": [
+        "armor_14",
+        "armor_15",
+        "armor_16",
+        "armor_17"
+      ],
+      "score": {
+        "accuracy_percent": 94.47852760736197,
+        "damage": 1540.0,
+        "dps": 76.55119438679924,
+        "hits": 154,
+        "off_target": 0,
+        "shots": 163,
+        "target": 1,
+        "test_seconds": 20.117256332000004
+      },
+      "panel_png": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/translation_2_panel.png",
+      "scores_json": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/translation_2_scores.json",
+      "failures": [],
+      "coverage": {
+        "frames": 1050,
+        "target_position_frames": 1050,
+        "target_position_unique": 1019,
+        "target_position_span_m": 0.9472570688819999,
+        "command_frames": 1021,
+        "command_unique": 1006,
+        "control": 1021,
+        "observed": 1027,
+        "shoot_request": 1021,
+        "velocity_valid": 1044,
+        "reacquired": 4,
+        "reacquire_diagnostic": 4,
+        "control_percent": 97.23809523809524,
+        "observed_percent": 97.80952380952381,
+        "shoot_request_percent": 97.23809523809524,
+        "phase_counts": {
+          "TRACKING": 1023,
+          "TEMP_LOST": 23,
+          "DETECTING": 4
+        },
+        "phase_percent": {
+          "TRACKING": 97.42857142857143,
+          "TEMP_LOST": 2.1904761904761907,
+          "DETECTING": 0.38095238095238093
+        },
+        "diagnostic_counts": {
+          "PnP + statistical mesh observable fit; mounting assumed": 1023,
+          "mesh observable refinement rejected": 23,
+          "reacquire:innovation; PnP + statistical mesh observable fit; mounting assumed": 4
+        },
+        "diagnostic_percent": {
+          "PnP + statistical mesh observable fit; mounting assumed": 97.42857142857143,
+          "mesh observable refinement rejected": 2.1904761904761907,
+          "reacquire:innovation; PnP + statistical mesh observable fit; mounting assumed": 0.38095238095238093
+        },
+        "detections_hist": {
+          "0": 0,
+          "1": 664,
+          "2": 368,
+          "3": 18
+        },
+        "detections_mean": 1.3847619047619049,
+        "processing_ms": {
+          "n": 1050,
+          "mean": 18.606334543809524,
+          "p50": 18.416773,
+          "p90": 19.3323263,
+          "std": 1.2008138223341023
+        },
+        "age_ms": {
+          "n": 1050,
+          "mean": 58.89862631333334,
+          "p50": 59.388130000000004,
+          "p90": 66.1233615,
+          "std": 6.280038688994667
+        },
+        "phase_transitions": {
+          "TRACKING->TEMP_LOST": 16,
+          "TEMP_LOST->TRACKING": 16,
+          "TRACKING->DETECTING": 2,
+          "DETECTING->TRACKING": 2
+        },
+        "temp_lost_episodes": 16,
+        "temp_lost_mean_s": 0.024820506249966456
+      },
+      "io": {
+        "write_frames": 1197,
+        "cmd_control": 1164,
+        "cmd_control_percent": 97.24310776942356,
+        "cmd_shoot": 1164,
+        "cmd_shoot_percent": 97.24310776942356,
+        "can_control": 1164,
+        "can_control_percent": 97.24310776942356,
+        "can_fire": 872,
+        "can_fire_percent": 72.84878863826232,
+        "denied": {
+          "unsettled": 276,
+          "no_previous_command": 16
+        },
+        "settled_sub_reasons": {
+          "measured_yaw_lag": 270,
+          "measured_pitch_lag": 32,
+          "command_yaw_jump": 6
+        },
+        "settled_tolerances": {
+          "fire_tolerance_rad": 0.016,
+          "fire_pitch_tolerance_rad": 0.007,
+          "fire_command_jump_rad": 0.05,
+          "source": "simulation.yaml"
+        }
+      },
+      "overwritten": {
+        "frames": 901,
+        "processed": 901,
+        "overwritten": 146,
+        "overwritten_final": 879,
+        "result_age_ms": {
+          "n": 901,
+          "mean": 68.82668422752498,
+          "p50": 67.428601,
+          "p90": 79.195743,
+          "std": 8.06573808149483
+        },
+        "capture_age_ms": {
+          "n": 901,
+          "mean": 35.390611145394004,
+          "p50": 34.147563,
+          "p90": 44.736865,
+          "std": 6.206981452082193
+        }
+      },
+      "launches_actual": 164,
+      "shots_from_score": 163,
+      "gt_aim": {
+        "n": 1027,
+        "bias_m": [
+          0.0005988939550000127,
+          0.15331866760000068,
+          -0.044656759012999994
+        ],
+        "bias_norm_m": 0.15969094725172742,
+        "residual_norm_p50_m": 0.16165609039353007,
+        "residual_norm_p90_m": 0.1806120145952921,
+        "corrected_norm_p50_m": 0.025605556264086168,
+        "corrected_norm_p90_m": 0.035998438670472255,
+        "corrected_std_m": [
+          0.02361414770336071,
+          0.016348438792729483,
+          0.0021243500480492726
+        ],
+        "yaw_error": {
+          "median_deg": -0.05078387360146723,
+          "p90_abs_deg": 2.6985766812505925,
+          "std_deg": 1.8312516236863767
+        },
+        "pitch_error": {
+          "median_deg": -1.1157242174729671,
+          "p90_abs_deg": 1.1436066435197862,
+          "std_deg": 0.02660984675594766
+        },
+        "calibration": {
+          "pitch_convention": 0.47901321156826954,
+          "yaw_convention": -0.0002689299799172318,
+          "muzzle_z": 0.08478360623121262
+        }
+      },
+      "ballistics": {
+        "launches": 164,
+        "kinds": {
+          "Armor": 155,
+          "Body": 9
+        },
+        "miss_classes_bias_corrected": {
+          "edge_4_8cm": 6,
+          "near_lt4cm": 1,
+          "far_gt8cm": 2
+        },
+        "miss_classes_raw": {
+          "far_gt8cm": 4,
+          "edge_4_8cm": 5
+        },
+        "impact_offset_m": [
+          -0.0008,
+          -0.0109,
+          0.0407
+        ],
+        "impact_offset_norm_cm": 4.21,
+        "hit_zone_radius_cm": 4.2,
+        "armor_hit_min_dist_p50_cm": 2.06,
+        "armor_hit_min_dist_p90_cm": 4.2,
+        "convertible_by_kind": {
+          "Body": 1
+        },
+        "convertible_total": 1,
+        "convertible_qf": 0,
+        "upper_bound_hits": 156,
+        "note": "QueryFailure is counted as a potential hit only as an inference: the swept trajectory stops as close to the armor as real hits do.",
+        "shots": [
+          {
+            "shot_id": 687,
+            "kind": "Armor",
+            "min_dist_cm": 5.14,
+            "corrected_min_cm": 3.42
+          },
+          {
+            "shot_id": 688,
+            "kind": "Body",
+            "min_dist_cm": 8.59,
+            "corrected_min_cm": 7.19
+          },
+          {
+            "shot_id": 689,
+            "kind": "Armor",
+            "min_dist_cm": 3.79,
+            "corrected_min_cm": 1.23
+          },
+          {
+            "shot_id": 690,
+            "kind": "Armor",
+            "min_dist_cm": 4.25,
+            "corrected_min_cm": 1.83
+          },
+          {
+            "shot_id": 691,
+            "kind": "Armor",
+            "min_dist_cm": 4.48,
+            "corrected_min_cm": 0.54
+          },
+          {
+            "shot_id": 692,
+            "kind": "Armor",
+            "min_dist_cm": 4.63,
+            "corrected_min_cm": 0.9
+          },
+          {
+            "shot_id": 693,
+            "kind": "Armor",
+            "min_dist_cm": 3.99,
+            "corrected_min_cm": 0.89
+          },
+          {
+            "shot_id": 694,
+            "kind": "Armor",
+            "min_dist_cm": 3.78,
+            "corrected_min_cm": 0.43
+          },
+          {
+            "shot_id": 695,
+            "kind": "Armor",
+            "min_dist_cm": 4.85,
+            "corrected_min_cm": 1.14
+          },
+          {
+            "shot_id": 696,
+            "kind": "Armor",
+            "min_dist_cm": 4.11,
+            "corrected_min_cm": 1.22
+          },
+          {
+            "shot_id": 697,
+            "kind": "Armor",
+            "min_dist_cm": 5.25,
+            "corrected_min_cm": 1.47
+          },
+          {
+            "shot_id": 698,
+            "kind": "Armor",
+            "min_dist_cm": 5.15,
+            "corrected_min_cm": 2.33
+          },
+          {
+            "shot_id": 699,
+            "kind": "Armor",
+            "min_dist_cm": 5.23,
+            "corrected_min_cm": 3.87
+          },
+          {
+            "shot_id": 700,
+            "kind": "Armor",
+            "min_dist_cm": 6.79,
+            "corrected_min_cm": 5.35
+          },
+          {
+            "shot_id": 701,
+            "kind": "Armor",
+            "min_dist_cm": 5.34,
+            "corrected_min_cm": 1.69
+          },
+          {
+            "shot_id": 702,
+            "kind": "Armor",
+            "min_dist_cm": 4.89,
+            "corrected_min_cm": 2.77
+          },
+          {
+            "shot_id": 703,
+            "kind": "Armor",
+            "min_dist_cm": 5.52,
+            "corrected_min_cm": 3.7
+          },
+          {
+            "shot_id": 704,
+            "kind": "Armor",
+            "min_dist_cm": 5.78,
+            "corrected_min_cm": 3.5
+          },
+          {
+            "shot_id": 705,
+            "kind": "Armor",
+            "min_dist_cm": 6.32,
+            "corrected_min_cm": 4.66
+          },
+          {
+            "shot_id": 706,
+            "kind": "Armor",
+            "min_dist_cm": 5.86,
+            "corrected_min_cm": 3.76
+          },
+          {
+            "shot_id": 707,
+            "kind": "Armor",
+            "min_dist_cm": 4.61,
+            "corrected_min_cm": 2.03
+          },
+          {
+            "shot_id": 708,
+            "kind": "Armor",
+            "min_dist_cm": 3.92,
+            "corrected_min_cm": 0.36
+          },
+          {
+            "shot_id": 709,
+            "kind": "Armor",
+            "min_dist_cm": 4.87,
+            "corrected_min_cm": 3.08
+          },
+          {
+            "shot_id": 710,
+            "kind": "Armor",
+            "min_dist_cm": 4.66,
+            "corrected_min_cm": 1.58
+          },
+          {
+            "shot_id": 711,
+            "kind": "Body",
+            "min_dist_cm": 5.11,
+            "corrected_min_cm": 1.47
+          },
+          {
+            "shot_id": 712,
+            "kind": "Armor",
+            "min_dist_cm": 3.66,
+            "corrected_min_cm": 0.58
+          },
+          {
+            "shot_id": 713,
+            "kind": "Armor",
+            "min_dist_cm": 4.01,
+            "corrected_min_cm": 0.4
+          },
+          {
+            "shot_id": 714,
+            "kind": "Armor",
+            "min_dist_cm": 6.53,
+            "corrected_min_cm": 4.73
+          },
+          {
+            "shot_id": 715,
+            "kind": "Armor",
+            "min_dist_cm": 4.38,
+            "corrected_min_cm": 0.22
+          },
+          {
+            "shot_id": 716,
+            "kind": "Armor",
+            "min_dist_cm": 3.59,
+            "corrected_min_cm": 2.44
+          },
+          {
+            "shot_id": 717,
+            "kind": "Armor",
+            "min_dist_cm": 7.11,
+            "corrected_min_cm": 5.95
+          },
+          {
+            "shot_id": 718,
+            "kind": "Armor",
+            "min_dist_cm": 3.74,
+            "corrected_min_cm": 0.91
+          },
+          {
+            "shot_id": 719,
+            "kind": "Armor",
+            "min_dist_cm": 4.95,
+            "corrected_min_cm": 2.26
+          },
+          {
+            "shot_id": 720,
+            "kind": "Armor",
+            "min_dist_cm": 4.89,
+            "corrected_min_cm": 2.84
+          },
+          {
+            "shot_id": 721,
+            "kind": "Armor",
+            "min_dist_cm": 4.78,
+            "corrected_min_cm": 2.9
+          },
+          {
+            "shot_id": 722,
+            "kind": "Armor",
+            "min_dist_cm": 5.15,
+            "corrected_min_cm": 2.13
+          },
+          {
+            "shot_id": 723,
+            "kind": "Armor",
+            "min_dist_cm": 5.48,
+            "corrected_min_cm": 3.33
+          },
+          {
+            "shot_id": 724,
+            "kind": "Armor",
+            "min_dist_cm": 4.39,
+            "corrected_min_cm": 0.29
+          },
+          {
+            "shot_id": 725,
+            "kind": "Armor",
+            "min_dist_cm": 3.86,
+            "corrected_min_cm": 0.71
+          },
+          {
+            "shot_id": 726,
+            "kind": "Armor",
+            "min_dist_cm": 4.02,
+            "corrected_min_cm": 0.57
+          },
+          {
+            "shot_id": 727,
+            "kind": "Armor",
+            "min_dist_cm": 4.45,
+            "corrected_min_cm": 1.37
+          },
+          {
+            "shot_id": 728,
+            "kind": "Armor",
+            "min_dist_cm": 4.88,
+            "corrected_min_cm": 0.67
+          },
+          {
+            "shot_id": 729,
+            "kind": "Armor",
+            "min_dist_cm": 6.26,
+            "corrected_min_cm": 3.16
+          },
+          {
+            "shot_id": 730,
+            "kind": "Armor",
+            "min_dist_cm": 3.7,
+            "corrected_min_cm": 0.88
+          },
+          {
+            "shot_id": 731,
+            "kind": "Armor",
+            "min_dist_cm": 3.91,
+            "corrected_min_cm": 0.31
+          },
+          {
+            "shot_id": 732,
+            "kind": "Body",
+            "min_dist_cm": 9.12,
+            "corrected_min_cm": 7.24
+          },
+          {
+            "shot_id": 733,
+            "kind": "Body",
+            "min_dist_cm": 11.48,
+            "corrected_min_cm": 11.57
+          },
+          {
+            "shot_id": 734,
+            "kind": "Armor",
+            "min_dist_cm": 6.97,
+            "corrected_min_cm": 6.17
+          },
+          {
+            "shot_id": 735,
+            "kind": "Armor",
+            "min_dist_cm": 4.86,
+            "corrected_min_cm": 0.95
+          },
+          {
+            "shot_id": 736,
+            "kind": "Armor",
+            "min_dist_cm": 4.69,
+            "corrected_min_cm": 3.05
+          },
+          {
+            "shot_id": 737,
+            "kind": "Armor",
+            "min_dist_cm": 5.21,
+            "corrected_min_cm": 3.17
+          },
+          {
+            "shot_id": 738,
+            "kind": "Armor",
+            "min_dist_cm": 5.01,
+            "corrected_min_cm": 1.64
+          },
+          {
+            "shot_id": 739,
+            "kind": "Armor",
+            "min_dist_cm": 4.61,
+            "corrected_min_cm": 0.73
+          },
+          {
+            "shot_id": 740,
+            "kind": "Armor",
+            "min_dist_cm": 4.53,
+            "corrected_min_cm": 2.22
+          },
+          {
+            "shot_id": 741,
+            "kind": "Armor",
+            "min_dist_cm": 4.27,
+            "corrected_min_cm": 1.58
+          },
+          {
+            "shot_id": 742,
+            "kind": "Armor",
+            "min_dist_cm": 4.92,
+            "corrected_min_cm": 1.72
+          },
+          {
+            "shot_id": 743,
+            "kind": "Armor",
+            "min_dist_cm": 4.28,
+            "corrected_min_cm": 1.07
+          },
+          {
+            "shot_id": 744,
+            "kind": "Armor",
+            "min_dist_cm": 4.4,
+            "corrected_min_cm": 0.45
+          },
+          {
+            "shot_id": 745,
+            "kind": "Armor",
+            "min_dist_cm": 4.23,
+            "corrected_min_cm": 0.45
+          },
+          {
+            "shot_id": 746,
+            "kind": "Armor",
+            "min_dist_cm": 4.98,
+            "corrected_min_cm": 2.73
+          },
+          {
+            "shot_id": 747,
+            "kind": "Armor",
+            "min_dist_cm": 4.1,
+            "corrected_min_cm": 0.58
+          },
+          {
+            "shot_id": 748,
+            "kind": "Armor",
+            "min_dist_cm": 4.41,
+            "corrected_min_cm": 0.34
+          },
+          {
+            "shot_id": 749,
+            "kind": "Armor",
+            "min_dist_cm": 4.9,
+            "corrected_min_cm": 2.2
+          },
+          {
+            "shot_id": 750,
+            "kind": "Armor",
+            "min_dist_cm": 5.03,
+            "corrected_min_cm": 2.74
+          },
+          {
+            "shot_id": 751,
+            "kind": "Armor",
+            "min_dist_cm": 4.92,
+            "corrected_min_cm": 2.5
+          },
+          {
+            "shot_id": 752,
+            "kind": "Armor",
+            "min_dist_cm": 5.39,
+            "corrected_min_cm": 3.34
+          },
+          {
+            "shot_id": 753,
+            "kind": "Armor",
+            "min_dist_cm": 4.91,
+            "corrected_min_cm": 2.58
+          },
+          {
+            "shot_id": 754,
+            "kind": "Armor",
+            "min_dist_cm": 4.69,
+            "corrected_min_cm": 2.43
+          },
+          {
+            "shot_id": 755,
+            "kind": "Armor",
+            "min_dist_cm": 5.07,
+            "corrected_min_cm": 2.59
+          },
+          {
+            "shot_id": 756,
+            "kind": "Armor",
+            "min_dist_cm": 4.94,
+            "corrected_min_cm": 2.16
+          },
+          {
+            "shot_id": 757,
+            "kind": "Armor",
+            "min_dist_cm": 4.54,
+            "corrected_min_cm": 1.19
+          },
+          {
+            "shot_id": 758,
+            "kind": "Armor",
+            "min_dist_cm": 5.01,
+            "corrected_min_cm": 2.7
+          },
+          {
+            "shot_id": 759,
+            "kind": "Armor",
+            "min_dist_cm": 4.47,
+            "corrected_min_cm": 1.9
+          },
+          {
+            "shot_id": 760,
+            "kind": "Armor",
+            "min_dist_cm": 5.94,
+            "corrected_min_cm": 3.87
+          },
+          {
+            "shot_id": 761,
+            "kind": "Armor",
+            "min_dist_cm": 4.45,
+            "corrected_min_cm": 1.73
+          },
+          {
+            "shot_id": 762,
+            "kind": "Body",
+            "min_dist_cm": 6.73,
+            "corrected_min_cm": 5.34
+          },
+          {
+            "shot_id": 763,
+            "kind": "Armor",
+            "min_dist_cm": 4.52,
+            "corrected_min_cm": 1.4
+          },
+          {
+            "shot_id": 764,
+            "kind": "Armor",
+            "min_dist_cm": 4.98,
+            "corrected_min_cm": 1.72
+          },
+          {
+            "shot_id": 765,
+            "kind": "Armor",
+            "min_dist_cm": 6.24,
+            "corrected_min_cm": 4.87
+          },
+          {
+            "shot_id": 766,
+            "kind": "Armor",
+            "min_dist_cm": 5.21,
+            "corrected_min_cm": 3.53
+          },
+          {
+            "shot_id": 767,
+            "kind": "Armor",
+            "min_dist_cm": 4.64,
+            "corrected_min_cm": 1.78
+          },
+          {
+            "shot_id": 768,
+            "kind": "Armor",
+            "min_dist_cm": 5.72,
+            "corrected_min_cm": 3.16
+          },
+          {
+            "shot_id": 769,
+            "kind": "Body",
+            "min_dist_cm": 7.25,
+            "corrected_min_cm": 5.96
+          },
+          {
+            "shot_id": 770,
+            "kind": "Armor",
+            "min_dist_cm": 5.98,
+            "corrected_min_cm": 4.33
+          },
+          {
+            "shot_id": 771,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 0.31
+          },
+          {
+            "shot_id": 772,
+            "kind": "Armor",
+            "min_dist_cm": 4.4,
+            "corrected_min_cm": 1.18
+          },
+          {
+            "shot_id": 773,
+            "kind": "Armor",
+            "min_dist_cm": 5.24,
+            "corrected_min_cm": 3.06
+          },
+          {
+            "shot_id": 774,
+            "kind": "Armor",
+            "min_dist_cm": 4.92,
+            "corrected_min_cm": 2.96
+          },
+          {
+            "shot_id": 775,
+            "kind": "Armor",
+            "min_dist_cm": 3.57,
+            "corrected_min_cm": 1.05
+          },
+          {
+            "shot_id": 776,
+            "kind": "Armor",
+            "min_dist_cm": 5.42,
+            "corrected_min_cm": 3.27
+          },
+          {
+            "shot_id": 777,
+            "kind": "Armor",
+            "min_dist_cm": 6.39,
+            "corrected_min_cm": 4.4
+          },
+          {
+            "shot_id": 778,
+            "kind": "Armor",
+            "min_dist_cm": 5.11,
+            "corrected_min_cm": 2.06
+          },
+          {
+            "shot_id": 779,
+            "kind": "Armor",
+            "min_dist_cm": 5.81,
+            "corrected_min_cm": 3.5
+          },
+          {
+            "shot_id": 780,
+            "kind": "Armor",
+            "min_dist_cm": 3.99,
+            "corrected_min_cm": 0.22
+          },
+          {
+            "shot_id": 781,
+            "kind": "Armor",
+            "min_dist_cm": 4.08,
+            "corrected_min_cm": 1.28
+          },
+          {
+            "shot_id": 782,
+            "kind": "Armor",
+            "min_dist_cm": 4.06,
+            "corrected_min_cm": 0.35
+          },
+          {
+            "shot_id": 783,
+            "kind": "Armor",
+            "min_dist_cm": 6.98,
+            "corrected_min_cm": 5.16
+          },
+          {
+            "shot_id": 784,
+            "kind": "Armor",
+            "min_dist_cm": 4.17,
+            "corrected_min_cm": 1.72
+          },
+          {
+            "shot_id": 785,
+            "kind": "Armor",
+            "min_dist_cm": 3.98,
+            "corrected_min_cm": 0.25
+          },
+          {
+            "shot_id": 786,
+            "kind": "Armor",
+            "min_dist_cm": 5.52,
+            "corrected_min_cm": 3.53
+          },
+          {
+            "shot_id": 787,
+            "kind": "Armor",
+            "min_dist_cm": 5.23,
+            "corrected_min_cm": 2.87
+          },
+          {
+            "shot_id": 788,
+            "kind": "Armor",
+            "min_dist_cm": 4.47,
+            "corrected_min_cm": 1.5
+          },
+          {
+            "shot_id": 789,
+            "kind": "Armor",
+            "min_dist_cm": 5.43,
+            "corrected_min_cm": 2.35
+          },
+          {
+            "shot_id": 790,
+            "kind": "Armor",
+            "min_dist_cm": 8.68,
+            "corrected_min_cm": 7.84
+          },
+          {
+            "shot_id": 791,
+            "kind": "Armor",
+            "min_dist_cm": 8.35,
+            "corrected_min_cm": 7.93
+          },
+          {
+            "shot_id": 792,
+            "kind": "Body",
+            "min_dist_cm": 10.14,
+            "corrected_min_cm": 10.0
+          },
+          {
+            "shot_id": 793,
+            "kind": "Armor",
+            "min_dist_cm": 6.39,
+            "corrected_min_cm": 5.13
+          },
+          {
+            "shot_id": 794,
+            "kind": "Armor",
+            "min_dist_cm": 5.92,
+            "corrected_min_cm": 5.31
+          },
+          {
+            "shot_id": 795,
+            "kind": "Armor",
+            "min_dist_cm": 4.71,
+            "corrected_min_cm": 1.09
+          },
+          {
+            "shot_id": 796,
+            "kind": "Armor",
+            "min_dist_cm": 4.9,
+            "corrected_min_cm": 1.41
+          },
+          {
+            "shot_id": 797,
+            "kind": "Armor",
+            "min_dist_cm": 3.95,
+            "corrected_min_cm": 1.53
+          },
+          {
+            "shot_id": 798,
+            "kind": "Armor",
+            "min_dist_cm": 4.89,
+            "corrected_min_cm": 2.9
+          },
+          {
+            "shot_id": 799,
+            "kind": "Armor",
+            "min_dist_cm": 6.17,
+            "corrected_min_cm": 4.0
+          },
+          {
+            "shot_id": 800,
+            "kind": "Armor",
+            "min_dist_cm": 5.69,
+            "corrected_min_cm": 3.19
+          },
+          {
+            "shot_id": 801,
+            "kind": "Armor",
+            "min_dist_cm": 3.9,
+            "corrected_min_cm": 1.26
+          },
+          {
+            "shot_id": 802,
+            "kind": "Armor",
+            "min_dist_cm": 3.49,
+            "corrected_min_cm": 1.5
+          },
+          {
+            "shot_id": 803,
+            "kind": "Armor",
+            "min_dist_cm": 5.85,
+            "corrected_min_cm": 4.02
+          },
+          {
+            "shot_id": 804,
+            "kind": "Armor",
+            "min_dist_cm": 4.56,
+            "corrected_min_cm": 1.68
+          },
+          {
+            "shot_id": 805,
+            "kind": "Armor",
+            "min_dist_cm": 4.44,
+            "corrected_min_cm": 1.43
+          },
+          {
+            "shot_id": 806,
+            "kind": "Armor",
+            "min_dist_cm": 4.44,
+            "corrected_min_cm": 1.53
+          },
+          {
+            "shot_id": 807,
+            "kind": "Armor",
+            "min_dist_cm": 4.15,
+            "corrected_min_cm": 0.34
+          },
+          {
+            "shot_id": 808,
+            "kind": "Armor",
+            "min_dist_cm": 4.77,
+            "corrected_min_cm": 0.66
+          },
+          {
+            "shot_id": 809,
+            "kind": "Armor",
+            "min_dist_cm": 4.14,
+            "corrected_min_cm": 0.07
+          },
+          {
+            "shot_id": 810,
+            "kind": "Armor",
+            "min_dist_cm": 4.33,
+            "corrected_min_cm": 0.14
+          },
+          {
+            "shot_id": 811,
+            "kind": "Armor",
+            "min_dist_cm": 5.18,
+            "corrected_min_cm": 2.94
+          },
+          {
+            "shot_id": 812,
+            "kind": "Armor",
+            "min_dist_cm": 6.62,
+            "corrected_min_cm": 4.87
+          },
+          {
+            "shot_id": 813,
+            "kind": "Armor",
+            "min_dist_cm": 5.44,
+            "corrected_min_cm": 2.23
+          },
+          {
+            "shot_id": 814,
+            "kind": "Armor",
+            "min_dist_cm": 5.62,
+            "corrected_min_cm": 3.24
+          },
+          {
+            "shot_id": 815,
+            "kind": "Armor",
+            "min_dist_cm": 5.61,
+            "corrected_min_cm": 3.23
+          },
+          {
+            "shot_id": 816,
+            "kind": "Armor",
+            "min_dist_cm": 4.17,
+            "corrected_min_cm": 0.83
+          },
+          {
+            "shot_id": 817,
+            "kind": "Armor",
+            "min_dist_cm": 5.53,
+            "corrected_min_cm": 3.44
+          },
+          {
+            "shot_id": 818,
+            "kind": "Armor",
+            "min_dist_cm": 5.69,
+            "corrected_min_cm": 3.66
+          },
+          {
+            "shot_id": 819,
+            "kind": "Armor",
+            "min_dist_cm": 4.14,
+            "corrected_min_cm": 1.26
+          },
+          {
+            "shot_id": 820,
+            "kind": "Armor",
+            "min_dist_cm": 4.36,
+            "corrected_min_cm": 0.4
+          },
+          {
+            "shot_id": 821,
+            "kind": "Armor",
+            "min_dist_cm": 4.48,
+            "corrected_min_cm": 1.45
+          },
+          {
+            "shot_id": 822,
+            "kind": "Body",
+            "min_dist_cm": 6.47,
+            "corrected_min_cm": 4.67
+          },
+          {
+            "shot_id": 823,
+            "kind": "Armor",
+            "min_dist_cm": 5.21,
+            "corrected_min_cm": 2.72
+          },
+          {
+            "shot_id": 824,
+            "kind": "Armor",
+            "min_dist_cm": 4.83,
+            "corrected_min_cm": 0.62
+          },
+          {
+            "shot_id": 825,
+            "kind": "Armor",
+            "min_dist_cm": 5.22,
+            "corrected_min_cm": 2.67
+          },
+          {
+            "shot_id": 826,
+            "kind": "Armor",
+            "min_dist_cm": 3.83,
+            "corrected_min_cm": 0.44
+          },
+          {
+            "shot_id": 827,
+            "kind": "Armor",
+            "min_dist_cm": 4.33,
+            "corrected_min_cm": 0.47
+          },
+          {
+            "shot_id": 828,
+            "kind": "Armor",
+            "min_dist_cm": 5.83,
+            "corrected_min_cm": 2.53
+          },
+          {
+            "shot_id": 829,
+            "kind": "Armor",
+            "min_dist_cm": 5.21,
+            "corrected_min_cm": 2.36
+          },
+          {
+            "shot_id": 830,
+            "kind": "Armor",
+            "min_dist_cm": 7.27,
+            "corrected_min_cm": 5.67
+          },
+          {
+            "shot_id": 831,
+            "kind": "Armor",
+            "min_dist_cm": 7.58,
+            "corrected_min_cm": 5.89
+          },
+          {
+            "shot_id": 832,
+            "kind": "Armor",
+            "min_dist_cm": 5.02,
+            "corrected_min_cm": 2.81
+          },
+          {
+            "shot_id": 833,
+            "kind": "Armor",
+            "min_dist_cm": 4.74,
+            "corrected_min_cm": 2.6
+          },
+          {
+            "shot_id": 834,
+            "kind": "Armor",
+            "min_dist_cm": 4.82,
+            "corrected_min_cm": 2.54
+          },
+          {
+            "shot_id": 835,
+            "kind": "Armor",
+            "min_dist_cm": 4.47,
+            "corrected_min_cm": 1.51
+          },
+          {
+            "shot_id": 836,
+            "kind": "Armor",
+            "min_dist_cm": 4.43,
+            "corrected_min_cm": 1.56
+          },
+          {
+            "shot_id": 837,
+            "kind": "Armor",
+            "min_dist_cm": 4.76,
+            "corrected_min_cm": 1.81
+          },
+          {
+            "shot_id": 838,
+            "kind": "Armor",
+            "min_dist_cm": 4.29,
+            "corrected_min_cm": 0.64
+          },
+          {
+            "shot_id": 839,
+            "kind": "Armor",
+            "min_dist_cm": 4.24,
+            "corrected_min_cm": 1.1
+          },
+          {
+            "shot_id": 840,
+            "kind": "Armor",
+            "min_dist_cm": 5.29,
+            "corrected_min_cm": 2.89
+          },
+          {
+            "shot_id": 841,
+            "kind": "Armor",
+            "min_dist_cm": 5.24,
+            "corrected_min_cm": 2.68
+          },
+          {
+            "shot_id": 842,
+            "kind": "Armor",
+            "min_dist_cm": 4.3,
+            "corrected_min_cm": 1.33
+          },
+          {
+            "shot_id": 843,
+            "kind": "Body",
+            "min_dist_cm": 6.47,
+            "corrected_min_cm": 4.75
+          },
+          {
+            "shot_id": 844,
+            "kind": "Armor",
+            "min_dist_cm": 3.53,
+            "corrected_min_cm": 1.44
+          },
+          {
+            "shot_id": 845,
+            "kind": "Armor",
+            "min_dist_cm": 4.04,
+            "corrected_min_cm": 0.96
+          },
+          {
+            "shot_id": 846,
+            "kind": "Armor",
+            "min_dist_cm": 4.88,
+            "corrected_min_cm": 3.29
+          },
+          {
+            "shot_id": 847,
+            "kind": "Armor",
+            "min_dist_cm": 4.8,
+            "corrected_min_cm": 2.11
+          },
+          {
+            "shot_id": 848,
+            "kind": "Armor",
+            "min_dist_cm": 4.69,
+            "corrected_min_cm": 3.52
+          },
+          {
+            "shot_id": 849,
+            "kind": "Armor",
+            "min_dist_cm": 4.0,
+            "corrected_min_cm": 0.25
+          },
+          {
+            "shot_id": 850,
+            "kind": "Armor",
+            "min_dist_cm": 5.73,
+            "corrected_min_cm": 3.53
+          }
+        ]
+      },
+      "launches_per_second": 8.152205116516281,
+      "hit_rate_percent": 94.47852760736197,
+      "hit_rate_incl_qf_percent": 94.47852760736197,
+      "convertible": {
+        "qf": 0,
+        "body": 1,
+        "environment": 0,
+        "total": 1
+      },
+      "upper_bound_dps": 77.04828006463559,
+      "upper_bound_hits": 155
+    },
+    {
+      "scene": "rotation",
+      "attempt": 1,
+      "stem": "rotation_1",
+      "status": "ok",
+      "start": 7150.898463082,
+      "end": 7171.029013,
+      "wall_seconds": 20.130549918000725,
+      "boards": [
+        "armor_18",
+        "armor_19",
+        "armor_20",
+        "armor_21"
+      ],
+      "score": {
+        "accuracy_percent": 39.84375,
+        "damage": 510.0,
+        "dps": 25.329295784516717,
+        "hits": 51,
+        "off_target": 0,
+        "shots": 128,
+        "target": 2,
+        "test_seconds": 20.134787967999987
+      },
+      "panel_png": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/rotation_1_panel.png",
+      "scores_json": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/rotation_1_scores.json",
+      "failures": [],
+      "coverage": {
+        "frames": 1074,
+        "target_position_frames": 1069,
+        "target_position_unique": 1051,
+        "target_position_span_m": 2.79513574041,
+        "command_frames": 842,
+        "command_unique": 805,
+        "control": 842,
+        "observed": 1055,
+        "shoot_request": 842,
+        "velocity_valid": 856,
+        "reacquired": 128,
+        "reacquire_diagnostic": 125,
+        "control_percent": 78.39851024208566,
+        "observed_percent": 98.23091247672254,
+        "shoot_request_percent": 78.39851024208566,
+        "phase_counts": {
+          "TRACKING": 926,
+          "DETECTING": 129,
+          "TEMP_LOST": 14,
+          "LOST": 5
+        },
+        "phase_percent": {
+          "TRACKING": 86.21973929236499,
+          "DETECTING": 12.011173184357542,
+          "TEMP_LOST": 1.303538175046555,
+          "LOST": 0.4655493482309125
+        },
+        "diagnostic_counts": {
+          "PnP + statistical mesh observable fit; mounting assumed": 930,
+          "reacquire:association; PnP + statistical mesh observable fit; mounting assumed": 93,
+          "reacquire:innovation; PnP + statistical mesh observable fit; mounting assumed": 32,
+          "mesh observable refinement rejected": 14,
+          "no associated detection": 5
+        },
+        "diagnostic_percent": {
+          "PnP + statistical mesh observable fit; mounting assumed": 86.59217877094972,
+          "reacquire:association; PnP + statistical mesh observable fit; mounting assumed": 8.659217877094973,
+          "reacquire:innovation; PnP + statistical mesh observable fit; mounting assumed": 2.97951582867784,
+          "mesh observable refinement rejected": 1.303538175046555,
+          "no associated detection": 0.4655493482309125
+        },
+        "detections_hist": {
+          "0": 5,
+          "1": 1017,
+          "2": 52,
+          "3": 0
+        },
+        "detections_mean": 1.0437616387337059,
+        "processing_ms": {
+          "n": 1074,
+          "mean": 18.175054760707635,
+          "p50": 17.95138,
+          "p90": 19.164692900000002,
+          "std": 1.9357500196827009
+        },
+        "age_ms": {
+          "n": 1074,
+          "mean": 58.093912162942274,
+          "p50": 58.58622200000001,
+          "p90": 65.1701946,
+          "std": 6.257684564684817
+        },
+        "phase_transitions": {
+          "DETECTING->TRACKING": 95,
+          "TRACKING->DETECTING": 89,
+          "TRACKING->TEMP_LOST": 12,
+          "TEMP_LOST->TRACKING": 9,
+          "LOST->DETECTING": 4,
+          "TEMP_LOST->DETECTING": 3,
+          "TRACKING->LOST": 3,
+          "DETECTING->LOST": 1
+        },
+        "temp_lost_episodes": 12,
+        "temp_lost_mean_s": 0.02218468999982785
+      },
+      "io": {
+        "write_frames": 1203,
+        "cmd_control": 941,
+        "cmd_control_percent": 78.22111388196176,
+        "cmd_shoot": 941,
+        "cmd_shoot_percent": 78.22111388196176,
+        "can_control": 941,
+        "can_control_percent": 78.22111388196176,
+        "can_fire": 497,
+        "can_fire_percent": 41.31338320864506,
+        "denied": {
+          "unsettled": 358,
+          "no_previous_command": 86
+        },
+        "settled_sub_reasons": {
+          "measured_yaw_lag": 339,
+          "command_yaw_jump": 21,
+          "measured_pitch_lag": 66
+        },
+        "settled_tolerances": {
+          "fire_tolerance_rad": 0.016,
+          "fire_pitch_tolerance_rad": 0.007,
+          "fire_command_jump_rad": 0.05,
+          "source": "simulation.yaml"
+        }
+      },
+      "overwritten": {
+        "frames": 899,
+        "processed": 899,
+        "overwritten": 127,
+        "overwritten_final": 1042,
+        "result_age_ms": {
+          "n": 899,
+          "mean": 67.44229487319244,
+          "p50": 65.938823,
+          "p90": 78.2781286,
+          "std": 8.085452181093567
+        },
+        "capture_age_ms": {
+          "n": 899,
+          "mean": 34.70837614238042,
+          "p50": 33.774966,
+          "p90": 44.2999058,
+          "std": 6.307874740143139
+        }
+      },
+      "launches_actual": 127,
+      "shots_from_score": 128,
+      "gt_aim": {
+        "n": 1055,
+        "bias_m": [
+          0.0038842452527999977,
+          0.032332946600000856,
+          -0.054789428244
+        ],
+        "bias_norm_m": 0.06373686723025247,
+        "residual_norm_p50_m": 0.13428507288714278,
+        "residual_norm_p90_m": 0.16764110554831832,
+        "corrected_norm_p50_m": 0.11167811976405731,
+        "corrected_norm_p90_m": 0.1542842428006344,
+        "corrected_std_m": [
+          0.05219763150982332,
+          0.1408748702939741,
+          0.02868208784640369
+        ],
+        "yaw_error": {
+          "median_deg": -1.4157850829726955,
+          "p90_abs_deg": 3.542577375726578,
+          "std_deg": 1.3388167167362433
+        },
+        "pitch_error": {
+          "median_deg": -1.1524890804402363,
+          "p90_abs_deg": 1.2037687502314023,
+          "std_deg": 0.09379027512977259
+        },
+        "calibration": {
+          "pitch_convention": 0.47901321156826954,
+          "yaw_convention": -0.0002689299799172318,
+          "muzzle_z": 0.08478360623121262
+        }
+      },
+      "ballistics": {
+        "launches": 127,
+        "kinds": {
+          "Armor": 51,
+          "QueryFailure": 51,
+          "Environment": 5,
+          "Body": 20
+        },
+        "miss_classes_bias_corrected": {
+          "far_gt8cm": 28,
+          "edge_4_8cm": 21,
+          "near_lt4cm": 27
+        },
+        "miss_classes_raw": {
+          "far_gt8cm": 31,
+          "edge_4_8cm": 39,
+          "near_lt4cm": 6
+        },
+        "impact_offset_m": [
+          -0.0063,
+          -0.0136,
+          0.0387
+        ],
+        "impact_offset_norm_cm": 4.15,
+        "hit_zone_radius_cm": 3.99,
+        "armor_hit_min_dist_p50_cm": 1.41,
+        "armor_hit_min_dist_p90_cm": 3.99,
+        "convertible_by_kind": {
+          "QueryFailure": 27
+        },
+        "convertible_total": 27,
+        "convertible_qf": 27,
+        "upper_bound_hits": 78,
+        "note": "QueryFailure is counted as a potential hit only as an inference: the swept trajectory stops as close to the armor as real hits do.",
+        "shots": [
+          {
+            "shot_id": 888,
+            "kind": "Armor",
+            "min_dist_cm": 3.76,
+            "corrected_min_cm": 0.35
+          },
+          {
+            "shot_id": 889,
+            "kind": "QueryFailure",
+            "min_dist_cm": 8.62,
+            "corrected_min_cm": 8.5
+          },
+          {
+            "shot_id": 890,
+            "kind": "Armor",
+            "min_dist_cm": 5.29,
+            "corrected_min_cm": 1.85
+          },
+          {
+            "shot_id": 891,
+            "kind": "QueryFailure",
+            "min_dist_cm": 7.37,
+            "corrected_min_cm": 6.99
+          },
+          {
+            "shot_id": 892,
+            "kind": "QueryFailure",
+            "min_dist_cm": 6.74,
+            "corrected_min_cm": 4.61
+          },
+          {
+            "shot_id": 893,
+            "kind": "Armor",
+            "min_dist_cm": 7.22,
+            "corrected_min_cm": 5.3
+          },
+          {
+            "shot_id": 894,
+            "kind": "QueryFailure",
+            "min_dist_cm": 4.02,
+            "corrected_min_cm": 2.15
+          },
+          {
+            "shot_id": 895,
+            "kind": "QueryFailure",
+            "min_dist_cm": 4.81,
+            "corrected_min_cm": 2.94
+          },
+          {
+            "shot_id": 896,
+            "kind": "Armor",
+            "min_dist_cm": 3.92,
+            "corrected_min_cm": 1.75
+          },
+          {
+            "shot_id": 897,
+            "kind": "Armor",
+            "min_dist_cm": 4.68,
+            "corrected_min_cm": 1.63
+          },
+          {
+            "shot_id": 898,
+            "kind": "Environment",
+            "min_dist_cm": 7.81,
+            "corrected_min_cm": 5.59
+          },
+          {
+            "shot_id": 899,
+            "kind": "Body",
+            "min_dist_cm": 14.94,
+            "corrected_min_cm": 15.26
+          },
+          {
+            "shot_id": 900,
+            "kind": "Armor",
+            "min_dist_cm": 5.56,
+            "corrected_min_cm": 2.11
+          },
+          {
+            "shot_id": 901,
+            "kind": "QueryFailure",
+            "min_dist_cm": 4.66,
+            "corrected_min_cm": 1.46
+          },
+          {
+            "shot_id": 902,
+            "kind": "QueryFailure",
+            "min_dist_cm": 12.49,
+            "corrected_min_cm": 14.52
+          },
+          {
+            "shot_id": 903,
+            "kind": "Environment",
+            "min_dist_cm": 10.11,
+            "corrected_min_cm": 7.65
+          },
+          {
+            "shot_id": 904,
+            "kind": "Armor",
+            "min_dist_cm": 4.4,
+            "corrected_min_cm": 0.8
+          },
+          {
+            "shot_id": 905,
+            "kind": "Armor",
+            "min_dist_cm": 5.21,
+            "corrected_min_cm": 2.51
+          },
+          {
+            "shot_id": 906,
+            "kind": "QueryFailure",
+            "min_dist_cm": 6.3,
+            "corrected_min_cm": 6.4
+          },
+          {
+            "shot_id": 907,
+            "kind": "Body",
+            "min_dist_cm": 8.63,
+            "corrected_min_cm": 6.45
+          },
+          {
+            "shot_id": 908,
+            "kind": "QueryFailure",
+            "min_dist_cm": 3.96,
+            "corrected_min_cm": 0.35
+          },
+          {
+            "shot_id": 909,
+            "kind": "Armor",
+            "min_dist_cm": 4.01,
+            "corrected_min_cm": 2.71
+          },
+          {
+            "shot_id": 910,
+            "kind": "QueryFailure",
+            "min_dist_cm": 10.46,
+            "corrected_min_cm": 9.0
+          },
+          {
+            "shot_id": 911,
+            "kind": "Armor",
+            "min_dist_cm": 4.8,
+            "corrected_min_cm": 1.65
+          },
+          {
+            "shot_id": 912,
+            "kind": "Armor",
+            "min_dist_cm": 4.56,
+            "corrected_min_cm": 0.65
+          },
+          {
+            "shot_id": 913,
+            "kind": "Armor",
+            "min_dist_cm": 3.66,
+            "corrected_min_cm": 1.72
+          },
+          {
+            "shot_id": 914,
+            "kind": "Body",
+            "min_dist_cm": 15.47,
+            "corrected_min_cm": 14.7
+          },
+          {
+            "shot_id": 915,
+            "kind": "QueryFailure",
+            "min_dist_cm": 4.05,
+            "corrected_min_cm": 2.21
+          },
+          {
+            "shot_id": 916,
+            "kind": "Body",
+            "min_dist_cm": 6.46,
+            "corrected_min_cm": 6.08
+          },
+          {
+            "shot_id": 917,
+            "kind": "Armor",
+            "min_dist_cm": 9.99,
+            "corrected_min_cm": 7.5
+          },
+          {
+            "shot_id": 918,
+            "kind": "Environment",
+            "min_dist_cm": 7.92,
+            "corrected_min_cm": 5.33
+          },
+          {
+            "shot_id": 919,
+            "kind": "Environment",
+            "min_dist_cm": 8.1,
+            "corrected_min_cm": 5.25
+          },
+          {
+            "shot_id": 920,
+            "kind": "QueryFailure",
+            "min_dist_cm": 5.4,
+            "corrected_min_cm": 4.03
+          },
+          {
+            "shot_id": 921,
+            "kind": "Armor",
+            "min_dist_cm": 9.18,
+            "corrected_min_cm": 7.85
+          },
+          {
+            "shot_id": 922,
+            "kind": "Armor",
+            "min_dist_cm": 4.07,
+            "corrected_min_cm": 0.47
+          },
+          {
+            "shot_id": 923,
+            "kind": "Armor",
+            "min_dist_cm": 4.3,
+            "corrected_min_cm": 3.15
+          },
+          {
+            "shot_id": 924,
+            "kind": "Armor",
+            "min_dist_cm": 4.93,
+            "corrected_min_cm": 3.46
+          },
+          {
+            "shot_id": 925,
+            "kind": "Armor",
+            "min_dist_cm": 4.75,
+            "corrected_min_cm": 1.23
+          },
+          {
+            "shot_id": 926,
+            "kind": "Body",
+            "min_dist_cm": 8.97,
+            "corrected_min_cm": 8.81
+          },
+          {
+            "shot_id": 927,
+            "kind": "Armor",
+            "min_dist_cm": 6.4,
+            "corrected_min_cm": 3.87
+          },
+          {
+            "shot_id": 928,
+            "kind": "QueryFailure",
+            "min_dist_cm": 5.61,
+            "corrected_min_cm": 3.31
+          },
+          {
+            "shot_id": 929,
+            "kind": "QueryFailure",
+            "min_dist_cm": 14.85,
+            "corrected_min_cm": 15.41
+          },
+          {
+            "shot_id": 930,
+            "kind": "QueryFailure",
+            "min_dist_cm": 5.15,
+            "corrected_min_cm": 3.97
+          },
+          {
+            "shot_id": 931,
+            "kind": "Armor",
+            "min_dist_cm": 5.51,
+            "corrected_min_cm": 2.12
+          },
+          {
+            "shot_id": 932,
+            "kind": "QueryFailure",
+            "min_dist_cm": 7.15,
+            "corrected_min_cm": 5.03
+          },
+          {
+            "shot_id": 933,
+            "kind": "Armor",
+            "min_dist_cm": 3.78,
+            "corrected_min_cm": 0.42
+          },
+          {
+            "shot_id": 934,
+            "kind": "Armor",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 1.71
+          },
+          {
+            "shot_id": 935,
+            "kind": "Armor",
+            "min_dist_cm": 4.72,
+            "corrected_min_cm": 0.78
+          },
+          {
+            "shot_id": 936,
+            "kind": "QueryFailure",
+            "min_dist_cm": 5.08,
+            "corrected_min_cm": 2.75
+          },
+          {
+            "shot_id": 937,
+            "kind": "Armor",
+            "min_dist_cm": 4.03,
+            "corrected_min_cm": 3.86
+          },
+          {
+            "shot_id": 938,
+            "kind": "QueryFailure",
+            "min_dist_cm": 5.72,
+            "corrected_min_cm": 7.29
+          },
+          {
+            "shot_id": 939,
+            "kind": "QueryFailure",
+            "min_dist_cm": 2.56,
+            "corrected_min_cm": 3.63
+          },
+          {
+            "shot_id": 940,
+            "kind": "Body",
+            "min_dist_cm": 10.91,
+            "corrected_min_cm": 9.8
+          },
+          {
+            "shot_id": 941,
+            "kind": "Armor",
+            "min_dist_cm": 4.12,
+            "corrected_min_cm": 0.25
+          },
+          {
+            "shot_id": 942,
+            "kind": "QueryFailure",
+            "min_dist_cm": 5.07,
+            "corrected_min_cm": 3.31
+          },
+          {
+            "shot_id": 943,
+            "kind": "Armor",
+            "min_dist_cm": 4.19,
+            "corrected_min_cm": 0.49
+          },
+          {
+            "shot_id": 944,
+            "kind": "Armor",
+            "min_dist_cm": 3.47,
+            "corrected_min_cm": 0.78
+          },
+          {
+            "shot_id": 945,
+            "kind": "QueryFailure",
+            "min_dist_cm": 5.13,
+            "corrected_min_cm": 3.36
+          },
+          {
+            "shot_id": 946,
+            "kind": "QueryFailure",
+            "min_dist_cm": 5.33,
+            "corrected_min_cm": 3.06
+          },
+          {
+            "shot_id": 947,
+            "kind": "Armor",
+            "min_dist_cm": 6.39,
+            "corrected_min_cm": 3.25
+          },
+          {
+            "shot_id": 948,
+            "kind": "QueryFailure",
+            "min_dist_cm": 9.95,
+            "corrected_min_cm": 8.91
+          },
+          {
+            "shot_id": 949,
+            "kind": "Armor",
+            "min_dist_cm": 4.69,
+            "corrected_min_cm": 1.78
+          },
+          {
+            "shot_id": 950,
+            "kind": "QueryFailure",
+            "min_dist_cm": 3.58,
+            "corrected_min_cm": 2.41
+          },
+          {
+            "shot_id": 951,
+            "kind": "Armor",
+            "min_dist_cm": 4.2,
+            "corrected_min_cm": 0.36
+          },
+          {
+            "shot_id": 952,
+            "kind": "Armor",
+            "min_dist_cm": 4.97,
+            "corrected_min_cm": 2.41
+          },
+          {
+            "shot_id": 953,
+            "kind": "Body",
+            "min_dist_cm": 12.18,
+            "corrected_min_cm": 13.14
+          },
+          {
+            "shot_id": 954,
+            "kind": "QueryFailure",
+            "min_dist_cm": 4.54,
+            "corrected_min_cm": 2.32
+          },
+          {
+            "shot_id": 955,
+            "kind": "QueryFailure",
+            "min_dist_cm": 6.82,
+            "corrected_min_cm": 4.15
+          },
+          {
+            "shot_id": 956,
+            "kind": "Armor",
+            "min_dist_cm": 4.87,
+            "corrected_min_cm": 0.75
+          },
+          {
+            "shot_id": 957,
+            "kind": "QueryFailure",
+            "min_dist_cm": 4.73,
+            "corrected_min_cm": 1.5
+          },
+          {
+            "shot_id": 958,
+            "kind": "Armor",
+            "min_dist_cm": 3.28,
+            "corrected_min_cm": 1.16
+          },
+          {
+            "shot_id": 959,
+            "kind": "QueryFailure",
+            "min_dist_cm": 12.81,
+            "corrected_min_cm": 12.95
+          },
+          {
+            "shot_id": 960,
+            "kind": "Armor",
+            "min_dist_cm": 4.4,
+            "corrected_min_cm": 1.21
+          },
+          {
+            "shot_id": 961,
+            "kind": "Body",
+            "min_dist_cm": 9.6,
+            "corrected_min_cm": 8.45
+          },
+          {
+            "shot_id": 962,
+            "kind": "QueryFailure",
+            "min_dist_cm": 4.28,
+            "corrected_min_cm": 1.54
+          },
+          {
+            "shot_id": 963,
+            "kind": "Body",
+            "min_dist_cm": 14.59,
+            "corrected_min_cm": 14.91
+          },
+          {
+            "shot_id": 964,
+            "kind": "Armor",
+            "min_dist_cm": 4.61,
+            "corrected_min_cm": 0.73
+          },
+          {
+            "shot_id": 965,
+            "kind": "Armor",
+            "min_dist_cm": 5.12,
+            "corrected_min_cm": 1.28
+          },
+          {
+            "shot_id": 966,
+            "kind": "QueryFailure",
+            "min_dist_cm": 4.21,
+            "corrected_min_cm": 3.79
+          },
+          {
+            "shot_id": 967,
+            "kind": "QueryFailure",
+            "min_dist_cm": 3.84,
+            "corrected_min_cm": 4.28
+          },
+          {
+            "shot_id": 968,
+            "kind": "QueryFailure",
+            "min_dist_cm": 4.37,
+            "corrected_min_cm": 0.98
+          },
+          {
+            "shot_id": 969,
+            "kind": "Armor",
+            "min_dist_cm": 4.87,
+            "corrected_min_cm": 1.07
+          },
+          {
+            "shot_id": 970,
+            "kind": "QueryFailure",
+            "min_dist_cm": 15.69,
+            "corrected_min_cm": 16.32
+          },
+          {
+            "shot_id": 971,
+            "kind": "Armor",
+            "min_dist_cm": 3.88,
+            "corrected_min_cm": 0.39
+          },
+          {
+            "shot_id": 972,
+            "kind": "Armor",
+            "min_dist_cm": 5.04,
+            "corrected_min_cm": 1.38
+          },
+          {
+            "shot_id": 973,
+            "kind": "QueryFailure",
+            "min_dist_cm": 5.11,
+            "corrected_min_cm": 3.98
+          },
+          {
+            "shot_id": 974,
+            "kind": "Armor",
+            "min_dist_cm": 3.73,
+            "corrected_min_cm": 0.56
+          },
+          {
+            "shot_id": 975,
+            "kind": "QueryFailure",
+            "min_dist_cm": 7.36,
+            "corrected_min_cm": 5.7
+          },
+          {
+            "shot_id": 976,
+            "kind": "QueryFailure",
+            "min_dist_cm": 6.92,
+            "corrected_min_cm": 4.59
+          },
+          {
+            "shot_id": 977,
+            "kind": "Armor",
+            "min_dist_cm": 5.31,
+            "corrected_min_cm": 1.38
+          },
+          {
+            "shot_id": 978,
+            "kind": "QueryFailure",
+            "min_dist_cm": 3.98,
+            "corrected_min_cm": 1.69
+          },
+          {
+            "shot_id": 979,
+            "kind": "QueryFailure",
+            "min_dist_cm": 5.22,
+            "corrected_min_cm": 4.88
+          },
+          {
+            "shot_id": 980,
+            "kind": "QueryFailure",
+            "min_dist_cm": 3.88,
+            "corrected_min_cm": 1.13
+          },
+          {
+            "shot_id": 981,
+            "kind": "Armor",
+            "min_dist_cm": 4.46,
+            "corrected_min_cm": 2.75
+          },
+          {
+            "shot_id": 982,
+            "kind": "QueryFailure",
+            "min_dist_cm": 4.67,
+            "corrected_min_cm": 1.72
+          },
+          {
+            "shot_id": 983,
+            "kind": "Armor",
+            "min_dist_cm": 4.8,
+            "corrected_min_cm": 0.71
+          },
+          {
+            "shot_id": 984,
+            "kind": "QueryFailure",
+            "min_dist_cm": 13.41,
+            "corrected_min_cm": 11.93
+          },
+          {
+            "shot_id": 985,
+            "kind": "QueryFailure",
+            "min_dist_cm": 8.76,
+            "corrected_min_cm": 8.26
+          },
+          {
+            "shot_id": 986,
+            "kind": "Body",
+            "min_dist_cm": 16.02,
+            "corrected_min_cm": 16.81
+          },
+          {
+            "shot_id": 987,
+            "kind": "Environment",
+            "min_dist_cm": 10.56,
+            "corrected_min_cm": 10.72
+          },
+          {
+            "shot_id": 988,
+            "kind": "Armor",
+            "min_dist_cm": 5.9,
+            "corrected_min_cm": 3.99
+          },
+          {
+            "shot_id": 989,
+            "kind": "Body",
+            "min_dist_cm": 13.49,
+            "corrected_min_cm": 12.64
+          },
+          {
+            "shot_id": 990,
+            "kind": "Body",
+            "min_dist_cm": 9.19,
+            "corrected_min_cm": 8.19
+          },
+          {
+            "shot_id": 991,
+            "kind": "QueryFailure",
+            "min_dist_cm": 6.98,
+            "corrected_min_cm": 6.83
+          },
+          {
+            "shot_id": 992,
+            "kind": "Body",
+            "min_dist_cm": 7.11,
+            "corrected_min_cm": 6.91
+          },
+          {
+            "shot_id": 993,
+            "kind": "Armor",
+            "min_dist_cm": 4.01,
+            "corrected_min_cm": 1.41
+          },
+          {
+            "shot_id": 994,
+            "kind": "Body",
+            "min_dist_cm": 14.21,
+            "corrected_min_cm": 12.8
+          },
+          {
+            "shot_id": 995,
+            "kind": "QueryFailure",
+            "min_dist_cm": 12.56,
+            "corrected_min_cm": 10.71
+          },
+          {
+            "shot_id": 996,
+            "kind": "Armor",
+            "min_dist_cm": 6.13,
+            "corrected_min_cm": 5.88
+          },
+          {
+            "shot_id": 997,
+            "kind": "QueryFailure",
+            "min_dist_cm": 6.11,
+            "corrected_min_cm": 4.35
+          },
+          {
+            "shot_id": 998,
+            "kind": "QueryFailure",
+            "min_dist_cm": 15.68,
+            "corrected_min_cm": 15.03
+          },
+          {
+            "shot_id": 999,
+            "kind": "Body",
+            "min_dist_cm": 10.24,
+            "corrected_min_cm": 8.73
+          },
+          {
+            "shot_id": 1000,
+            "kind": "Body",
+            "min_dist_cm": 15.13,
+            "corrected_min_cm": 15.42
+          },
+          {
+            "shot_id": 1001,
+            "kind": "Body",
+            "min_dist_cm": 8.92,
+            "corrected_min_cm": 9.61
+          },
+          {
+            "shot_id": 1002,
+            "kind": "Body",
+            "min_dist_cm": 9.45,
+            "corrected_min_cm": 10.3
+          },
+          {
+            "shot_id": 1003,
+            "kind": "QueryFailure",
+            "min_dist_cm": 4.89,
+            "corrected_min_cm": 3.85
+          },
+          {
+            "shot_id": 1004,
+            "kind": "Armor",
+            "min_dist_cm": 4.66,
+            "corrected_min_cm": 1.62
+          },
+          {
+            "shot_id": 1005,
+            "kind": "Armor",
+            "min_dist_cm": 5.45,
+            "corrected_min_cm": 4.51
+          },
+          {
+            "shot_id": 1006,
+            "kind": "Armor",
+            "min_dist_cm": 3.63,
+            "corrected_min_cm": 1.29
+          },
+          {
+            "shot_id": 1007,
+            "kind": "Body",
+            "min_dist_cm": 7.34,
+            "corrected_min_cm": 6.12
+          },
+          {
+            "shot_id": 1008,
+            "kind": "QueryFailure",
+            "min_dist_cm": 4.4,
+            "corrected_min_cm": 1.96
+          },
+          {
+            "shot_id": 1009,
+            "kind": "QueryFailure",
+            "min_dist_cm": 4.75,
+            "corrected_min_cm": 1.89
+          },
+          {
+            "shot_id": 1010,
+            "kind": "QueryFailure",
+            "min_dist_cm": 4.1,
+            "corrected_min_cm": 1.95
+          },
+          {
+            "shot_id": 1011,
+            "kind": "QueryFailure",
+            "min_dist_cm": 5.12,
+            "corrected_min_cm": 3.22
+          },
+          {
+            "shot_id": 1012,
+            "kind": "Armor",
+            "min_dist_cm": 3.95,
+            "corrected_min_cm": 0.54
+          },
+          {
+            "shot_id": 1013,
+            "kind": "Armor",
+            "min_dist_cm": 3.85,
+            "corrected_min_cm": 1.3
+          },
+          {
+            "shot_id": 1014,
+            "kind": "Body",
+            "min_dist_cm": 14.12,
+            "corrected_min_cm": 12.92
+          }
+        ]
+      },
+      "launches_per_second": 6.307491303203182,
+      "hit_rate_percent": 39.84375,
+      "hit_rate_incl_qf_percent": 60.9375,
+      "convertible": {
+        "qf": 27,
+        "body": 0,
+        "environment": 0,
+        "total": 27
+      },
+      "upper_bound_dps": 38.73892296455498,
+      "upper_bound_hits": 78
+    },
+    {
+      "scene": "rotation",
+      "attempt": 2,
+      "stem": "rotation_2",
+      "status": "ok",
+      "start": 7174.7035391055,
+      "end": 7194.83416,
+      "wall_seconds": 20.13062089450068,
+      "boards": [
+        "armor_18",
+        "armor_19",
+        "armor_20",
+        "armor_21"
+      ],
+      "score": {
+        "accuracy_percent": 37.5,
+        "damage": 450.0,
+        "dps": 22.344858694195214,
+        "hits": 45,
+        "off_target": 0,
+        "shots": 120,
+        "target": 2,
+        "test_seconds": 20.138860852000008
+      },
+      "panel_png": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/rotation_2_panel.png",
+      "scores_json": "/home/minsu/RM/hnurmvision_edu/experiments/final_20261124_2045/runs/3m_b/rotation_2_scores.json",
+      "failures": [],
+      "coverage": {
+        "frames": 1068,
+        "target_position_frames": 1061,
+        "target_position_unique": 1048,
+        "target_position_span_m": 2.8701761145099995,
+        "command_frames": 828,
+        "command_unique": 781,
+        "control": 828,
+        "observed": 1050,
+        "shoot_request": 828,
+        "velocity_valid": 836,
+        "reacquired": 139,
+        "reacquire_diagnostic": 134,
+        "control_percent": 77.52808988764045,
+        "observed_percent": 98.31460674157303,
+        "shoot_request_percent": 77.52808988764045,
+        "phase_counts": {
+          "TRACKING": 911,
+          "DETECTING": 139,
+          "TEMP_LOST": 11,
+          "LOST": 7
+        },
+        "phase_percent": {
+          "TRACKING": 85.29962546816479,
+          "DETECTING": 13.014981273408239,
+          "TEMP_LOST": 1.0299625468164795,
+          "LOST": 0.6554307116104869
+        },
+        "diagnostic_counts": {
+          "PnP + statistical mesh observable fit; mounting assumed": 916,
+          "reacquire:association; PnP + statistical mesh observable fit; mounting assumed": 93,
+          "reacquire:innovation; PnP + statistical mesh observable fit; mounting assumed": 41,
+          "mesh observable refinement rejected": 15,
+          "no associated detection": 3
+        },
+        "diagnostic_percent": {
+          "PnP + statistical mesh observable fit; mounting assumed": 85.76779026217228,
+          "reacquire:association; PnP + statistical mesh observable fit; mounting assumed": 8.707865168539326,
+          "reacquire:innovation; PnP + statistical mesh observable fit; mounting assumed": 3.838951310861423,
+          "mesh observable refinement rejected": 1.404494382022472,
+          "no associated detection": 0.2808988764044944
+        },
+        "detections_hist": {
+          "0": 3,
+          "1": 1001,
+          "2": 63,
+          "3": 1
+        },
+        "detections_mean": 1.0580524344569289,
+        "processing_ms": {
+          "n": 1068,
+          "mean": 18.179922521535577,
+          "p50": 18.0918365,
+          "p90": 19.1681432,
+          "std": 1.4315550724346477
+        },
+        "age_ms": {
+          "n": 1068,
+          "mean": 57.37548837359551,
+          "p50": 58.307021000000006,
+          "p90": 64.2626252,
+          "std": 5.832747449085158
+        },
+        "phase_transitions": {
+          "DETECTING->TRACKING": 96,
+          "TRACKING->DETECTING": 90,
+          "TRACKING->TEMP_LOST": 8,
+          "TEMP_LOST->TRACKING": 6,
+          "LOST->DETECTING": 5,
+          "TRACKING->LOST": 4,
+          "TEMP_LOST->DETECTING": 2,
+          "DETECTING->LOST": 1
+        },
+        "temp_lost_episodes": 8,
+        "temp_lost_mean_s": 0.0330487112503306
+      },
+      "io": {
+        "write_frames": 1195,
+        "cmd_control": 927,
+        "cmd_control_percent": 77.57322175732217,
+        "cmd_shoot": 927,
+        "cmd_shoot_percent": 77.57322175732217,
+        "can_control": 927,
+        "can_control_percent": 77.57322175732217,
+        "can_fire": 433,
+        "can_fire_percent": 36.23430962343096,
+        "denied": {
+          "unsettled": 406,
+          "no_previous_command": 88
+        },
+        "settled_sub_reasons": {
+          "measured_yaw_lag": 379,
+          "command_yaw_jump": 20,
+          "measured_pitch_lag": 63
+        },
+        "settled_tolerances": {
+          "fire_tolerance_rad": 0.016,
+          "fire_pitch_tolerance_rad": 0.007,
+          "fire_command_jump_rad": 0.05,
+          "source": "simulation.yaml"
+        }
+      },
+      "overwritten": {
+        "frames": 911,
+        "processed": 911,
+        "overwritten": 127,
+        "overwritten_final": 1200,
+        "result_age_ms": {
+          "n": 911,
+          "mean": 66.98873078155873,
+          "p50": 65.138056,
+          "p90": 78.277193,
+          "std": 7.6736270745017965
+        },
+        "capture_age_ms": {
+          "n": 911,
+          "mean": 34.75128897365532,
+          "p50": 33.666872,
+          "p90": 44.206873,
+          "std": 6.268527856043137
+        }
+      },
+      "launches_actual": 119,
+      "shots_from_score": 120,
+      "gt_aim": {
+        "n": 1050,
+        "bias_m": [
+          0.0033573270332500037,
+          0.03427764063500027,
+          -0.05493487953
+        ],
+        "bias_norm_m": 0.06483879456996426,
+        "residual_norm_p50_m": 0.1338240849455441,
+        "residual_norm_p90_m": 0.16851993804339094,
+        "corrected_norm_p50_m": 0.11174741725481094,
+        "corrected_norm_p90_m": 0.15546844087249162,
+        "corrected_std_m": [
+          0.05291802829862549,
+          0.15793279372559033,
+          0.03034500879227978
+        ],
+        "yaw_error": {
+          "median_deg": -1.446482128234501,
+          "p90_abs_deg": 3.6538306054896554,
+          "std_deg": 1.4818524802912765
+        },
+        "pitch_error": {
+          "median_deg": -1.1536400120605974,
+          "p90_abs_deg": 1.2075018969743765,
+          "std_deg": 0.08779770924553154
+        },
+        "calibration": {
+          "pitch_convention": 0.47901321156826954,
+          "yaw_convention": -0.0002689299799172318,
+          "muzzle_z": 0.08478360623121262
+        }
+      },
+      "ballistics": {
+        "launches": 119,
+        "kinds": {
+          "QueryFailure": 51,
+          "Body": 21,
+          "Armor": 44,
+          "Environment": 3
+        },
+        "miss_classes_bias_corrected": {
+          "near_lt4cm": 30,
+          "edge_4_8cm": 26,
+          "far_gt8cm": 19
+        },
+        "miss_classes_raw": {
+          "edge_4_8cm": 51,
+          "far_gt8cm": 24
+        },
+        "impact_offset_m": [
+          -0.004,
+          -0.0116,
+          0.0364
+        ],
+        "impact_offset_norm_cm": 3.84,
+        "hit_zone_radius_cm": 4.82,
+        "armor_hit_min_dist_p50_cm": 1.57,
+        "armor_hit_min_dist_p90_cm": 4.82,
+        "convertible_by_kind": {
+          "QueryFailure": 34
+        },
+        "convertible_total": 34,
+        "convertible_qf": 34,
+        "upper_bound_hits": 78,
+        "note": "QueryFailure is counted as a potential hit only as an inference: the swept trajectory stops as close to the armor as real hits do.",
+        "shots": [
+          {
+            "shot_id": 1039,
+            "kind": "QueryFailure",
+            "min_dist_cm": 4.85,
+            "corrected_min_cm": 3.2
+          },
+          {
+            "shot_id": 1040,
+            "kind": "Body",
+            "min_dist_cm": 8.4,
+            "corrected_min_cm": 7.57
+          },
+          {
+            "shot_id": 1041,
+            "kind": "QueryFailure",
+            "min_dist_cm": 6.25,
+            "corrected_min_cm": 5.19
+          },
+          {
+            "shot_id": 1042,
+            "kind": "Armor",
+            "min_dist_cm": 3.78,
+            "corrected_min_cm": 2.28
+          },
+          {
+            "shot_id": 1043,
+            "kind": "Environment",
+            "min_dist_cm": 6.32,
+            "corrected_min_cm": 5.51
+          },
+          {
+            "shot_id": 1044,
+            "kind": "Armor",
+            "min_dist_cm": 6.58,
+            "corrected_min_cm": 5.25
+          },
+          {
+            "shot_id": 1045,
+            "kind": "QueryFailure",
+            "min_dist_cm": 5.86,
+            "corrected_min_cm": 5.26
+          },
+          {
+            "shot_id": 1046,
+            "kind": "Armor",
+            "min_dist_cm": 5.13,
+            "corrected_min_cm": 3.39
+          },
+          {
+            "shot_id": 1047,
+            "kind": "Armor",
+            "min_dist_cm": 5.26,
+            "corrected_min_cm": 3.65
+          },
+          {
+            "shot_id": 1048,
+            "kind": "Body",
+            "min_dist_cm": 6.09,
+            "corrected_min_cm": 5.49
+          },
+          {
+            "shot_id": 1049,
+            "kind": "Body",
+            "min_dist_cm": 5.61,
+            "corrected_min_cm": 5.92
+          },
+          {
+            "shot_id": 1050,
+            "kind": "Armor",
+            "min_dist_cm": 4.03,
+            "corrected_min_cm": 2.28
+          },
+          {
+            "shot_id": 1051,
+            "kind": "QueryFailure",
+            "min_dist_cm": 4.12,
+            "corrected_min_cm": 1.98
+          },
+          {
+            "shot_id": 1052,
+            "kind": "Body",
+            "min_dist_cm": 8.69,
+            "corrected_min_cm": 8.22
+          },
+          {
+            "shot_id": 1053,
+            "kind": "Body",
+            "min_dist_cm": 9.63,
+            "corrected_min_cm": 10.56
+          },
+          {
+            "shot_id": 1054,
+            "kind": "Body",
+            "min_dist_cm": 6.48,
+            "corrected_min_cm": 6.4
+          },
+          {
+            "shot_id": 1055,
+            "kind": "QueryFailure",
+            "min_dist_cm": 5.22,
+            "corrected_min_cm": 3.33
+          },
+          {
+            "shot_id": 1056,
+            "kind": "QueryFailure",
+            "min_dist_cm": 4.98,
+            "corrected_min_cm": 1.97
+          },
+          {
+            "shot_id": 1057,
+            "kind": "QueryFailure",
+            "min_dist_cm": 5.87,
+            "corrected_min_cm": 4.38
+          },
+          {
+            "shot_id": 1058,
+            "kind": "QueryFailure",
+            "min_dist_cm": 5.09,
+            "corrected_min_cm": 3.62
+          },
+          {
+            "shot_id": 1059,
+            "kind": "Armor",
+            "min_dist_cm": 3.36,
+            "corrected_min_cm": 0.55
+          },
+          {
+            "shot_id": 1060,
+            "kind": "QueryFailure",
+            "min_dist_cm": 4.16,
+            "corrected_min_cm": 5.4
+          },
+          {
+            "shot_id": 1061,
+            "kind": "Armor",
+            "min_dist_cm": 4.16,
+            "corrected_min_cm": 2.69
+          },
+          {
+            "shot_id": 1062,
+            "kind": "Armor",
+            "min_dist_cm": 5.22,
+            "corrected_min_cm": 1.63
+          },
+          {
+            "shot_id": 1063,
+            "kind": "Armor",
+            "min_dist_cm": 3.76,
+            "corrected_min_cm": 0.41
+          },
+          {
+            "shot_id": 1064,
+            "kind": "QueryFailure",
+            "min_dist_cm": 4.94,
+            "corrected_min_cm": 2.74
+          },
+          {
+            "shot_id": 1065,
+            "kind": "QueryFailure",
+            "min_dist_cm": 5.0,
+            "corrected_min_cm": 5.71
+          },
+          {
+            "shot_id": 1066,
+            "kind": "Armor",
+            "min_dist_cm": 2.05,
+            "corrected_min_cm": 2.34
+          },
+          {
+            "shot_id": 1067,
+            "kind": "QueryFailure",
+            "min_dist_cm": 7.31,
+            "corrected_min_cm": 5.34
+          },
+          {
+            "shot_id": 1068,
+            "kind": "QueryFailure",
+            "min_dist_cm": 4.03,
+            "corrected_min_cm": 1.43
+          },
+          {
+            "shot_id": 1069,
+            "kind": "Armor",
+            "min_dist_cm": 4.04,
+            "corrected_min_cm": 1.08
+          },
+          {
+            "shot_id": 1070,
+            "kind": "Body",
+            "min_dist_cm": 15.39,
+            "corrected_min_cm": 14.44
+          },
+          {
+            "shot_id": 1071,
+            "kind": "Armor",
+            "min_dist_cm": 3.95,
+            "corrected_min_cm": 1.93
+          },
+          {
+            "shot_id": 1072,
+            "kind": "QueryFailure",
+            "min_dist_cm": 8.29,
+            "corrected_min_cm": 6.35
+          },
+          {
+            "shot_id": 1073,
+            "kind": "Armor",
+            "min_dist_cm": 4.15,
+            "corrected_min_cm": 1.26
+          },
+          {
+            "shot_id": 1074,
+            "kind": "Armor",
+            "min_dist_cm": 6.64,
+            "corrected_min_cm": 3.62
+          },
+          {
+            "shot_id": 1075,
+            "kind": "QueryFailure",
+            "min_dist_cm": 5.58,
+            "corrected_min_cm": 5.44
+          },
+          {
+            "shot_id": 1076,
+            "kind": "QueryFailure",
+            "min_dist_cm": 4.46,
+            "corrected_min_cm": 2.77
+          },
+          {
+            "shot_id": 1077,
+            "kind": "Armor",
+            "min_dist_cm": 6.14,
+            "corrected_min_cm": 5.05
+          },
+          {
+            "shot_id": 1078,
+            "kind": "QueryFailure",
+            "min_dist_cm": 6.48,
+            "corrected_min_cm": 4.18
+          },
+          {
+            "shot_id": 1079,
+            "kind": "QueryFailure",
+            "min_dist_cm": 4.16,
+            "corrected_min_cm": 1.15
+          },
+          {
+            "shot_id": 1080,
+            "kind": "Armor",
+            "min_dist_cm": 3.63,
+            "corrected_min_cm": 0.41
+          },
+          {
+            "shot_id": 1081,
+            "kind": "QueryFailure",
+            "min_dist_cm": 5.16,
+            "corrected_min_cm": 3.05
+          },
+          {
+            "shot_id": 1082,
+            "kind": "Armor",
+            "min_dist_cm": 3.97,
+            "corrected_min_cm": 0.17
+          },
+          {
+            "shot_id": 1083,
+            "kind": "QueryFailure",
+            "min_dist_cm": 4.07,
+            "corrected_min_cm": 2.73
+          },
+          {
+            "shot_id": 1084,
+            "kind": "Armor",
+            "min_dist_cm": 4.28,
+            "corrected_min_cm": 0.97
+          },
+          {
+            "shot_id": 1085,
+            "kind": "QueryFailure",
+            "min_dist_cm": 4.31,
+            "corrected_min_cm": 2.06
+          },
+          {
+            "shot_id": 1086,
+            "kind": "Body",
+            "min_dist_cm": 16.42,
+            "corrected_min_cm": 15.99
+          },
+          {
+            "shot_id": 1087,
+            "kind": "QueryFailure",
+            "min_dist_cm": 4.81,
+            "corrected_min_cm": 3.04
+          },
+          {
+            "shot_id": 1088,
+            "kind": "QueryFailure",
+            "min_dist_cm": 4.74,
+            "corrected_min_cm": 2.42
+          },
+          {
+            "shot_id": 1089,
+            "kind": "Body",
+            "min_dist_cm": 7.76,
+            "corrected_min_cm": 6.63
+          },
+          {
+            "shot_id": 1090,
+            "kind": "Armor",
+            "min_dist_cm": 4.38,
+            "corrected_min_cm": 0.73
+          },
+          {
+            "shot_id": 1091,
+            "kind": "Body",
+            "min_dist_cm": 10.81,
+            "corrected_min_cm": 10.26
+          },
+          {
+            "shot_id": 1092,
+            "kind": "QueryFailure",
+            "min_dist_cm": 5.43,
+            "corrected_min_cm": 4.12
+          },
+          {
+            "shot_id": 1093,
+            "kind": "QueryFailure",
+            "min_dist_cm": 5.75,
+            "corrected_min_cm": 3.62
+          },
+          {
+            "shot_id": 1094,
+            "kind": "Armor",
+            "min_dist_cm": 3.58,
+            "corrected_min_cm": 0.49
+          },
+          {
+            "shot_id": 1095,
+            "kind": "QueryFailure",
+            "min_dist_cm": 5.14,
+            "corrected_min_cm": 2.25
+          },
+          {
+            "shot_id": 1096,
+            "kind": "QueryFailure",
+            "min_dist_cm": 5.81,
+            "corrected_min_cm": 4.92
+          },
+          {
+            "shot_id": 1097,
+            "kind": "Armor",
+            "min_dist_cm": 3.84,
+            "corrected_min_cm": 0.09
+          },
+          {
+            "shot_id": 1098,
+            "kind": "Armor",
+            "min_dist_cm": 4.81,
+            "corrected_min_cm": 2.9
+          },
+          {
+            "shot_id": 1099,
+            "kind": "Body",
+            "min_dist_cm": 14.59,
+            "corrected_min_cm": 15.17
+          },
+          {
+            "shot_id": 1100,
+            "kind": "Body",
+            "min_dist_cm": 11.3,
+            "corrected_min_cm": 9.91
+          },
+          {
+            "shot_id": 1101,
+            "kind": "QueryFailure",
+            "min_dist_cm": 5.43,
+            "corrected_min_cm": 3.32
+          },
+          {
+            "shot_id": 1102,
+            "kind": "Armor",
+            "min_dist_cm": 4.72,
+            "corrected_min_cm": 1.38
+          },
+          {
+            "shot_id": 1103,
+            "kind": "QueryFailure",
+            "min_dist_cm": 6.34,
+            "corrected_min_cm": 4.84
+          },
+          {
+            "shot_id": 1104,
+            "kind": "Body",
+            "min_dist_cm": 9.61,
+            "corrected_min_cm": 9.87
+          },
+          {
+            "shot_id": 1105,
+            "kind": "Armor",
+            "min_dist_cm": 5.09,
+            "corrected_min_cm": 2.46
+          },
+          {
+            "shot_id": 1106,
+            "kind": "Body",
+            "min_dist_cm": 9.17,
+            "corrected_min_cm": 7.89
+          },
+          {
+            "shot_id": 1107,
+            "kind": "Armor",
+            "min_dist_cm": 4.02,
+            "corrected_min_cm": 2.09
+          },
+          {
+            "shot_id": 1108,
+            "kind": "Armor",
+            "min_dist_cm": 3.43,
+            "corrected_min_cm": 0.42
+          },
+          {
+            "shot_id": 1109,
+            "kind": "Body",
+            "min_dist_cm": 13.49,
+            "corrected_min_cm": 12.5
+          },
+          {
+            "shot_id": 1110,
+            "kind": "Armor",
+            "min_dist_cm": 3.97,
+            "corrected_min_cm": 0.79
+          },
+          {
+            "shot_id": 1111,
+            "kind": "Armor",
+            "min_dist_cm": 8.17,
+            "corrected_min_cm": 6.12
+          },
+          {
+            "shot_id": 1112,
+            "kind": "QueryFailure",
+            "min_dist_cm": 5.72,
+            "corrected_min_cm": 3.78
+          },
+          {
+            "shot_id": 1113,
+            "kind": "Armor",
+            "min_dist_cm": 4.46,
+            "corrected_min_cm": 1.56
+          },
+          {
+            "shot_id": 1114,
+            "kind": "Body",
+            "min_dist_cm": 16.03,
+            "corrected_min_cm": 15.28
+          },
+          {
+            "shot_id": 1115,
+            "kind": "Armor",
+            "min_dist_cm": 6.47,
+            "corrected_min_cm": 4.28
+          },
+          {
+            "shot_id": 1116,
+            "kind": "Armor",
+            "min_dist_cm": 3.92,
+            "corrected_min_cm": 1.16
+          },
+          {
+            "shot_id": 1117,
+            "kind": "QueryFailure",
+            "min_dist_cm": 15.71,
+            "corrected_min_cm": 14.88
+          },
+          {
+            "shot_id": 1118,
+            "kind": "Armor",
+            "min_dist_cm": 4.11,
+            "corrected_min_cm": 1.12
+          },
+          {
+            "shot_id": 1119,
+            "kind": "QueryFailure",
+            "min_dist_cm": 6.34,
+            "corrected_min_cm": 4.2
+          },
+          {
+            "shot_id": 1120,
+            "kind": "QueryFailure",
+            "min_dist_cm": 5.13,
+            "corrected_min_cm": 3.25
+          },
+          {
+            "shot_id": 1121,
+            "kind": "QueryFailure",
+            "min_dist_cm": 4.82,
+            "corrected_min_cm": 2.66
+          },
+          {
+            "shot_id": 1122,
+            "kind": "Armor",
+            "min_dist_cm": 4.81,
+            "corrected_min_cm": 1.57
+          },
+          {
+            "shot_id": 1123,
+            "kind": "Environment",
+            "min_dist_cm": 9.02,
+            "corrected_min_cm": 7.39
+          },
+          {
+            "shot_id": 1124,
+            "kind": "QueryFailure",
+            "min_dist_cm": 10.68,
+            "corrected_min_cm": 9.54
+          },
+          {
+            "shot_id": 1125,
+            "kind": "QueryFailure",
+            "min_dist_cm": 4.96,
+            "corrected_min_cm": 3.73
+          },
+          {
+            "shot_id": 1126,
+            "kind": "Armor",
+            "min_dist_cm": 6.92,
+            "corrected_min_cm": 4.04
+          },
+          {
+            "shot_id": 1127,
+            "kind": "Armor",
+            "min_dist_cm": 4.25,
+            "corrected_min_cm": 1.06
+          },
+          {
+            "shot_id": 1128,
+            "kind": "QueryFailure",
+            "min_dist_cm": 4.34,
+            "corrected_min_cm": 3.23
+          },
+          {
+            "shot_id": 1129,
+            "kind": "QueryFailure",
+            "min_dist_cm": 4.56,
+            "corrected_min_cm": 2.53
+          },
+          {
+            "shot_id": 1130,
+            "kind": "QueryFailure",
+            "min_dist_cm": 6.14,
+            "corrected_min_cm": 3.59
+          },
+          {
+            "shot_id": 1131,
+            "kind": "Armor",
+            "min_dist_cm": 5.46,
+            "corrected_min_cm": 5.16
+          },
+          {
+            "shot_id": 1132,
+            "kind": "Body",
+            "min_dist_cm": 8.86,
+            "corrected_min_cm": 9.14
+          },
+          {
+            "shot_id": 1133,
+            "kind": "Body",
+            "min_dist_cm": 13.4,
+            "corrected_min_cm": 12.61
+          },
+          {
+            "shot_id": 1134,
+            "kind": "QueryFailure",
+            "min_dist_cm": 14.91,
+            "corrected_min_cm": 13.88
+          },
+          {
+            "shot_id": 1135,
+            "kind": "QueryFailure",
+            "min_dist_cm": 4.85,
+            "corrected_min_cm": 2.01
+          },
+          {
+            "shot_id": 1136,
+            "kind": "Environment",
+            "min_dist_cm": 6.81,
+            "corrected_min_cm": 4.9
+          },
+          {
+            "shot_id": 1137,
+            "kind": "Armor",
+            "min_dist_cm": 4.34,
+            "corrected_min_cm": 1.17
+          },
+          {
+            "shot_id": 1138,
+            "kind": "Body",
+            "min_dist_cm": 14.45,
+            "corrected_min_cm": 13.25
+          },
+          {
+            "shot_id": 1139,
+            "kind": "QueryFailure",
+            "min_dist_cm": 8.6,
+            "corrected_min_cm": 6.77
+          },
+          {
+            "shot_id": 1140,
+            "kind": "QueryFailure",
+            "min_dist_cm": 10.79,
+            "corrected_min_cm": 9.4
+          },
+          {
+            "shot_id": 1141,
+            "kind": "QueryFailure",
+            "min_dist_cm": 5.99,
+            "corrected_min_cm": 3.98
+          },
+          {
+            "shot_id": 1142,
+            "kind": "QueryFailure",
+            "min_dist_cm": 4.43,
+            "corrected_min_cm": 3.07
+          },
+          {
+            "shot_id": 1143,
+            "kind": "Armor",
+            "min_dist_cm": 4.37,
+            "corrected_min_cm": 1.31
+          },
+          {
+            "shot_id": 1144,
+            "kind": "QueryFailure",
+            "min_dist_cm": 7.08,
+            "corrected_min_cm": 6.87
+          },
+          {
+            "shot_id": 1145,
+            "kind": "Body",
+            "min_dist_cm": 7.17,
+            "corrected_min_cm": 5.37
+          },
+          {
+            "shot_id": 1146,
+            "kind": "Body",
+            "min_dist_cm": 14.8,
+            "corrected_min_cm": 13.84
+          },
+          {
+            "shot_id": 1147,
+            "kind": "Armor",
+            "min_dist_cm": 4.02,
+            "corrected_min_cm": 0.49
+          },
+          {
+            "shot_id": 1148,
+            "kind": "QueryFailure",
+            "min_dist_cm": 6.99,
+            "corrected_min_cm": 5.04
+          },
+          {
+            "shot_id": 1149,
+            "kind": "QueryFailure",
+            "min_dist_cm": 5.11,
+            "corrected_min_cm": 2.54
+          },
+          {
+            "shot_id": 1150,
+            "kind": "Armor",
+            "min_dist_cm": 4.37,
+            "corrected_min_cm": 2.38
+          },
+          {
+            "shot_id": 1151,
+            "kind": "Armor",
+            "min_dist_cm": 3.32,
+            "corrected_min_cm": 0.85
+          },
+          {
+            "shot_id": 1152,
+            "kind": "QueryFailure",
+            "min_dist_cm": 4.82,
+            "corrected_min_cm": 3.95
+          },
+          {
+            "shot_id": 1153,
+            "kind": "Armor",
+            "min_dist_cm": 1.62,
+            "corrected_min_cm": 2.77
+          },
+          {
+            "shot_id": 1154,
+            "kind": "Armor",
+            "min_dist_cm": 3.88,
+            "corrected_min_cm": 0.65
+          },
+          {
+            "shot_id": 1155,
+            "kind": "QueryFailure",
+            "min_dist_cm": 4.69,
+            "corrected_min_cm": 2.06
+          },
+          {
+            "shot_id": 1156,
+            "kind": "Armor",
+            "min_dist_cm": 6.66,
+            "corrected_min_cm": 6.5
+          },
+          {
+            "shot_id": 1157,
+            "kind": "QueryFailure",
+            "min_dist_cm": 9.15,
+            "corrected_min_cm": 8.62
+          }
+        ]
+      },
+      "launches_per_second": 5.908973743576068,
+      "hit_rate_percent": 37.5,
+      "hit_rate_incl_qf_percent": 65.83333333333333,
+      "convertible": {
+        "qf": 34,
+        "body": 0,
+        "environment": 0,
+        "total": 34
+      },
+      "upper_bound_dps": 39.22764081869826,
+      "upper_bound_hits": 79
+    }
+  ],
+  "aggregate": {
+    "static": {
+      "attempts": 2,
+      "dps_best": 89.89120695575608,
+      "dps_mean": 89.65031827071198,
+      "dps_std": 0.240888685044105,
+      "accuracy_best": 100.0,
+      "accuracy_mean": 100.0,
+      "accuracy_std": 0.0,
+      "hits_total": 361,
+      "shots_total": 361,
+      "off_target_total": 0,
+      "upper_bound_dps_best": 89.89120695575608,
+      "upper_bound_dps_mean": 89.65031827071198,
+      "hit_rate_incl_qf_mean": 100.0,
+      "control_percent_mean": 100.0,
+      "reacquired_total": 0
+    },
+    "translation": {
+      "attempts": 2,
+      "dps_best": 76.55119438679924,
+      "dps_mean": 73.29084752320168,
+      "dps_std": 3.2603468635975688,
+      "accuracy_best": 94.47852760736197,
+      "accuracy_mean": 91.85951696823795,
+      "accuracy_std": 2.6190106391240207,
+      "hits_total": 295,
+      "shots_total": 321,
+      "off_target_total": 0,
+      "upper_bound_dps_best": 77.04828006463559,
+      "upper_bound_dps_mean": 73.78772547084185,
+      "hit_rate_incl_qf_mean": 91.85951696823795,
+      "control_percent_mean": 97.01678560208249,
+      "reacquired_total": 12
+    },
+    "rotation": {
+      "attempts": 2,
+      "dps_best": 25.329295784516717,
+      "dps_mean": 23.837077239355963,
+      "dps_std": 1.4922185451607515,
+      "accuracy_best": 39.84375,
+      "accuracy_mean": 38.671875,
+      "accuracy_std": 1.171875,
+      "hits_total": 96,
+      "shots_total": 248,
+      "off_target_total": 0,
+      "upper_bound_dps_best": 39.22764081869826,
+      "upper_bound_dps_mean": 38.98328189162662,
+      "hit_rate_incl_qf_mean": 63.385416666666664,
+      "control_percent_mean": 77.96330006486306,
+      "reacquired_total": 267
+    }
+  },
+  "warnings": []
+}

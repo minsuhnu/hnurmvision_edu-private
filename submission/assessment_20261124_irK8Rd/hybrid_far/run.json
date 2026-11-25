@@ -1,0 +1,266 @@
+{
+  "argv": [
+    "experiments/bench.py",
+    "--out",
+    "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/hybrid_far",
+    "--detector",
+    "hybrid",
+    "--seconds",
+    "20",
+    "--attempts",
+    "2",
+    "--attempt-retries",
+    "0",
+    "--binary",
+    "/home/minsu/RM/hnurmvision_edu/build-final/training",
+    "--tracking",
+    "/home/minsu/RM/hnurmvision_edu/configs/lesson05_tracking.yaml",
+    "--sim-yaml",
+    "/home/minsu/RM/hnurmvision_edu/configs/simulation.yaml",
+    "--lock",
+    "--scenes",
+    "static",
+    "--sim-set",
+    "training.targets_x=-5.0"
+  ],
+  "out": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/hybrid_far",
+  "started_at_epoch": 1795534533.036,
+  "finished_at_epoch": 1795534590.018,
+  "started_monotonic": 862.231728,
+  "finished_monotonic": 919.213982,
+  "wall_seconds": 56.982,
+  "lock_wait_seconds": 0.0,
+  "scenes": [
+    "static"
+  ],
+  "attempts_per_scene": 2,
+  "seconds_per_window": 20.0,
+  "settle_seconds": 2.0,
+  "detector": "hybrid",
+  "sim_overrides": {
+    "training.targets_x": "-5.0"
+  },
+  "ok": true,
+  "aborted": null,
+  "actions": [
+    {
+      "key": "F8",
+      "t": 869.008709,
+      "t_before": 868.958505,
+      "t_after": 869.058913,
+      "purpose": "initial clear",
+      "elapsed_s": 6.777
+    },
+    {
+      "key": "F8",
+      "t": 870.690572,
+      "t_before": 870.64048,
+      "t_after": 870.740664,
+      "purpose": "clear window (static_1)",
+      "elapsed_s": 8.459
+    },
+    {
+      "key": "F7",
+      "t": 872.872529,
+      "t_before": 872.822411,
+      "t_after": 872.922648,
+      "purpose": "start scored window (static_1)",
+      "elapsed_s": 10.641
+    },
+    {
+      "key": "F7",
+      "t": 893.003038,
+      "t_before": 892.952961,
+      "t_after": 893.053116,
+      "purpose": "stop scored window (static_1)",
+      "elapsed_s": 30.771
+    },
+    {
+      "key": "F9",
+      "t": 893.634037,
+      "t_before": 893.58397,
+      "t_after": 893.684103,
+      "purpose": "export scores (static_1, press 1)",
+      "elapsed_s": 31.402
+    },
+    {
+      "key": "F8",
+      "t": 894.641504,
+      "t_before": 894.591413,
+      "t_after": 894.691596,
+      "purpose": "clear window (static_2)",
+      "elapsed_s": 32.41
+    },
+    {
+      "key": "F7",
+      "t": 896.823793,
+      "t_before": 896.773704,
+      "t_after": 896.873882,
+      "purpose": "start scored window (static_2)",
+      "elapsed_s": 34.592
+    },
+    {
+      "key": "F7",
+      "t": 916.954359,
+      "t_before": 916.904264,
+      "t_after": 917.004454,
+      "purpose": "stop scored window (static_2)",
+      "elapsed_s": 54.723
+    },
+    {
+      "key": "F9",
+      "t": 917.585332,
+      "t_before": 917.535237,
+      "t_after": 917.635426,
+      "purpose": "export scores (static_2, press 1)",
+      "elapsed_s": 55.354
+    }
+  ],
+  "launches": [
+    {
+      "role": "pose_gpu",
+      "log": "pose_gpu.log",
+      "cmd": [
+        "/home/minsu/miniforge3/envs/rm-vision/bin/python",
+        "/home/minsu/RM/hnurmvision_edu/scripts/pose_gpu_server.py",
+        "--weights",
+        "/home/minsu/RM/week3/week3_submission/03_improved_pose/weights/best.pt",
+        "--socket",
+        "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/hybrid_far/pose.sock",
+        "--ready",
+        "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/hybrid_far/cuda_ready.json"
+      ],
+      "pid": 11075,
+      "started_monotonic": 862.281855,
+      "started_after_run_s": 0.05
+    },
+    {
+      "role": "gt_logger",
+      "log": "gt_logger.log",
+      "cmd": [
+        "/usr/bin/python3",
+        "/home/minsu/RM/hnurmvision_edu/experiments/gt_logger.py",
+        "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/hybrid_far/gt.jsonl",
+        "--seconds",
+        "193.0"
+      ],
+      "pid": 11140,
+      "started_monotonic": 864.191979,
+      "started_after_run_s": 1.96
+    },
+    {
+      "role": "simulator",
+      "log": "simulator.log",
+      "cmd": [
+        "/home/minsu/RM/hnurmvision_edu/simulation/simulator/target/release/daedalus"
+      ],
+      "pid": 11141,
+      "started_monotonic": 864.19251,
+      "started_after_run_s": 1.961
+    },
+    {
+      "role": "training",
+      "log": "training.log",
+      "cmd": [
+        "/home/minsu/RM/hnurmvision_edu/build-final/training",
+        "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/hybrid_far/simulation.yaml"
+      ],
+      "pid": 11232,
+      "started_monotonic": 864.710279,
+      "started_after_run_s": 2.479
+    }
+  ],
+  "attempts": [
+    {
+      "scene": "static",
+      "attempt": 1,
+      "score_slot": 0,
+      "status": "ok",
+      "failures": [],
+      "retries": [],
+      "panel_png": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/hybrid_far/static_1_panel.png",
+      "scores_json": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/hybrid_far/static_1_scores.json",
+      "stem": "static_1",
+      "start": 872.8725292945,
+      "end": 893.003038,
+      "wall_seconds": 20.13050908699995,
+      "score": {
+        "accuracy_percent": 94.4055944055944,
+        "damage": 1350.0,
+        "dps": 67.10918071028084,
+        "hits": 135,
+        "off_target": 0,
+        "shots": 143,
+        "target": 0,
+        "test_seconds": 20.116472674999976
+      },
+      "export": {
+        "damage_per_hit": 10.0
+      },
+      "scored_ok": true,
+      "other_slots_clean": true
+    },
+    {
+      "scene": "static",
+      "attempt": 2,
+      "score_slot": 0,
+      "status": "ok",
+      "failures": [],
+      "retries": [],
+      "panel_png": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/hybrid_far/static_2_panel.png",
+      "scores_json": "/home/minsu/RM/hnurmvision_edu/submission/assessment_20261124_irK8Rd/hybrid_far/static_2_scores.json",
+      "stem": "static_2",
+      "start": 896.8237931685001,
+      "end": 916.954359,
+      "wall_seconds": 20.13056591799989,
+      "score": {
+        "accuracy_percent": 99.41520467836257,
+        "damage": 1700.0,
+        "dps": 84.43226214488246,
+        "hits": 170,
+        "off_target": 0,
+        "shots": 171,
+        "target": 0,
+        "test_seconds": 20.134483629999945
+      },
+      "export": {
+        "damage_per_hit": 10.0
+      },
+      "scored_ok": true,
+      "other_slots_clean": true
+    }
+  ],
+  "failures": [],
+  "training_restarts": [],
+  "cleanup_killed": [],
+  "process_returns": [
+    {
+      "role": "pose_gpu",
+      "pid": 11075,
+      "started_monotonic": 862.281853,
+      "returncode": 0
+    },
+    {
+      "role": "gt_logger",
+      "pid": 11140,
+      "started_monotonic": 864.191977,
+      "returncode": 0
+    },
+    {
+      "role": "simulator",
+      "pid": 11141,
+      "started_monotonic": 864.192503,
+      "returncode": -6
+    },
+    {
+      "role": "training",
+      "pid": 11232,
+      "started_monotonic": 864.710276,
+      "returncode": 0
+    }
+  ],
+  "notes": [
+    "simulator exited with SIGABRT during shutdown; scores were exported before this and are unaffected (known Daedalus shutdown behaviour)"
+  ],
+  "provenance": "provenance.json"
+}

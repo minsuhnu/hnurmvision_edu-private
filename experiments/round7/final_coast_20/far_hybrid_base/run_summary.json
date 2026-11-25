@@ -1,0 +1,65 @@
+{
+  "out": "/home/minsu/RM/hnurmvision_edu/experiments/round7/final_coast_20/far_hybrid_base",
+  "ok": true,
+  "command": "experiments/bench.py --out experiments/round7/final_coast_20/far_hybrid_base --detector hybrid --scenes static --seconds 20 --attempts 2 --attempt-retries 0 --lock --binary /home/minsu/RM/frozen/final_20261124_2045/training --tracking /home/minsu/RM/frozen/final_20261124_2045/configs/lesson05_tracking.yaml --sim-yaml /home/minsu/RM/frozen/final_20261124_2045/configs/simulation.yaml --sim-set training.targets_x=-5.0",
+  "started_at_epoch": 1795570928.27,
+  "wall_seconds": 56.866,
+  "lock_wait_seconds": 0.0,
+  "scenes": [
+    "static"
+  ],
+  "attempts_per_scene": 2,
+  "seconds_per_window": 20.0,
+  "detector": "hybrid",
+  "observe_only": false,
+  "attempts_total": 2,
+  "attempts_ok": 2,
+  "scores": {
+    "static_1": {
+      "scene": "static",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 171,
+      "hits": 171,
+      "accuracy_percent": 100.0,
+      "dps": 84.99609673916106,
+      "off_target": 0,
+      "test_seconds": 20.118570917999996
+    },
+    "static_2": {
+      "scene": "static",
+      "attempt": 2,
+      "status": "ok",
+      "shots": 147,
+      "hits": 144,
+      "accuracy_percent": 97.95918367346938,
+      "dps": 71.5218534689257,
+      "off_target": 0,
+      "test_seconds": 20.13370641500001
+    }
+  },
+  "training_restarts": [],
+  "failures": [],
+  "cleanup_killed": [],
+  "process_returns": {
+    "pose_gpu@42246": 0,
+    "gt_logger@42308": 0,
+    "simulator@42309": -6,
+    "training@42399": 0
+  },
+  "notes": [
+    "simulator exited with SIGABRT during shutdown; scores were exported before this and are unaffected (known Daedalus shutdown behaviour)"
+  ],
+  "artifacts": {
+    "run_json": "/home/minsu/RM/hnurmvision_edu/experiments/round7/final_coast_20/far_hybrid_base/run.json",
+    "gt_jsonl": "/home/minsu/RM/hnurmvision_edu/experiments/round7/final_coast_20/far_hybrid_base/gt.jsonl",
+    "panel_pngs": [
+      "/home/minsu/RM/hnurmvision_edu/experiments/round7/final_coast_20/far_hybrid_base/static_1_panel.png",
+      "/home/minsu/RM/hnurmvision_edu/experiments/round7/final_coast_20/far_hybrid_base/static_2_panel.png"
+    ],
+    "scores_jsons": [
+      "/home/minsu/RM/hnurmvision_edu/experiments/round7/final_coast_20/far_hybrid_base/static_1_scores.json",
+      "/home/minsu/RM/hnurmvision_edu/experiments/round7/final_coast_20/far_hybrid_base/static_2_scores.json"
+    ]
+  }
+}

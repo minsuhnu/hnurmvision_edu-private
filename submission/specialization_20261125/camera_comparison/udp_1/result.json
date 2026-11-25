@@ -1,0 +1,15 @@
+{
+  "transport": "udp",
+  "close_method": "window_close",
+  "first_frame_s": 4.597,
+  "before_interrupt": {
+    "frames": 0,
+    "rate_hz": null,
+    "interval_ms_p95": null,
+    "message_age_ms_p95": null
+  },
+  "error": "Camera stopped during the first observation window",
+  "close_ms": 2414.0,
+  "returncode": 0,
+  "invalid_frames": 0
+}

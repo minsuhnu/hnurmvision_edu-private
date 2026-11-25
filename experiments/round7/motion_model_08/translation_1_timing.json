@@ -1,0 +1,21 @@
+{
+  "scene": "translation",
+  "attempt": 1,
+  "score_slot": 1,
+  "start": 3311.4035424080002,
+  "end": 3331.534022,
+  "wall_seconds": 20.13047993500004,
+  "failures": {},
+  "score": {
+    "accuracy_percent": 83.44827586206897,
+    "damage": 1210.0,
+    "dps": 60.148371097801046,
+    "hits": 121,
+    "off_target": 0,
+    "shots": 145,
+    "target": 1,
+    "test_seconds": 20.116920507
+  },
+  "status": "pending",
+  "training_died": false
+}

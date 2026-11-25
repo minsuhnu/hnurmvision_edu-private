@@ -1,0 +1,83 @@
+{
+  "binary_sha256": "576ab07b22da23d609dba67838a3c3d6709023a15c71ac339bb8ba35bbf02b6a",
+  "observer_mode": true,
+  "window_s": 4.0,
+  "pause_s": 1.0,
+  "results": {
+    "mixed_1": {
+      "transport": "mixed",
+      "close_method": "window_close",
+      "first_frame_s": 1.131,
+      "before_interrupt": {
+        "frames": 185,
+        "rate_hz": 59.63,
+        "interval_ms_p95": 20.92,
+        "message_age_ms_p95": 30.82
+      },
+      "frames_during_pause": 0,
+      "resumed_first_frame_ms": 28.7,
+      "observed_gap_ms": 1036.5,
+      "after_interrupt": {
+        "frames": 212,
+        "rate_hz": 52.59,
+        "interval_ms_p95": 21.58,
+        "message_age_ms_p95": 30.77
+      },
+      "close_ms": 366.1,
+      "returncode": 0,
+      "invalid_frames": 0,
+      "pre_resume_frames_discarded": 1,
+      "duplicate_or_out_of_order_frames": 28
+    },
+    "mixed_2": {
+      "transport": "mixed",
+      "close_method": "window_close",
+      "first_frame_s": 0.667,
+      "before_interrupt": {
+        "frames": 179,
+        "rate_hz": 44.8,
+        "interval_ms_p95": 20.68,
+        "message_age_ms_p95": 30.36
+      },
+      "frames_during_pause": 0,
+      "resumed_first_frame_ms": 30.6,
+      "observed_gap_ms": 1038.8,
+      "after_interrupt": {
+        "frames": 240,
+        "rate_hz": 59.63,
+        "interval_ms_p95": 21.05,
+        "message_age_ms_p95": 30.37
+      },
+      "close_ms": 314.9,
+      "returncode": -11,
+      "invalid_frames": 0,
+      "pre_resume_frames_discarded": 1,
+      "duplicate_or_out_of_order_frames": 0
+    },
+    "mixed_3": {
+      "transport": "mixed",
+      "close_method": "window_close",
+      "first_frame_s": 0.753,
+      "before_interrupt": {
+        "frames": 185,
+        "rate_hz": 59.74,
+        "interval_ms_p95": 20.02,
+        "message_age_ms_p95": 31.22
+      },
+      "frames_during_pause": 0,
+      "resumed_first_frame_ms": 29.7,
+      "observed_gap_ms": 1035.8,
+      "after_interrupt": {
+        "frames": 240,
+        "rate_hz": 59.6,
+        "interval_ms_p95": 21.13,
+        "message_age_ms_p95": 31.46
+      },
+      "close_ms": 359.1,
+      "returncode": 0,
+      "invalid_frames": 0,
+      "pre_resume_frames_discarded": 1,
+      "duplicate_or_out_of_order_frames": 0
+    }
+  }
+}
