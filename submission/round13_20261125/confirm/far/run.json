@@ -1,0 +1,246 @@
+{
+  "argv": [
+    "experiments/bench.py",
+    "--out",
+    "/home/minsu/RM/r13_check4/far",
+    "--seconds",
+    "20",
+    "--attempts",
+    "2",
+    "--attempt-retries",
+    "0",
+    "--lock",
+    "--detector",
+    "opencv",
+    "--binary",
+    "build/training",
+    "--tracking",
+    "configs/lesson05_tracking.yaml",
+    "--sim-yaml",
+    "configs/simulation.yaml",
+    "--sim",
+    "simulation/simulator/target/release/daedalus",
+    "--scenes",
+    "static",
+    "--sim-set",
+    "training.targets_x=-5.0"
+  ],
+  "out": "/home/minsu/RM/r13_check4/far",
+  "started_at_epoch": 1795615203.196,
+  "finished_at_epoch": 1795615257.908,
+  "started_monotonic": 14161.144637,
+  "finished_monotonic": 14215.856611,
+  "wall_seconds": 54.712,
+  "lock_wait_seconds": 0.0,
+  "scenes": [
+    "static"
+  ],
+  "attempts_per_scene": 2,
+  "seconds_per_window": 20.0,
+  "settle_seconds": 2.0,
+  "detector": "opencv",
+  "observe_only": false,
+  "sim_overrides": {
+    "training.targets_x": "-5.0"
+  },
+  "ok": true,
+  "aborted": null,
+  "actions": [
+    {
+      "key": "F8",
+      "t": 14165.939127,
+      "t_before": 14165.888755,
+      "t_after": 14165.989498,
+      "purpose": "initial clear",
+      "elapsed_s": 4.794
+    },
+    {
+      "key": "F8",
+      "t": 14167.621617,
+      "t_before": 14167.571524,
+      "t_after": 14167.67171,
+      "purpose": "clear window (static_1)",
+      "elapsed_s": 6.477
+    },
+    {
+      "key": "F7",
+      "t": 14169.80345,
+      "t_before": 14169.753337,
+      "t_after": 14169.853562,
+      "purpose": "start scored window (static_1)",
+      "elapsed_s": 8.659
+    },
+    {
+      "key": "F7",
+      "t": 14189.934046,
+      "t_before": 14189.883943,
+      "t_after": 14189.984149,
+      "purpose": "stop scored window (static_1)",
+      "elapsed_s": 28.789
+    },
+    {
+      "key": "F9",
+      "t": 14190.565485,
+      "t_before": 14190.515385,
+      "t_after": 14190.615584,
+      "purpose": "export scores (static_1, press 1)",
+      "elapsed_s": 29.421
+    },
+    {
+      "key": "F8",
+      "t": 14191.585637,
+      "t_before": 14191.535533,
+      "t_after": 14191.63574,
+      "purpose": "clear window (static_2)",
+      "elapsed_s": 30.441
+    },
+    {
+      "key": "F7",
+      "t": 14193.767483,
+      "t_before": 14193.717398,
+      "t_after": 14193.817568,
+      "purpose": "start scored window (static_2)",
+      "elapsed_s": 32.623
+    },
+    {
+      "key": "F7",
+      "t": 14213.898294,
+      "t_before": 14213.848188,
+      "t_after": 14213.9484,
+      "purpose": "stop scored window (static_2)",
+      "elapsed_s": 52.754
+    },
+    {
+      "key": "F9",
+      "t": 14214.529384,
+      "t_before": 14214.479284,
+      "t_after": 14214.579483,
+      "purpose": "export scores (static_2, press 1)",
+      "elapsed_s": 53.385
+    }
+  ],
+  "launches": [
+    {
+      "role": "gt_logger",
+      "log": "gt_logger.log",
+      "cmd": [
+        "/usr/bin/python3",
+        "/home/minsu/RM/hnurmvision_edu/experiments/gt_logger.py",
+        "/home/minsu/RM/r13_check4/far/gt.jsonl",
+        "--seconds",
+        "193.0"
+      ],
+      "pid": 63583,
+      "started_monotonic": 14161.177725,
+      "started_after_run_s": 0.033
+    },
+    {
+      "role": "simulator",
+      "log": "simulator.log",
+      "cmd": [
+        "/home/minsu/RM/hnurmvision_edu/simulation/simulator/target/release/daedalus"
+      ],
+      "pid": 63584,
+      "started_monotonic": 14161.178144,
+      "started_after_run_s": 0.034
+    },
+    {
+      "role": "training",
+      "log": "training.log",
+      "cmd": [
+        "build/training",
+        "/home/minsu/RM/r13_check4/far/simulation.yaml"
+      ],
+      "pid": 63673,
+      "started_monotonic": 14161.591144,
+      "started_after_run_s": 0.447
+    }
+  ],
+  "attempts": [
+    {
+      "scene": "static",
+      "attempt": 1,
+      "score_slot": 0,
+      "status": "ok",
+      "failures": [],
+      "retries": [],
+      "panel_png": "/home/minsu/RM/r13_check4/far/static_1_panel.png",
+      "scores_json": "/home/minsu/RM/r13_check4/far/static_1_scores.json",
+      "stem": "static_1",
+      "start": 14169.8034496595,
+      "end": 14189.934046,
+      "wall_seconds": 20.13059590800185,
+      "score": {
+        "accuracy_percent": 91.61290322580645,
+        "damage": 1420.0,
+        "dps": 70.58149246812711,
+        "hits": 142,
+        "off_target": 0,
+        "shots": 155,
+        "target": 0,
+        "test_seconds": 20.118588461999973
+      },
+      "export": {
+        "damage_per_hit": 10.0
+      },
+      "scored_ok": true,
+      "other_slots_clean": true
+    },
+    {
+      "scene": "static",
+      "attempt": 2,
+      "score_slot": 0,
+      "status": "ok",
+      "failures": [],
+      "retries": [],
+      "panel_png": "/home/minsu/RM/r13_check4/far/static_2_panel.png",
+      "scores_json": "/home/minsu/RM/r13_check4/far/static_2_scores.json",
+      "stem": "static_2",
+      "start": 14193.767483109,
+      "end": 14213.898294,
+      "wall_seconds": 20.130810961998577,
+      "score": {
+        "accuracy_percent": 93.4640522875817,
+        "damage": 1430.0,
+        "dps": 71.02693931514412,
+        "hits": 143,
+        "off_target": 0,
+        "shots": 153,
+        "target": 0,
+        "test_seconds": 20.13320598900001
+      },
+      "export": {
+        "damage_per_hit": 10.0
+      },
+      "scored_ok": true,
+      "other_slots_clean": true
+    }
+  ],
+  "failures": [],
+  "training_restarts": [],
+  "cleanup_killed": [],
+  "process_returns": [
+    {
+      "role": "gt_logger",
+      "pid": 63583,
+      "started_monotonic": 14161.177723,
+      "returncode": 0
+    },
+    {
+      "role": "simulator",
+      "pid": 63584,
+      "started_monotonic": 14161.178141,
+      "returncode": -6
+    },
+    {
+      "role": "training",
+      "pid": 63673,
+      "started_monotonic": 14161.591139,
+      "returncode": 0
+    }
+  ],
+  "notes": [
+    "simulator exited with SIGABRT during shutdown; scores were exported before this and are unaffected (known Daedalus shutdown behaviour)"
+  ],
+  "provenance": "provenance.json"
+}

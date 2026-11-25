@@ -1,0 +1,64 @@
+{
+  "out": "/home/minsu/RM/r13_check4/rot",
+  "ok": true,
+  "command": "experiments/bench.py --out /home/minsu/RM/r13_check4/rot --seconds 20 --attempts 2 --attempt-retries 0 --lock --detector opencv --binary build/training --tracking configs/lesson05_tracking.yaml --sim-yaml configs/simulation.yaml --sim simulation/simulator/target/release/daedalus --scenes rotation --sim-set training.targets_x=-6.5 --sim-set training.rotation_speed=2.0",
+  "started_at_epoch": 1795615147.084,
+  "wall_seconds": 55.871,
+  "lock_wait_seconds": 0.0,
+  "scenes": [
+    "rotation"
+  ],
+  "attempts_per_scene": 2,
+  "seconds_per_window": 20.0,
+  "detector": "opencv",
+  "observe_only": false,
+  "attempts_total": 2,
+  "attempts_ok": 2,
+  "scores": {
+    "rotation_1": {
+      "scene": "rotation",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 118,
+      "hits": 57,
+      "accuracy_percent": 48.30508474576271,
+      "dps": 28.33330828784861,
+      "off_target": 0,
+      "test_seconds": 20.11766484200003
+    },
+    "rotation_2": {
+      "scene": "rotation",
+      "attempt": 2,
+      "status": "ok",
+      "shots": 121,
+      "hits": 72,
+      "accuracy_percent": 59.50413223140496,
+      "dps": 35.76078642985403,
+      "off_target": 0,
+      "test_seconds": 20.133785408000016
+    }
+  },
+  "training_restarts": [],
+  "failures": [],
+  "cleanup_killed": [],
+  "process_returns": {
+    "gt_logger@63446": 0,
+    "simulator@63447": -6,
+    "training@63536": 0
+  },
+  "notes": [
+    "simulator exited with SIGABRT during shutdown; scores were exported before this and are unaffected (known Daedalus shutdown behaviour)"
+  ],
+  "artifacts": {
+    "run_json": "/home/minsu/RM/r13_check4/rot/run.json",
+    "gt_jsonl": "/home/minsu/RM/r13_check4/rot/gt.jsonl",
+    "panel_pngs": [
+      "/home/minsu/RM/r13_check4/rot/rotation_1_panel.png",
+      "/home/minsu/RM/r13_check4/rot/rotation_2_panel.png"
+    ],
+    "scores_jsons": [
+      "/home/minsu/RM/r13_check4/rot/rotation_1_scores.json",
+      "/home/minsu/RM/r13_check4/rot/rotation_2_scores.json"
+    ]
+  }
+}

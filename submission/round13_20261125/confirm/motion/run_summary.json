@@ -1,0 +1,64 @@
+{
+  "out": "/home/minsu/RM/r13_check4/motion",
+  "ok": true,
+  "command": "experiments/bench.py --out /home/minsu/RM/r13_check4/motion --seconds 20 --attempts 2 --attempt-retries 0 --lock --detector opencv --binary build/training --tracking configs/lesson05_tracking.yaml --sim-yaml configs/simulation.yaml --sim simulation/simulator/target/release/daedalus --scenes translation --sim-set training.targets_x=-6.5 --sim-set training.translation_amplitude=0.5 --sim-set training.translation_period=3.14159265",
+  "started_at_epoch": 1795615258.128,
+  "wall_seconds": 55.238,
+  "lock_wait_seconds": 0.0,
+  "scenes": [
+    "translation"
+  ],
+  "attempts_per_scene": 2,
+  "seconds_per_window": 20.0,
+  "detector": "opencv",
+  "observe_only": false,
+  "attempts_total": 2,
+  "attempts_ok": 2,
+  "scores": {
+    "translation_1": {
+      "scene": "translation",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 165,
+      "hits": 125,
+      "accuracy_percent": 75.75757575757575,
+      "dps": 62.08424115450002,
+      "off_target": 0,
+      "test_seconds": 20.133933776999978
+    },
+    "translation_2": {
+      "scene": "translation",
+      "attempt": 2,
+      "status": "ok",
+      "shots": 162,
+      "hits": 106,
+      "accuracy_percent": 65.4320987654321,
+      "dps": 52.64345291342197,
+      "off_target": 0,
+      "test_seconds": 20.13545733299995
+    }
+  },
+  "training_restarts": [],
+  "failures": [],
+  "cleanup_killed": [],
+  "process_returns": {
+    "gt_logger@63836": 0,
+    "simulator@63837": -6,
+    "training@63927": 0
+  },
+  "notes": [
+    "simulator exited with SIGABRT during shutdown; scores were exported before this and are unaffected (known Daedalus shutdown behaviour)"
+  ],
+  "artifacts": {
+    "run_json": "/home/minsu/RM/r13_check4/motion/run.json",
+    "gt_jsonl": "/home/minsu/RM/r13_check4/motion/gt.jsonl",
+    "panel_pngs": [
+      "/home/minsu/RM/r13_check4/motion/translation_1_panel.png",
+      "/home/minsu/RM/r13_check4/motion/translation_2_panel.png"
+    ],
+    "scores_jsons": [
+      "/home/minsu/RM/r13_check4/motion/translation_1_scores.json",
+      "/home/minsu/RM/r13_check4/motion/translation_2_scores.json"
+    ]
+  }
+}
