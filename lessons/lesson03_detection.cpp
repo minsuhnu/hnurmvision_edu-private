@@ -116,7 +116,8 @@ std::vector<Armor> pair_light_masks(const std::array<cv::Mat, 2>& masks,
         continue;
       // 大板（训练/考核场景不存在）：比例可信时按比例拒绝；灯条过短（6 m）时
       // 比例被削短效应抬高，只能用 large_armor 的旧判据兜住伪配对。
-      if (armor.large_armor) continue;
+      // max_bar_ratio<=0 时整段检测策略一起回退到旧行为（A/B 用）。
+      if (detection_options.max_bar_ratio > 0 && armor.large_armor) continue;
       // 大板候选（horizontal>3.2）在训练/考核场景不存在：实测保留它（而不是让
       // 跟踪器用大板模型拟合伪配对）对 6 m 远静止靶更稳（两次 72.6/82.1%，去掉后
       // 47.8–72.6%），因此保留。

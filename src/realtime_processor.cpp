@@ -108,15 +108,13 @@ void RealtimeProcessor::run() {
       // 0.5 m 外的伪装甲。
       double tracked_range = 0.0;
       if (tracking_.target) tracked_range = tracking_.target->position.norm();
-      if (result->armors.empty() && tracking_.selected && tracked_range > 5.0 &&
-          tracking_.phase != TrackPhase::Lost) {
-        result->armors = lesson03_detection_roi(
-            result->input.image,
-            cv::Rect(0, 0, result->input.image.cols, result->input.image.rows), 40.0);
-        result->roi_recovery = !result->armors.empty();
-      }
-      if (result->armors.empty() && tracking_.selected && recovery_needed &&
-          tracking_.phase != TrackPhase::Lost) {
+      // ROI 兜底只在近/中距离（<=5 m）用。6 m 远静止靶实测：ROI 兜底的低阈值角点把
+      // 俯仰抖动抬到 ±0.02 rad（can_fire 98.5%→43.8%），关掉兜底后远靶回到基线；
+      // 而 4.5 m 旋转靶离不开它（整帧空检 35%→0.15%）。远距离交给 coast 与
+      // detect_opencv 内部的全局低阈值兜底。
+      const bool roi_recovery_allowed = tracked_range > 0.0 && tracked_range <= 5.0;
+      if (result->armors.empty() && tracking_.selected && roi_recovery_allowed &&
+          recovery_needed && tracking_.phase != TrackPhase::Lost) {
         const auto& corners = tracking_.selected->corners;
         cv::Rect box = cv::boundingRect(std::vector<cv::Point2f>(corners.begin(), corners.end()));
         const int margin = std::max(28, box.width / 2);
