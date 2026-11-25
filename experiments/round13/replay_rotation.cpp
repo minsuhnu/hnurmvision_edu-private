@@ -20,6 +20,10 @@ int main(int argc, char** argv) {
   for (int i = 2; i + 1 < argc; ++i) {
     const std::string flag = argv[i];
     if (flag == "--window-ms") parameters.window_s = std::atof(argv[++i]) / 1000.0;
+    else if (flag == "--min-window-ms") parameters.min_window_s = std::atof(argv[++i]) / 1000.0;
+    else if (flag == "--phase-res") parameters.max_phase_residual_rad = std::atof(argv[++i]);
+    else if (flag == "--min-span") parameters.min_lateral_span_m = std::atof(argv[++i]);
+    else if (flag == "--min-samples") parameters.min_samples = std::atoi(argv[++i]);
     else if (flag == "--print-every") print_every = std::atoi(argv[++i]);
   }
   training::RotationEstimator estimator;
