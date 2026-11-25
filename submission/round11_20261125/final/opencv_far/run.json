@@ -1,0 +1,223 @@
+{
+  "argv": [
+    "experiments/bench.py",
+    "--out",
+    "/home/minsu/RM/round11_coast_final/opencv_far",
+    "--scenes",
+    "static",
+    "--seconds",
+    "20",
+    "--attempts",
+    "2",
+    "--binary",
+    "build/training",
+    "--tracking",
+    "configs/lesson05_tracking.yaml",
+    "--detector",
+    "opencv",
+    "--no-gt",
+    "--no-screenshot",
+    "--export-retries",
+    "6",
+    "--domain-id",
+    "200",
+    "--sim-set",
+    "training.targets_x=-5.0"
+  ],
+  "out": "/home/minsu/RM/round11_coast_final/opencv_far",
+  "started_at_epoch": 1795590551.037,
+  "finished_at_epoch": 1795590605.02,
+  "started_monotonic": 8171.599935,
+  "finished_monotonic": 8225.583292,
+  "wall_seconds": 53.983,
+  "lock_wait_seconds": 0.0,
+  "scenes": [
+    "static"
+  ],
+  "attempts_per_scene": 2,
+  "seconds_per_window": 20.0,
+  "settle_seconds": 2.0,
+  "detector": "opencv",
+  "observe_only": false,
+  "sim_overrides": {
+    "training.targets_x": "-5.0"
+  },
+  "ok": true,
+  "aborted": null,
+  "actions": [
+    {
+      "key": "F8",
+      "t": 8176.495548,
+      "t_before": 8176.445373,
+      "t_after": 8176.545724,
+      "purpose": "initial clear",
+      "elapsed_s": 4.896
+    },
+    {
+      "key": "F8",
+      "t": 8178.177461,
+      "t_before": 8178.127367,
+      "t_after": 8178.227554,
+      "purpose": "clear window (static_1)",
+      "elapsed_s": 6.578
+    },
+    {
+      "key": "F7",
+      "t": 8180.3596,
+      "t_before": 8180.309496,
+      "t_after": 8180.409704,
+      "purpose": "start scored window (static_1)",
+      "elapsed_s": 8.76
+    },
+    {
+      "key": "F7",
+      "t": 8200.490236,
+      "t_before": 8200.440132,
+      "t_after": 8200.54034,
+      "purpose": "stop scored window (static_1)",
+      "elapsed_s": 28.89
+    },
+    {
+      "key": "F9",
+      "t": 8201.121158,
+      "t_before": 8201.071084,
+      "t_after": 8201.171233,
+      "purpose": "export scores (static_1, press 1)",
+      "elapsed_s": 29.521
+    },
+    {
+      "key": "F8",
+      "t": 8201.702568,
+      "t_before": 8201.65247,
+      "t_after": 8201.752666,
+      "purpose": "clear window (static_2)",
+      "elapsed_s": 30.103
+    },
+    {
+      "key": "F7",
+      "t": 8203.88446,
+      "t_before": 8203.834352,
+      "t_after": 8203.934568,
+      "purpose": "start scored window (static_2)",
+      "elapsed_s": 32.285
+    },
+    {
+      "key": "F7",
+      "t": 8224.015,
+      "t_before": 8223.964861,
+      "t_after": 8224.065138,
+      "purpose": "stop scored window (static_2)",
+      "elapsed_s": 52.415
+    },
+    {
+      "key": "F9",
+      "t": 8224.646281,
+      "t_before": 8224.596198,
+      "t_after": 8224.696364,
+      "purpose": "export scores (static_2, press 1)",
+      "elapsed_s": 53.046
+    }
+  ],
+  "launches": [
+    {
+      "role": "simulator",
+      "log": "simulator.log",
+      "cmd": [
+        "/home/minsu/RM/hnurmvision_edu/simulation/simulator/target/release/daedalus"
+      ],
+      "pid": 33362,
+      "started_monotonic": 8171.633782,
+      "started_after_run_s": 0.034
+    },
+    {
+      "role": "training",
+      "log": "training.log",
+      "cmd": [
+        "build/training",
+        "/home/minsu/RM/round11_coast_final/opencv_far/simulation.yaml"
+      ],
+      "pid": 33451,
+      "started_monotonic": 8172.14785,
+      "started_after_run_s": 0.548
+    }
+  ],
+  "attempts": [
+    {
+      "scene": "static",
+      "attempt": 1,
+      "score_slot": 0,
+      "status": "ok",
+      "failures": [],
+      "retries": [],
+      "panel_png": null,
+      "scores_json": "/home/minsu/RM/round11_coast_final/opencv_far/static_1_scores.json",
+      "stem": "static_1",
+      "start": 8180.3596000425005,
+      "end": 8200.490236,
+      "wall_seconds": 20.130635919498673,
+      "score": {
+        "accuracy_percent": 96.57142857142857,
+        "damage": 1690.0,
+        "dps": 83.9378430043063,
+        "hits": 169,
+        "off_target": 0,
+        "shots": 175,
+        "target": 0,
+        "test_seconds": 20.133946019000003
+      },
+      "export": {
+        "damage_per_hit": 10.0
+      },
+      "scored_ok": true,
+      "other_slots_clean": true
+    },
+    {
+      "scene": "static",
+      "attempt": 2,
+      "score_slot": 0,
+      "status": "ok",
+      "failures": [],
+      "retries": [],
+      "panel_png": null,
+      "scores_json": "/home/minsu/RM/round11_coast_final/opencv_far/static_2_scores.json",
+      "stem": "static_2",
+      "start": 8203.8844599815,
+      "end": 8224.015,
+      "wall_seconds": 20.13053953350027,
+      "score": {
+        "accuracy_percent": 100.0,
+        "damage": 1830.0,
+        "dps": 90.896478492132,
+        "hits": 183,
+        "off_target": 0,
+        "shots": 183,
+        "target": 0,
+        "test_seconds": 20.132793155
+      },
+      "export": {
+        "damage_per_hit": 10.0
+      },
+      "scored_ok": true,
+      "other_slots_clean": true
+    }
+  ],
+  "failures": [],
+  "training_restarts": [],
+  "cleanup_killed": [],
+  "process_returns": [
+    {
+      "role": "simulator",
+      "pid": 33362,
+      "started_monotonic": 8171.63378,
+      "returncode": 0
+    },
+    {
+      "role": "training",
+      "pid": 33451,
+      "started_monotonic": 8172.147848,
+      "returncode": 0
+    }
+  ],
+  "notes": [],
+  "provenance": "provenance.json"
+}

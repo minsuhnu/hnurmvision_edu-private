@@ -1,0 +1,83 @@
+{
+  "out": "/home/minsu/RM/round11_coast_final/opencv_motion",
+  "ok": true,
+  "command": "experiments/bench.py --out /home/minsu/RM/round11_coast_final/opencv_motion --scenes translation,rotation --seconds 20 --attempts 2 --binary build/training --tracking configs/lesson05_tracking.yaml --detector opencv --no-gt --no-screenshot --export-retries 6 --domain-id 202 --sim-set training.targets_x=-6.5 --sim-set training.translation_amplitude=0.5 --sim-set training.translation_period=3.14159265 --sim-set training.rotation_speed=2.0",
+  "started_at_epoch": 1795590605.236,
+  "wall_seconds": 103.619,
+  "lock_wait_seconds": 0.0,
+  "scenes": [
+    "translation",
+    "rotation"
+  ],
+  "attempts_per_scene": 2,
+  "seconds_per_window": 20.0,
+  "detector": "opencv",
+  "observe_only": false,
+  "attempts_total": 4,
+  "attempts_ok": 4,
+  "scores": {
+    "translation_1": {
+      "scene": "translation",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 169,
+      "hits": 141,
+      "accuracy_percent": 83.4319526627219,
+      "dps": 70.0372586006424,
+      "off_target": 0,
+      "test_seconds": 20.13214149399998
+    },
+    "translation_2": {
+      "scene": "translation",
+      "attempt": 2,
+      "status": "ok",
+      "shots": 173,
+      "hits": 149,
+      "accuracy_percent": 86.1271676300578,
+      "dps": 74.01011361405149,
+      "off_target": 0,
+      "test_seconds": 20.13238363299999
+    },
+    "rotation_1": {
+      "scene": "rotation",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 155,
+      "hits": 52,
+      "accuracy_percent": 33.54838709677419,
+      "dps": 25.82753230881697,
+      "off_target": 0,
+      "test_seconds": 20.133553363999976
+    },
+    "rotation_2": {
+      "scene": "rotation",
+      "attempt": 2,
+      "status": "ok",
+      "shots": 159,
+      "hits": 49,
+      "accuracy_percent": 30.81761006289308,
+      "dps": 24.334913825695317,
+      "off_target": 0,
+      "test_seconds": 20.135678454000004
+    }
+  },
+  "training_restarts": [],
+  "failures": [],
+  "cleanup_killed": [],
+  "process_returns": {
+    "simulator@33508": 0,
+    "training@33585": 0
+  },
+  "notes": [],
+  "artifacts": {
+    "run_json": "/home/minsu/RM/round11_coast_final/opencv_motion/run.json",
+    "gt_jsonl": null,
+    "panel_pngs": [],
+    "scores_jsons": [
+      "/home/minsu/RM/round11_coast_final/opencv_motion/translation_1_scores.json",
+      "/home/minsu/RM/round11_coast_final/opencv_motion/translation_2_scores.json",
+      "/home/minsu/RM/round11_coast_final/opencv_motion/rotation_1_scores.json",
+      "/home/minsu/RM/round11_coast_final/opencv_motion/rotation_2_scores.json"
+    ]
+  }
+}

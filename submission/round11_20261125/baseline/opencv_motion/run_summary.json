@@ -1,0 +1,91 @@
+{
+  "out": "/home/minsu/RM/round11_baseline_20261125/opencv_motion",
+  "ok": true,
+  "command": "experiments/bench.py --out /home/minsu/RM/round11_baseline_20261125/opencv_motion --detector opencv --seconds 20 --attempts 2 --attempt-retries 0 --lock --binary /home/minsu/RM/hnurmvision_edu/build/training --tracking /home/minsu/RM/hnurmvision_edu/configs/lesson05_tracking.yaml --sim-yaml /home/minsu/RM/hnurmvision_edu/configs/simulation.yaml --scenes translation,rotation --sim-set training.targets_x=-6.5 --sim-set training.translation_amplitude=0.5 --sim-set training.translation_period=3.14159265 --sim-set training.rotation_speed=2.0",
+  "started_at_epoch": 1795583928.601,
+  "wall_seconds": 104.922,
+  "lock_wait_seconds": 0.0,
+  "scenes": [
+    "translation",
+    "rotation"
+  ],
+  "attempts_per_scene": 2,
+  "seconds_per_window": 20.0,
+  "detector": "opencv",
+  "observe_only": false,
+  "attempts_total": 4,
+  "attempts_ok": 4,
+  "scores": {
+    "translation_1": {
+      "scene": "translation",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 171,
+      "hits": 139,
+      "accuracy_percent": 81.28654970760233,
+      "dps": 69.03794226627393,
+      "off_target": 0,
+      "test_seconds": 20.133856172000012
+    },
+    "translation_2": {
+      "scene": "translation",
+      "attempt": 2,
+      "status": "ok",
+      "shots": 172,
+      "hits": 128,
+      "accuracy_percent": 74.4186046511628,
+      "dps": 63.57424452096222,
+      "off_target": 0,
+      "test_seconds": 20.133939610999985
+    },
+    "rotation_1": {
+      "scene": "rotation",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 160,
+      "hits": 44,
+      "accuracy_percent": 27.5,
+      "dps": 21.875143773450297,
+      "off_target": 0,
+      "test_seconds": 20.114153513999977
+    },
+    "rotation_2": {
+      "scene": "rotation",
+      "attempt": 2,
+      "status": "ok",
+      "shots": 159,
+      "hits": 58,
+      "accuracy_percent": 36.477987421383645,
+      "dps": 28.806804897301053,
+      "off_target": 0,
+      "test_seconds": 20.134131572999994
+    }
+  },
+  "training_restarts": [],
+  "failures": [],
+  "cleanup_killed": [],
+  "process_returns": {
+    "gt_logger@12948": 0,
+    "simulator@12949": -6,
+    "training@13038": 0
+  },
+  "notes": [
+    "simulator exited with SIGABRT during shutdown; scores were exported before this and are unaffected (known Daedalus shutdown behaviour)"
+  ],
+  "artifacts": {
+    "run_json": "/home/minsu/RM/round11_baseline_20261125/opencv_motion/run.json",
+    "gt_jsonl": "/home/minsu/RM/round11_baseline_20261125/opencv_motion/gt.jsonl",
+    "panel_pngs": [
+      "/home/minsu/RM/round11_baseline_20261125/opencv_motion/translation_1_panel.png",
+      "/home/minsu/RM/round11_baseline_20261125/opencv_motion/translation_2_panel.png",
+      "/home/minsu/RM/round11_baseline_20261125/opencv_motion/rotation_1_panel.png",
+      "/home/minsu/RM/round11_baseline_20261125/opencv_motion/rotation_2_panel.png"
+    ],
+    "scores_jsons": [
+      "/home/minsu/RM/round11_baseline_20261125/opencv_motion/translation_1_scores.json",
+      "/home/minsu/RM/round11_baseline_20261125/opencv_motion/translation_2_scores.json",
+      "/home/minsu/RM/round11_baseline_20261125/opencv_motion/rotation_1_scores.json",
+      "/home/minsu/RM/round11_baseline_20261125/opencv_motion/rotation_2_scores.json"
+    ]
+  }
+}

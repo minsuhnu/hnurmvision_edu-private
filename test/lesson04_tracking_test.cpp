@@ -35,6 +35,7 @@ int main(int argc, char** argv) {
     // 本测试校验的是"没有观测就要进入 TEMP_LOST"的原始语义；短时 coasting
     // （<=50 ms 用模型外推继续输出）单独验证，这里先关闭以免混淆两条语义。
     state.parameters.coast_s = 0.0;
+    state.parameters.coast_static_s = 0.0;
     CameraCalibration c;
     c.width = 1440;
     c.height = 1080;

@@ -52,8 +52,12 @@ std::optional<Target> miss(TrackingState& s, TimePoint t) {
   // can_fire 只有 57–75%、TEMP_LOST 占 10–20%，这一项直接吃掉远处的分。
   {
     const double gap = seconds(t, s.last_seen);
+    const double coast =
+        (s.target && s.target->velocity.allFinite() && s.target->velocity.norm() < 0.25)
+            ? s.parameters.coast_static_s
+            : s.parameters.coast_s;
     if (s.phase == TrackPhase::Tracking && s.target && s.velocity_valid &&
-        std::isfinite(gap) && gap > 1e-6 && gap <= s.parameters.coast_s) {
+        std::isfinite(gap) && gap > 1e-6 && gap <= coast) {
       Target coasted = *s.target;
       const Eigen::Vector3d predicted =
           coasted.motion.valid ? coasted.motion.position_at(gap)
@@ -248,6 +252,7 @@ TrackingState load_tracking_state(const std::string& path) {
   if (y["aim_lead_ms"]) p.aim_lead_s = y["aim_lead_ms"].as<double>() / 1000.0;
   if (y["fire_stable_frames"]) p.fire_stable_frames = y["fire_stable_frames"].as<int>();
   if (y["coast_ms"]) p.coast_s = y["coast_ms"].as<double>() / 1000.0;
+  if (y["coast_static_ms"]) p.coast_static_s = y["coast_static_ms"].as<double>() / 1000.0;
   p.mesh_refinement_enabled = y["mesh_refinement_enabled"].as<bool>(false);
   if (y["expected_model_normal_z"]) {
     p.expected_model_normal_z = y["expected_model_normal_z"].as<double>();
@@ -268,6 +273,8 @@ TrackingState load_tracking_state(const std::string& path) {
     throw std::runtime_error("invalid fire stable frame count");
   if (!std::isfinite(p.coast_s) || p.coast_s < 0 || p.coast_s > 0.2)
     throw std::runtime_error("invalid coast duration");
+  if (!std::isfinite(p.coast_static_s) || p.coast_static_s < 0 || p.coast_static_s > 0.3)
+    throw std::runtime_error("invalid static coast duration");
   for (int size = 0; size < 2; ++size) {
     auto m = y["models"][size == 0 ? "small" : "large"];
     if (!m)

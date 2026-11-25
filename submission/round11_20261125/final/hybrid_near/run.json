@@ -1,0 +1,252 @@
+{
+  "argv": [
+    "experiments/bench.py",
+    "--out",
+    "/home/minsu/RM/round11_coast_final/hybrid_near",
+    "--scenes",
+    "static",
+    "--seconds",
+    "20",
+    "--attempts",
+    "2",
+    "--binary",
+    "build/training",
+    "--tracking",
+    "configs/lesson05_tracking.yaml",
+    "--detector",
+    "hybrid",
+    "--no-gt",
+    "--no-screenshot",
+    "--export-retries",
+    "6",
+    "--domain-id",
+    "205",
+    "--sim-set",
+    "training.targets_x=-8.0",
+    "--weights",
+    "/home/minsu/RM/week3/week3_submission/03_improved_pose/weights/best.pt",
+    "--pose-python",
+    "/home/minsu/miniforge3/envs/rm-vision/bin/python"
+  ],
+  "out": "/home/minsu/RM/round11_coast_final/hybrid_near",
+  "started_at_epoch": 1795591019.945,
+  "finished_at_epoch": 1795591075.835,
+  "started_monotonic": 8640.508528,
+  "finished_monotonic": 8696.398303,
+  "wall_seconds": 55.89,
+  "lock_wait_seconds": 0.0,
+  "scenes": [
+    "static"
+  ],
+  "attempts_per_scene": 2,
+  "seconds_per_window": 20.0,
+  "settle_seconds": 2.0,
+  "detector": "hybrid",
+  "observe_only": false,
+  "sim_overrides": {
+    "training.targets_x": "-8.0"
+  },
+  "ok": true,
+  "aborted": null,
+  "actions": [
+    {
+      "key": "F8",
+      "t": 8647.046734,
+      "t_before": 8646.996537,
+      "t_after": 8647.096932,
+      "purpose": "initial clear",
+      "elapsed_s": 6.538
+    },
+    {
+      "key": "F8",
+      "t": 8648.728794,
+      "t_before": 8648.678667,
+      "t_after": 8648.778921,
+      "purpose": "clear window (static_1)",
+      "elapsed_s": 8.22
+    },
+    {
+      "key": "F7",
+      "t": 8650.910817,
+      "t_before": 8650.860733,
+      "t_after": 8650.960902,
+      "purpose": "start scored window (static_1)",
+      "elapsed_s": 10.402
+    },
+    {
+      "key": "F7",
+      "t": 8671.041609,
+      "t_before": 8670.991514,
+      "t_after": 8671.091704,
+      "purpose": "stop scored window (static_1)",
+      "elapsed_s": 30.533
+    },
+    {
+      "key": "F9",
+      "t": 8671.672605,
+      "t_before": 8671.622503,
+      "t_after": 8671.722707,
+      "purpose": "export scores (static_1, press 1)",
+      "elapsed_s": 31.164
+    },
+    {
+      "key": "F8",
+      "t": 8672.254597,
+      "t_before": 8672.204482,
+      "t_after": 8672.304712,
+      "purpose": "clear window (static_2)",
+      "elapsed_s": 31.746
+    },
+    {
+      "key": "F7",
+      "t": 8674.43661,
+      "t_before": 8674.386507,
+      "t_after": 8674.486713,
+      "purpose": "start scored window (static_2)",
+      "elapsed_s": 33.928
+    },
+    {
+      "key": "F7",
+      "t": 8694.567544,
+      "t_before": 8694.517441,
+      "t_after": 8694.617647,
+      "purpose": "stop scored window (static_2)",
+      "elapsed_s": 54.059
+    },
+    {
+      "key": "F9",
+      "t": 8695.198791,
+      "t_before": 8695.148666,
+      "t_after": 8695.248916,
+      "purpose": "export scores (static_2, press 1)",
+      "elapsed_s": 54.69
+    }
+  ],
+  "launches": [
+    {
+      "role": "pose_gpu",
+      "log": "pose_gpu.log",
+      "cmd": [
+        "/home/minsu/miniforge3/envs/rm-vision/bin/python",
+        "/home/minsu/RM/hnurmvision_edu/scripts/pose_gpu_server.py",
+        "--weights",
+        "/home/minsu/RM/week3/week3_submission/03_improved_pose/weights/best.pt",
+        "--socket",
+        "/home/minsu/RM/round11_coast_final/hybrid_near/pose.sock",
+        "--ready",
+        "/home/minsu/RM/round11_coast_final/hybrid_near/cuda_ready.json"
+      ],
+      "pid": 34329,
+      "started_monotonic": 8640.548271,
+      "started_after_run_s": 0.04
+    },
+    {
+      "role": "simulator",
+      "log": "simulator.log",
+      "cmd": [
+        "/home/minsu/RM/hnurmvision_edu/simulation/simulator/target/release/daedalus"
+      ],
+      "pid": 34371,
+      "started_monotonic": 8642.258681,
+      "started_after_run_s": 1.75
+    },
+    {
+      "role": "training",
+      "log": "training.log",
+      "cmd": [
+        "build/training",
+        "/home/minsu/RM/round11_coast_final/hybrid_near/simulation.yaml"
+      ],
+      "pid": 34445,
+      "started_monotonic": 8642.673232,
+      "started_after_run_s": 2.165
+    }
+  ],
+  "attempts": [
+    {
+      "scene": "static",
+      "attempt": 1,
+      "score_slot": 0,
+      "status": "ok",
+      "failures": [],
+      "retries": [],
+      "panel_png": null,
+      "scores_json": "/home/minsu/RM/round11_coast_final/hybrid_near/static_1_scores.json",
+      "stem": "static_1",
+      "start": 8650.910817211501,
+      "end": 8671.041609,
+      "wall_seconds": 20.130792030999146,
+      "score": {
+        "accuracy_percent": 100.0,
+        "damage": 1820.0,
+        "dps": 90.38944607416201,
+        "hits": 182,
+        "off_target": 0,
+        "shots": 182,
+        "target": 0,
+        "test_seconds": 20.135094073999976
+      },
+      "export": {
+        "damage_per_hit": 10.0
+      },
+      "scored_ok": true,
+      "other_slots_clean": true
+    },
+    {
+      "scene": "static",
+      "attempt": 2,
+      "score_slot": 0,
+      "status": "ok",
+      "failures": [],
+      "retries": [],
+      "panel_png": null,
+      "scores_json": "/home/minsu/RM/round11_coast_final/hybrid_near/static_2_scores.json",
+      "stem": "static_2",
+      "start": 8674.436610115,
+      "end": 8694.567544,
+      "wall_seconds": 20.1309334689995,
+      "score": {
+        "accuracy_percent": 100.0,
+        "damage": 1810.0,
+        "dps": 89.89535062561231,
+        "hits": 181,
+        "off_target": 0,
+        "shots": 181,
+        "target": 0,
+        "test_seconds": 20.13452294699998
+      },
+      "export": {
+        "damage_per_hit": 10.0
+      },
+      "scored_ok": true,
+      "other_slots_clean": true
+    }
+  ],
+  "failures": [],
+  "training_restarts": [],
+  "cleanup_killed": [],
+  "process_returns": [
+    {
+      "role": "pose_gpu",
+      "pid": 34329,
+      "started_monotonic": 8640.54827,
+      "returncode": 0
+    },
+    {
+      "role": "simulator",
+      "pid": 34371,
+      "started_monotonic": 8642.258679,
+      "returncode": -6
+    },
+    {
+      "role": "training",
+      "pid": 34445,
+      "started_monotonic": 8642.67323,
+      "returncode": 0
+    }
+  ],
+  "notes": [
+    "simulator exited with SIGABRT during shutdown; scores were exported before this and are unaffected (known Daedalus shutdown behaviour)"
+  ],
+  "provenance": "provenance.json"
+}

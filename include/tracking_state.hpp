@@ -141,6 +141,10 @@ struct TrackingParameters {
   int fire_stable_frames = 4;
   // 漏检时允许用运动模型外推继续输出的最长时间（秒）；0 = 关闭。
   double coast_s = 0.05;
+  // 静止/近静止目标的独立 coast 时长：6 m 静止靶的漏检主要来自远距灯条
+  // 闪烁，速度接近 0，外推 100 ms 风险低；运动目标仍用较短的 coast_s，
+  // 避免正弦/旋转外推误差。两者分开，便于 A/B 与回退。
+  double coast_static_s = 0.10;
   std::array<std::optional<LightbarModel>, 2> models;
 };
 struct TrackSample {

@@ -1,0 +1,600 @@
+{
+  "baseline": {
+    "opencv": {
+      "near": {
+        "attempts": [
+          {
+            "scene": "static",
+            "attempt": 1,
+            "status": "ok",
+            "shots": 181,
+            "hits": 181,
+            "accuracy_percent": 100.0,
+            "dps": 89.90229148360633,
+            "off_target": 0,
+            "test_seconds": 20.132968471999995
+          },
+          {
+            "scene": "static",
+            "attempt": 2,
+            "status": "ok",
+            "shots": 180,
+            "hits": 180,
+            "accuracy_percent": 100.0,
+            "dps": 89.40773102525756,
+            "off_target": 0,
+            "test_seconds": 20.132487194999978
+          }
+        ],
+        "dps_best": 89.90229148360633,
+        "dps_mean": 89.65501125443194,
+        "acc_best": 100.0,
+        "acc_mean": 100.0,
+        "shots": 361,
+        "hits": 361,
+        "seconds": 40.26545566699997
+      },
+      "far": {
+        "attempts": [
+          {
+            "scene": "static",
+            "attempt": 1,
+            "status": "ok",
+            "shots": 160,
+            "hits": 142,
+            "accuracy_percent": 88.75,
+            "dps": 70.5285123879149,
+            "off_target": 0,
+            "test_seconds": 20.133701277999986
+          },
+          {
+            "scene": "static",
+            "attempt": 2,
+            "status": "ok",
+            "shots": 181,
+            "hits": 181,
+            "accuracy_percent": 100.0,
+            "dps": 89.89974486494626,
+            "off_target": 0,
+            "test_seconds": 20.133538785
+          }
+        ],
+        "dps_best": 89.89974486494626,
+        "dps_mean": 80.21412862643058,
+        "acc_best": 100.0,
+        "acc_mean": 94.375,
+        "shots": 341,
+        "hits": 323,
+        "seconds": 40.26724006299999
+      },
+      "motion_translation": {
+        "attempts": [
+          {
+            "scene": "translation",
+            "attempt": 1,
+            "status": "ok",
+            "shots": 171,
+            "hits": 139,
+            "accuracy_percent": 81.28654970760233,
+            "dps": 69.03794226627393,
+            "off_target": 0,
+            "test_seconds": 20.133856172000012
+          },
+          {
+            "scene": "translation",
+            "attempt": 2,
+            "status": "ok",
+            "shots": 172,
+            "hits": 128,
+            "accuracy_percent": 74.4186046511628,
+            "dps": 63.57424452096222,
+            "off_target": 0,
+            "test_seconds": 20.133939610999985
+          }
+        ],
+        "dps_best": 69.03794226627393,
+        "dps_mean": 66.30609339361807,
+        "acc_best": 81.28654970760233,
+        "acc_mean": 77.85257717938256,
+        "shots": 343,
+        "hits": 267,
+        "seconds": 40.267795783
+      },
+      "motion_rotation": {
+        "attempts": [
+          {
+            "scene": "rotation",
+            "attempt": 1,
+            "status": "ok",
+            "shots": 160,
+            "hits": 44,
+            "accuracy_percent": 27.5,
+            "dps": 21.875143773450297,
+            "off_target": 0,
+            "test_seconds": 20.114153513999977
+          },
+          {
+            "scene": "rotation",
+            "attempt": 2,
+            "status": "ok",
+            "shots": 159,
+            "hits": 58,
+            "accuracy_percent": 36.477987421383645,
+            "dps": 28.806804897301053,
+            "off_target": 0,
+            "test_seconds": 20.134131572999994
+          }
+        ],
+        "dps_best": 28.806804897301053,
+        "dps_mean": 25.340974335375677,
+        "acc_best": 36.477987421383645,
+        "acc_mean": 31.988993710691823,
+        "shots": 319,
+        "hits": 102,
+        "seconds": 40.24828508699997
+      },
+      "weighted_best_dps": 63.30227455033437,
+      "weighted_mean_dps": 59.41969234195851
+    },
+    "hybrid": {
+      "near": {
+        "attempts": [
+          {
+            "scene": "static",
+            "attempt": 1,
+            "status": "ok",
+            "shots": 180,
+            "hits": 180,
+            "accuracy_percent": 100.0,
+            "dps": 89.47667852428818,
+            "off_target": 0,
+            "test_seconds": 20.11697382700002
+          },
+          {
+            "scene": "static",
+            "attempt": 2,
+            "status": "ok",
+            "shots": 181,
+            "hits": 181,
+            "accuracy_percent": 100.0,
+            "dps": 89.90263883261625,
+            "off_target": 0,
+            "test_seconds": 20.132890685999982
+          }
+        ],
+        "dps_best": 89.90263883261625,
+        "dps_mean": 89.68965867845222,
+        "acc_best": 100.0,
+        "acc_mean": 100.0,
+        "shots": 361,
+        "hits": 361,
+        "seconds": 40.249864513000006
+      },
+      "far": {
+        "attempts": [
+          {
+            "scene": "static",
+            "attempt": 1,
+            "status": "ok",
+            "shots": 148,
+            "hits": 135,
+            "accuracy_percent": 91.21621621621621,
+            "dps": 67.09967140658176,
+            "off_target": 0,
+            "test_seconds": 20.119323563000034
+          },
+          {
+            "scene": "static",
+            "attempt": 2,
+            "status": "ok",
+            "shots": 179,
+            "hits": 179,
+            "accuracy_percent": 100.0,
+            "dps": 88.90784187299217,
+            "off_target": 0,
+            "test_seconds": 20.13320717600001
+          }
+        ],
+        "dps_best": 88.90784187299217,
+        "dps_mean": 78.00375663978696,
+        "acc_best": 100.0,
+        "acc_mean": 95.6081081081081,
+        "shots": 327,
+        "hits": 314,
+        "seconds": 40.25253073900004
+      },
+      "motion_translation": {
+        "attempts": [
+          {
+            "scene": "translation",
+            "attempt": 1,
+            "status": "ok",
+            "shots": 171,
+            "hits": 126,
+            "accuracy_percent": 73.6842105263158,
+            "dps": 62.579910339363565,
+            "off_target": 0,
+            "test_seconds": 20.134257034999997
+          },
+          {
+            "scene": "translation",
+            "attempt": 2,
+            "status": "ok",
+            "shots": 170,
+            "hits": 138,
+            "accuracy_percent": 81.17647058823529,
+            "dps": 68.5460325269375,
+            "off_target": 0,
+            "test_seconds": 20.132456235999975
+          }
+        ],
+        "dps_best": 68.5460325269375,
+        "dps_mean": 65.56297143315052,
+        "acc_best": 81.17647058823529,
+        "acc_mean": 77.43034055727554,
+        "shots": 341,
+        "hits": 264,
+        "seconds": 40.26671327099997
+      },
+      "motion_rotation": {
+        "attempts": [
+          {
+            "scene": "rotation",
+            "attempt": 1,
+            "status": "ok",
+            "shots": 155,
+            "hits": 51,
+            "accuracy_percent": 32.903225806451616,
+            "dps": 25.332516570811343,
+            "off_target": 0,
+            "test_seconds": 20.132228023
+          },
+          {
+            "scene": "rotation",
+            "attempt": 2,
+            "status": "ok",
+            "shots": 159,
+            "hits": 44,
+            "accuracy_percent": 27.67295597484277,
+            "dps": 21.87536899102079,
+            "off_target": 0,
+            "test_seconds": 20.113946429000002
+          }
+        ],
+        "dps_best": 25.332516570811343,
+        "dps_mean": 23.603942780916064,
+        "acc_best": 32.903225806451616,
+        "acc_mean": 30.28809089064719,
+        "shots": 314,
+        "hits": 95,
+        "seconds": 40.246174452000005
+      },
+      "weighted_best_dps": 61.76498507264003,
+      "weighted_mean_dps": 58.19080589525609
+    }
+  },
+  "final": {
+    "opencv": {
+      "near": {
+        "attempts": [
+          {
+            "scene": "static",
+            "attempt": 1,
+            "status": "ok",
+            "shots": 182,
+            "hits": 182,
+            "accuracy_percent": 100.0,
+            "dps": 90.39337197442079,
+            "off_target": 0,
+            "test_seconds": 20.134219581000004
+          },
+          {
+            "scene": "static",
+            "attempt": 2,
+            "status": "ok",
+            "shots": 180,
+            "hits": 180,
+            "accuracy_percent": 100.0,
+            "dps": 89.40229266690255,
+            "off_target": 0,
+            "test_seconds": 20.133711857999973
+          }
+        ],
+        "dps_best": 90.39337197442079,
+        "dps_mean": 89.89783232066168,
+        "acc_best": 100.0,
+        "acc_mean": 100.0,
+        "shots": 362,
+        "hits": 362,
+        "seconds": 40.26793143899998
+      },
+      "far": {
+        "attempts": [
+          {
+            "scene": "static",
+            "attempt": 1,
+            "status": "ok",
+            "shots": 175,
+            "hits": 169,
+            "accuracy_percent": 96.57142857142857,
+            "dps": 83.9378430043063,
+            "off_target": 0,
+            "test_seconds": 20.133946019000003
+          },
+          {
+            "scene": "static",
+            "attempt": 2,
+            "status": "ok",
+            "shots": 183,
+            "hits": 183,
+            "accuracy_percent": 100.0,
+            "dps": 90.896478492132,
+            "off_target": 0,
+            "test_seconds": 20.132793155
+          }
+        ],
+        "dps_best": 90.896478492132,
+        "dps_mean": 87.41716074821915,
+        "acc_best": 100.0,
+        "acc_mean": 98.28571428571428,
+        "shots": 358,
+        "hits": 352,
+        "seconds": 40.26673917400001
+      },
+      "motion_translation": {
+        "attempts": [
+          {
+            "scene": "translation",
+            "attempt": 1,
+            "status": "ok",
+            "shots": 169,
+            "hits": 141,
+            "accuracy_percent": 83.4319526627219,
+            "dps": 70.0372586006424,
+            "off_target": 0,
+            "test_seconds": 20.13214149399998
+          },
+          {
+            "scene": "translation",
+            "attempt": 2,
+            "status": "ok",
+            "shots": 173,
+            "hits": 149,
+            "accuracy_percent": 86.1271676300578,
+            "dps": 74.01011361405149,
+            "off_target": 0,
+            "test_seconds": 20.13238363299999
+          }
+        ],
+        "dps_best": 74.01011361405149,
+        "dps_mean": 72.02368610734695,
+        "acc_best": 86.1271676300578,
+        "acc_mean": 84.77956014638985,
+        "shots": 342,
+        "hits": 290,
+        "seconds": 40.26452512699997
+      },
+      "motion_rotation": {
+        "attempts": [
+          {
+            "scene": "rotation",
+            "attempt": 1,
+            "status": "ok",
+            "shots": 155,
+            "hits": 52,
+            "accuracy_percent": 33.54838709677419,
+            "dps": 25.82753230881697,
+            "off_target": 0,
+            "test_seconds": 20.133553363999976
+          },
+          {
+            "scene": "rotation",
+            "attempt": 2,
+            "status": "ok",
+            "shots": 159,
+            "hits": 49,
+            "accuracy_percent": 30.81761006289308,
+            "dps": 24.334913825695317,
+            "off_target": 0,
+            "test_seconds": 20.135678454000004
+          }
+        ],
+        "dps_best": 25.82753230881697,
+        "dps_mean": 25.081223067256143,
+        "acc_best": 33.54838709677419,
+        "acc_mean": 32.18299857983364,
+        "shots": 314,
+        "hits": 101,
+        "seconds": 40.26923181799998
+      },
+      "weighted_best_dps": 63.80013480490937,
+      "weighted_mean_dps": 62.24734821415255
+    },
+    "hybrid": {
+      "near": {
+        "attempts": [
+          {
+            "scene": "static",
+            "attempt": 1,
+            "status": "ok",
+            "shots": 182,
+            "hits": 182,
+            "accuracy_percent": 100.0,
+            "dps": 90.38944607416201,
+            "off_target": 0,
+            "test_seconds": 20.135094073999976
+          },
+          {
+            "scene": "static",
+            "attempt": 2,
+            "status": "ok",
+            "shots": 181,
+            "hits": 181,
+            "accuracy_percent": 100.0,
+            "dps": 89.89535062561231,
+            "off_target": 0,
+            "test_seconds": 20.13452294699998
+          }
+        ],
+        "dps_best": 90.38944607416201,
+        "dps_mean": 90.14239834988716,
+        "acc_best": 100.0,
+        "acc_mean": 100.0,
+        "shots": 363,
+        "hits": 363,
+        "seconds": 40.26961702099996
+      },
+      "far": {
+        "attempts": [
+          {
+            "scene": "static",
+            "attempt": 1,
+            "status": "ok",
+            "shots": 180,
+            "hits": 180,
+            "accuracy_percent": 100.0,
+            "dps": 89.39438715334335,
+            "off_target": 0,
+            "test_seconds": 20.13549236500001
+          },
+          {
+            "scene": "static",
+            "attempt": 2,
+            "status": "ok",
+            "shots": 179,
+            "hits": 179,
+            "accuracy_percent": 100.0,
+            "dps": 88.90351331485117,
+            "off_target": 0,
+            "test_seconds": 20.13418742699996
+          }
+        ],
+        "dps_best": 89.39438715334335,
+        "dps_mean": 89.14895023409726,
+        "acc_best": 100.0,
+        "acc_mean": 100.0,
+        "shots": 359,
+        "hits": 359,
+        "seconds": 40.26967979199998
+      },
+      "motion_translation": {
+        "attempts": [
+          {
+            "scene": "translation",
+            "attempt": 1,
+            "status": "ok",
+            "shots": 173,
+            "hits": 156,
+            "accuracy_percent": 90.17341040462428,
+            "dps": 77.48470234112149,
+            "off_target": 0,
+            "test_seconds": 20.133006294999998
+          },
+          {
+            "scene": "translation",
+            "attempt": 2,
+            "status": "ok",
+            "shots": 173,
+            "hits": 150,
+            "accuracy_percent": 86.70520231213872,
+            "dps": 74.5035065166733,
+            "off_target": 0,
+            "test_seconds": 20.133280568000004
+          }
+        ],
+        "dps_best": 77.48470234112149,
+        "dps_mean": 75.9941044288974,
+        "acc_best": 90.17341040462428,
+        "acc_mean": 88.4393063583815,
+        "shots": 346,
+        "hits": 306,
+        "seconds": 40.266286863000005
+      },
+      "motion_rotation": {
+        "attempts": [
+          {
+            "scene": "rotation",
+            "attempt": 1,
+            "status": "ok",
+            "shots": 159,
+            "hits": 52,
+            "accuracy_percent": 32.704402515723274,
+            "dps": 25.82771117487993,
+            "off_target": 0,
+            "test_seconds": 20.133413932000014
+          },
+          {
+            "scene": "rotation",
+            "attempt": 2,
+            "status": "ok",
+            "shots": 165,
+            "hits": 51,
+            "accuracy_percent": 30.90909090909091,
+            "dps": 25.331813317710143,
+            "off_target": 0,
+            "test_seconds": 20.13278692700003
+          }
+        ],
+        "dps_best": 25.82771117487993,
+        "dps_mean": 25.579762246295036,
+        "acc_best": 32.704402515723274,
+        "acc_mean": 31.80674671240709,
+        "shots": 324,
+        "hits": 103,
+        "seconds": 40.266200859000044
+      },
+      "weighted_best_dps": 64.36764114198942,
+      "weighted_mean_dps": 63.809712610224494
+    }
+  },
+  "delta": {
+    "opencv": {
+      "near": {
+        "dps_best": 0.49108049081445415,
+        "dps_mean": 0.24282106622973743,
+        "acc_best": 0.0
+      },
+      "far": {
+        "dps_best": 0.9967336271857477,
+        "dps_mean": 7.203032121788567,
+        "acc_best": 0.0
+      },
+      "motion_translation": {
+        "dps_best": 4.972171347777561,
+        "dps_mean": 5.717592713728877,
+        "acc_best": 4.840617922455465
+      },
+      "motion_rotation": {
+        "dps_best": -2.9792725884840827,
+        "dps_mean": -0.2597512681195333,
+        "acc_best": -2.929600324609453
+      },
+      "weighted_best_dps": 0.49786025457500216,
+      "weighted_mean_dps": 2.8276558721940432
+    },
+    "hybrid": {
+      "near": {
+        "dps_best": 0.4868072415457618,
+        "dps_mean": 0.45273967143494076,
+        "acc_best": 0.0
+      },
+      "far": {
+        "dps_best": 0.48654528035118005,
+        "dps_mean": 11.1451935943103,
+        "acc_best": 0.0
+      },
+      "motion_translation": {
+        "dps_best": 8.938669814183996,
+        "dps_mean": 10.431132995746879,
+        "acc_best": 8.996939816388988
+      },
+      "motion_rotation": {
+        "dps_best": 0.49519460406858684,
+        "dps_mean": 1.9758194653789722,
+        "acc_best": -0.19882329072834182
+      },
+      "weighted_best_dps": 2.6026560693493934,
+      "weighted_mean_dps": 5.6189067149684035
+    }
+  }
+}

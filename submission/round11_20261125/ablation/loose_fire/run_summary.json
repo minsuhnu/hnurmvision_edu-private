@@ -1,0 +1,85 @@
+{
+  "out": "/home/minsu/RM/round11_loosefire_opencv",
+  "ok": true,
+  "command": "experiments/bench.py --out /home/minsu/RM/round11_loosefire_opencv --scenes translation,rotation --seconds 20 --attempts 2 --binary build/training --tracking configs/lesson05_tracking.yaml --sim-yaml /home/minsu/RM/round11_configs/simulation_loose_fire.yaml --detector opencv --no-gt --no-screenshot --export-retries 6 --domain-id 186 --sim-set training.targets_x=-6.5 --sim-set training.translation_amplitude=0.5 --sim-set training.translation_period=3.14159265 --sim-set training.rotation_speed=2.0",
+  "started_at_epoch": 1795589219.958,
+  "wall_seconds": 103.615,
+  "lock_wait_seconds": 0.0,
+  "scenes": [
+    "translation",
+    "rotation"
+  ],
+  "attempts_per_scene": 2,
+  "seconds_per_window": 20.0,
+  "detector": "opencv",
+  "observe_only": false,
+  "attempts_total": 4,
+  "attempts_ok": 4,
+  "scores": {
+    "translation_1": {
+      "scene": "translation",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 173,
+      "hits": 125,
+      "accuracy_percent": 72.25433526011561,
+      "dps": 62.08457387574963,
+      "off_target": 0,
+      "test_seconds": 20.133825875999975
+    },
+    "translation_2": {
+      "scene": "translation",
+      "attempt": 2,
+      "status": "ok",
+      "shots": 177,
+      "hits": 150,
+      "accuracy_percent": 84.7457627118644,
+      "dps": 74.50549906415031,
+      "off_target": 0,
+      "test_seconds": 20.132742131
+    },
+    "rotation_1": {
+      "scene": "rotation",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 164,
+      "hits": 48,
+      "accuracy_percent": 29.26829268292683,
+      "dps": 23.85966905225839,
+      "off_target": 0,
+      "test_seconds": 20.117630254999977
+    },
+    "rotation_2": {
+      "scene": "rotation",
+      "attempt": 2,
+      "status": "ok",
+      "shots": 163,
+      "hits": 35,
+      "accuracy_percent": 21.47239263803681,
+      "dps": 17.38517934915784,
+      "off_target": 0,
+      "test_seconds": 20.13209026899998
+    }
+  },
+  "training_restarts": [],
+  "failures": [],
+  "cleanup_killed": [],
+  "process_returns": {
+    "simulator@28660": -6,
+    "training@28737": 0
+  },
+  "notes": [
+    "simulator exited with SIGABRT during shutdown; scores were exported before this and are unaffected (known Daedalus shutdown behaviour)"
+  ],
+  "artifacts": {
+    "run_json": "/home/minsu/RM/round11_loosefire_opencv/run.json",
+    "gt_jsonl": null,
+    "panel_pngs": [],
+    "scores_jsons": [
+      "/home/minsu/RM/round11_loosefire_opencv/translation_1_scores.json",
+      "/home/minsu/RM/round11_loosefire_opencv/translation_2_scores.json",
+      "/home/minsu/RM/round11_loosefire_opencv/rotation_1_scores.json",
+      "/home/minsu/RM/round11_loosefire_opencv/rotation_2_scores.json"
+    ]
+  }
+}
