@@ -1,0 +1,20 @@
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found OpenCV: /usr (found suitable version "4.5.4", minimum required is "4.5") found components: core imgproc imgcodecs dnn 
+-- Looking for C++ include pthread.h
+-- Looking for C++ include pthread.h - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/rm-round9.xIMfmU/build
+[ 25%] Building CXX object CMakeFiles/replay.dir/src/replay.cpp.o
+[ 50%] Building CXX object CMakeFiles/replay.dir/src/lesson03_detection.cpp.o
+[ 75%] Building CXX object CMakeFiles/replay.dir/src/pose_inference.cpp.o
+[100%] Linking CXX executable replay
+[100%] Built target replay
