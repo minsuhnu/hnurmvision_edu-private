@@ -49,6 +49,14 @@ struct Target {
   // 3.6–5.4 m 抖动；弹道解算用平滑距离，角度仍用模型的预测方向，可以避免
   // 俯仰指令抖动把大半帧送进"云台未到位"的门控拒绝。
   double range_smoothed = 0;
+  // 横向正弦预测（旋转靶）：在参考系 x 上拟合
+  // x(dt)=a*sin(omega*dt)+b*cos(omega*dt)+c。只用于命中时刻的 yaw 提前量，
+  // y/z 仍走原有运动模型；拟合残差/振幅不达标时 valid=false。
+  bool lateral_valid = false;
+  double lateral_omega = 0;
+  double lateral_a = 0;
+  double lateral_b = 0;
+  double lateral_c = 0;
 };
 
 // 第五讲输出：绝对角使用 rad，IO 边界统一转换单位和方向。

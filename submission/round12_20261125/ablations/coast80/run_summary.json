@@ -1,0 +1,58 @@
+{
+  "out": "/home/minsu/RM/round12_coast_ab/opencv_far80",
+  "ok": true,
+  "command": "experiments/bench.py --out /home/minsu/RM/round12_coast_ab/opencv_far80 --scenes static --seconds 20 --attempts 2 --binary build/training --tracking /home/minsu/RM/round12_configs/coast80.yaml --detector opencv --no-gt --no-screenshot --export-retries 6 --domain-id 223 --sim-set training.targets_x=-5.0",
+  "started_at_epoch": 1795601657.901,
+  "wall_seconds": 53.955,
+  "lock_wait_seconds": 0.0,
+  "scenes": [
+    "static"
+  ],
+  "attempts_per_scene": 2,
+  "seconds_per_window": 20.0,
+  "detector": "opencv",
+  "observe_only": false,
+  "attempts_total": 2,
+  "attempts_ok": 2,
+  "scores": {
+    "static_1": {
+      "scene": "static",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 169,
+      "hits": 158,
+      "accuracy_percent": 93.49112426035504,
+      "dps": 78.48205445990347,
+      "off_target": 0,
+      "test_seconds": 20.131990821000016
+    },
+    "static_2": {
+      "scene": "static",
+      "attempt": 2,
+      "status": "ok",
+      "shots": 183,
+      "hits": 183,
+      "accuracy_percent": 100.0,
+      "dps": 90.97185063086535,
+      "off_target": 0,
+      "test_seconds": 20.11611270200003
+    }
+  },
+  "training_restarts": [],
+  "failures": [],
+  "cleanup_killed": [],
+  "process_returns": {
+    "simulator@10811": 0,
+    "training@10887": 0
+  },
+  "notes": [],
+  "artifacts": {
+    "run_json": "/home/minsu/RM/round12_coast_ab/opencv_far80/run.json",
+    "gt_jsonl": null,
+    "panel_pngs": [],
+    "scores_jsons": [
+      "/home/minsu/RM/round12_coast_ab/opencv_far80/static_1_scores.json",
+      "/home/minsu/RM/round12_coast_ab/opencv_far80/static_2_scores.json"
+    ]
+  }
+}

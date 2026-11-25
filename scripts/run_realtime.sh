@@ -8,10 +8,13 @@ TRACKING=${RM_TRACKING_CONFIG:-$REPO_ROOT/configs/lesson05_tracking.yaml}
 # 默认 opencv：与课程文档一致，且不依赖 CUDA/权重，避免现场“默认启动即失败”。
 MODE=opencv
 FIRE=0
+DEVICE=${RM_POSE_DEVICE:-auto}
 CONFIG="$REPO_ROOT/configs/simulation.yaml"
 usage() {
     echo "Usage: $0 [--mode hybrid|pose|opencv] [--binary training] [--config simulation.yaml]"
-    echo "       [--tracking lesson05_tracking.yaml] [--weights best.pt] [--python python] [--fire]"
+    echo "       [--tracking lesson05_tracking.yaml] [--weights best.pt] [--python python]"
+    echo "       [--device auto|cuda|cpu] [--fire]"
+    echo "  --device auto 优先 CUDA worker，不可用时回退 OpenCV DNN CPU 的 640 ONNX"
     echo "  --fire  在临时副本里把 allow_fire 设为 true（仓库默认 YAML 保持 false）"
 }
 while [[ $# -gt 0 ]]; do
@@ -35,10 +38,19 @@ while [[ $# -gt 0 ]]; do
         --config) CONFIG=$2; shift 2 ;;
         --binary) BINARY=$2; shift 2 ;;
         --tracking) TRACKING=$2; shift 2 ;;
+        --device) DEVICE=$2; shift 2 ;;
         *) usage >&2; exit 2 ;;
     esac
 done
 [[ "$MODE" == hybrid || "$MODE" == pose || "$MODE" == opencv ]] || { echo "Invalid detector mode" >&2; exit 2; }
+[[ "$DEVICE" == auto || "$DEVICE" == cuda || "$DEVICE" == cpu ]] || { echo "Invalid device" >&2; exit 2; }
+if [[ "$DEVICE" == auto ]]; then
+    if command -v nvidia-smi >/dev/null 2>&1 && nvidia-smi -L >/dev/null 2>&1; then DEVICE=cuda; else DEVICE=cpu; fi
+fi
+ONNX=${RM_POSE_ONNX:-$REPO_ROOT/models/armor_pose_640.onnx}
+if [[ ! -f "$ONNX" ]]; then
+    ONNX="$REPO_ROOT/../hnurmvision_edu-model/models/armor_pose_640.onnx"
+fi
 [[ -f "$BINARY" && -x "$BINARY" ]] || { echo "Training executable not found: $BINARY" >&2; exit 2; }
 [[ -f "$CONFIG" && -r "$CONFIG" ]] || { echo "Simulation YAML not readable: $CONFIG" >&2; exit 2; }
 [[ -f "$TRACKING" && -r "$TRACKING" ]] || { echo "Tracking YAML not readable: $TRACKING" >&2; exit 2; }
@@ -76,7 +88,12 @@ trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
 export RM_DETECTOR="$MODE"
-if [[ "$MODE" != opencv ]]; then
+if [[ "$MODE" != opencv && "$DEVICE" == cpu ]]; then
+    [[ -f "$ONNX" && -r "$ONNX" ]] || { echo "CPU Pose needs ONNX: $ONNX (set RM_POSE_ONNX)" >&2; exit 2; }
+    export RM_POSE_MODEL="$ONNX"
+    unset RM_POSE_SOCKET
+    echo "CPU Pose backend: OpenCV DNN 640 ONNX = $ONNX"
+elif [[ "$MODE" != opencv ]]; then
     if [[ -z "$WEIGHTS" ]]; then
         WEIGHTS="$REPO_ROOT/models/armor_pose.pt"
         COURSE_WEIGHTS="$REPO_ROOT/../week3/week3_submission/03_improved_pose/weights/best.pt"
@@ -102,6 +119,7 @@ if [[ "$MODE" != opencv ]]; then
     printf '\n'
 else
     unset RM_POSE_SOCKET
+    unset RM_POSE_MODEL
 fi
 # ROS setup scripts contain optional unset variables.
 set +u
@@ -112,7 +130,7 @@ export ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-89}
 export FASTRTPS_DEFAULT_PROFILES_FILE=${FASTRTPS_DEFAULT_PROFILES_FILE:-$REPO_ROOT/configs/fastdds_local.xml}
 export MALLOC_ARENA_MAX=${MALLOC_ARENA_MAX:-2}
 cd "$REPO_ROOT"
-printf 'Detector: %s\nTraining: %s\nSimulation YAML: %s\nTracking YAML: %s\n' "$MODE" "$BINARY" "$CONFIG" "$RM_TRACKING_CONFIG"
+printf 'Detector: %s\nDevice: %s\nTraining: %s\nSimulation YAML: %s\nTracking YAML: %s\n' "$MODE" "$DEVICE" "$BINARY" "$CONFIG" "$RM_TRACKING_CONFIG"
 "$BINARY" "$CONFIG" &
 TRAINING_PID=$!
 wait "$TRAINING_PID"

@@ -135,7 +135,10 @@ void RealtimeProcessor::run() {
       aim_log << ",\"imu\":[" << q.x() << ',' << q.y() << ',' << q.z() << ',' << q.w() << ']';
       if (s.target) {
         const auto& p=s.target->position; const auto& v=s.target->velocity;
-        aim_log << ",\"position\":[" << p.x() << ',' << p.y() << ',' << p.z()
+        aim_log << ",\"lateral_valid\":" << s.target->lateral_valid
+                << ",\"lateral_omega\":" << s.target->lateral_omega
+                << ",\"lateral_amp\":" << std::hypot(s.target->lateral_a, s.target->lateral_b)
+                << ",\"position\":[" << p.x() << ',' << p.y() << ',' << p.z()
                 << "],\"velocity\":[" << v.x() << ',' << v.y() << ',' << v.z() << ']';
         const auto& m = s.target->motion;
         aim_log << ",\"motion\":\"" << (m.valid ? motion_kind_name(m.kind) : "NONE") << '"';

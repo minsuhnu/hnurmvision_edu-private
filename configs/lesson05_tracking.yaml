@@ -108,3 +108,9 @@ coast_ms: 50
 # 灯条闪烁，目标速度接近 0，外推 100 ms 风险低；平移/旋转靶仍用 coast_ms=50，
 # 避免运动模型外推误差。A/B 时可设回 50（与旧行为一致）。
 coast_static_ms: 100
+
+# 横向正弦预测（Round 12）：在参考系 x 上拟合 1.2 s 的单频正弦，只覆盖
+# 命中时刻的 yaw 提前量；y/z 仍走 MotionBank/匀速。默认关闭，旋转 A/B 时打开。
+lateral_model_enabled: false
+lateral_window_ms: 1200
+lateral_max_residual_mm: 60

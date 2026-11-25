@@ -22,6 +22,12 @@
 [Round 11 报告](docs/round11_optimization_report.md) ·
 [证据包](submission/round11_20261125/README.md)。
 
+## Round 12 P1/P2 工程落地（2026-11-25）
+
+本轮落地自适应 coast A/B、开火率/延迟/抖动诊断、Hybrid CPU ONNX 回退与 CLAHE/置信度/推理预算开关、二次阻力弹道、CPU 硬例回放；旋转整车状态估计的三条路线均未通过增益门槛，未并入默认。
+默认配置仍为 `coast_static_ms=100`，本轮官方四项加权与 Round 11 基线差异在旋转单次方差内，**不宣称稳定 DPS 提升**。
+详见 [Round 12 报告](docs/round12_p1p2_report.md) · [证据包](submission/round12_20261125/README.md)。
+
 ## Part2B 自瞄双线优化（2026-11-25）
 
 在 Part2A 基础上做“按项提升”：4.5 m 平移靶引入匹配提前量在线验证的运动模型库（匀速/二次/正弦，

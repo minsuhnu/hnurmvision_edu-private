@@ -1,0 +1,62 @@
+{
+  "out": "/home/minsu/RM/round12_final_matrix/opencv_far",
+  "ok": true,
+  "command": "experiments/bench.py --out /home/minsu/RM/round12_final_matrix/opencv_far --detector opencv --seconds 20 --attempts 2 --attempt-retries 0 --lock --binary /home/minsu/RM/hnurmvision_edu/build/training --tracking /home/minsu/RM/hnurmvision_edu/configs/lesson05_tracking.yaml --sim-yaml /home/minsu/RM/hnurmvision_edu/configs/simulation.yaml --scenes static --sim-set training.targets_x=-5.0",
+  "started_at_epoch": 1795602190.113,
+  "wall_seconds": 54.698,
+  "lock_wait_seconds": 0.0,
+  "scenes": [
+    "static"
+  ],
+  "attempts_per_scene": 2,
+  "seconds_per_window": 20.0,
+  "detector": "opencv",
+  "observe_only": false,
+  "attempts_total": 2,
+  "attempts_ok": 2,
+  "scores": {
+    "static_1": {
+      "scene": "static",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 181,
+      "hits": 181,
+      "accuracy_percent": 100.0,
+      "dps": 89.8989566883516,
+      "off_target": 0,
+      "test_seconds": 20.133715303000013
+    },
+    "static_2": {
+      "scene": "static",
+      "attempt": 2,
+      "status": "ok",
+      "shots": 183,
+      "hits": 183,
+      "accuracy_percent": 100.0,
+      "dps": 90.89371030258437,
+      "off_target": 0,
+      "test_seconds": 20.13340630399998
+    }
+  },
+  "training_restarts": [],
+  "failures": [],
+  "cleanup_killed": [],
+  "process_returns": {
+    "gt_logger@13075": 0,
+    "simulator@13076": -11,
+    "training@13166": 0
+  },
+  "notes": [],
+  "artifacts": {
+    "run_json": "/home/minsu/RM/round12_final_matrix/opencv_far/run.json",
+    "gt_jsonl": "/home/minsu/RM/round12_final_matrix/opencv_far/gt.jsonl",
+    "panel_pngs": [
+      "/home/minsu/RM/round12_final_matrix/opencv_far/static_1_panel.png",
+      "/home/minsu/RM/round12_final_matrix/opencv_far/static_2_panel.png"
+    ],
+    "scores_jsons": [
+      "/home/minsu/RM/round12_final_matrix/opencv_far/static_1_scores.json",
+      "/home/minsu/RM/round12_final_matrix/opencv_far/static_2_scores.json"
+    ]
+  }
+}

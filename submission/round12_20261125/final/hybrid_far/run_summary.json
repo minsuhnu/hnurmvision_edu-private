@@ -1,0 +1,65 @@
+{
+  "out": "/home/minsu/RM/round12_final_matrix/hybrid_far",
+  "ok": true,
+  "command": "experiments/bench.py --out /home/minsu/RM/round12_final_matrix/hybrid_far --detector hybrid --seconds 20 --attempts 2 --attempt-retries 0 --lock --binary /home/minsu/RM/hnurmvision_edu/build/training --tracking /home/minsu/RM/hnurmvision_edu/configs/lesson05_tracking.yaml --sim-yaml /home/minsu/RM/hnurmvision_edu/configs/simulation.yaml --scenes static --sim-set training.targets_x=-5.0",
+  "started_at_epoch": 1795601971.021,
+  "wall_seconds": 56.734,
+  "lock_wait_seconds": 0.0,
+  "scenes": [
+    "static"
+  ],
+  "attempts_per_scene": 2,
+  "seconds_per_window": 20.0,
+  "detector": "hybrid",
+  "observe_only": false,
+  "attempts_total": 2,
+  "attempts_ok": 2,
+  "scores": {
+    "static_1": {
+      "scene": "static",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 179,
+      "hits": 175,
+      "accuracy_percent": 97.76536312849161,
+      "dps": 86.9232292180383,
+      "off_target": 0,
+      "test_seconds": 20.13270808899999
+    },
+    "static_2": {
+      "scene": "static",
+      "attempt": 2,
+      "status": "ok",
+      "shots": 170,
+      "hits": 155,
+      "accuracy_percent": 91.17647058823529,
+      "dps": 77.0423645333704,
+      "off_target": 0,
+      "test_seconds": 20.118800992000025
+    }
+  },
+  "training_restarts": [],
+  "failures": [],
+  "cleanup_killed": [],
+  "process_returns": {
+    "pose_gpu@12479": 0,
+    "gt_logger@12518": 0,
+    "simulator@12519": -6,
+    "training@12606": 0
+  },
+  "notes": [
+    "simulator exited with SIGABRT during shutdown; scores were exported before this and are unaffected (known Daedalus shutdown behaviour)"
+  ],
+  "artifacts": {
+    "run_json": "/home/minsu/RM/round12_final_matrix/hybrid_far/run.json",
+    "gt_jsonl": "/home/minsu/RM/round12_final_matrix/hybrid_far/gt.jsonl",
+    "panel_pngs": [
+      "/home/minsu/RM/round12_final_matrix/hybrid_far/static_1_panel.png",
+      "/home/minsu/RM/round12_final_matrix/hybrid_far/static_2_panel.png"
+    ],
+    "scores_jsons": [
+      "/home/minsu/RM/round12_final_matrix/hybrid_far/static_1_scores.json",
+      "/home/minsu/RM/round12_final_matrix/hybrid_far/static_2_scores.json"
+    ]
+  }
+}

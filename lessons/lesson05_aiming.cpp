@@ -2,6 +2,8 @@
 #include "ballistics.hpp"
 #include <algorithm>
 #include <cmath>
+#include <cstdlib>
+#include <string>
 #include <limits>
 
 namespace training {
@@ -21,6 +23,86 @@ BallisticSolution solve_ballistic(double speed_mps, double horizontal_m, double 
   const double flight = horizontal_m / (speed_mps * std::cos(theta));
   if (!std::isfinite(flight) || flight <= 0) return {};
   return {theta, flight, true};
+}
+
+BallisticSolution solve_ballistic_drag(double speed_mps, double horizontal_m, double height_m,
+                                       double drag_coefficient, double mass_kg,
+                                       double diameter_m) {
+  if (drag_coefficient <= 0.0) return solve_ballistic(speed_mps, horizontal_m, height_m);
+  if (!std::isfinite(speed_mps) || speed_mps <= 0 || !std::isfinite(horizontal_m) ||
+      horizontal_m < 1e-6 || !std::isfinite(height_m) || !std::isfinite(drag_coefficient) ||
+      !std::isfinite(mass_kg) || mass_kg <= 0 || !std::isfinite(diameter_m) || diameter_m <= 0)
+    return {};
+  constexpr double gravity = 9.81;
+  constexpr double air_density = 1.225;
+  const double area = kPi * diameter_m * diameter_m / 4.0;
+  const double drag_k = 0.5 * air_density * drag_coefficient * area / mass_kg;
+  const double dt = 1e-3;
+  auto height_at = [&](double theta, double* flight_out, bool* ok) -> double {
+    double x = 0, z = 0;
+    double vx = speed_mps * std::cos(theta);
+    double vz = speed_mps * std::sin(theta);
+    double t = 0;
+    *ok = false;
+    for (int step = 0; step < 4000 && t < 3.0; ++step) {
+      const double speed = std::hypot(vx, vz);
+      const double ax = -drag_k * speed * vx;
+      const double az = -gravity - drag_k * speed * vz;
+      // RK4 for (x,z,vx,vz).
+      const double vx2 = vx + 0.5 * dt * ax, vz2 = vz + 0.5 * dt * az;
+      const double s2 = std::hypot(vx2, vz2);
+      const double ax2 = -drag_k * s2 * vx2, az2 = -gravity - drag_k * s2 * vz2;
+      const double vx3 = vx + 0.5 * dt * ax2, vz3 = vz + 0.5 * dt * az2;
+      const double s3 = std::hypot(vx3, vz3);
+      const double ax3 = -drag_k * s3 * vx3, az3 = -gravity - drag_k * s3 * vz3;
+      const double vx4 = vx + dt * ax3, vz4 = vz + dt * az3;
+      const double s4 = std::hypot(vx4, vz4);
+      const double ax4 = -drag_k * s4 * vx4, az4 = -gravity - drag_k * s4 * vz4;
+      const double nx = x + dt * (vx + 2 * vx2 + 2 * vx3 + vx4) / 6.0;
+      const double nz = z + dt * (vz + 2 * vz2 + 2 * vz3 + vz4) / 6.0;
+      const double nvx = vx + dt * (ax + 2 * ax2 + 2 * ax3 + ax4) / 6.0;
+      const double nvz = vz + dt * (az + 2 * az2 + 2 * az3 + az4) / 6.0;
+      if (nx >= horizontal_m) {
+        const double fraction = (horizontal_m - x) / std::max(1e-9, nx - x);
+        *flight_out = t + fraction * dt;
+        *ok = true;
+        return z + fraction * (nz - z);
+      }
+      x = nx; z = nz; vx = nvx; vz = nvz; t += dt;
+      if (z < -5.0) break;
+    }
+    return z;
+  };
+  const double low = -0.35, high = kPi / 4.0;
+  double previous_angle = low, previous_error = 0;
+  bool have_previous = false;
+  for (int i = 0; i <= 80; ++i) {
+    const double theta = low + (high - low) * i / 80.0;
+    double flight = 0;
+    bool ok = false;
+    const double error = height_at(theta, &flight, &ok) - height_m;
+    if (ok && have_previous && previous_error <= 0 && error >= 0) {
+      double a = previous_angle, b = theta;
+      for (int iter = 0; iter < 40; ++iter) {
+        const double mid = 0.5 * (a + b);
+        double f = 0;
+        bool fok = false;
+        const double e = height_at(mid, &f, &fok) - height_m;
+        if (!fok) break;
+        if (e < 0) a = mid; else b = mid;
+      }
+      const double theta_solution = 0.5 * (a + b);
+      double flight_solution = 0;
+      bool solved = false;
+      height_at(theta_solution, &flight_solution, &solved);
+      if (solved && std::isfinite(flight_solution) && flight_solution > 0)
+        return {theta_solution, flight_solution, true};
+    }
+    previous_angle = theta;
+    previous_error = error;
+    have_previous = ok;
+  }
+  return {};
 }
 
 // 第五讲：弹道解算
@@ -62,6 +144,16 @@ Command lesson05_aiming(const Target& target, TimePoint timestamp, double bullet
       // 保证任何模型故障都不会把云台甩出目标视野。
       if (model_hit.allFinite() && (model_hit - linear_hit).norm() <= 0.8) hit = model_hit;
     }
+    // 横向正弦预测只覆盖 x（yaw）分量：旋转靶换板后 y/z 可能仍有锯齿，
+    // 但 x 的周期运动是可拟合的；偏离线性预测 >0.6 m 时拒绝。
+    if (target.lateral_valid && std::isfinite(impact_lead) && impact_lead >= 0 &&
+        impact_lead <= 0.5) {
+      const double lateral = target.lateral_a * std::sin(target.lateral_omega * impact_lead) +
+                             target.lateral_b * std::cos(target.lateral_omega * impact_lead) +
+                             target.lateral_c;
+      if (std::isfinite(lateral) && std::abs(lateral - linear_hit.x()) <= 0.6)
+        hit.x() = lateral;
+    }
     // 距离用平滑值：单目 PnP 的距离抖动（旋转靶实测 3.6–5.4 m）会让弹道解算的
     // 抬枪角逐帧跳变，既伤命中率又让"云台到位"门控大量误杀。方向（yaw）在水平
     // 等比缩放后不变，只有距离/下坠补偿使用平滑值。
@@ -78,7 +170,26 @@ Command lesson05_aiming(const Target& target, TimePoint timestamp, double bullet
     const double d = std::hypot(hit.x(), hit.y());
     if (!hit.allFinite() || !std::isfinite(d) || d < 1e-6)
       return {};
-    const auto ballistic = solve_ballistic(bullet_speed, d, hit.z());
+    static const bool drag_enabled = [] {
+      const char* value = std::getenv("RM_BALLISTIC_DRAG");
+      return value && std::string(value) != "0";
+    }();
+    static const double drag_cd = [] {
+      const char* value = std::getenv("RM_BULLET_CD");
+      return value ? std::stod(value) : 0.47;
+    }();
+    static const double drag_mass = [] {
+      const char* value = std::getenv("RM_BULLET_MASS_KG");
+      return value ? std::stod(value) : 0.0032;
+    }();
+    static const double drag_diameter = [] {
+      const char* value = std::getenv("RM_BULLET_DIAMETER_M");
+      return value ? std::stod(value) : 0.017;
+    }();
+    const auto ballistic = drag_enabled
+                               ? solve_ballistic_drag(bullet_speed, d, hit.z(), drag_cd,
+                                                      drag_mass, drag_diameter)
+                               : solve_ballistic(bullet_speed, d, hit.z());
     if (!ballistic.solvable) return {};
     if (std::abs(ballistic.flight_time - flight) < 0.001) {
       const double distance = hit.norm();

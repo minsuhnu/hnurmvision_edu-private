@@ -291,6 +291,27 @@ struct HybridOptions {
   cv::Mat (*prepare_crop)(const cv::Mat&) = nullptr;
 };
 
+// Optional low-light preprocessing for the Hybrid crop. Keep it opt-in: CLAHE can
+// amplify background lights, so the default path must remain byte-identical to the
+// course baseline.
+cv::Mat prepare_hybrid_crop(const cv::Mat& crop) {
+  const char* enabled = std::getenv("RM_HYBRID_CLAHE");
+  if (!enabled || std::string(enabled) == "0" || crop.empty()) return crop;
+  cv::Mat lab;
+  cv::cvtColor(crop, lab, cv::COLOR_BGR2Lab);
+  std::vector<cv::Mat> planes;
+  cv::split(lab, planes);
+  const double clip = std::getenv("RM_HYBRID_CLAHE_CLIP")
+                          ? std::max(1.0, std::stod(std::getenv("RM_HYBRID_CLAHE_CLIP")))
+                          : 2.0;
+  auto clahe = cv::createCLAHE(clip, cv::Size(8, 8));
+  clahe->apply(planes[0], planes[0]);
+  cv::merge(planes, lab);
+  cv::Mat out;
+  cv::cvtColor(lab, out, cv::COLOR_Lab2BGR);
+  return out;
+}
+
 // A verified class (or a recently failed attempt) is reused for a short window so a moving
 // target does not pay a network call on every frame; the tracked plate slides with the
 // proposal while the class and its timestamp stay fixed. Only NN-verified classes enter the
@@ -334,6 +355,18 @@ bool same_hybrid_track(const cv::Rect& cached, const cv::Rect& plate) {
 std::vector<Armor> detect_hybrid(const cv::Mat& image,
                                  std::vector<HybridObservation>* observations = nullptr,
                                  const HybridOptions& options = {}) {
+  static const double min_confidence = [] {
+    const char* value = std::getenv("RM_HYBRID_MIN_CONF");
+    if (!value) return 0.55;
+    const double parsed = std::stod(value);
+    return std::isfinite(parsed) && parsed > 0 && parsed <= 1 ? parsed : 0.55;
+  }();
+  static const double min_margin = [] {
+    const char* value = std::getenv("RM_HYBRID_MIN_MARGIN");
+    if (!value) return 0.10;
+    const double parsed = std::stod(value);
+    return std::isfinite(parsed) && parsed >= 0 && parsed <= 1 ? parsed : 0.10;
+  }();
   std::vector<HybridObservation> collected;
   std::vector<HybridObservation>& log = observations ? *observations : collected;
   static std::vector<HybridClassification> recent;
@@ -349,8 +382,14 @@ std::vector<Armor> detect_hybrid(const cv::Mat& image,
     return now - value.classified_at >= ttl;
   }), recent.end());
   // Hard cap on network calls per processed frame keeps the worst-case processing time
-  // bounded when several proposals are present.
-  int inference_budget = 3;
+  // bounded when several proposals are present. Exposed for CPU/低算力场的 A/B。
+  static const int inference_budget_max = [] {
+    const char* value = std::getenv("RM_HYBRID_INFERENCE_BUDGET");
+    if (!value) return 3;
+    const int parsed = std::atoi(value);
+    return parsed >= 1 && parsed <= 16 ? parsed : 3;
+  }();
+  int inference_budget = inference_budget_max;
   std::vector<Armor> verified;
   const auto proposals = detect_opencv(image);
   for (auto proposal : proposals) {
@@ -473,7 +512,7 @@ std::vector<Armor> detect_hybrid(const cv::Mat& image,
             alternative_score = std::max(alternative_score, class_scores[id]);
           }
         }
-        if (best_score >= 0.55 && best_score - alternative_score >= 0.10) {
+        if (best_score >= min_confidence && best_score - alternative_score >= min_margin) {
           observation.confirmed_scale = context;
           break;
         }
@@ -483,7 +522,8 @@ std::vector<Armor> detect_hybrid(const cv::Mat& image,
     observation.confidence = best_score;
     observation.margin = best_score - alternative_score;
     const bool confirmed = color_known && best_class >= 0 &&
-                           best_score >= 0.55 && best_score - alternative_score >= 0.10;
+                           best_score >= min_confidence &&
+                           best_score - alternative_score >= min_margin;
     const bool attempted = inference_budget < contexts_before;
     if (confirmed) {
       observation.outcome = "verified";
@@ -503,7 +543,7 @@ std::vector<Armor> detect_hybrid(const cv::Mat& image,
         observation.outcome = "no_pose_candidate";
       } else if (!observation.overlapping) {
         observation.outcome = "insufficient_overlap";
-      } else if (best_class < 0 || best_score < 0.55) {
+      } else if (best_class < 0 || best_score < min_confidence) {
         observation.outcome = "low_confidence";
       } else {
         observation.outcome = "ambiguous_class";
@@ -554,7 +594,11 @@ std::vector<Armor> lesson03_detection(const cv::Mat& image) {
   const std::string mode = selected ? selected : "opencv";
   if (mode == "opencv") return detect_opencv(image);
   if (mode == "pose") return detect_pose(image);
-  if (mode == "hybrid") return detect_hybrid(image);
+  if (mode == "hybrid") {
+    HybridOptions options;
+    options.prepare_crop = prepare_hybrid_crop;
+    return detect_hybrid(image, nullptr, options);
+  }
   throw std::runtime_error("RM_DETECTOR 只能设为 opencv、pose 或 hybrid");
 }
 }  // namespace training

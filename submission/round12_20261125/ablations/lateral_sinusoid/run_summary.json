@@ -1,0 +1,58 @@
+{
+  "out": "/home/minsu/RM/round12_lateral_rot",
+  "ok": true,
+  "command": "experiments/bench.py --out /home/minsu/RM/round12_lateral_rot --scenes rotation --seconds 20 --attempts 2 --binary build/training --tracking /home/minsu/RM/round12_configs/lateral.yaml --detector opencv --no-gt --no-screenshot --export-retries 6 --domain-id 222 --sim-set training.targets_x=-6.5 --sim-set training.translation_period=3.14159265 --sim-set training.rotation_speed=2.0",
+  "started_at_epoch": 1795601594.24,
+  "wall_seconds": 55.101,
+  "lock_wait_seconds": 0.0,
+  "scenes": [
+    "rotation"
+  ],
+  "attempts_per_scene": 2,
+  "seconds_per_window": 20.0,
+  "detector": "opencv",
+  "observe_only": false,
+  "attempts_total": 2,
+  "attempts_ok": 2,
+  "scores": {
+    "rotation_1": {
+      "scene": "rotation",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 154,
+      "hits": 38,
+      "accuracy_percent": 24.675324675324674,
+      "dps": 18.886312288833903,
+      "off_target": 0,
+      "test_seconds": 20.12039164599996
+    },
+    "rotation_2": {
+      "scene": "rotation",
+      "attempt": 2,
+      "status": "ok",
+      "shots": 160,
+      "hits": 51,
+      "accuracy_percent": 31.875,
+      "dps": 25.329716461002985,
+      "off_target": 0,
+      "test_seconds": 20.134453569000016
+    }
+  },
+  "training_restarts": [],
+  "failures": [],
+  "cleanup_killed": [],
+  "process_returns": {
+    "simulator@10589": 0,
+    "training@10666": 0
+  },
+  "notes": [],
+  "artifacts": {
+    "run_json": "/home/minsu/RM/round12_lateral_rot/run.json",
+    "gt_jsonl": null,
+    "panel_pngs": [],
+    "scores_jsons": [
+      "/home/minsu/RM/round12_lateral_rot/rotation_1_scores.json",
+      "/home/minsu/RM/round12_lateral_rot/rotation_2_scores.json"
+    ]
+  }
+}

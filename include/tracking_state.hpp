@@ -145,6 +145,10 @@ struct TrackingParameters {
   // 闪烁，速度接近 0，外推 100 ms 风险低；运动目标仍用较短的 coast_s，
   // 避免正弦/旋转外推误差。两者分开，便于 A/B 与回退。
   double coast_static_s = 0.10;
+  // 横向正弦预测（旋转/平移靶）：默认关闭，A/B 后决定是否启用。
+  bool lateral_model_enabled = false;
+  double lateral_window_s = 1.20;
+  double lateral_max_residual_m = 0.06;
   std::array<std::optional<LightbarModel>, 2> models;
 };
 struct TrackSample {
@@ -177,6 +181,8 @@ struct TrackingState {
   // 连续可用观测帧数（换板/重捕/丢失会清零）。用于"预测可信后再开火"的
   // 质量门控：刚重捕时速度只有 2 个样本，预测误差大，此时抢射会显著拉低命中率。
   int stable_frames = 0;
+  // 横向正弦拟合历史（1.2 s），与短窗速度 history 分开。
+  std::deque<TrackSample> lateral_history;
   bool mesh_refinement_used = false;
   double mesh_reprojection_rmse_px = std::numeric_limits<double>::quiet_NaN();
   std::string diagnostic;

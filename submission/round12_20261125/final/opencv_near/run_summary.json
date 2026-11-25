@@ -1,0 +1,64 @@
+{
+  "out": "/home/minsu/RM/round12_final_matrix/opencv_near",
+  "ok": true,
+  "command": "experiments/bench.py --out /home/minsu/RM/round12_final_matrix/opencv_near --detector opencv --seconds 20 --attempts 2 --attempt-retries 0 --lock --binary /home/minsu/RM/hnurmvision_edu/build/training --tracking /home/minsu/RM/hnurmvision_edu/configs/lesson05_tracking.yaml --sim-yaml /home/minsu/RM/hnurmvision_edu/configs/simulation.yaml --scenes static --sim-set training.targets_x=-8.0",
+  "started_at_epoch": 1795602135.135,
+  "wall_seconds": 54.74,
+  "lock_wait_seconds": 0.0,
+  "scenes": [
+    "static"
+  ],
+  "attempts_per_scene": 2,
+  "seconds_per_window": 20.0,
+  "detector": "opencv",
+  "observe_only": false,
+  "attempts_total": 2,
+  "attempts_ok": 2,
+  "scores": {
+    "static_1": {
+      "scene": "static",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 179,
+      "hits": 178,
+      "accuracy_percent": 99.44134078212291,
+      "dps": 88.41213037656328,
+      "off_target": 0,
+      "test_seconds": 20.132983928999984
+    },
+    "static_2": {
+      "scene": "static",
+      "attempt": 2,
+      "status": "ok",
+      "shots": 181,
+      "hits": 181,
+      "accuracy_percent": 100.0,
+      "dps": 89.90533814642524,
+      "off_target": 0,
+      "test_seconds": 20.132286216999987
+    }
+  },
+  "training_restarts": [],
+  "failures": [],
+  "cleanup_killed": [],
+  "process_returns": {
+    "gt_logger@12935": 0,
+    "simulator@12936": -6,
+    "training@13026": 0
+  },
+  "notes": [
+    "simulator exited with SIGABRT during shutdown; scores were exported before this and are unaffected (known Daedalus shutdown behaviour)"
+  ],
+  "artifacts": {
+    "run_json": "/home/minsu/RM/round12_final_matrix/opencv_near/run.json",
+    "gt_jsonl": "/home/minsu/RM/round12_final_matrix/opencv_near/gt.jsonl",
+    "panel_pngs": [
+      "/home/minsu/RM/round12_final_matrix/opencv_near/static_1_panel.png",
+      "/home/minsu/RM/round12_final_matrix/opencv_near/static_2_panel.png"
+    ],
+    "scores_jsons": [
+      "/home/minsu/RM/round12_final_matrix/opencv_near/static_1_scores.json",
+      "/home/minsu/RM/round12_final_matrix/opencv_near/static_2_scores.json"
+    ]
+  }
+}

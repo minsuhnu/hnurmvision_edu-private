@@ -1,0 +1,62 @@
+{
+  "frames": 6077,
+  "can_fire_frames": 4607,
+  "can_fire_ratio": 0.758104327793319,
+  "reasons": {
+    "no_control": 551,
+    "not_settled": 919,
+    "no_shoot_request": 0,
+    "allow_fire_off": 0
+  },
+  "fire_interval_ms": {
+    "n": 480,
+    "p50": 120.59804800003349,
+    "p95": 549.5168700000477
+  },
+  "can_fire_rising_edges": 481,
+  "scores": {
+    "translation_1_scores": {
+      "accuracy_percent": 82.45614035087719,
+      "damage": 1410.0,
+      "dps": 70.03457663473473,
+      "hits": 141,
+      "off_target": 0,
+      "shots": 171,
+      "target": 1,
+      "test_seconds": 20.132912452000014
+    },
+    "rotation_1_scores": {
+      "accuracy_percent": 33.9622641509434,
+      "damage": 540.0,
+      "dps": 26.819878432651944,
+      "hits": 54,
+      "off_target": 0,
+      "shots": 159,
+      "target": 2,
+      "test_seconds": 20.13431945100002
+    },
+    "rotation_2_scores": {
+      "accuracy_percent": 28.481012658227847,
+      "damage": 450.0,
+      "dps": 22.351052830913883,
+      "hits": 45,
+      "off_target": 0,
+      "shots": 158,
+      "target": 2,
+      "test_seconds": 20.133279779000038
+    },
+    "translation_2_scores": {
+      "accuracy_percent": 68.67469879518072,
+      "damage": 1140.0,
+      "dps": 56.6221860402171,
+      "hits": 114,
+      "off_target": 0,
+      "shots": 166,
+      "target": 1,
+      "test_seconds": 20.133450855999996
+    }
+  },
+  "shots": 654,
+  "score_seconds": 80.53396253800007,
+  "effective_hz": 8.120797479590168
+}

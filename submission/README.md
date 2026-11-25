@@ -18,6 +18,7 @@
 | 采集稳定性与 Hybrid 离线复查 | [专项结果](specialization_20261125/) · [最新逐帧和数据审计](acceptance_audit_20261125/) |
 | 模型包完整性与 CUDA 逐帧复验 | [Round 9 核验](round9_20261125/README.md) · [Round 8 对照](round8_20261125/README.md) |
 | Part2A 交付与实验历史 | [冻结交付包](part2a_optimized_20261124/README.md) · [优化报告](../docs/part2a_optimization_report.md) · [实验台账](../experiments/notes/README.md) |
+| Round 12 P1/P2 工程落地 | [证据包](round12_20261125/README.md) · [报告](../docs/round12_p1p2_report.md) · [矩阵](round12_20261125/matrix.md) |
 
 ## 本地归档
 

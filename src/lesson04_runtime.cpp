@@ -45,6 +45,7 @@ void lose(TrackingState& s) {
   s.confirmations = 0;
   s.velocity_valid = false;
   s.stable_frames = 0;
+  s.lateral_history.clear();
 }
 std::optional<Target> miss(TrackingState& s, TimePoint t) {
   // 短时 coasting：遮挡/漏检不超过 coast_s 时用运动模型外推继续输出目标估计，
@@ -197,6 +198,70 @@ std::optional<MeshFit> refine_mesh(const LightbarModel& model, const Armor& armo
 }
 }  // namespace
 
+namespace {
+// 在参考系 x 上拟合单频正弦。旋转靶/平移靶的横向运动近似 x=A sin(wt+phi)+C；
+// 该拟合只覆盖 yaw 提前量，y/z 仍由 MotionBank 或匀速外推提供。残差/振幅/
+// 角速度任一不合格就不启用，避免把静态噪声拟合成大振幅。
+void update_lateral_model(TrackingState& s, TimePoint now, Target& next) {
+  next.lateral_valid = false;
+  auto& history = s.lateral_history;
+  while (!history.empty() && seconds(now, history.front().time) > s.parameters.lateral_window_s)
+    history.pop_front();
+  if (!s.parameters.lateral_model_enabled || history.size() < 40) return;
+  const double span = seconds(now, history.front().time);
+  if (!(span > 0.55)) return;
+  std::vector<double> ts;
+  std::vector<double> xs;
+  ts.reserve(history.size());
+  xs.reserve(history.size());
+  for (const auto& sample : history) {
+    ts.push_back(seconds(sample.time, now));
+    xs.push_back(sample.position.x());
+  }
+  double best_residual = std::numeric_limits<double>::infinity();
+  double best_omega = 0, best_a = 0, best_b = 0, best_c = 0;
+  for (double omega = 0.8; omega <= 4.0; omega += 0.05) {
+    Eigen::Matrix3d normal = Eigen::Matrix3d::Zero();
+    Eigen::Vector3d rhs = Eigen::Vector3d::Zero();
+    for (std::size_t i = 0; i < ts.size(); ++i) {
+      const Eigen::Vector3d basis(std::sin(omega * ts[i]), std::cos(omega * ts[i]), 1.0);
+      normal += basis * basis.transpose();
+      rhs += basis * xs[i];
+    }
+    Eigen::LDLT<Eigen::Matrix3d> solver(normal);
+    if (solver.info() != Eigen::Success) continue;
+    const Eigen::Vector3d solution = solver.solve(rhs);
+    if (!solution.allFinite()) continue;
+    double residual = 0;
+    for (std::size_t i = 0; i < ts.size(); ++i) {
+      const double predicted = solution[0] * std::sin(omega * ts[i]) +
+                               solution[1] * std::cos(omega * ts[i]) + solution[2];
+      const double error = predicted - xs[i];
+      residual += error * error;
+    }
+    residual = std::sqrt(residual / ts.size());
+    if (residual < best_residual) {
+      best_residual = residual;
+      best_omega = omega;
+      best_a = solution[0];
+      best_b = solution[1];
+      best_c = solution[2];
+    }
+  }
+  const double amplitude = std::hypot(best_a, best_b);
+  if (!std::isfinite(best_residual) || best_residual > s.parameters.lateral_max_residual_m ||
+      !std::isfinite(amplitude) || amplitude < 0.03 || !std::isfinite(best_omega))
+    return;
+  const double current_fit = best_b + best_c;
+  if (!std::isfinite(current_fit) || std::abs(current_fit - xs.back()) > 0.25) return;
+  next.lateral_valid = true;
+  next.lateral_omega = best_omega;
+  next.lateral_a = best_a;
+  next.lateral_b = best_b;
+  next.lateral_c = best_c;
+}
+}  // namespace
+
 TrackingState load_tracking_state(const std::string& path) {
   const auto y = YAML::LoadFile(path);
   YAML::Node meshes;
@@ -253,6 +318,10 @@ TrackingState load_tracking_state(const std::string& path) {
   if (y["fire_stable_frames"]) p.fire_stable_frames = y["fire_stable_frames"].as<int>();
   if (y["coast_ms"]) p.coast_s = y["coast_ms"].as<double>() / 1000.0;
   if (y["coast_static_ms"]) p.coast_static_s = y["coast_static_ms"].as<double>() / 1000.0;
+  if (y["lateral_model_enabled"]) p.lateral_model_enabled = y["lateral_model_enabled"].as<bool>();
+  if (y["lateral_window_ms"]) p.lateral_window_s = y["lateral_window_ms"].as<double>() / 1000.0;
+  if (y["lateral_max_residual_mm"])
+    p.lateral_max_residual_m = y["lateral_max_residual_mm"].as<double>() / 1000.0;
   p.mesh_refinement_enabled = y["mesh_refinement_enabled"].as<bool>(false);
   if (y["expected_model_normal_z"]) {
     p.expected_model_normal_z = y["expected_model_normal_z"].as<double>();
@@ -275,6 +344,10 @@ TrackingState load_tracking_state(const std::string& path) {
     throw std::runtime_error("invalid coast duration");
   if (!std::isfinite(p.coast_static_s) || p.coast_static_s < 0 || p.coast_static_s > 0.3)
     throw std::runtime_error("invalid static coast duration");
+  if (!std::isfinite(p.lateral_window_s) || p.lateral_window_s < 0.3 ||
+      p.lateral_window_s > 3.0 || !std::isfinite(p.lateral_max_residual_m) ||
+      p.lateral_max_residual_m <= 0 || p.lateral_max_residual_m > 0.5)
+    throw std::runtime_error("invalid lateral model parameter");
   for (int size = 0; size < 2; ++size) {
     auto m = y["models"][size == 0 ? "small" : "large"];
     if (!m)
@@ -494,6 +567,11 @@ std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, Ti
   next.position = R * eigen(center_pose->translation_camera_object_m) + offset;
   if (!next.position.allFinite())
     return miss(s, t);
+  if (s.parameters.lateral_model_enabled) {
+    s.lateral_history.push_back({t, next.position});
+    while (s.lateral_history.size() > 240) s.lateral_history.pop_front();
+    update_lateral_model(s, t, next);
+  }
   {
     // 水平距离的长时平滑（alpha=0.35，约 0.15 s 时间常数）：只用于弹道解算的距离项。
     const double horizontal = std::hypot(next.position.x(), next.position.y());

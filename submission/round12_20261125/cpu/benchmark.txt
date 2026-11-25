@@ -1,0 +1,7 @@
+CPU replay benchmark (48 packaged JPEG samples, model repo build/replay, OpenCV 4.5.4, Intel i9-14900HX):
+- OpenCV geometry: 2.12 s total, ~22.6 fps
+- Hybrid CPU (OpenCV DNN 640 ONNX): 4.08 s total, ~11.8 fps (~85 ms/frame)
+Command:
+  ls samples/*.jpg | head -48 > list.txt
+  RM_DETECTOR=opencv ./build/replay list.txt out
+  RM_DETECTOR=hybrid RM_POSE_MODEL=models/armor_pose_640.onnx ./build/replay list.txt out
