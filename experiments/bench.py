@@ -310,6 +310,9 @@ def main():
     p.add_argument("--no-gt", action="store_true")
     p.add_argument("--domain-id", type=int, default=137)
     p.add_argument("--lock", action="store_true", help="serialize runs with a global flock")
+    p.add_argument("--sim", type=Path, default=SIM,
+                   help="simulator binary; default is the release build, pass "
+                        "simulation/simulator/bin/daedalus for the shipped binary")
     # hardening knobs (all backwards compatible defaults)
     p.add_argument("--no-screenshot", action="store_true",
                    help="skip the per-attempt score-panel PNG evidence")
@@ -337,7 +340,8 @@ def main():
     args.scenes = scenes
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
-    for path in (args.binary, args.tracking, args.sim_yaml, SIM):
+    sim_binary = args.sim.resolve()
+    for path in (args.binary, args.tracking, args.sim_yaml, sim_binary):
         if not path.is_file():
             raise SystemExit("missing required file: " + str(path))
 
@@ -361,7 +365,7 @@ def main():
         training_yaml = training_yaml.replace("allow_fire: false", "allow_fire: true")
     (out / "simulation.yaml").write_text(training_yaml)
     shutil.copyfile(args.tracking, out / "tracking_config.yaml")
-    inputs = [SIM, args.binary, args.tracking, args.sim_yaml,
+    inputs = [sim_binary, args.binary, args.tracking, args.sim_yaml,
               ROOT / "simulation/simulator/config.toml", Path(__file__), Path(sys.argv[0])]
     if args.detector != "opencv":
         inputs += [args.weights, ROOT / "scripts/pose_gpu_server.py",
@@ -536,7 +540,7 @@ def main():
             gt = launch(["/usr/bin/python3", str(ROOT / "experiments/gt_logger.py"),
                          str(out / "gt.jsonl"), "--seconds", str(session_seconds + 120)],
                         "gt_logger.log", "gt_logger")
-        sim = launch([str(SIM)], "simulator.log", "simulator", cwd=out)
+        sim = launch([str(sim_binary)], "simulator.log", "simulator", cwd=out)
         simwin = wait_window("daedalus", 40)
         training = launch([str(args.binary), str(out / "simulation.yaml")], "training.log", "training")
         wait_window("RoboMaster training", 30)

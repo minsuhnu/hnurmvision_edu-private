@@ -1,0 +1,62 @@
+{
+  "out": "/home/minsu/RM/r13_final_e/opencv_far",
+  "ok": true,
+  "command": "experiments/bench.py --out /home/minsu/RM/r13_final_e/opencv_far --detector opencv --seconds 20 --attempts 2 --attempt-retries 0 --lock --binary build/training --tracking configs/lesson05_tracking.yaml --sim-yaml configs/simulation.yaml --sim simulation/simulator/target/release/daedalus --scenes static --sim-set training.targets_x=-5.0",
+  "started_at_epoch": 1795614032.83,
+  "wall_seconds": 54.868,
+  "lock_wait_seconds": 0.0,
+  "scenes": [
+    "static"
+  ],
+  "attempts_per_scene": 2,
+  "seconds_per_window": 20.0,
+  "detector": "opencv",
+  "observe_only": false,
+  "attempts_total": 2,
+  "attempts_ok": 2,
+  "scores": {
+    "static_1": {
+      "scene": "static",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 112,
+      "hits": 80,
+      "accuracy_percent": 71.42857142857143,
+      "dps": 39.73337863905342,
+      "off_target": 0,
+      "test_seconds": 20.13420523000001
+    },
+    "static_2": {
+      "scene": "static",
+      "attempt": 2,
+      "status": "ok",
+      "shots": 116,
+      "hits": 82,
+      "accuracy_percent": 70.6896551724138,
+      "dps": 40.725271620274505,
+      "off_target": 0,
+      "test_seconds": 20.134917887000036
+    }
+  },
+  "training_restarts": [],
+  "failures": [],
+  "cleanup_killed": [],
+  "process_returns": {
+    "gt_logger@58013": 0,
+    "simulator@58014": -11,
+    "training@58105": 0
+  },
+  "notes": [],
+  "artifacts": {
+    "run_json": "/home/minsu/RM/r13_final_e/opencv_far/run.json",
+    "gt_jsonl": "/home/minsu/RM/r13_final_e/opencv_far/gt.jsonl",
+    "panel_pngs": [
+      "/home/minsu/RM/r13_final_e/opencv_far/static_1_panel.png",
+      "/home/minsu/RM/r13_final_e/opencv_far/static_2_panel.png"
+    ],
+    "scores_jsons": [
+      "/home/minsu/RM/r13_final_e/opencv_far/static_1_scores.json",
+      "/home/minsu/RM/r13_final_e/opencv_far/static_2_scores.json"
+    ]
+  }
+}

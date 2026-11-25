@@ -108,7 +108,10 @@ void log_detection(std::ofstream& log, const training::ProcessedFrame& result) {
   for (std::size_t i = 0; i < result.armors.size(); ++i) {
     if (i) log << ',';
     const auto& armor = result.armors[i];
-    log << "{\"class_id\":" << armor.class_id << ",\"confidence\":" << armor.confidence << ",\"corners\":[";
+    log << "{\"class_id\":" << armor.class_id << ",\"confidence\":" << armor.confidence
+        << ",\"large\":" << (armor.large_armor ? 1 : 0)
+        << ",\"bar_h\":" << armor.bar_horizontal << ",\"bar_v\":" << armor.bar_vertical
+        << ",\"bar_a\":" << armor.bar_alignment << ",\"corners\":[";
     for (int k = 0; k < 4; ++k) {
       if (k) log << ',';
       log << '[' << armor.corners[k].x << ',' << armor.corners[k].y << ']';
@@ -201,6 +204,10 @@ int main(int argc, char** argv) {
   std::signal(SIGTERM, on_signal);
   const auto config = training::load_config(argc > 1 ? argv[1] : "configs/simulation.yaml");
   const auto calibration = training::load_calibration(config);
+  training::DetectionOptions detection;
+  detection.max_bar_ratio = config.detection_max_bar_ratio;
+  detection.prefer_adjacent = config.detection_prefer_adjacent;
+  training::configure_detection(detection);
   training::io::IoContext devices{config};
   training::RealtimeProcessor processor(calibration);
   ImageDumper image_dumper;
@@ -225,7 +232,7 @@ int main(int argc, char** argv) {
   }
   std::optional<training::SensorData> current;
   std::vector<Armor> lights;
-  std::uint64_t sequence = 0, logged = 0, rounds = 0;
+  std::uint64_t sequence = 0, logged = 0, rounds = 0, commanded = 0;
   unsigned resolution_width = calibration.width, resolution_height = calibration.height;
   auto last_preview = training::TimePoint{};
   auto last_write = training::TimePoint{};
@@ -263,7 +270,13 @@ int main(int argc, char** argv) {
       }
     }
     if (interrupted) break;
-    if (input || now-last_write >= std::chrono::milliseconds(50)) {
+    // 新结果一到就发指令（不再等下一帧图像）：把"解算完成→仿真器收到"的等待
+    // 从最多一整帧（~16 ms）降到单次 DDS 发布。旋转靶提前量里这是可观的一项。
+    if (result && result->sequence != commanded && result->error.empty() && result_age <= 150) {
+      commanded = result->sequence;
+      devices.write(result->command);
+      last_write = now;
+    } else if (input || now-last_write >= std::chrono::milliseconds(50)) {
       training::Command command{};
       if (input && result && result->error.empty() && result_age <= 150) command = result->command;
       devices.write(command);

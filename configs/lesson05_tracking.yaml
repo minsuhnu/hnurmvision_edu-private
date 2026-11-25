@@ -95,8 +95,11 @@ motion_model:
   enabled: true
   validation_horizon_ms: 200
   max_error_mm: 60
-  # 弹道距离平滑：实测对旋转靶是负向（+0.2° 俯仰系统偏移），默认关闭。
-  smooth_range: false
+  # 弹道距离平滑：单目 PnP 距离噪声 ±0.35 m（4.5 m 小板），直接进弹道解算会让
+  # 俯仰指令逐帧抖 ±0.025 rad，远超开火门控的 0.007 rad 到位容差，实测 can_fire
+  # 只有 46%。用 EMA 距离（alpha≈0.2，τ≈70 ms）后俯仰抖动显著下降；板心真实
+  # 距离在 ±0.21 m 内以 0.42 m/s 变化，平滑滞后 < 3 cm。
+  smooth_range: true
   # 整车旋转模型：板法线方位角被安装先验压缩，相位不可信，默认关闭。
   turret: false
 
@@ -114,3 +117,27 @@ coast_static_ms: 100
 lateral_model_enabled: false
 lateral_window_ms: 1200
 lateral_max_residual_mm: 60
+
+# ---------------------------------------------------------------------------
+# 整车旋转状态估计（Round 13）：估计转轴位置 C、板心半径 R、角速度 omega 与相位，
+# 换板只是相位跨 pi/2 分支，不再重建跟踪；命中时刻直接预测四块板并按"最正对"
+# 选板。静止/平移靶上该模型不会通过验证（半径比/相位残差/角速度门限），自动回退。
+rotation_model:
+  enabled: true
+  window_ms: 1200
+  min_window_ms: 350
+  min_samples: 8
+  nominal_radius_m: 0.21
+  min_rate_rad: 0.8
+  max_rate_rad: 9.0
+  min_lateral_span_mm: 60
+  max_phase_residual_deg: 8
+
+# 解算目标竖直偏置（毫米）：静态靶 3 m 与 6 m 的弹着点都在板心上方 41 mm（相对
+# 模型 CENTER 为 32 mm，p10–p90 < 1 mm），把解算目标下压该值后弹着点回到板心，
+# 垂直可用余量从 +19 mm/−102 mm 变为 ±62 mm。0 = 关闭（旧行为）。
+aim_vertical_bias_mm: 32.0
+
+# 旋转靶开火朝向门控：命中时刻预测朝向 n·(-u) 低于该值不开火（0 = 不门控）。
+# 侧向/背向命中会被仿真器判成车身命中（不记伤害），因此只对正对板开火。
+fire_min_facing: 0.5

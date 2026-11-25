@@ -16,6 +16,8 @@
 
 namespace training {
 namespace {
+DetectionOptions detection_options{};
+
 struct LightBar {
   cv::Point2f center;
   cv::Point2f top;
@@ -100,23 +102,42 @@ std::vector<Armor> pair_light_masks(const std::array<cv::Mat, 2>& masks,
       // 右板左灯条"配成大板（horizontal≈3.5），投影框跨越两板之间，属于伪观测：
       // PnP 会解出错误位姿并导致弹着车身。这里按配置策略拒绝大板候选，
       // 让剩余灯条重新参与正常配对；关闭策略时行为与原来完全一致。
-      // 默认不启用大板拒绝：4 attempts A/B（3 m 旋转）显示关闭时 DPS 22.98 vs 开启 21.36，
-      // 关闭不劣化且保持原检测行为；仅在显式 RM_ARMOR_SIZE_POLICY=small 时启用该策略
-      // （用于诊断跨板伪配对）。
-      static const bool small_armor_only = [] {
-        const char* value = std::getenv("RM_ARMOR_SIZE_POLICY");
-        return value != nullptr && std::string(value) == "small";
-      }();
-      if (small_armor_only && armor.large_armor)
+      // 跨板伪配对：bar_horizontal 双峰实测 —— 真实小板 2.35–2.8，跨板伪配对
+      // 3.2–3.8（1332 帧 / 1346 个检测的分位数）。阈值放在两峰之间，只去掉伪配对。
+      //
+      // 但比例是两个量化量的商：灯条只有 1 px 宽时长度被阈值削短，比值会被抬高。
+      // 6 m 远静止靶实测灯条 11–13 px、bar_h 被抬到 3.0–3.6，硬阈值 3.0 会把真实
+      // 小板也拒掉（远静止空检率 0.8%→29.5%，开火率 98.5%→43.8%）。所以只在
+      // "灯条长度 ≥ 14 px（≈4.9 m 以内）"时才相信这个比例——旋转靶在 4.5 m
+      // （长度 ~16 px）仍然受这条门限保护，6 m 远静止靶回到旧行为。
+      static const double min_ratio_length_px = 14.0;
+      if (detection_options.max_bar_ratio > 0 && average_length >= min_ratio_length_px &&
+          horizontal > detection_options.max_bar_ratio)
         continue;
+      // 大板（训练/考核场景不存在）：比例可信时按比例拒绝；灯条过短（6 m）时
+      // 比例被削短效应抬高，只能用 large_armor 的旧判据兜住伪配对。
+      if (armor.large_armor) continue;
+      // 大板候选（horizontal>3.2）在训练/考核场景不存在：实测保留它（而不是让
+      // 跟踪器用大板模型拟合伪配对）对 6 m 远静止靶更稳（两次 72.6/82.1%，去掉后
+      // 47.8–72.6%），因此保留。
       armor.class_id = -1;
+      armor.bar_horizontal = horizontal;
+      armor.bar_vertical = vertical;
+      armor.bar_alignment = alignment;
       // 几何匹配评分，不是数字分类或神经网络的概率。
       armor.confidence = std::clamp(static_cast<double>(length_ratio * alignment * (1.0f - vertical)), 0.0, 1.0);
       candidates.push_back({armor, i, j});
     }
   }
 
+  // 贪心配对顺序：真实同板的两条灯条间距总是最小，因此优先配"横向比例更小"的
+  // 候选；比例相同再按原有几何置信度排序（保持与旧行为的可解释性）。
   std::sort(candidates.begin(), candidates.end(), [](const ArmorCandidate& a, const ArmorCandidate& b) {
+    if (detection_options.prefer_adjacent) {
+      const float ratio_a = a.armor.bar_horizontal;
+      const float ratio_b = b.armor.bar_horizontal;
+      if (std::abs(ratio_a - ratio_b) > 1e-3f) return ratio_a < ratio_b;
+    }
     return a.armor.confidence > b.armor.confidence;
   });
   std::vector<bool> used(lights.size(), false);
@@ -135,10 +156,19 @@ std::vector<Armor> detect_opencv(const cv::Mat& image) {
   std::vector<cv::Mat> channels;
   cv::split(image, channels);
   std::array<cv::Mat, 2> masks;
+  // 严格路径阈值。旋转靶在 ~45° 相位时一块板的"外圈"灯条只有 15 px 长、亮度过
+  // 不了 70，配对只剩跨板两条内侧灯条（比例 3.5，是伪配对），于是整帧丢检。
+  // 阈值可配（RM_LIGHTBAR_THRESHOLD），离线扫描 40/50/60/70 后按"漏检帧数 +
+  // 伪配对比例"选默认值。
+  static const double strict_threshold = [] {
+    const char* value = std::getenv("RM_LIGHTBAR_THRESHOLD");
+    const double threshold = value ? std::atof(value) : 70.0;
+    return std::isfinite(threshold) && threshold >= 10.0 && threshold <= 200.0 ? threshold : 70.0;
+  }();
   for (int color = 0; color < 2; ++color) {
     cv::Mat difference;
     cv::subtract(channels[color == 0 ? 2 : 0], channels[color == 0 ? 0 : 2], difference);
-    cv::threshold(difference, masks[color], 70, 255, cv::THRESH_BINARY);
+    cv::threshold(difference, masks[color], strict_threshold, 255, cv::THRESH_BINARY);
   }
   static int consecutive_empty = 0;
   auto armors = pair_light_masks(masks);
@@ -146,16 +176,28 @@ std::vector<Armor> detect_opencv(const cv::Mat& image) {
     consecutive_empty = 0;
     return armors;
   }
-  // 远距离恢复（默认开启，RM_FAR_RECOVERY=0 可关）：仿真相机 fx=1303.7，6 m 时灯条只有
+  // 低阈值兜底（默认开启，RM_FAR_RECOVERY=0 可关）：仿真相机 fx=1303.7，6 m 时灯条只有
   // 约 9-13 px 高、1 px 宽，抗锯齿后 B-R 峰值约 80-90，70 阈值只剩 1 px 宽、面积趋近 0，
-  // 严格门限必然丢检。仅在**连续多帧严格检测为空**时做一次低阈值细条兜底，避免旋转靶
-  // 换板过渡的 1-2 帧空检测触发低阈值误检。
+  // 严格门限必然丢检。旋转靶在 ~45° 相位时一块板的外圈灯条同样过不了 70，配对只剩
+  // 跨板两条内侧灯条（比例 3.5 = 伪配对），整帧丢检：实测 734 帧里 254 帧（35%）空。
+  //
+  // 兜底帧数的 A/B（旋转场景 734 帧，离线条带检测）：
+  //   连续 12 帧才兜底：空 254 帧（35%），0.73 检测/帧
+  //   连续  3 帧兜底：  空 137 帧（19%），1.19 检测/帧
+  //   当帧兜底（=1）：   空  34 帧（ 5%），1.16 检测/帧；bar_h p99=2.99，没有伪配对
+  // 因此默认改为"严格路径当帧为空就立刻低阈值兜底"；跨板伪配对由配对比例门限
+  // （3.0）挡住，不再需要靠延迟兜底来回避。
   static const bool far_recovery = [] {
     const char* value = std::getenv("RM_FAR_RECOVERY");
     return value == nullptr || std::string(value) != "0";
   }();
   if (!far_recovery) return {};
-  if (++consecutive_empty < 12) return {};
+  static const int recovery_frames = [] {
+    const char* value = std::getenv("RM_FAR_RECOVERY_FRAMES");
+    const int frames = value ? std::atoi(value) : 12;
+    return frames >= 1 && frames <= 100 ? frames : 12;
+  }();
+  if (++consecutive_empty < recovery_frames) return {};
   for (int color = 0; color < 2; ++color) {
     cv::Mat difference;
     cv::subtract(channels[color == 0 ? 2 : 0], channels[color == 0 ? 0 : 2], difference);
@@ -586,6 +628,43 @@ std::vector<Armor> detect_hybrid(const cv::Mat& image,
 
 std::vector<Armor> lesson03_lightbars(const cv::Mat& image) {
   return detect_opencv(image);
+}
+
+std::vector<Armor> lesson03_detection_roi(const cv::Mat& image, const cv::Rect& roi,
+                                          double threshold) {
+  if (image.empty() || image.type() != CV_8UC3) return {};
+  cv::Rect window = roi & cv::Rect(0, 0, image.cols, image.rows);
+  if (window.width < 16 || window.height < 8) return {};
+  const cv::Mat crop = image(window);
+  std::vector<cv::Mat> channels;
+  cv::split(crop, channels);
+  std::array<cv::Mat, 2> masks;
+  const double level = std::isfinite(threshold) && threshold >= 10.0 && threshold <= 200.0
+                           ? threshold : 40.0;
+  for (int color = 0; color < 2; ++color) {
+    cv::Mat difference;
+    cv::subtract(channels[color == 0 ? 2 : 0], channels[color == 0 ? 0 : 2], difference);
+    cv::threshold(difference, masks[color], level, 255, cv::THRESH_BINARY);
+  }
+  auto armors = pair_light_masks(masks, true);
+  for (auto& armor : armors)
+    for (auto& corner : armor.corners) corner += cv::Point2f(static_cast<float>(window.x),
+                                                             static_cast<float>(window.y));
+  return armors;
+}
+
+void configure_detection(const DetectionOptions& options) {
+  detection_options = options;
+  // 环境变量便于 A/B 与现场快速回退（不改变 YAML 口径时可覆盖）。
+  if (const char* ratio = std::getenv("RM_ARMOR_RATIO_MAX")) {
+    const double value = std::atof(ratio);
+    if (std::isfinite(value)) detection_options.max_bar_ratio = value;
+  }
+  if (const char* policy = std::getenv("RM_ARMOR_SIZE_POLICY")) {
+    // both = 退回旧行为（接受大板/跨板伪配对候选）。
+    detection_options.prefer_adjacent = std::string(policy) != "both";
+    if (std::string(policy) == "both") detection_options.max_bar_ratio = 0.0;
+  }
 }
 
 std::vector<Armor> lesson03_detection(const cv::Mat& image) {

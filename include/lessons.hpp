@@ -1,15 +1,25 @@
 #pragma once
 #include "types.hpp"
 #include "tracking_state.hpp"
+#include <opencv2/core.hpp>
 #include <optional>
 #include <vector>
 
 namespace training {
+// 设置检测层配对策略（启动时调用一次；未调用时使用默认的"小板优先"策略）。
+void configure_detection(const DetectionOptions& options);
 std::vector<Armor> lesson03_detection(const cv::Mat& image);
+// ROI 内的低阈值灯条检测（旋转靶 ~45° 相位时外圈灯条过不了严格阈值，整帧丢检；
+// 用跟踪器给出的预测 ROI 做局部低阈值兜底，避免把场地灯带/虚线配成伪装甲）。
+// roi 使用原图坐标；返回的角点已换算回原图坐标。
+std::vector<Armor> lesson03_detection_roi(const cv::Mat& image, const cv::Rect& roi,
+                                          double threshold);
 std::optional<Target> lesson04_tracking(const std::vector<Armor>& armors,
     TimePoint timestamp, const Eigen::Quaterniond& imu_q, const CameraCalibration& calibration, TrackingState& state);
 // extra_lead_s: 在"图像时间→解算时间"之外再补偿的执行链路时延（发布、仿真收帧、
 // 云台到位、击发），用于运动目标的提前量；静止目标不受影响。
+// vertical_bias_m: 解算目标高度的系统偏置（米，正=目标被观测得偏高）。静态靶实测
+// 弹着点在板心上方 41 mm，把它下压即可回到板心（详见 configs/lesson05_tracking.yaml）。
 Command lesson05_aiming(const Target& target, TimePoint timestamp, double bullet_speed,
-                        double extra_lead_s = 0.0);
+                        double extra_lead_s = 0.0, double vertical_bias_m = 0.0);
 }  // namespace training

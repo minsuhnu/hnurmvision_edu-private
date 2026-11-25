@@ -120,7 +120,7 @@ BallisticSolution solve_ballistic_drag(double speed_mps, double horizontal_m, do
 //   - pitch   : 世界/IMU 参考系下的绝对俯仰角，单位 rad。
 // 验收：仿真器完成静止靶、平移靶任务。
 Command lesson05_aiming(const Target& target, TimePoint timestamp, double bullet_speed,
-                        double extra_lead_s) {
+                        double extra_lead_s, double vertical_bias_m) {
   Command command;
   const double image_age = std::chrono::duration<double>(Clock::now() - timestamp).count();
   const double lead = std::isfinite(extra_lead_s) && extra_lead_s > 0 && extra_lead_s <= 0.2
@@ -131,6 +131,11 @@ Command lesson05_aiming(const Target& target, TimePoint timestamp, double bullet
       !target.position.allFinite() || !target.velocity.allFinite())
     return command;
 
+  const double vertical_bias =
+      std::isfinite(vertical_bias_m) && std::abs(vertical_bias_m) <= 0.3 ? vertical_bias_m : 0.0;
+  const double now_seconds =
+      std::chrono::duration<double>(Clock::now().time_since_epoch()).count();
+  double impact_facing = 1.0;
   double flight = 0;
   for (int i = 0; i < 30; ++i) {
     // 命中时刻的板心位置：优先用运动模型库产出的模型（匀速/二次/正弦/整车旋转），
@@ -138,7 +143,29 @@ Command lesson05_aiming(const Target& target, TimePoint timestamp, double bullet
     const double impact_lead = dt + flight;
     const Eigen::Vector3d linear_hit = target.position + target.velocity * impact_lead;
     Eigen::Vector3d hit = linear_hit;
-    if (target.motion.valid) {
+    if (target.rotation.valid) {
+      // 整车旋转：命中时刻 = 观测时刻 + 图像年龄 + 链路提前量 + 弹道飞行时间。
+      // 直接预测四块板的位置/朝向，选最正对枪口的一块（带迟滞，避免两块板交替
+      // 最正对时瞄点每帧来回跳 0.3 m）。这是旋转靶的核心预测路径。
+      const double from_anchor = now_seconds - target.rotation.anchor_t + impact_lead;
+      double facing_best = -2.0;
+      const int best_slot = target.rotation.best_slot(from_anchor, Eigen::Vector3d::Zero(), &facing_best);
+      int slot = best_slot;
+      double facing = facing_best;
+      if (target.preferred_slot >= 0) {
+        const double preferred =
+            target.rotation.facing(from_anchor, target.preferred_slot, Eigen::Vector3d::Zero());
+        if (preferred > facing_best - 0.10) {
+          slot = target.preferred_slot;
+          facing = preferred;
+        }
+      }
+      const Eigen::Vector3d model_hit = target.rotation.slot_center(from_anchor, slot);
+      if (model_hit.allFinite()) {
+        hit = model_hit;
+        impact_facing = facing;
+      }
+    } else if (target.motion.valid) {
       const Eigen::Vector3d model_hit = target.motion.position_at(impact_lead);
       // 模型只允许在匀速预测附近做有界修正（<=0.8 m）。异常外推时回退匀速，
       // 保证任何模型故障都不会把云台甩出目标视野。
@@ -146,8 +173,8 @@ Command lesson05_aiming(const Target& target, TimePoint timestamp, double bullet
     }
     // 横向正弦预测只覆盖 x（yaw）分量：旋转靶换板后 y/z 可能仍有锯齿，
     // 但 x 的周期运动是可拟合的；偏离线性预测 >0.6 m 时拒绝。
-    if (target.lateral_valid && std::isfinite(impact_lead) && impact_lead >= 0 &&
-        impact_lead <= 0.5) {
+    if (!target.rotation.valid && target.lateral_valid && std::isfinite(impact_lead) &&
+        impact_lead >= 0 && impact_lead <= 0.5) {
       const double lateral = target.lateral_a * std::sin(target.lateral_omega * impact_lead) +
                              target.lateral_b * std::cos(target.lateral_omega * impact_lead) +
                              target.lateral_c;
@@ -157,7 +184,7 @@ Command lesson05_aiming(const Target& target, TimePoint timestamp, double bullet
     // 距离用平滑值：单目 PnP 的距离抖动（旋转靶实测 3.6–5.4 m）会让弹道解算的
     // 抬枪角逐帧跳变，既伤命中率又让"云台到位"门控大量误杀。方向（yaw）在水平
     // 等比缩放后不变，只有距离/下坠补偿使用平滑值。
-    if (target.range_smoothed > 0 && hit.allFinite()) {
+    if (!target.rotation.valid && target.range_smoothed > 0 && hit.allFinite()) {
       const double horizontal = std::hypot(hit.x(), hit.y());
       if (horizontal > 1e-6) {
         const double scale = target.range_smoothed / horizontal;
@@ -167,6 +194,8 @@ Command lesson05_aiming(const Target& target, TimePoint timestamp, double bullet
         }
       }
     }
+    // 竖直偏置：把解算目标下压到真实板心（单目观测中心系统性偏高 41 mm）。
+    hit.z() -= vertical_bias;
     const double d = std::hypot(hit.x(), hit.y());
     if (!hit.allFinite() || !std::isfinite(d) || d < 1e-6)
       return {};
@@ -198,6 +227,8 @@ Command lesson05_aiming(const Target& target, TimePoint timestamp, double bullet
       command.yaw = std::atan2(hit.y(), hit.x());
       command.pitch = 25 * kPi / 180 - ballistic.theta;
       command.target_distance = distance;
+      command.impact_facing = target.rotation.valid ? impact_facing : 1.0;
+      command.rotation_model_used = target.rotation.valid;
       return command;
     }
     flight = ballistic.flight_time;

@@ -8,6 +8,15 @@ fire_tolerance_rad: 0.016
 fire_pitch_tolerance_rad: 0.007
 fire_command_jump_rad: 0.05
 
+# 检测层灯条配对策略（2026-11-25 Round 13）。
+# 旋转靶上两块相邻板的两条内侧灯条会被配成"跨板伪装甲"：实测 bar_horizontal
+# （灯条中心间距/灯条长度）双峰，真实小板 2.35–2.80，跨板伪配对 3.2–3.8，
+# 本场景三台靶车全部为小板，因此默认只接受 ≤3.0 的候选，并优先配对间距最小
+# 的灯条。RM_ARMOR_SIZE_POLICY=both 或 detection.max_bar_ratio: 0 可退回旧行为。
+detection:
+  max_bar_ratio: 3.0
+  prefer_adjacent: false
+
 # 仿真环境下的相机内参
 camera_matrix: [1303.6753236814714, 0.0, 720.0,
                 0.0, 1303.6753236814714, 540.0,

@@ -314,6 +314,41 @@ TrackingState load_tracking_state(const std::string& path) {
       throw std::runtime_error("invalid motion model parameter");
     s.motion_bank.configure(motion);
   }
+  {
+    // 整车旋转模型参数（可选）。
+    RotationParameters rotation;
+    if (const auto node = y["rotation_model"]) {
+      rotation.enabled = node["enabled"].as<bool>(true);
+      if (node["window_ms"]) rotation.window_s = node["window_ms"].as<double>() / 1000.0;
+      if (node["min_window_ms"]) rotation.min_window_s = node["min_window_ms"].as<double>() / 1000.0;
+      if (node["min_samples"]) rotation.min_samples = node["min_samples"].as<int>();
+      if (node["nominal_radius_m"]) rotation.nominal_radius = node["nominal_radius_m"].as<double>();
+      if (node["min_rate_rad"]) rotation.min_rate = node["min_rate_rad"].as<double>();
+      if (node["max_rate_rad"]) rotation.max_rate = node["max_rate_rad"].as<double>();
+      if (node["min_lateral_span_mm"])
+        rotation.min_lateral_span_m = node["min_lateral_span_mm"].as<double>() / 1000.0;
+      if (node["max_phase_residual_deg"])
+        rotation.max_phase_residual_rad = node["max_phase_residual_deg"].as<double>() * kPi / 180.0;
+    }
+    if (!std::isfinite(rotation.window_s) || rotation.window_s < 0.3 || rotation.window_s > 3.0 ||
+        !std::isfinite(rotation.min_window_s) || rotation.min_window_s < 0.1 ||
+        rotation.min_window_s > rotation.window_s ||
+        rotation.min_samples < 4 || rotation.min_samples > 200 ||
+        !std::isfinite(rotation.nominal_radius) || rotation.nominal_radius < 0.05 ||
+        rotation.nominal_radius > 0.6 ||
+        !std::isfinite(rotation.min_rate) || rotation.min_rate < 0 ||
+        !std::isfinite(rotation.max_rate) || rotation.max_rate <= rotation.min_rate ||
+        !std::isfinite(rotation.min_lateral_span_m) || rotation.min_lateral_span_m <= 0 ||
+        !std::isfinite(rotation.max_phase_residual_rad) || rotation.max_phase_residual_rad <= 0)
+      throw std::runtime_error("invalid rotation model parameter");
+    p.rotation = rotation;
+  }
+  if (y["aim_vertical_bias_mm"]) p.aim_vertical_bias_m = y["aim_vertical_bias_mm"].as<double>() / 1000.0;
+  if (y["fire_min_facing"]) p.fire_min_facing = y["fire_min_facing"].as<double>();
+  if (!std::isfinite(p.aim_vertical_bias_m) || std::abs(p.aim_vertical_bias_m) > 0.3)
+    throw std::runtime_error("invalid aim vertical bias");
+  if (!std::isfinite(p.fire_min_facing) || p.fire_min_facing < -1 || p.fire_min_facing > 1)
+    throw std::runtime_error("invalid fire facing threshold");
   if (y["aim_lead_ms"]) p.aim_lead_s = y["aim_lead_ms"].as<double>() / 1000.0;
   if (y["fire_stable_frames"]) p.fire_stable_frames = y["fire_stable_frames"].as<int>();
   if (y["coast_ms"]) p.coast_s = y["coast_ms"].as<double>() / 1000.0;
@@ -397,6 +432,7 @@ TrackingState load_tracking_state(const std::string& path) {
         }
     }
   }
+  s.rotation_estimator.configure(s.parameters.rotation);
   return s;
 }
 
@@ -413,6 +449,50 @@ const char* track_phase_name(TrackPhase p) {
   }
   return "INVALID";
 }
+
+namespace {
+double steady_seconds(TimePoint t) {
+  return std::chrono::duration<double>(t.time_since_epoch()).count();
+}
+
+// 用整车旋转模型预测"当前锁定那块板"在 dt 后的板心：取 anchor 时刻离当前
+// 观测最近的槽位再外推。槽位编号只在该估计内部有意义，所以不做编号匹配，
+// 避免估计器重建时槽位分支翻转把锚点甩到另一块板上。
+std::optional<Eigen::Vector3d> rotation_tracked_position(const RotationEstimate& rotation,
+                                                         const Eigen::Vector3d& position,
+                                                         double dt) {
+  if (!rotation.valid) return std::nullopt;
+  int best_slot = -1;
+  double best_distance = std::numeric_limits<double>::infinity();
+  for (int slot = 0; slot < 4; ++slot) {
+    const double distance = (rotation.slot_center(0.0, slot) - position).squaredNorm();
+    if (distance < best_distance) {
+      best_distance = distance;
+      best_slot = slot;
+    }
+  }
+  if (best_slot < 0 || best_distance > 0.25 * 0.25) return std::nullopt;
+  const Eigen::Vector3d predicted = rotation.slot_center(dt, best_slot);
+  if (!predicted.allFinite()) return std::nullopt;
+  return predicted;
+}
+
+// 把一次观测匹配到模型的某个槽位；返回 -1 表示与模型不一致。
+int match_rotation_slot(const RotationEstimate& rotation, const Eigen::Vector3d& position,
+                        double dt, double gate_m) {
+  if (!rotation.valid) return -1;
+  int best_slot = -1;
+  double best_distance = std::numeric_limits<double>::infinity();
+  for (int slot = 0; slot < 4; ++slot) {
+    const double distance = (rotation.slot_center(dt, slot) - position).squaredNorm();
+    if (distance < best_distance) {
+      best_distance = distance;
+      best_slot = slot;
+    }
+  }
+  return best_distance <= gate_m * gate_m ? best_slot : -1;
+}
+}  // namespace
 
 std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, TimePoint t,
                                             const Eigen::Quaterniond& imu,
@@ -457,7 +537,10 @@ std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, Ti
         pass == 0 && s.parameters.continuous_association && s.selected && s.target;
     cv::Point2f anchor = image_center;
     if (locked) {
-      const auto predicted = s.target->position + s.target->velocity * seconds(t, s.last_seen);
+      Eigen::Vector3d predicted = s.target->position + s.target->velocity * seconds(t, s.last_seen);
+      if (const auto model = rotation_tracked_position(
+              s.target->rotation, s.target->position, steady_seconds(t) - s.target->rotation.anchor_t))
+        predicted = *model;
       const Eigen::Vector3d pc = R.transpose() * (predicted - offset);
       if (pc.z() > 0) {
         std::vector<cv::Point2d> uv;
@@ -576,7 +659,7 @@ std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, Ti
     // 水平距离的长时平滑（alpha=0.35，约 0.15 s 时间常数）：只用于弹道解算的距离项。
     const double horizontal = std::hypot(next.position.x(), next.position.y());
     s.range_smoothed =
-        s.range_smoothed > 0 ? s.range_smoothed + 0.35 * (horizontal - s.range_smoothed)
+        s.range_smoothed > 0 ? s.range_smoothed + 0.22 * (horizontal - s.range_smoothed)
                              : horizontal;
     next.range_smoothed = s.motion_bank.configuration().smooth_range ? s.range_smoothed : 0.0;
   }
@@ -586,12 +669,40 @@ std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, Ti
       R * Eigen::Vector3d(model_pose.rotation_camera_object(0, 2),
                           model_pose.rotation_camera_object(1, 2),
                           model_pose.rotation_camera_object(2, 2));
+  // ---- 整车旋转：把本帧观测匹配到预测槽位 ----
+  // 匹配成功说明"只是换了一块板"，跟踪状态不需要重建：旧实现把它当成速度跳变
+  // 直接 lose，旋转靶上每 0.2–0.8 s 丢 2–3 帧控制并让速度重新收敛。匹配失败
+  // 时才回退原来的 innovation 判据。
+  const double rotation_dt =
+      s.target && s.target->rotation.valid ? steady_seconds(t) - s.target->rotation.anchor_t : 0.0;
+  const int rotation_slot =
+      s.target ? match_rotation_slot(s.target->rotation, next.position, rotation_dt, 0.12) : -1;
   MotionObservation observation;
   observation.t = std::chrono::duration<double>(t.time_since_epoch()).count();
   observation.position = next.position;
   observation.normal = plate_normal;
   observation.has_normal = plate_normal.allFinite() && plate_normal.norm() > 0.5;
   s.motion_bank.observe(observation);
+  // 整车旋转估计：喂入本帧板心 + 朝外法线，得到转轴/半径/角速度/相位。
+  s.rotation_estimator.observe(steady_seconds(t), next.position, plate_normal);
+  if (const auto estimate = s.rotation_estimator.estimate(); estimate && estimate->valid)
+    next.rotation = *estimate;
+  // 选板迟滞：命中时刻（名义 0.22 s 后）更替一块板只接受"明显更正对"的候选。
+  const int previous_slot = s.aim_slot;
+  s.aim_slot = -1;
+  if (next.rotation.valid) {
+    constexpr double kNominalLead = 0.22;
+    const Eigen::Vector3d origin = Eigen::Vector3d::Zero();
+    double facing_best = -2.0;
+    const int best_slot = next.rotation.best_slot(kNominalLead, origin, &facing_best);
+    if (previous_slot >= 0 && previous_slot < 4 &&
+        next.rotation.facing(kNominalLead, previous_slot, origin) > facing_best - 0.10) {
+      next.preferred_slot = previous_slot;
+    } else {
+      next.preferred_slot = best_slot;
+    }
+    s.aim_slot = next.preferred_slot;
+  }
   const std::optional<TargetMotion> motion = s.motion_bank.current();
   // 换板/重捕获会产生超出匀速模型的位置跳变。旧实现整帧丢弃并进入
   // TEMP_LOST（旋转靶上等于每 ~0.8s 主动丢 0.3s 控制）；这里把它作为新的
@@ -600,8 +711,13 @@ std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, Ti
   // 那段）继续拟合；只有在长时间丢失/异常输入处才 reset。
   if (s.phase != TrackPhase::Lost && s.target) {
     const double dt = seconds(t, s.last_seen);
-    if (dt <= 1e-5 ||
-        (next.position - s.target->position).norm() / dt > s.parameters.max_speed_mps) {
+    const double jump = (next.position - s.target->position).norm();
+    // 观测跳变超过"速度上限 × dt"（旋转靶换板 0.21–0.42 m）或超过 0.45 m 时重捕。
+    // 曾试过把 0.18–0.45 m 的跳变一律当"换板"保留跟踪：静止靶上侧面板（距正面板
+    // 0.2 m）也被当换板接受，瞄点在两块板之间来回跳（yaw ±5°、开火门控 21%），
+    // 已回退。旋转靶的换板由整车旋转模型（rotation_slot 匹配）单独豁免。
+    if (dt <= 1e-5 || jump > 0.45 ||
+        (rotation_slot < 0 && jump / std::max(dt, 1e-6) > s.parameters.max_speed_mps)) {
       lose(s);
       s.reacquired_this_frame = true;
       reacquire_reason = "innovation";
@@ -619,7 +735,9 @@ std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, Ti
     s.history.pop_front();
   // 短窗拟合 p(t)=a+v*t，降低 PnP 抖动对速度的影响；两点时即差分。
   s.velocity_valid = false;
-  if (s.history.size() >= 2 && seconds(t, s.history.front().time) >= 0.02) {
+  // 至少 3 个样本 / 30 ms 才认为差分速度可用：刚重捕时两点差分（17 ms 间隔）
+  // 会被角点噪声放大到 3–4 m/s，直接进命中提前量会让云台甩出 ±0.2 rad。
+  if (s.history.size() >= 3 && seconds(t, s.history.front().time) >= 0.03) {
     double mean_t = 0;
     Eigen::Vector3d mean_p = Eigen::Vector3d::Zero();
     for (auto& x : s.history) {
@@ -642,6 +760,15 @@ std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, Ti
     }
     if (!s.velocity_valid)
       next.velocity.setZero();
+  }
+  // 旋转模型匹配成功时用模型的切向速度：换板瞬间 history 里是另一块板的历史，
+  // 短窗差分不可信，而圆周运动的切向速度在任何相位都准确。
+  if (rotation_slot >= 0 && s.target && s.target->rotation.valid) {
+    const Eigen::Vector3d model_velocity = s.target->rotation.slot_velocity(rotation_dt, rotation_slot);
+    if (model_velocity.allFinite() && model_velocity.norm() <= s.parameters.max_speed_mps) {
+      next.velocity = model_velocity;
+      s.velocity_valid = true;
+    }
   }
   // 运动模型可用时用模型的瞬时速度替代短窗差分：换板后短窗只有 1–2 个样本，
   // 差分速度不可信；模型速度让跟随与开火在换板瞬间保持连续。

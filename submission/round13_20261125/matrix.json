@@ -1,0 +1,190 @@
+{
+ "static_near": {
+  "opencv": {
+   "attempts": [
+    {
+     "attempt": 1,
+     "shots": 167,
+     "hits": 166,
+     "accuracy_percent": 99.40119760479043,
+     "dps": 82.45191700518045,
+     "test_seconds": 20.132946088999997,
+     "status": "ok",
+     "scores_json": "static_1_scores.json"
+    },
+    {
+     "attempt": 2,
+     "shots": 152,
+     "hits": 147,
+     "accuracy_percent": 96.71052631578948,
+     "dps": 73.07127890699493,
+     "test_seconds": 20.117343256999987,
+     "status": "ok",
+     "scores_json": "static_2_scores.json"
+    }
+   ],
+   "best_dps": 82.45191700518045,
+   "mean_dps": 77.76159795608768,
+   "best_accuracy": 99.40119760479043,
+   "mean_accuracy": 98.05586196028995,
+   "run_dir": "/home/minsu/RM/r13_final_e/opencv_near",
+   "tracking_config_sha256": "e9b6e8fe1e96b4c08d1647af586a63b2264910f6eabeb3be4219da71415124aa"
+  }
+ },
+ "static_far": {
+  "opencv": {
+   "attempts": [
+    {
+     "attempt": 1,
+     "shots": 112,
+     "hits": 80,
+     "accuracy_percent": 71.42857142857143,
+     "dps": 39.73337863905342,
+     "test_seconds": 20.13420523000001,
+     "status": "ok",
+     "scores_json": "static_1_scores.json"
+    },
+    {
+     "attempt": 2,
+     "shots": 116,
+     "hits": 82,
+     "accuracy_percent": 70.6896551724138,
+     "dps": 40.725271620274505,
+     "test_seconds": 20.134917887000036,
+     "status": "ok",
+     "scores_json": "static_2_scores.json"
+    }
+   ],
+   "best_dps": 40.725271620274505,
+   "mean_dps": 40.22932512966396,
+   "best_accuracy": 71.42857142857143,
+   "mean_accuracy": 71.05911330049261,
+   "run_dir": "/home/minsu/RM/r13_final_e/opencv_far",
+   "tracking_config_sha256": "e9b6e8fe1e96b4c08d1647af586a63b2264910f6eabeb3be4219da71415124aa"
+  }
+ },
+ "translation": {
+  "opencv": {
+   "attempts": [
+    {
+     "attempt": 1,
+     "shots": 163,
+     "hits": 124,
+     "accuracy_percent": 76.07361963190183,
+     "dps": 61.591911730005116,
+     "test_seconds": 20.132513590999995,
+     "status": "ok",
+     "scores_json": "translation_1_scores.json"
+    },
+    {
+     "attempt": 2,
+     "shots": 156,
+     "hits": 117,
+     "accuracy_percent": 75.0,
+     "dps": 58.11059674502049,
+     "test_seconds": 20.134021427000018,
+     "status": "ok",
+     "scores_json": "translation_2_scores.json"
+    }
+   ],
+   "best_dps": 61.591911730005116,
+   "mean_dps": 59.851254237512805,
+   "best_accuracy": 76.07361963190183,
+   "mean_accuracy": 75.53680981595092,
+   "run_dir": "/home/minsu/RM/r13_final_e/opencv_motion",
+   "tracking_config_sha256": "e9b6e8fe1e96b4c08d1647af586a63b2264910f6eabeb3be4219da71415124aa"
+  },
+  "hybrid": {
+   "attempts": [
+    {
+     "attempt": 1,
+     "shots": 160,
+     "hits": 113,
+     "accuracy_percent": 70.625,
+     "dps": 56.129829463446725,
+     "test_seconds": 20.131897973000022,
+     "status": "ok",
+     "scores_json": "translation_1_scores.json"
+    },
+    {
+     "attempt": 2,
+     "shots": 163,
+     "hits": 131,
+     "accuracy_percent": 80.3680981595092,
+     "dps": 65.05392449164063,
+     "test_seconds": 20.137140230000018,
+     "status": "ok",
+     "scores_json": "translation_2_scores.json"
+    }
+   ],
+   "best_dps": 65.05392449164063,
+   "mean_dps": 60.59187697754368,
+   "best_accuracy": 80.3680981595092,
+   "mean_accuracy": 75.4965490797546,
+   "run_dir": "/home/minsu/RM/r13_final_e/hybrid_motion",
+   "tracking_config_sha256": "e9b6e8fe1e96b4c08d1647af586a63b2264910f6eabeb3be4219da71415124aa"
+  }
+ },
+ "rotation": {
+  "opencv": {
+   "attempts": [
+    {
+     "attempt": 1,
+     "shots": 124,
+     "hits": 68,
+     "accuracy_percent": 54.83870967741935,
+     "dps": 33.77566321189579,
+     "test_seconds": 20.132839308999976,
+     "status": "ok",
+     "scores_json": "rotation_1_scores.json"
+    },
+    {
+     "attempt": 2,
+     "shots": 119,
+     "hits": 74,
+     "accuracy_percent": 62.18487394957983,
+     "dps": 36.75170797473955,
+     "test_seconds": 20.135118631999962,
+     "status": "ok",
+     "scores_json": "rotation_2_scores.json"
+    }
+   ],
+   "best_dps": 36.75170797473955,
+   "mean_dps": 35.263685593317675,
+   "best_accuracy": 62.18487394957983,
+   "mean_accuracy": 58.51179181349959,
+   "run_dir": "/home/minsu/RM/r13_final_e/opencv_motion",
+   "tracking_config_sha256": "e9b6e8fe1e96b4c08d1647af586a63b2264910f6eabeb3be4219da71415124aa"
+  },
+  "hybrid": {
+   "attempts": [
+    {
+     "attempt": 1,
+     "shots": 121,
+     "hits": 66,
+     "accuracy_percent": 54.54545454545455,
+     "dps": 32.780963059588125,
+     "test_seconds": 20.133636671999977,
+     "status": "ok",
+     "scores_json": "rotation_1_scores.json"
+    },
+    {
+     "attempt": 2,
+     "shots": 111,
+     "hits": 63,
+     "accuracy_percent": 56.75675675675676,
+     "dps": 31.28932684717945,
+     "test_seconds": 20.134661352,
+     "status": "ok",
+     "scores_json": "rotation_2_scores.json"
+    }
+   ],
+   "best_dps": 32.780963059588125,
+   "mean_dps": 32.035144953383785,
+   "best_accuracy": 56.75675675675676,
+   "mean_accuracy": 55.65110565110565,
+   "run_dir": "/home/minsu/RM/r13_final_e/hybrid_motion",
+   "tracking_config_sha256": "e9b6e8fe1e96b4c08d1647af586a63b2264910f6eabeb3be4219da71415124aa"
+  }
+ }
+}

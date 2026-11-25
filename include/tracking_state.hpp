@@ -149,6 +149,14 @@ struct TrackingParameters {
   bool lateral_model_enabled = false;
   double lateral_window_s = 1.20;
   double lateral_max_residual_m = 0.06;
+  // 整车旋转状态估计（转轴/半径/角速度/相位）。
+  RotationParameters rotation;
+  // 瞄准竖直偏置（米）：单目 PnP 中心与真实板心的系统性高度差。实测静止靶
+  // 3 m / 6 m 弹着点都在板心上方 41 mm（两次会话 p10–p90 < 1 mm），把解算目标
+  // 下压该值即可把弹着点移回板心，垂直可用余量从 +19 mm/-102 mm 变为 ±62 mm。
+  double aim_vertical_bias_m = 0.0;
+  // 旋转靶开火朝向门控：命中时刻预测朝向 n·(-u) 低于该值不开火（0=不门控）。
+  double fire_min_facing = 0.0;
   std::array<std::optional<LightbarModel>, 2> models;
 };
 struct TrackSample {
@@ -183,6 +191,10 @@ struct TrackingState {
   int stable_frames = 0;
   // 横向正弦拟合历史（1.2 s），与短窗速度 history 分开。
   std::deque<TrackSample> lateral_history;
+  // 整车旋转估计器（观测缓冲 + 拟合），每帧喂入板心与朝外法线。
+  RotationEstimator rotation_estimator;
+  // 上一帧选中的槽位（选板迟滞用）：两块板交替"最正对"时不让瞄点每帧跳 0.3 m。
+  int aim_slot = -1;
   bool mesh_refinement_used = false;
   double mesh_reprojection_rmse_px = std::numeric_limits<double>::quiet_NaN();
   std::string diagnostic;

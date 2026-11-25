@@ -1,4 +1,5 @@
 #include "realtime_processor.hpp"
+#include <opencv2/imgproc.hpp>
 #include <utility>
 #include <cstdlib>
 #include <fstream>
@@ -90,18 +91,58 @@ void RealtimeProcessor::run() {
     }
     try {
       result->armors = lesson03_detection(result->input.image);
+      // ROI 低阈值兜底：严格检测整帧为空时（旋转靶 ~45° 相位外圈灯条过不了阈值），
+      // 只在上一帧锁定板周围的小窗口里重检一次。两个限制都是必要的：
+      //   1) 窗口限制 —— 全局低阈值兜底会把场地虚线/灯带配成 0.5 m 外的伪装甲
+      //      （平移最好值 86.8%→66.2%）；
+      //   2) 只在"即将丢跟踪"时兜底 —— 50 ms 以内的漏检本来就该 coast（运动模型
+      //      外推比 6 m 小板上低阈值检出的噪声更可靠），否则远静止靶会被 ROI 的低
+      //      阈值角点拖出 ±8 cm 的竖直抖动。
+      const bool recovery_needed =
+          tracking_.last_seen == TimePoint{} || tracking_.phase != TrackPhase::Tracking ||
+          std::chrono::duration<double>(result->input.timestamp - tracking_.last_seen).count() >
+              0.035;
+      // 远距离（>5 m）额外允许"整帧低阈值兜底"：6 m 小板的灯条只有 1 px 宽、
+      // 严格阈值下面积 < 8，detect_opencv 的全局兜底要等连续 12 帧空检才触发，
+      // 期间只能 coast。近/中距离（<=5 m）不允许整帧兜底——实测会把场地虚线配成
+      // 0.5 m 外的伪装甲。
+      double tracked_range = 0.0;
+      if (tracking_.target) tracked_range = tracking_.target->position.norm();
+      if (result->armors.empty() && tracking_.selected && tracked_range > 5.0 &&
+          tracking_.phase != TrackPhase::Lost) {
+        result->armors = lesson03_detection_roi(
+            result->input.image,
+            cv::Rect(0, 0, result->input.image.cols, result->input.image.rows), 40.0);
+        result->roi_recovery = !result->armors.empty();
+      }
+      if (result->armors.empty() && tracking_.selected && recovery_needed &&
+          tracking_.phase != TrackPhase::Lost) {
+        const auto& corners = tracking_.selected->corners;
+        cv::Rect box = cv::boundingRect(std::vector<cv::Point2f>(corners.begin(), corners.end()));
+        const int margin = std::max(28, box.width / 2);
+        box.x -= margin;
+        box.y -= margin;
+        box.width += 2 * margin;
+        box.height += 2 * margin;
+        result->armors = lesson03_detection_roi(result->input.image, box, 40.0);
+        result->roi_recovery = !result->armors.empty();
+      }
       const auto target = lesson04_tracking(result->armors, result->input.timestamp,
                                             result->input.imu_q, calibration, tracking_);
       result->tracking = tracking_;
       if (target && tracking_.observed && tracking_.velocity_valid) {
         result->command = lesson05_aiming(*target, result->input.timestamp,
                                           result->input.bullet_speed,
-                                          tracking_.parameters.aim_lead_s);
+                                          tracking_.parameters.aim_lead_s,
+                                          tracking_.parameters.aim_vertical_bias_m);
         // 预测质量门控：换板/重捕后的最初几帧短窗速度噪声大，抢射会明显拉低命中；
         // 连续可用观测达到 fire_stable_frames 后才请求开火（云台照常跟随）。
+        // 旋转靶再叠一层"命中时刻朝向"门控：只对届时真正朝向己方的板开火，
+        // 避免把子弹打在侧向/背向板上（仿真器把背向命中判成车身命中=不记伤）。
         result->command.shoot =
             result->command.control &&
-            tracking_.stable_frames >= tracking_.parameters.fire_stable_frames;
+            tracking_.stable_frames >= tracking_.parameters.fire_stable_frames &&
+            result->command.impact_facing >= tracking_.parameters.fire_min_facing;
       }
     } catch (const std::exception& error) {
       result->error = error.what();
@@ -120,6 +161,7 @@ void RealtimeProcessor::run() {
               << ",\"frame\":" << result->sequence << ",\"processing_ms\":" << result->processing_ms
               << ",\"age_ms\":" << age_ms
               << ",\"detections\":" << result->armors.size()
+              << ",\"roi_recovery\":" << result->roi_recovery
               << ",\"phase\":\"" << track_phase_name(s.phase) << '"'
               << ",\"confirmations\":" << s.confirmations
               << ",\"reacquired\":" << s.reacquired_this_frame
@@ -129,6 +171,9 @@ void RealtimeProcessor::run() {
               << ",\"control\":" << result->command.control << ",\"shoot_request\":" << result->command.shoot
               << ",\"yaw\":" << result->command.yaw << ",\"pitch\":" << result->command.pitch
               << ",\"target_distance\":" << result->command.target_distance
+              << ",\"impact_facing\":" << result->command.impact_facing
+              << ",\"rotation_used\":" << result->command.rotation_model_used
+              << ",\"rotation\":\"" << tracking_.rotation_estimator.debug_string() << '"'
               << ",\"diagnostic\":\"" << s.diagnostic << '"'
               << ",\"bank\":\"" << s.motion_bank.debug_string() << '"';
       const auto& q = result->input.imu_q.coeffs();

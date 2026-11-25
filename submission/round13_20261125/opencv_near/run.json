@@ -1,0 +1,244 @@
+{
+  "argv": [
+    "experiments/bench.py",
+    "--out",
+    "/home/minsu/RM/r13_final_e/opencv_near",
+    "--detector",
+    "opencv",
+    "--seconds",
+    "20",
+    "--attempts",
+    "2",
+    "--attempt-retries",
+    "0",
+    "--lock",
+    "--binary",
+    "build/training",
+    "--tracking",
+    "configs/lesson05_tracking.yaml",
+    "--sim-yaml",
+    "configs/simulation.yaml",
+    "--sim",
+    "simulation/simulator/target/release/daedalus",
+    "--scenes",
+    "static",
+    "--sim-set",
+    "training.targets_x=-8.0"
+  ],
+  "out": "/home/minsu/RM/r13_final_e/opencv_near",
+  "started_at_epoch": 1795613977.743,
+  "finished_at_epoch": 1795614032.602,
+  "started_monotonic": 12935.691734,
+  "finished_monotonic": 12990.551306,
+  "wall_seconds": 54.86,
+  "lock_wait_seconds": 0.0,
+  "scenes": [
+    "static"
+  ],
+  "attempts_per_scene": 2,
+  "seconds_per_window": 20.0,
+  "settle_seconds": 2.0,
+  "detector": "opencv",
+  "observe_only": false,
+  "sim_overrides": {
+    "training.targets_x": "-8.0"
+  },
+  "ok": true,
+  "aborted": null,
+  "actions": [
+    {
+      "key": "F8",
+      "t": 12940.641739,
+      "t_before": 12940.591501,
+      "t_after": 12940.691978,
+      "purpose": "initial clear",
+      "elapsed_s": 4.95
+    },
+    {
+      "key": "F8",
+      "t": 12942.323999,
+      "t_before": 12942.273936,
+      "t_after": 12942.374062,
+      "purpose": "clear window (static_1)",
+      "elapsed_s": 6.632
+    },
+    {
+      "key": "F7",
+      "t": 12944.506598,
+      "t_before": 12944.456509,
+      "t_after": 12944.556686,
+      "purpose": "start scored window (static_1)",
+      "elapsed_s": 8.815
+    },
+    {
+      "key": "F7",
+      "t": 12964.637203,
+      "t_before": 12964.587116,
+      "t_after": 12964.68729,
+      "purpose": "stop scored window (static_1)",
+      "elapsed_s": 28.945
+    },
+    {
+      "key": "F9",
+      "t": 12965.268288,
+      "t_before": 12965.218185,
+      "t_after": 12965.318391,
+      "purpose": "export scores (static_1, press 1)",
+      "elapsed_s": 29.577
+    },
+    {
+      "key": "F8",
+      "t": 12966.295877,
+      "t_before": 12966.245784,
+      "t_after": 12966.34597,
+      "purpose": "clear window (static_2)",
+      "elapsed_s": 30.604
+    },
+    {
+      "key": "F7",
+      "t": 12968.477471,
+      "t_before": 12968.427366,
+      "t_after": 12968.527576,
+      "purpose": "start scored window (static_2)",
+      "elapsed_s": 32.786
+    },
+    {
+      "key": "F7",
+      "t": 12988.608134,
+      "t_before": 12988.558033,
+      "t_after": 12988.658235,
+      "purpose": "stop scored window (static_2)",
+      "elapsed_s": 52.916
+    },
+    {
+      "key": "F9",
+      "t": 12989.239277,
+      "t_before": 12989.189181,
+      "t_after": 12989.289372,
+      "purpose": "export scores (static_2, press 1)",
+      "elapsed_s": 53.548
+    }
+  ],
+  "launches": [
+    {
+      "role": "gt_logger",
+      "log": "gt_logger.log",
+      "cmd": [
+        "/usr/bin/python3",
+        "/home/minsu/RM/hnurmvision_edu/experiments/gt_logger.py",
+        "/home/minsu/RM/r13_final_e/opencv_near/gt.jsonl",
+        "--seconds",
+        "193.0"
+      ],
+      "pid": 57744,
+      "started_monotonic": 12935.727256,
+      "started_after_run_s": 0.036
+    },
+    {
+      "role": "simulator",
+      "log": "simulator.log",
+      "cmd": [
+        "/home/minsu/RM/hnurmvision_edu/simulation/simulator/target/release/daedalus"
+      ],
+      "pid": 57745,
+      "started_monotonic": 12935.727515,
+      "started_after_run_s": 0.036
+    },
+    {
+      "role": "training",
+      "log": "training.log",
+      "cmd": [
+        "build/training",
+        "/home/minsu/RM/r13_final_e/opencv_near/simulation.yaml"
+      ],
+      "pid": 57858,
+      "started_monotonic": 12936.341838,
+      "started_after_run_s": 0.65
+    }
+  ],
+  "attempts": [
+    {
+      "scene": "static",
+      "attempt": 1,
+      "score_slot": 0,
+      "status": "ok",
+      "failures": [],
+      "retries": [],
+      "panel_png": "/home/minsu/RM/r13_final_e/opencv_near/static_1_panel.png",
+      "scores_json": "/home/minsu/RM/r13_final_e/opencv_near/static_1_scores.json",
+      "stem": "static_1",
+      "start": 12944.506597705,
+      "end": 12964.637203,
+      "wall_seconds": 20.130605698999716,
+      "score": {
+        "accuracy_percent": 99.40119760479043,
+        "damage": 1660.0,
+        "dps": 82.45191700518045,
+        "hits": 166,
+        "off_target": 0,
+        "shots": 167,
+        "target": 0,
+        "test_seconds": 20.132946088999997
+      },
+      "export": {
+        "damage_per_hit": 10.0
+      },
+      "scored_ok": true,
+      "other_slots_clean": true
+    },
+    {
+      "scene": "static",
+      "attempt": 2,
+      "score_slot": 0,
+      "status": "ok",
+      "failures": [],
+      "retries": [],
+      "panel_png": "/home/minsu/RM/r13_final_e/opencv_near/static_2_panel.png",
+      "scores_json": "/home/minsu/RM/r13_final_e/opencv_near/static_2_scores.json",
+      "stem": "static_2",
+      "start": 12968.477470720001,
+      "end": 12988.608134,
+      "wall_seconds": 20.13066328449895,
+      "score": {
+        "accuracy_percent": 96.71052631578948,
+        "damage": 1470.0,
+        "dps": 73.07127890699493,
+        "hits": 147,
+        "off_target": 0,
+        "shots": 152,
+        "target": 0,
+        "test_seconds": 20.117343256999987
+      },
+      "export": {
+        "damage_per_hit": 10.0
+      },
+      "scored_ok": true,
+      "other_slots_clean": true
+    }
+  ],
+  "failures": [],
+  "training_restarts": [],
+  "cleanup_killed": [],
+  "process_returns": [
+    {
+      "role": "gt_logger",
+      "pid": 57744,
+      "started_monotonic": 12935.727255,
+      "returncode": 0
+    },
+    {
+      "role": "simulator",
+      "pid": 57745,
+      "started_monotonic": 12935.727514,
+      "returncode": -11
+    },
+    {
+      "role": "training",
+      "pid": 57858,
+      "started_monotonic": 12936.341836,
+      "returncode": 0
+    }
+  ],
+  "notes": [],
+  "provenance": "provenance.json"
+}

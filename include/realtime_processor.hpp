@@ -17,6 +17,8 @@ struct ProcessedFrame {
   std::vector<Armor> armors;
   TrackingState tracking;
   Command command;
+  // 本帧是否用 ROI 低阈值兜底重检过（诊断用）。
+  bool roi_recovery = false;
   double processing_ms = 0;
   std::string error;
 };

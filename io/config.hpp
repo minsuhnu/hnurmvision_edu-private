@@ -24,6 +24,9 @@ struct Config {
       0, 0.4226182617, 0.9063077870, -1, 0, 0,
       0, -0.9063077870, 0.4226182617};
   std::array<double, 3> camera_to_gimbal_translation{0, 0, 0};
+  // 检测层配对策略（simulation.yaml 的 detection: 段，可选）。
+  double detection_max_bar_ratio = 3.0;
+  bool detection_prefer_adjacent = true;
   // 图像分辨率（像素）。仅用于选板中心锚点/角点边界；运行时若实际图像尺寸不同，
   // RealtimeProcessor 会按真实尺寸更新，避免现场换分辨率后整条链路口径错误。
   unsigned image_width = 1440;

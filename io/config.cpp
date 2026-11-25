@@ -42,6 +42,15 @@ Config load_config(const std::string& path) {
   if (!std::isfinite(c.fire_command_jump_rad) || c.fire_command_jump_rad <= 0 ||
       c.fire_command_jump_rad > kPi)
     throw std::runtime_error("无效的开火指令跳变容差");
+  if (const auto detection = y["detection"]) {
+    if (detection["max_bar_ratio"])
+      c.detection_max_bar_ratio = detection["max_bar_ratio"].as<double>();
+    if (detection["prefer_adjacent"])
+      c.detection_prefer_adjacent = detection["prefer_adjacent"].as<bool>();
+    if (!std::isfinite(c.detection_max_bar_ratio) || c.detection_max_bar_ratio < 0 ||
+        c.detection_max_bar_ratio > 10)
+      throw std::runtime_error("无效的 detection.max_bar_ratio");
+  }
   if (y["image_width"]) c.image_width = y["image_width"].as<unsigned>();
   if (y["image_height"]) c.image_height = y["image_height"].as<unsigned>();
   read_array(y, "camera_matrix", c.camera_matrix);
