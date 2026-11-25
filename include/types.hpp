@@ -83,6 +83,11 @@ struct Target {
   // "命中时刻最正对板"预测板心，不再用单板 position/velocity 外推；旋转靶换板
   // 不再触发速度重收敛，静止/平移靶上该字段保持 invalid。
   RotationEstimate rotation;
+  // 板心高度的 EMA（alpha=0.25，τ≈45 ms）。单目 PnP 的竖直分量在 6 m 小板上逐帧
+  // 抖 ±5 cm，直接进弹道会让俯仰指令抖 ±0.02 rad（远超 0.007 rad 到位容差，
+  // 实测 can_fire 从 98.5% 掉到 43.8%）。板心高度在真实运动里基本不变，低通是
+  // 纯收益；旋转靶由整车模型直接给四槽位高度，不走这个字段。
+  double height_smoothed = 0;
   // 带迟滞的选板结果（0..3，-1 表示未使用）。避免两块板交替"最正对"时瞄点
   // 每帧来回跳 0.3 m，云台永远不满足到位判据。
   int preferred_slot = -1;

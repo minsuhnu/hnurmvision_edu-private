@@ -194,6 +194,11 @@ Command lesson05_aiming(const Target& target, TimePoint timestamp, double bullet
         }
       }
     }
+    // 板心高度用 EMA 值（静止/平移靶高度基本不变，原始 PnP 竖直抖动 ±5 cm 会把
+    // 俯仰指令抖到开火门控之外）。旋转靶由整车模型给四槽位高度，不走这里。
+    if (!target.rotation.valid && std::abs(target.height_smoothed) > 1e-6) {
+      hit.z() = target.height_smoothed + target.velocity.z() * impact_lead;
+    }
     // 竖直偏置：把解算目标下压到真实板心（单目观测中心系统性偏高 41 mm）。
     hit.z() -= vertical_bias;
     const double d = std::hypot(hit.x(), hit.y());

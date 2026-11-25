@@ -662,6 +662,11 @@ std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, Ti
         s.range_smoothed > 0 ? s.range_smoothed + 0.22 * (horizontal - s.range_smoothed)
                              : horizontal;
     next.range_smoothed = s.motion_bank.configuration().smooth_range ? s.range_smoothed : 0.0;
+    // 板心高度 EMA：抑制 PnP 竖直抖动对俯仰指令的放大（见 Target::height_smoothed）。
+    s.height_smoothed = s.height_smoothed != 0
+                            ? s.height_smoothed + 0.25 * (next.position.z() - s.height_smoothed)
+                            : next.position.z();
+    next.height_smoothed = s.height_smoothed;
   }
   // 灯条模型 +z 是装甲板面法线（方向量，不受正面平行假设的深度偏差影响），
   // 作为整车旋转模型的相位观测；位置用板心。

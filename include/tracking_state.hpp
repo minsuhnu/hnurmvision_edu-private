@@ -180,6 +180,8 @@ struct TrackingState {
   // 水平距离的长时平滑（只用于弹道解算的距离项）。放在状态里而不是 Target 里，
   // 这样换板/重捕清空 Target 时不会把平滑值一起丢掉。
   double range_smoothed = 0;
+  // 板心高度的 EMA（只用于弹道解算的竖直项），理由同 range_smoothed。
+  double height_smoothed = 0;
   TimePoint last_call{}, last_seen{};
   std::size_t generation = 0;
   int confirmations = 0;
