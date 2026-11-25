@@ -49,6 +49,13 @@ class RealtimeProcessor {
   std::shared_ptr<const ProcessedFrame> completed_;
   bool stopping_ = false;
   std::uint64_t overwritten_ = 0;
+  // 指令低通（yaw+pitch，α=0.45，τ≈30 ms）。单目 PnP 的横向噪声会让静止靶的
+  // yaw 指令逐帧跳 0.017 rad（3 m 上 5 cm），云台追不动，"云台到位"门控实测
+  // 失败 14–18%，射速从 10 Hz 掉到 6–7.5 Hz。低通把指令抖动压到门控容差内；
+  // 对运动目标（旋转靶 yaw 速率 ~0.09 rad/s）引入的滞后只有 ~0.002 rad。
+  double cmd_yaw_ = 0;
+  double cmd_pitch_ = 0;
+  bool cmd_valid_ = false;
   std::thread thread_;
 };
 }  // namespace training

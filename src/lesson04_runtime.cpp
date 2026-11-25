@@ -716,13 +716,19 @@ std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, Ti
   // 那段）继续拟合；只有在长时间丢失/异常输入处才 reset。
   if (s.phase != TrackPhase::Lost && s.target) {
     const double dt = seconds(t, s.last_seen);
-    const double jump = (next.position - s.target->position).norm();
-    // 观测跳变超过"速度上限 × dt"（旋转靶换板 0.21–0.42 m）或超过 0.45 m 时重捕。
-    // 曾试过把 0.18–0.45 m 的跳变一律当"换板"保留跟踪：静止靶上侧面板（距正面板
-    // 0.2 m）也被当换板接受，瞄点在两块板之间来回跳（yaw ±5°、开火门控 21%），
-    // 已回退。旋转靶的换板由整车旋转模型（rotation_slot 匹配）单独豁免。
-    if (dt <= 1e-5 || jump > 0.45 ||
-        (rotation_slot < 0 && jump / std::max(dt, 1e-6) > s.parameters.max_speed_mps)) {
+    const Eigen::Vector3d delta = next.position - s.target->position;
+    const Eigen::Vector3d previous = s.target->position;
+    const double range = previous.norm();
+    const Eigen::Vector3d los = range > 1e-6 ? previous / range : Eigen::Vector3d(1, 0, 0);
+    const double along = std::abs(delta.dot(los));
+    const double across = (delta - delta.dot(los) * los).norm();
+    // innovation 判据按"垂直视线方向"与"沿视线方向"分开：单目 PnP 的距离噪声
+    // ±0.35 m（逐帧可达 0.2 m）几乎全在沿视线方向，用三维跳变做判据会让平移靶
+    // 每秒误判 2 次重捕、把正弦运动模型窗反复清零（模型可用率只有 40%，提前量
+    // 退回 80 ms 差分速度）。横向跳变超过"速度上限×dt"或沿视线 >0.5 m 才重捕。
+    const bool transverse_jump =
+        rotation_slot < 0 && dt > 1e-5 && across / dt > s.parameters.max_speed_mps;
+    if (dt <= 1e-5 || along > 0.5 || transverse_jump) {
       lose(s);
       s.reacquired_this_frame = true;
       reacquire_reason = "innovation";

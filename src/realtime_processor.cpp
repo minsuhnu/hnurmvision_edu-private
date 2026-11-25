@@ -133,6 +133,28 @@ void RealtimeProcessor::run() {
                                           result->input.bullet_speed,
                                           tracking_.parameters.aim_lead_s,
                                           tracking_.parameters.aim_vertical_bias_m);
+        // 指令低通：让云台停在可复现的角度上，"到位"门控才能稳定放行。速度决定强度：
+        //   |v| < 0.15 m/s（静止/近静止靶）→ α=0.30，把 PnP 横向噪声引起的
+        //     yaw 抖动（实测 0.017 rad，3 m 上 5 cm）压进 0.016 rad 门控容差；
+        //   运动目标 → yaw 用 α=0.85（≈3 ms 滞后），不在提前量上引入可观的误差；
+        //   pitch 始终 α=0.30（弹道俯仰的真实变化远慢于噪声）。
+        if (result->command.control) {
+          const double speed = target->velocity.norm();
+          const double yaw_alpha = speed < 0.15 ? 0.30 : 0.85;
+          if (!cmd_valid_) {
+            cmd_yaw_ = result->command.yaw;
+            cmd_pitch_ = result->command.pitch;
+            cmd_valid_ = true;
+          } else {
+            const double yaw_delta = std::remainder(result->command.yaw - cmd_yaw_, 2 * kPi);
+            cmd_yaw_ += yaw_alpha * yaw_delta;
+            cmd_pitch_ += 0.30 * (result->command.pitch - cmd_pitch_);
+          }
+          result->command.yaw = cmd_yaw_;
+          result->command.pitch = cmd_pitch_;
+        } else {
+          cmd_valid_ = false;
+        }
         // 预测质量门控：换板/重捕后的最初几帧短窗速度噪声大，抢射会明显拉低命中；
         // 连续可用观测达到 fire_stable_frames 后才请求开火（云台照常跟随）。
         // 旋转靶再叠一层"命中时刻朝向"门控：只对届时真正朝向己方的板开火，
