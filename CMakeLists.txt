@@ -18,13 +18,27 @@ target_compile_options(training_io PRIVATE -Wall -Wextra -Wpedantic)
 add_library(training_lessons lessons/lesson02_io.cpp
  lessons/lesson03_detection.cpp lessons/lesson04_tracking.cpp
  lessons/lesson05_aiming.cpp src/pose_inference.cpp src/lesson04_runtime.cpp
- src/motion_predictor.cpp src/rotation_model.cpp src/target_filter.cpp)
+ src/motion_predictor.cpp src/rotation_model.cpp src/target_filter.cpp
+ src/lightbar_refine.cpp)
 target_link_libraries(training_lessons PUBLIC training_io)
 add_executable(training src/main.cpp src/realtime_processor.cpp)
 target_link_libraries(training PRIVATE training_lessons Threads::Threads)
 add_executable(lesson04_demo src/lesson04_demo.cpp)
 target_link_libraries(lesson04_demo PRIVATE training_lessons Threads::Threads)
 target_compile_options(lesson04_demo PRIVATE -Wall -Wextra -Wpedantic)
+
+# 灯条端点亚像素精修的合成图像测试（只依赖 OpenCV + src/lightbar_refine.cpp，
+# 不链接 ROS：任何环境下都能单独跑）。默认构建，ctest 里叫 lightbar_refine_test。
+option(BUILD_LIGHTBAR_REFINE_TEST "Build the synthetic light-bar sub-pixel refinement test" ON)
+if(BUILD_LIGHTBAR_REFINE_TEST)
+  enable_testing()
+  add_executable(lightbar_refine_test test/lightbar_refine_test.cpp src/lightbar_refine.cpp)
+  target_include_directories(lightbar_refine_test PRIVATE include ${OpenCV_INCLUDE_DIRS})
+  target_link_libraries(lightbar_refine_test PRIVATE ${OpenCV_LIBS})
+  target_compile_options(lightbar_refine_test PRIVATE -Wall -Wextra -Wpedantic)
+  add_test(NAME lightbar_refine_test COMMAND lightbar_refine_test)
+  set_tests_properties(lightbar_refine_test PROPERTIES TIMEOUT 120)
+endif()
 
 # 第四讲离线测试，默认不构建。
 option(BUILD_LESSON04_PNP_TEST "Build the isolated lesson 04 PnP core test" OFF)

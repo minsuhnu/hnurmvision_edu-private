@@ -16,6 +16,11 @@ fire_command_jump_rad: 0.05
 detection:
   max_bar_ratio: 3.0
   prefer_adjacent: false
+  # 灯条端点亚像素精修（第三讲角点精修）：minAreaRect 之后用 B-R 差分图沿长轴的
+  # 1D 剖面 50% 交点重新定位两个端点。false = 旧行为（默认，检测输出逐位不变）；
+  # true = 打开，剖面太弱/越界/长度异常时自动回退到旧端点。
+  # 现场 A/B 可用 RM_LIGHTBAR_SUBPIXEL=0/1 覆盖本项。原理与实测见 docs/lightbar_subpixel.md。
+  lightbar_subpixel: false
 
 # 仿真环境下的相机内参
 camera_matrix: [1303.6753236814714, 0.0, 720.0,

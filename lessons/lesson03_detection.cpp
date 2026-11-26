@@ -1,8 +1,10 @@
 #include "lessons.hpp"
+#include "lightbar_refine.hpp"
 #include "pose_inference.hpp"
 
 #include <opencv2/imgproc.hpp>
 #include <opencv2/dnn.hpp>
+#include <yaml-cpp/yaml.h>
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -33,7 +35,63 @@ struct ArmorCandidate {
   std::size_t right;
 };
 
+// "运行时实际生效"的那份 YAML。main() 的 argv[1] 才是权威来源（bench.py 会把
+// configs/simulation.yaml 复制到 out/simulation.yaml 再传进来），而检测层拿不到
+// argc/argv，因此从 /proc/self/cmdline 读回。任何一步失败都退回仓库默认路径。
+std::string runtime_config_path() {
+  if (const char* explicit_path = std::getenv("RM_CONFIG")) {
+    if (*explicit_path) return explicit_path;
+  }
+#if defined(__linux__)
+  {
+    std::ifstream stream("/proc/self/cmdline", std::ios::binary);
+    std::string argument;
+    int index = 0;
+    while (std::getline(stream, argument, '\0')) {
+      if (index++ == 1 && !argument.empty()) return argument;
+    }
+  }
+#endif
+  for (const char* fallback : {"configs/simulation.yaml", "../configs/simulation.yaml"}) {
+    if (std::ifstream(fallback).good()) return fallback;
+  }
+  return {};
+}
+
+bool parse_switch(const std::string& value) {
+  return value == "1" || value == "true" || value == "on" || value == "yes";
+}
+
+// 灯条端点亚像素精修的开关：环境变量优先（现场 A/B 可即时回退），其次
+// configs/simulation.yaml 的 detection.lightbar_subpixel。缺省关闭。
+LightBarRefineOptions resolve_lightbar_refine_options() {
+  LightBarRefineOptions options;
+  if (const char* enabled = std::getenv("RM_LIGHTBAR_SUBPIXEL")) {
+    options.enabled = parse_switch(enabled);
+    return options;
+  }
+  const std::string path = runtime_config_path();
+  if (!path.empty()) {
+    try {
+      const YAML::Node root = YAML::LoadFile(path);
+      const YAML::Node detection = root["detection"];
+      if (detection && detection["lightbar_subpixel"])
+        options.enabled = detection["lightbar_subpixel"].as<bool>();
+    } catch (const std::exception&) {
+      // 配置缺 detection 段/文件不可读都只是"不开启"；检测链路不能因此启动失败。
+      options.enabled = false;
+    }
+  }
+  return options;
+}
+
+const LightBarRefineOptions& lightbar_refine_options() {
+  static const LightBarRefineOptions options = resolve_lightbar_refine_options();
+  return options;
+}
+
 std::vector<Armor> pair_light_masks(const std::array<cv::Mat, 2>& masks,
+                                    const std::array<cv::Mat, 2>& differences,
                                     bool allow_thin_bars = false) {
   std::vector<LightBar> lights;
   for (int color = 0; color < 2; ++color) {
@@ -73,8 +131,23 @@ std::vector<Armor> pair_light_masks(const std::array<cv::Mat, 2>& masks,
       direction *= 1.0f / static_cast<float>(cv::norm(direction));
       if (direction.y < 0.0f) direction *= -1.0f;
       if (direction.y < 0.866f) continue;
-      lights.push_back({rect.center, rect.center - direction * (length * 0.5f),
-                        rect.center + direction * (length * 0.5f), length, direction, color});
+      cv::Point2f top = rect.center - direction * (length * 0.5f);
+      cv::Point2f bottom = rect.center + direction * (length * 0.5f);
+      // 端点亚像素精修（默认关闭，detection.lightbar_subpixel / RM_LIGHTBAR_SUBPIXEL
+      // 打开）：minAreaRect 的端点受二值化呼吸影响，沿长轴逐帧抖 ~1.9 px；这里用
+      // 差分图 1D 剖面的 50% 交点重新定位。失败时精修原样返回上面的端点，
+      // 因此关闭或回退时检测输出与旧路径逐位一致。
+      const LightBarRefineOptions& refine = lightbar_refine_options();
+      if (refine.enabled) {
+        const LightBarRefineResult refined = refine_lightbar_endpoints(
+            differences[color], rect.center, direction, length, width, refine);
+        if (refined.refined()) {
+          top = refined.top;
+          bottom = refined.bottom;
+          length = refined.length;
+        }
+      }
+      lights.push_back({rect.center, top, bottom, length, direction, color});
     }
   }
 
@@ -161,6 +234,8 @@ std::vector<Armor> detect_opencv(const cv::Mat& image) {
 
   std::vector<cv::Mat> channels;
   cv::split(image, channels);
+  // 差分图与阈值无关：算一次，严格路径/低阈值兜底路径共用（原实现每条路径各算一遍）。
+  std::array<cv::Mat, 2> differences;
   std::array<cv::Mat, 2> masks;
   // 严格路径阈值。旋转靶在 ~45° 相位时一块板的"外圈"灯条只有 15 px 长、亮度过
   // 不了 70，配对只剩跨板两条内侧灯条（比例 3.5，是伪配对），于是整帧丢检。
@@ -172,12 +247,11 @@ std::vector<Armor> detect_opencv(const cv::Mat& image) {
     return std::isfinite(threshold) && threshold >= 10.0 && threshold <= 200.0 ? threshold : 70.0;
   }();
   for (int color = 0; color < 2; ++color) {
-    cv::Mat difference;
-    cv::subtract(channels[color == 0 ? 2 : 0], channels[color == 0 ? 0 : 2], difference);
-    cv::threshold(difference, masks[color], strict_threshold, 255, cv::THRESH_BINARY);
+    cv::subtract(channels[color == 0 ? 2 : 0], channels[color == 0 ? 0 : 2], differences[color]);
+    cv::threshold(differences[color], masks[color], strict_threshold, 255, cv::THRESH_BINARY);
   }
   static int consecutive_empty = 0;
-  auto armors = pair_light_masks(masks);
+  auto armors = pair_light_masks(masks, differences);
   if (!armors.empty()) {
     consecutive_empty = 0;
     return armors;
@@ -204,12 +278,9 @@ std::vector<Armor> detect_opencv(const cv::Mat& image) {
     return frames >= 1 && frames <= 100 ? frames : 12;
   }();
   if (++consecutive_empty < recovery_frames) return {};
-  for (int color = 0; color < 2; ++color) {
-    cv::Mat difference;
-    cv::subtract(channels[color == 0 ? 2 : 0], channels[color == 0 ? 0 : 2], difference);
-    cv::threshold(difference, masks[color], 40, 255, cv::THRESH_BINARY);
-  }
-  return pair_light_masks(masks, true);
+  for (int color = 0; color < 2; ++color)
+    cv::threshold(differences[color], masks[color], 40, 255, cv::THRESH_BINARY);
+  return pair_light_masks(masks, differences, true);
 }
 
 std::vector<Armor> detect_pose(const cv::Mat& image) {
@@ -644,15 +715,15 @@ std::vector<Armor> lesson03_detection_roi(const cv::Mat& image, const cv::Rect& 
   const cv::Mat crop = image(window);
   std::vector<cv::Mat> channels;
   cv::split(crop, channels);
+  std::array<cv::Mat, 2> differences;
   std::array<cv::Mat, 2> masks;
   const double level = std::isfinite(threshold) && threshold >= 10.0 && threshold <= 200.0
                            ? threshold : 40.0;
   for (int color = 0; color < 2; ++color) {
-    cv::Mat difference;
-    cv::subtract(channels[color == 0 ? 2 : 0], channels[color == 0 ? 0 : 2], difference);
-    cv::threshold(difference, masks[color], level, 255, cv::THRESH_BINARY);
+    cv::subtract(channels[color == 0 ? 2 : 0], channels[color == 0 ? 0 : 2], differences[color]);
+    cv::threshold(differences[color], masks[color], level, 255, cv::THRESH_BINARY);
   }
-  auto armors = pair_light_masks(masks, true);
+  auto armors = pair_light_masks(masks, differences, true);
   for (auto& armor : armors)
     for (auto& corner : armor.corners) corner += cv::Point2f(static_cast<float>(window.x),
                                                              static_cast<float>(window.y));
