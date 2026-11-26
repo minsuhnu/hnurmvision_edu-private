@@ -370,6 +370,7 @@ TrackingState load_tracking_state(const std::string& path) {
   if (y["aim_vertical_bias_mm"]) p.aim_vertical_bias_m = y["aim_vertical_bias_mm"].as<double>() / 1000.0;
   if (y["aim_lead_bias_ms"]) p.aim_lead_bias_s = y["aim_lead_bias_ms"].as<double>() / 1000.0;
   if (y["aim_slot_hysteresis"]) p.aim_slot_hysteresis = y["aim_slot_hysteresis"].as<double>();
+  if (y["aim_slot_lookahead_ms"]) p.aim_slot_lookahead_s = y["aim_slot_lookahead_ms"].as<double>() / 1000.0;
   if (!std::isfinite(p.aim_lead_bias_s) || p.aim_lead_bias_s < -0.1 || p.aim_lead_bias_s > 0.1)
     throw std::runtime_error("invalid aim lead bias");
   if (y["fire_min_facing"]) p.fire_min_facing = y["fire_min_facing"].as<double>();
@@ -779,7 +780,7 @@ std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, Ti
   const int previous_slot = s.aim_slot;
   s.aim_slot = -1;
   if (next.rotation.valid) {
-    constexpr double kNominalLead = 0.22;
+    const double kNominalLead = 0.22 + s.parameters.aim_slot_lookahead_s;
     const Eigen::Vector3d origin = Eigen::Vector3d::Zero();
     double facing_best = -2.0;
     const int best_slot = next.rotation.best_slot(kNominalLead, origin, &facing_best);

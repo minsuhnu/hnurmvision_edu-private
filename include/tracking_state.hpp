@@ -169,6 +169,10 @@ struct TrackingParameters {
   // 选板迟滞：新板要比当前板"明显更正对"才切换（0.10 = 约 6°）。调大 = 换板更少、
   // 换板瞬间的云台到位损失更少，但有时会打更斜的板。
   double aim_slot_hysteresis = 0.10;
+  // 选板提前量（秒）：按"命中时刻 + 提前量"选板，让云台在真正换板前就开始转。
+  // 换板瞬间云台要重新到位（4.5 m 上 0.3 m 的跳变 ≈ 26 ms），提前 30 ms 换板可以
+  // 让到位在换板时已经完成，把原来丢掉的 1-2 帧开火捡回来。
+  double aim_slot_lookahead_s = 0.030;
   // 旋转靶开火朝向门控：命中时刻预测朝向 n·(-u) 低于该值不开火（0=不门控）。
   double fire_min_facing = 0.0;
   std::array<std::optional<LightbarModel>, 2> models;
