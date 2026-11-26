@@ -277,6 +277,9 @@ void RotationEstimator::recompute() {
     }
     phase_residual = std::sqrt(sq / weight);
     // 截尾阈值：首轮放宽到 0.35 rad，之后收紧到 max(3*rms, 0.06)。
+    // 负结果记录：第二遍截尾门限曾改成 3×1.4826×MAD，离线"估计器有效率"从 39.7%
+    // 升到 86.3%，但闭环旋转靶反而从 60%+ 掉到 47/37%（Environment 命中 27/29）——
+    // 被 MAD 保留的样本把相位/角速度拟合带偏，"有效率"高但估计是错的。已回退。
     const double threshold = pass == 0 ? 0.35 : std::max(3.0 * phase_residual, 0.06);
     bool changed = false;
     for (std::size_t i = 0; i < phases.size(); ++i) {

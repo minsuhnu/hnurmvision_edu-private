@@ -986,6 +986,8 @@ std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, Ti
   // 实测把模型速度接进 velocity_valid 会在换板帧抢射，旋转靶命中率反而下降。
   if (motion && motion->valid) next.motion = *motion;
   ++s.confirmations;
+  // 负结果：曾把"整车模型匹配时确认帧数减到 1"（想省掉重捕后的一帧控制），
+  // 旋转靶 57.3% / DPS 40.9 对比默认 58.0% / DPS 40.7——没有可复现收益，已回退。
   s.phase =
       s.confirmations >= s.parameters.confirm_frames ? TrackPhase::Tracking : TrackPhase::Detecting;
   // 预测可信度门控：刚重捕/刚进入 TRACKING/速度无效时，短窗速度估计噪声大，
