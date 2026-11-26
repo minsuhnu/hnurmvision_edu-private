@@ -43,15 +43,14 @@ void lose(TrackingState& s) {
   s.history.clear();
   s.center_pose_camera.reset();
   s.model_pose_camera.reset();
-  // 关联锚点会优先用"最近一次整车旋转估计"预测板心。估计一旦是错的（例如上一段
-  // 会话/另一个靶留下的残差），投影出的锚点会落到几十像素之外，关联每帧失败 →
-  // 永远停在 DETECTING（实测旋转靶 0 发）。丢失时清掉这个锁存，下一帧退回
-  // "位置+速度"外推，关联即可恢复；估计器自己的样本不受影响。
-  s.last_rotation = RotationEstimate{};
   s.confirmations = 0;
   s.velocity_valid = false;
   s.stable_frames = 0;
   s.lateral_history.clear();
+  // 真正丢失 = 重新捕获：滤波器与"旋转连续帧数"一起复位（否则旧的速度/协方差
+  // 会被带到新目标上，平移靶换板/重捕后头几帧的提前量会错）。
+  s.rotation_streak = 0;
+  s.target_filter.reset();
 }
 std::optional<Target> miss(TrackingState& s, TimePoint t) {
   // 短时 coasting：遮挡/漏检不超过 coast_s 时用运动模型外推继续输出目标估计，
@@ -461,30 +460,7 @@ TrackingState load_tracking_state(const std::string& path) {
     }
   }
   s.rotation_estimator.configure(s.parameters.rotation);
-  {
-    TargetFilterParameters filter;
-    double lateral_mm = 20.0, depth_mm = 350.0, outlier_mm = 80.0, gap_ms = 300.0;
-    double accel = 3.0;
-    if (const auto node = y["target_filter"]) {
-      lateral_mm = node["lateral_sigma_mm"].as<double>(lateral_mm);
-      depth_mm = node["depth_sigma_mm"].as<double>(depth_mm);
-      accel = node["accel_psd"].as<double>(accel);
-      gap_ms = node["max_gap_ms"].as<double>(gap_ms);
-      outlier_mm = node["lateral_outlier_mm"].as<double>(outlier_mm);
-    }
-    filter.lateral_sigma_m = lateral_mm / 1000.0;
-    filter.depth_sigma_m = depth_mm / 1000.0;
-    filter.accel_psd = accel;
-    filter.max_gap_s = gap_ms / 1000.0;
-    filter.lateral_outlier_m = outlier_mm / 1000.0;
-    const bool finite = std::isfinite(filter.lateral_sigma_m) && filter.lateral_sigma_m > 0 &&
-                        std::isfinite(filter.depth_sigma_m) && filter.depth_sigma_m > 0 &&
-                        std::isfinite(filter.accel_psd) && filter.accel_psd >= 0 &&
-                        std::isfinite(filter.max_gap_s) && filter.max_gap_s > 0 &&
-                        std::isfinite(filter.lateral_outlier_m) && filter.lateral_outlier_m >= 0;
-    if (!finite) throw std::runtime_error("invalid target_filter configuration");
-    s.target_filter.configure(filter);
-  }
+  s.target_filter.configure(TargetFilterParameters{});
   std::fprintf(stderr,
                "[tracking] rotation_model enabled=%d window=%.2fs min_window=%.2fs samples=%d "
                "radius=%.3f rate=[%.2f,%.2f] phase_res=%.3f span=%.3f\n",
@@ -614,11 +590,10 @@ std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, Ti
     for (const auto& a : armors) {
       if (!valid_armor(a, c))
         continue;
-      // 只按图像距离关联，不再要求"与本帧之前选中的板同类（大/小、class_id）"。
-      // 那个条件在伪配对/误分类下会把**所有**候选都过滤掉：pass 0 关联失败 →
-      // lose，pass 1 又从图像中心选回同类的伪板，下一帧再次全被过滤，形成死锁
-      // （实测旋转靶整段停在 DETECTING、0 发）。板的类型已经由比例门限与
-      // large 拒绝在检测层约束，这里不需要重复限制。
+      if (locked &&
+          (a.large_armor != s.selected->large_armor ||
+           (a.class_id >= 0 && s.selected->class_id >= 0 && a.class_id != s.selected->class_id)))
+        continue;
       const double d = cv::norm(center(a) - anchor);
       if (locked && d > s.parameters.association_gate_px)
         continue;
@@ -743,22 +718,26 @@ std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, Ti
       s.target && s.target->rotation.valid ? steady_seconds(t) - s.target->rotation.anchor_t : 0.0;
   const int rotation_slot =
       s.target ? match_rotation_slot(s.target->rotation, next.position, rotation_dt, 0.12) : -1;
-  // ---- 目标位置/速度滤波 ----
+  // ---- 目标位置/速度滤波（各向异性测量噪声的恒速卡尔曼）----
   // 单目深度噪声（±0.35 m）远大于横向噪声（±2 cm）：不滤波时 80 ms 差分速度会被
-  // 放大成 1–3 m/s 的伪速度，0.24 s 提前量直接错 0.2–0.5 m（平移靶两次尝试相差
-  // 30 个百分点的直接原因之一）。旋转靶的换板由整车模型接管：匹配到换板槽位时
-  // 重置滤波器，避免它把 0.2–0.4 m 的换板跳变平滑掉。
+  // 放大成 1-3 m/s 的伪速度，0.24 s 提前量直接错 0.2-0.5 m（平移靶两次尝试相差
+  // 30 个百分点的直接原因）。旋转靶的换板由整车模型接管，换板帧不走滤波器；
+  // 估计器与运动模型库永远吃原始观测（否则滤波器会把相位/换板平滑坏，估计器
+  // 永远无效、门控永远为假，形成死锁）。
+  const Eigen::Vector3d raw_position = next.position;
   static const bool filter_enabled = [] {
     const char* value = std::getenv("RM_TARGET_FILTER");
     return value == nullptr || std::atoi(value) != 0;
   }();
   if (!filter_enabled) {
     // A/B 开关：关掉滤波器时保持旧的"原始观测 + 短窗差分速度"链路。
-  } else if (rotation_slot >= 0) {
-    s.target_filter.reset();
-    s.target_filter.update(next.position, steady_seconds(t));
+  } else if (rotation_slot >= 0 || s.rotation_streak > 15) {
+    // 换板/旋转靶：滤波器照常吸收原始观测（保持收敛），但不改写输出状态。
+    // 注意不要在这里 reset：平移靶偶发的整车估计误判会让滤波器反复重启，
+    // 速度要从 0 重新收敛，提前量误差反而回来（实测平移 97% -> 64%）。
+    s.target_filter.update(raw_position, steady_seconds(t));
   } else {
-    s.target_filter.update(next.position, steady_seconds(t));
+    s.target_filter.update(raw_position, steady_seconds(t));
     if (s.target_filter.valid()) {
       next.position = s.target_filter.position();
       next.velocity = s.target_filter.velocity();
@@ -768,20 +747,27 @@ std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, Ti
   }
   MotionObservation observation;
   observation.t = std::chrono::duration<double>(t.time_since_epoch()).count();
+  // 运动模型库吃**滤波后**的位置：正弦/二次拟合对深度野值非常敏感，用原始观测
+  // 时验证误差经常超过门限、模型整个不生效（平移只剩匀速外推，命中率 68%）。
+  // 整车旋转估计仍然吃原始观测（见上面的 raw_position）。
   observation.position = next.position;
   observation.normal = plate_normal;
   observation.has_normal = plate_normal.allFinite() && plate_normal.norm() > 0.5;
   s.motion_bank.observe(observation);
   // 整车旋转估计：喂入本帧板心 + 朝外法线，得到转轴/半径/角速度/相位。
-  s.rotation_estimator.observe(steady_seconds(t), next.position, plate_normal);
+  s.rotation_estimator.observe(steady_seconds(t), raw_position, plate_normal);
   if (const auto estimate = s.rotation_estimator.estimate(); estimate && estimate->valid) {
     next.rotation = *estimate;
     s.last_rotation = *estimate;
+    ++s.rotation_streak;
   } else if (s.last_rotation.valid &&
              steady_seconds(t) - s.last_rotation.anchor_t <= 0.25) {
     // 估计器偶发不通过：沿用最近一次有效结果（≤250 ms），避免链路在
     // "模型预测"与"位置+速度"之间来回切换造成的俯仰/距离跳变。
     next.rotation = s.last_rotation;
+  } else {
+    s.last_rotation = RotationEstimate{};
+    s.rotation_streak = 0;
   }
   // 选板迟滞：命中时刻（名义 0.22 s 后）更替一块板只接受"明显更正对"的候选。
   const int previous_slot = s.aim_slot;

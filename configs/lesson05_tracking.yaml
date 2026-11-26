@@ -3,7 +3,10 @@
 prediction_horizon_ms: 250.0
 reprojection_limit_px: 3.0
 association_gate_px: 100.0
-max_speed_mps: 8.0
+max_speed_mps: 8
+# 目标距离门限：场地灯具/围挡配出的伪装甲 PnP 距离 10–34 m（超出 3–6 m 的考核包线），
+# 直接把这类观测丢弃，避免用它们更新状态/锚点。
+max_target_range_m: 8.0
 max_gap_s: 0.4
 temp_lost_s: 0.3
 velocity_window_s: 0.08

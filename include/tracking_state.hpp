@@ -127,6 +127,11 @@ struct TrackingParameters {
   double reprojection_limit_px = 3;
   double association_gate_px = 100;
   double max_speed_mps = 8;
+  // 目标距离门限（米）。考核三类目标都在 3–6 m，场地灯具/围挡配出的伪装甲 PnP 距离
+  // 通常 10–34 m。这类"观测"会把关联锚点（用 3D 位置投影回图像）甩到上百像素外，
+  // 造成"每帧关联失败 → 永远 DETECTING"的死锁（实测旋转靶 0 发）。超过门限直接
+  // 当作无观测处理，让跟踪器 coast/重捕，而不是拿它去更新状态。
+  double max_target_range_m = 8.0;
   double max_gap_s = 0.25;
   double temp_lost_s = 0.20;
   double velocity_window_s = 0.12;
@@ -207,6 +212,9 @@ struct TrackingState {
   // 这里只用于静止/平移；旋转模型匹配到换板槽位时重置滤波器，避免它把换板的
   // 0.2–0.4 m 跳变平滑掉。
   TargetFilter target_filter;
+  // 整车旋转估计连续有效的帧数。用于区分"真的在转"（旋转靶：连续几十帧有效）和
+  // "单帧误判"（平移/静止靶：偶发 1-3 帧有效），据此决定目标滤波器是否旁路。
+  int rotation_streak = 0;
   // 上一帧选中的槽位（选板迟滞用）：两块板交替"最正对"时不让瞄点每帧跳 0.3 m。
   int aim_slot = -1;
   bool mesh_refinement_used = false;

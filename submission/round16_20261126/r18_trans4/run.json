@@ -1,0 +1,258 @@
+{
+  "argv": [
+    "experiments/bench.py",
+    "--out",
+    "/home/minsu/RM/r18_trans4",
+    "--detector",
+    "opencv",
+    "--scenes",
+    "translation",
+    "--seconds",
+    "20",
+    "--attempts",
+    "2",
+    "--attempt-retries",
+    "0",
+    "--lock",
+    "--binary",
+    "build/training",
+    "--tracking",
+    "configs/lesson05_tracking.yaml",
+    "--sim-yaml",
+    "configs/simulation.yaml",
+    "--sim-set",
+    "training.targets_x=-6.5",
+    "--sim-set",
+    "training.translation_amplitude=0.5",
+    "--sim-set",
+    "training.translation_period=3.14159265",
+    "--sim",
+    "simulation/simulator/target/release/daedalus"
+  ],
+  "out": "/home/minsu/RM/r18_trans4",
+  "started_at_epoch": 1795670323.004,
+  "finished_at_epoch": 1795670378.356,
+  "started_monotonic": 4808.265311,
+  "finished_monotonic": 4863.617819,
+  "wall_seconds": 55.353,
+  "lock_wait_seconds": 0.0,
+  "scenes": [
+    "translation"
+  ],
+  "attempts_per_scene": 2,
+  "seconds_per_window": 20.0,
+  "settle_seconds": 2.0,
+  "detector": "opencv",
+  "observe_only": false,
+  "sim_overrides": {
+    "training.targets_x": "-6.5",
+    "training.translation_amplitude": "0.5",
+    "training.translation_period": "3.14159265"
+  },
+  "ok": true,
+  "aborted": null,
+  "actions": [
+    {
+      "key": "F8",
+      "t": 4813.126861,
+      "t_before": 4813.076608,
+      "t_after": 4813.177114,
+      "purpose": "initial clear",
+      "elapsed_s": 4.862
+    },
+    {
+      "key": "F6",
+      "t": 4813.307432,
+      "t_before": 4813.257357,
+      "t_after": 4813.357506,
+      "purpose": "cycle target to translation",
+      "elapsed_s": 5.042
+    },
+    {
+      "key": "F8",
+      "t": 4815.389545,
+      "t_before": 4815.339462,
+      "t_after": 4815.439627,
+      "purpose": "clear window (translation_1)",
+      "elapsed_s": 7.124
+    },
+    {
+      "key": "F7",
+      "t": 4817.571378,
+      "t_before": 4817.52128,
+      "t_after": 4817.621476,
+      "purpose": "start scored window (translation_1)",
+      "elapsed_s": 9.306
+    },
+    {
+      "key": "F7",
+      "t": 4837.701993,
+      "t_before": 4837.651916,
+      "t_after": 4837.752069,
+      "purpose": "stop scored window (translation_1)",
+      "elapsed_s": 29.437
+    },
+    {
+      "key": "F9",
+      "t": 4838.333179,
+      "t_before": 4838.283084,
+      "t_after": 4838.383275,
+      "purpose": "export scores (translation_1, press 1)",
+      "elapsed_s": 30.068
+    },
+    {
+      "key": "F8",
+      "t": 4839.363432,
+      "t_before": 4839.313347,
+      "t_after": 4839.413517,
+      "purpose": "clear window (translation_2)",
+      "elapsed_s": 31.098
+    },
+    {
+      "key": "F7",
+      "t": 4841.545569,
+      "t_before": 4841.495474,
+      "t_after": 4841.595664,
+      "purpose": "start scored window (translation_2)",
+      "elapsed_s": 33.28
+    },
+    {
+      "key": "F7",
+      "t": 4861.676337,
+      "t_before": 4861.626253,
+      "t_after": 4861.726421,
+      "purpose": "stop scored window (translation_2)",
+      "elapsed_s": 53.411
+    },
+    {
+      "key": "F9",
+      "t": 4862.307315,
+      "t_before": 4862.257233,
+      "t_after": 4862.357397,
+      "purpose": "export scores (translation_2, press 1)",
+      "elapsed_s": 54.042
+    }
+  ],
+  "launches": [
+    {
+      "role": "gt_logger",
+      "log": "gt_logger.log",
+      "cmd": [
+        "/usr/bin/python3",
+        "/home/minsu/RM/hnurmvision_edu/experiments/gt_logger.py",
+        "/home/minsu/RM/r18_trans4/gt.jsonl",
+        "--seconds",
+        "193.0"
+      ],
+      "pid": 42263,
+      "started_monotonic": 4808.299373,
+      "started_after_run_s": 0.034
+    },
+    {
+      "role": "simulator",
+      "log": "simulator.log",
+      "cmd": [
+        "/home/minsu/RM/hnurmvision_edu/simulation/simulator/target/release/daedalus"
+      ],
+      "pid": 42264,
+      "started_monotonic": 4808.299751,
+      "started_after_run_s": 0.034
+    },
+    {
+      "role": "training",
+      "log": "training.log",
+      "cmd": [
+        "build/training",
+        "/home/minsu/RM/r18_trans4/simulation.yaml"
+      ],
+      "pid": 42375,
+      "started_monotonic": 4808.814885,
+      "started_after_run_s": 0.55
+    }
+  ],
+  "attempts": [
+    {
+      "scene": "translation",
+      "attempt": 1,
+      "score_slot": 1,
+      "status": "ok",
+      "failures": [],
+      "retries": [],
+      "panel_png": "/home/minsu/RM/r18_trans4/translation_1_panel.png",
+      "scores_json": "/home/minsu/RM/r18_trans4/translation_1_scores.json",
+      "stem": "translation_1",
+      "start": 4817.5713781675,
+      "end": 4837.701993,
+      "wall_seconds": 20.130614449999484,
+      "score": {
+        "accuracy_percent": 90.96045197740114,
+        "damage": 1610.0,
+        "dps": 79.97295440651787,
+        "hits": 161,
+        "off_target": 0,
+        "shots": 177,
+        "target": 1,
+        "test_seconds": 20.131805958000015
+      },
+      "export": {
+        "damage_per_hit": 10.0
+      },
+      "scored_ok": true,
+      "other_slots_clean": true
+    },
+    {
+      "scene": "translation",
+      "attempt": 2,
+      "score_slot": 1,
+      "status": "ok",
+      "failures": [],
+      "retries": [],
+      "panel_png": "/home/minsu/RM/r18_trans4/translation_2_panel.png",
+      "scores_json": "/home/minsu/RM/r18_trans4/translation_2_scores.json",
+      "stem": "translation_2",
+      "start": 4841.545569169501,
+      "end": 4861.676337,
+      "wall_seconds": 20.13076770399948,
+      "score": {
+        "accuracy_percent": 93.82022471910112,
+        "damage": 1670.0,
+        "dps": 83.01076749993116,
+        "hits": 167,
+        "off_target": 0,
+        "shots": 178,
+        "target": 1,
+        "test_seconds": 20.117872058000003
+      },
+      "export": {
+        "damage_per_hit": 10.0
+      },
+      "scored_ok": true,
+      "other_slots_clean": true
+    }
+  ],
+  "failures": [],
+  "training_restarts": [],
+  "cleanup_killed": [],
+  "process_returns": [
+    {
+      "role": "gt_logger",
+      "pid": 42263,
+      "started_monotonic": 4808.299371,
+      "returncode": 0
+    },
+    {
+      "role": "simulator",
+      "pid": 42264,
+      "started_monotonic": 4808.29975,
+      "returncode": -11
+    },
+    {
+      "role": "training",
+      "pid": 42375,
+      "started_monotonic": 4808.814882,
+      "returncode": 0
+    }
+  ],
+  "notes": [],
+  "provenance": "provenance.json"
+}

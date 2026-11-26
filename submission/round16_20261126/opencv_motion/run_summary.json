@@ -1,0 +1,91 @@
+{
+  "out": "/home/minsu/RM/r19_final/opencv_motion",
+  "ok": true,
+  "command": "experiments/bench.py --out /home/minsu/RM/r19_final/opencv_motion --detector opencv --seconds 20 --attempts 2 --attempt-retries 0 --lock --binary build/training --tracking configs/lesson05_tracking.yaml --sim-yaml configs/simulation.yaml --sim simulation/simulator/target/release/daedalus --scenes translation,rotation --sim-set training.targets_x=-6.5 --sim-set training.translation_amplitude=0.5 --sim-set training.translation_period=3.14159265 --sim-set training.rotation_speed=2.0",
+  "started_at_epoch": 1795670562.721,
+  "wall_seconds": 105.008,
+  "lock_wait_seconds": 0.0,
+  "scenes": [
+    "translation",
+    "rotation"
+  ],
+  "attempts_per_scene": 2,
+  "seconds_per_window": 20.0,
+  "detector": "opencv",
+  "observe_only": false,
+  "attempts_total": 4,
+  "attempts_ok": 4,
+  "scores": {
+    "translation_1": {
+      "scene": "translation",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 174,
+      "hits": 146,
+      "accuracy_percent": 83.9080459770115,
+      "dps": 72.5138228552253,
+      "off_target": 0,
+      "test_seconds": 20.134092267000007
+    },
+    "translation_2": {
+      "scene": "translation",
+      "attempt": 2,
+      "status": "ok",
+      "shots": 175,
+      "hits": 151,
+      "accuracy_percent": 86.28571428571429,
+      "dps": 75.00393989859893,
+      "off_target": 0,
+      "test_seconds": 20.132275744999987
+    },
+    "rotation_1": {
+      "scene": "rotation",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 146,
+      "hits": 83,
+      "accuracy_percent": 56.84931506849315,
+      "dps": 41.22013672056544,
+      "off_target": 0,
+      "test_seconds": 20.13578959300003
+    },
+    "rotation_2": {
+      "scene": "rotation",
+      "attempt": 2,
+      "status": "ok",
+      "shots": 143,
+      "hits": 82,
+      "accuracy_percent": 57.34265734265734,
+      "dps": 40.75891038072773,
+      "off_target": 0,
+      "test_seconds": 20.118300326000014
+    }
+  },
+  "training_restarts": [],
+  "failures": [],
+  "cleanup_killed": [],
+  "process_returns": {
+    "gt_logger@44487": 0,
+    "simulator@44488": -6,
+    "training@44581": 0
+  },
+  "notes": [
+    "simulator exited with SIGABRT during shutdown; scores were exported before this and are unaffected (known Daedalus shutdown behaviour)"
+  ],
+  "artifacts": {
+    "run_json": "/home/minsu/RM/r19_final/opencv_motion/run.json",
+    "gt_jsonl": "/home/minsu/RM/r19_final/opencv_motion/gt.jsonl",
+    "panel_pngs": [
+      "/home/minsu/RM/r19_final/opencv_motion/translation_1_panel.png",
+      "/home/minsu/RM/r19_final/opencv_motion/translation_2_panel.png",
+      "/home/minsu/RM/r19_final/opencv_motion/rotation_1_panel.png",
+      "/home/minsu/RM/r19_final/opencv_motion/rotation_2_panel.png"
+    ],
+    "scores_jsons": [
+      "/home/minsu/RM/r19_final/opencv_motion/translation_1_scores.json",
+      "/home/minsu/RM/r19_final/opencv_motion/translation_2_scores.json",
+      "/home/minsu/RM/r19_final/opencv_motion/rotation_1_scores.json",
+      "/home/minsu/RM/r19_final/opencv_motion/rotation_2_scores.json"
+    ]
+  }
+}
