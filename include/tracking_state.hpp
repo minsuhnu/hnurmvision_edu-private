@@ -41,6 +41,10 @@ struct PnpCorrespondence {
 struct PnpOptions {
   // 像素 RMSE 上限；不设置时只计算残差。
   std::optional<double> max_reprojection_rmse_px;
+  // 额外把 SOLVEPNP_ITERATIVE 的解并入候选集（默认关，行为与旧实现一致）。
+  // 蒙特卡洛实验（experiments/pose_compare）显示：距离精度 IPPE/迭代法等价，
+  // 差距在斜视板 yaw 的二义性，需要"并集 + 时序支解累积"才能压下来。
+  bool include_iterative = false;
 };
 
 struct PnpInput {
@@ -93,6 +97,16 @@ struct PnpResult {
   std::optional<double> translation_difference_m;
   std::optional<double> reprojection_rmse_difference_px;
   std::string error;
+};
+
+// PnP 支解（IPPE 双解的镜像二义性）的时序状态：两条参考姿态 + 泄漏积分证据。
+// 单帧证据只有 ~60–90% 正确，多帧累积后错误率指数下降（见 experiments/pose_compare）。
+struct PnpBranchState {
+  bool initialized = false;
+  cv::Matx33d reference[2] = {cv::Matx33d::eye(), cv::Matx33d::eye()};
+  double score = 0.0;   // >0 偏向 reference[0]
+  double decay = 0.85;  // 每帧衰减
+  double limit = 4.0;   // 证据饱和
 };
 
 struct PnpPose {
@@ -173,6 +187,10 @@ struct TrackingParameters {
   // 换板瞬间云台要重新到位（4.5 m 上 0.3 m 的跳变 ≈ 26 ms），提前 30 ms 换板可以
   // 让到位在换板时已经完成，把原来丢掉的 1-2 帧开火捡回来。
   double aim_slot_lookahead_s = 0.030;
+  // PnP 支解联合选解（IPPE 双解 + 迭代解 + 时序支解证据累积）。默认关。
+  bool pnp_joint_selection = false;
+  double pnp_branch_margin_px = 2.0;   // 连续支解比最优差多少以内仍然优先
+  double pnp_branch_switch_margin = 0.5;
   // 旋转靶开火朝向门控：命中时刻预测朝向 n·(-u) 低于该值不开火（0=不门控）。
   double fire_min_facing = 0.0;
   std::array<std::optional<LightbarModel>, 2> models;
@@ -224,6 +242,8 @@ struct TrackingState {
   // 整车旋转估计连续有效的帧数。用于区分"真的在转"（旋转靶：连续几十帧有效）和
   // "单帧误判"（平移/静止靶：偶发 1-3 帧有效），据此决定目标滤波器是否旁路。
   int rotation_streak = 0;
+  // PnP 镜像支解的时序状态（见 PnpBranchState）。
+  PnpBranchState pnp_branch;
   // 上一帧选中的槽位（选板迟滞用）：两块板交替"最正对"时不让瞄点每帧跳 0.3 m。
   int aim_slot = -1;
   bool mesh_refinement_used = false;

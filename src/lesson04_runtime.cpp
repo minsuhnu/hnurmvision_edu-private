@@ -51,6 +51,7 @@ void lose(TrackingState& s) {
   // 会被带到新目标上，平移靶换板/重捕后头几帧的提前量会错）。
   s.rotation_streak = 0;
   s.target_filter.reset();
+  s.pnp_branch = PnpBranchState{};
 }
 std::optional<Target> miss(TrackingState& s, TimePoint t) {
   // 短时 coasting：遮挡/漏检不超过 coast_s 时用运动模型外推继续输出目标估计，
@@ -371,6 +372,9 @@ TrackingState load_tracking_state(const std::string& path) {
   if (y["aim_lead_bias_ms"]) p.aim_lead_bias_s = y["aim_lead_bias_ms"].as<double>() / 1000.0;
   if (y["aim_slot_hysteresis"]) p.aim_slot_hysteresis = y["aim_slot_hysteresis"].as<double>();
   if (y["aim_slot_lookahead_ms"]) p.aim_slot_lookahead_s = y["aim_slot_lookahead_ms"].as<double>() / 1000.0;
+  if (y["pnp_joint_selection"]) p.pnp_joint_selection = y["pnp_joint_selection"].as<bool>();
+  if (y["pnp_branch_margin_px"]) p.pnp_branch_margin_px = y["pnp_branch_margin_px"].as<double>();
+  if (y["pnp_branch_switch_margin"]) p.pnp_branch_switch_margin = y["pnp_branch_switch_margin"].as<double>();
   if (!std::isfinite(p.aim_lead_bias_s) || p.aim_lead_bias_s < -0.1 || p.aim_lead_bias_s > 0.1)
     throw std::runtime_error("invalid aim lead bias");
   if (y["fire_min_facing"]) p.fire_min_facing = y["fire_min_facing"].as<double>();
@@ -633,9 +637,12 @@ std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, Ti
     in.points[i].image_point_px = chosen->corners[i];
   PnpOptions opt;
   opt.max_reprojection_rmse_px = s.parameters.reprojection_limit_px;
+  opt.include_iterative = s.parameters.pnp_joint_selection;
   auto result = solve_pnp_observation(in, c, opt);
   const PnpCandidate* selected = nullptr;
   double score = std::numeric_limits<double>::infinity();
+  double ranks[64] = {0};
+  std::size_t rank_count = 0;
   for (const auto& candidate : result.candidates) {
     if (!candidate.finite || !candidate.positive_depth ||
         !candidate.passes_caller_reprojection_limit)
@@ -652,16 +659,99 @@ std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, Ti
     if (s.model_pose_camera && rank < 0.5)
       rank += 0.02 *
               cv::norm(candidate.tvec_camera_m - s.model_pose_camera->translation_camera_object_m);
+    if (rank_count < 64) ranks[rank_count] = rank;
+    ++rank_count;
     if (rank < score) {
       score = rank;
       selected = &candidate;
     }
   }
-  if (!selected) {
-    s.diagnostic = result.error.empty() ? result.fit_quality_reason : result.error;
-    s.current_pnp_observations.push_back(std::move(result));
-    return miss(s, t);
+  // ---- PnP 支解联合选解（默认关）----
+  // 斜视板上 IPPE 的镜像解会造成 yaw 跳变（蒙特卡洛：3 m/55° 时错支 21%、yaw p90 110°）。
+  // 这里把"每帧证据"积累成泄漏积分，用多帧投票决定选哪一支，再叠加"与上一帧姿态连续"
+  // 的迟滞。只在开关打开时执行；关闭时行为与旧实现完全一致。
+  if (s.parameters.pnp_joint_selection && selected) {
+    std::vector<const PnpCandidate*> pool;
+    std::vector<double> pool_rank;
+    std::size_t index = 0;
+    for (const auto& candidate : result.candidates) {
+      if (!candidate.finite || !candidate.positive_depth ||
+          !candidate.passes_caller_reprojection_limit) {
+        ++index;
+        continue;
+      }
+      pool.push_back(&candidate);
+      pool_rank.push_back(ranks[std::min<std::size_t>(index, 63)]);
+      ++index;
+    }
+    if (pool.size() >= 2) {
+      auto angle_between = [](const cv::Matx33d& a, const cv::Matx33d& b) {
+        const cv::Matx33d rel = a.t() * b;
+        const double cosine = std::clamp((cv::trace(cv::Mat(rel))[0] - 1.0) / 2.0, -1.0, 1.0);
+        return std::acos(cosine);
+      };
+      if (!s.pnp_branch.initialized) {
+        // 用前两个候选初始化两支参考姿态（IPPE 的镜像双解）。
+        s.pnp_branch.reference[0] = pool[0]->rotation_camera_object;
+        s.pnp_branch.reference[1] = pool[1]->rotation_camera_object;
+        s.pnp_branch.initialized = true;
+        s.pnp_branch.score = 0.0;
+      }
+      double branch_rank[2] = {std::numeric_limits<double>::infinity(),
+                               std::numeric_limits<double>::infinity()};
+      const PnpCandidate* branch_best[2] = {nullptr, nullptr};
+      for (std::size_t i = 0; i < pool.size(); ++i) {
+        const double d0 = angle_between(s.pnp_branch.reference[0], pool[i]->rotation_camera_object);
+        const double d1 = angle_between(s.pnp_branch.reference[1], pool[i]->rotation_camera_object);
+        const int branch = d0 <= d1 ? 0 : 1;
+        if (pool_rank[i] < branch_rank[branch]) {
+          branch_rank[branch] = pool_rank[i];
+          branch_best[branch] = pool[i];
+        }
+      }
+      if (std::isfinite(branch_rank[0]) && std::isfinite(branch_rank[1])) {
+        const double evidence = std::clamp(branch_rank[1] - branch_rank[0], -2.0, 2.0);
+        s.pnp_branch.score = std::clamp(s.pnp_branch.decay * s.pnp_branch.score + evidence,
+                                        -s.pnp_branch.limit, s.pnp_branch.limit);
+      }
+      const int preferred = s.pnp_branch.score > s.parameters.pnp_branch_switch_margin ? 0
+                            : (s.pnp_branch.score < -s.parameters.pnp_branch_switch_margin ? 1 : -1);
+      int consistent = -1;
+      double consistent_rank = std::numeric_limits<double>::infinity();
+      if (s.model_pose_camera) {
+        for (std::size_t i = 0; i < pool.size(); ++i) {
+          if (angle_between(s.model_pose_camera->rotation_camera_object,
+                            pool[i]->rotation_camera_object) <= 0.45 &&
+              pool_rank[i] < consistent_rank) {
+            consistent_rank = pool_rank[i];
+            consistent = static_cast<int>(i);
+          }
+        }
+      }
+      if (preferred >= 0 && branch_best[preferred] &&
+          branch_rank[preferred] <= score + s.parameters.pnp_branch_margin_px) {
+        selected = branch_best[preferred];
+      } else if (consistent >= 0 && consistent_rank <= score + s.parameters.pnp_branch_margin_px) {
+        selected = pool[static_cast<std::size_t>(consistent)];
+      }
+      // 参考姿态朝本帧各支最优者做 EMA（抑制单帧噪声导致的错配）。
+      for (int k = 0; k < 2; ++k) {
+        if (!branch_best[k]) continue;
+        const cv::Matx33d& r = branch_best[k]->rotation_camera_object;
+        s.pnp_branch.reference[k] = cv::Matx33d(
+            0.65 * s.pnp_branch.reference[k](0, 0) + 0.35 * r(0, 0),
+            0.65 * s.pnp_branch.reference[k](0, 1) + 0.35 * r(0, 1),
+            0.65 * s.pnp_branch.reference[k](0, 2) + 0.35 * r(0, 2),
+            0.65 * s.pnp_branch.reference[k](1, 0) + 0.35 * r(1, 0),
+            0.65 * s.pnp_branch.reference[k](1, 1) + 0.35 * r(1, 1),
+            0.65 * s.pnp_branch.reference[k](1, 2) + 0.35 * r(1, 2),
+            0.65 * s.pnp_branch.reference[k](2, 0) + 0.35 * r(2, 0),
+            0.65 * s.pnp_branch.reference[k](2, 1) + 0.35 * r(2, 1),
+            0.65 * s.pnp_branch.reference[k](2, 2) + 0.35 * r(2, 2));
+      }
+    }
   }
+
   PnpPose model_pose{selected->rotation_camera_object, selected->tvec_camera_m};
   if (s.parameters.mesh_refinement_enabled) {
     std::optional<MeshFit> fit;

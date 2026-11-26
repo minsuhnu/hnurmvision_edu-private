@@ -166,6 +166,12 @@ aim_slot_hysteresis: 0.10
 # 实测 30 ms 反而更差（旋转 59.7/60.9% -> 56.7/56.2%，打车身从 5-8 发涨到 14-16 发）：
 # 提前换板会让命中时刻仍然偏斜的板被选中，反倒丢命中。默认 0（旧行为）。
 aim_slot_lookahead_ms: 0.0
+# PnP 支解联合选解（IPPE 双解 + 迭代解 + 多帧支解证据累积）。默认关：
+# 蒙特卡洛显示斜视板上能把错支率从 19-22% 压到 2-3%、yaw_p90 从 61-140 度压到 1.6-5.6 度，
+# 但闭环收益需要 A/B 确认（见 experiments/pose_compare/README.md）。
+pnp_joint_selection: false
+pnp_branch_margin_px: 2.0
+pnp_branch_switch_margin: 0.5
 
 # 旋转靶开火朝向门控：命中时刻预测朝向 n·(-u) 低于该值不开火（0 = 不门控）。
 # 侧向/背向命中会被仿真器判成车身命中（不记伤害），因此只对正对板开火。
