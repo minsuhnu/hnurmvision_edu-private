@@ -120,7 +120,7 @@ coast_rotation_ms: 120
 # 降到厘米级（实测命中率 66% -> 97%）。
 target_filter:
   lateral_sigma_mm: 20      # 横向测量噪声（1σ）
-  depth_sigma_mm: 350       # 沿视线方向的测量噪声（1σ，单目深度）
+  depth_sigma_mm: 350
   accel_psd: 3.0            # 过程噪声谱密度（m²/s³），覆盖 1–2 m/s² 机动
   max_gap_ms: 300           # 超过该间隔视为重新捕获
   lateral_outlier_mm: 80    # 横向新息超过该值视为坏观测（只预测不更新）
