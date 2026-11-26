@@ -623,6 +623,9 @@ std::optional<TargetMotion> MotionBank::estimate() {
       best_index = static_cast<int>(index);
     }
   }
+  // 注意：曾把"保持已选模型"的阈值放宽到 1.6×max_error 并去掉 0.8 相对改进要求，
+  // 平移靶 4 次尝试均值反而从 69.0% 掉到 66.2%（模型在"可用/不可用"边界附近
+  // 的抖动被压住，但更容易长期停在拟合不好的模型上），已回退。
   const auto current_index = static_cast<std::size_t>(previous_kind_);
   if (current_index > 0 && current_index < kinds.size() && available_[current_index] &&
       error_[current_index] <= config_.max_error_m &&

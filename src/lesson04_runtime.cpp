@@ -456,6 +456,30 @@ TrackingState load_tracking_state(const std::string& path) {
     }
   }
   s.rotation_estimator.configure(s.parameters.rotation);
+  {
+    TargetFilterParameters filter;
+    double lateral_mm = 20.0, depth_mm = 350.0, outlier_mm = 80.0, gap_ms = 300.0;
+    double accel = 3.0;
+    if (const auto node = y["target_filter"]) {
+      lateral_mm = node["lateral_sigma_mm"].as<double>(lateral_mm);
+      depth_mm = node["depth_sigma_mm"].as<double>(depth_mm);
+      accel = node["accel_psd"].as<double>(accel);
+      gap_ms = node["max_gap_ms"].as<double>(gap_ms);
+      outlier_mm = node["lateral_outlier_mm"].as<double>(outlier_mm);
+    }
+    filter.lateral_sigma_m = lateral_mm / 1000.0;
+    filter.depth_sigma_m = depth_mm / 1000.0;
+    filter.accel_psd = accel;
+    filter.max_gap_s = gap_ms / 1000.0;
+    filter.lateral_outlier_m = outlier_mm / 1000.0;
+    const bool finite = std::isfinite(filter.lateral_sigma_m) && filter.lateral_sigma_m > 0 &&
+                        std::isfinite(filter.depth_sigma_m) && filter.depth_sigma_m > 0 &&
+                        std::isfinite(filter.accel_psd) && filter.accel_psd >= 0 &&
+                        std::isfinite(filter.max_gap_s) && filter.max_gap_s > 0 &&
+                        std::isfinite(filter.lateral_outlier_m) && filter.lateral_outlier_m >= 0;
+    if (!finite) throw std::runtime_error("invalid target_filter configuration");
+    s.target_filter.configure(filter);
+  }
   std::fprintf(stderr,
                "[tracking] rotation_model enabled=%d window=%.2fs min_window=%.2fs samples=%d "
                "radius=%.3f rate=[%.2f,%.2f] phase_res=%.3f span=%.3f\n",
@@ -713,6 +737,29 @@ std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, Ti
       s.target && s.target->rotation.valid ? steady_seconds(t) - s.target->rotation.anchor_t : 0.0;
   const int rotation_slot =
       s.target ? match_rotation_slot(s.target->rotation, next.position, rotation_dt, 0.12) : -1;
+  // ---- 目标位置/速度滤波 ----
+  // 单目深度噪声（±0.35 m）远大于横向噪声（±2 cm）：不滤波时 80 ms 差分速度会被
+  // 放大成 1–3 m/s 的伪速度，0.24 s 提前量直接错 0.2–0.5 m（平移靶两次尝试相差
+  // 30 个百分点的直接原因之一）。旋转靶的换板由整车模型接管：匹配到换板槽位时
+  // 重置滤波器，避免它把 0.2–0.4 m 的换板跳变平滑掉。
+  static const bool filter_enabled = [] {
+    const char* value = std::getenv("RM_TARGET_FILTER");
+    return value == nullptr || std::atoi(value) != 0;
+  }();
+  if (!filter_enabled) {
+    // A/B 开关：关掉滤波器时保持旧的"原始观测 + 短窗差分速度"链路。
+  } else if (rotation_slot >= 0) {
+    s.target_filter.reset();
+    s.target_filter.update(next.position, steady_seconds(t));
+  } else {
+    s.target_filter.update(next.position, steady_seconds(t));
+    if (s.target_filter.valid()) {
+      next.position = s.target_filter.position();
+      next.velocity = s.target_filter.velocity();
+      s.velocity_valid = next.velocity.allFinite() &&
+                         next.velocity.norm() <= s.parameters.max_speed_mps;
+    }
+  }
   MotionObservation observation;
   observation.t = std::chrono::duration<double>(t.time_since_epoch()).count();
   observation.position = next.position;

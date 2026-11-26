@@ -13,6 +13,7 @@
 | 3 | 改进位姿解算 | ① IPPE 双候选 + 安装先验（法线水平、板面 15°）+ 时序候选；② 标定并修正 32 mm 竖直偏置（3 m/6 m 弹着点一致，p10–p90 < 1 mm）；③ 单测覆盖 PnP 候选/重投影；④ IPPE vs 迭代法同帧对照未做 | 报告 §1.3、`test/lesson04_pnp_test.cpp` | 偏置已复现；IPPE/迭代对照证据不足 |
 | 4 | 旋转目标整车建模 | ① 新模块 `rotation_model`：转轴/半径/角速度/相位估计（方位角域 + 角速度网格搜索 + 截尾 LS，抗 ±0.35 m 距离噪声与 30% 伪观测）；② 四槽位预测 + 命中时刻最正对选板（0.10 迟滞）；③ 换板由 `rotation_slot` 匹配豁免重捕；④ 离线复算工具 `round13_replay_rotation`；⑤ 旋转靶 DPS 22.4→35–40、命中率 29%→55–65%（最好一次 65.3%） | `test/rotation_model_test.cpp`（合成真值 + 30% 伪观测 + 静止/平移负样本）、报告 §2.3/§3 | 已复现（模型有效率 44–67%，见 §5） |
 | 5 | 弹道与延迟补偿 | ① 指令"算完即发"（省最多一整帧）；② 竖直偏置；③ 距离 EMA；④ 二次阻力弹道保留可配（仿真无阻力，默认关闭）；⑤ 弹速取反馈值 | `src/main.cpp`、`include/ballistics.hpp` | 有改善（延迟项无单独 A/B，证据不足） |
+| 6b | 目标状态估计（Round 16） | 各向异性测量噪声的恒速卡尔曼（R = σ深度²uuᵀ + σ横向²(I−uuᵀ)）+ 横向野值门控；把"单目深度噪声被当成速度"（p99 5.9 m/s）压掉，平移靶 66%→97% | `src/target_filter.cpp`、`configs/lesson05_tracking.yaml`（target_filter 段）、报告 §6.6 | 已复现（两次尝试 97.25/97.27%） |
 | 6 | 系统性能与稳定性 | ① 空检率 35%→5%（离线）/0.15%（闭环）；② ROI 兜底替代全局低阈值，避免 0.5 m 伪观测；③ OpenCV 线处理 p50 14–18 ms、60 fps 全链路；④ TensorRT/OpenVINO 未做 | 报告 §2.2/§4、`aim.jsonl` | 有改善；推理加速未做 |
 | 7 | 优化程序结构 | ① 估计器独立成 `include/rotation_model.hpp` + `src/rotation_model.cpp`，可单测、可离线复算；② 检测策略 `DetectionOptions` 进 YAML（`detection.max_bar_ratio`），env 可回退；③ 新增 `rotation_model:`/`aim_vertical_bias_mm`/`fire_min_facing` 配置；④ 三个离线归因工具 | `CMakeLists.txt`、`configs/*.yaml`、`experiments/round13/` | 已复现 |
 

@@ -79,8 +79,12 @@ class MotionBank {
     bool enabled = true;
     double validation_horizon_s = 0.20;  // 用多久以前的数据预测当前
     double history_s = 1.6;              // 最长历史
-    double sinusoid_window_s = 1.1;      // 正弦拟合窗
-    double quadratic_window_s = 0.20;
+    // 平移靶（3.14 s 周期的正弦）上 1.1 s 窗只覆盖 1/3 周期，正弦拟合的相位/幅值
+    // 约束太弱，模型库里 73% 的帧都退化成匀速外推，0.24 s 提前量因此留下 6–15 cm
+    // 的横向误差。加长到 2.0 s（覆盖 2/3 周期）并把二次模型窗从 0.20 s 放到 0.35 s
+    // （对 1 m/s 峰值、2 m/s² 加速度的往复运动，二次外推的截断误差 < 1 cm）。
+    double sinusoid_window_s = 2.0;      // 正弦拟合窗
+    double quadratic_window_s = 0.35;
     double linear_window_s = 0.10;
     double turret_window_s = 0.65;
     bool turret_enabled = false;         // 整车旋转模型（当前仿真上不优于局部分段预测，默认关闭）
@@ -90,8 +94,8 @@ class MotionBank {
     double switch_gate_m = 0.12;         // 板间跳变阈值（与跟踪层一致）
     // 只有"匹配提前量验证误差"低于该值、且明显优于匀速外推的高阶模型才会被采用；
     // 否则一律回退匀速外推（等价旧实现）。这是把"模型可能变差"的风险关掉的关键闸门。
-    double max_error_m = 0.06;
-    double linear_improvement = 0.75;    // 高阶模型误差需低于匀速的该比例
+    double max_error_m = 0.08;
+    double linear_improvement = 0.80;    // 高阶模型误差需低于匀速的该比例
     // 弹道距离平滑：实测对旋转靶是负向（引入 ~0.2° 俯仰系统偏移，吃掉 0.4° 的
     // 到位容差），因此默认关闭；保留开关供 A/B。
     bool smooth_range = false;

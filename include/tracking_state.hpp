@@ -1,6 +1,7 @@
 #pragma once
 
 #include "motion_predictor.hpp"
+#include "target_filter.hpp"
 #include "types.hpp"
 
 #include <array>
@@ -202,6 +203,10 @@ struct TrackingState {
   // 拟合不通过时若立刻退回"位置+速度"链路，俯仰/距离会在 0.35 m 噪声上跳一下，
   // 开火门控随即失败；这里在估计短暂失效时沿用最近一次有效结果（相位按 ω 外推）。
   RotationEstimate last_rotation;
+  // 目标位置/速度滤波（各向异性测量噪声的恒速卡尔曼）。旋转靶由整车模型接管，
+  // 这里只用于静止/平移；旋转模型匹配到换板槽位时重置滤波器，避免它把换板的
+  // 0.2–0.4 m 跳变平滑掉。
+  TargetFilter target_filter;
   // 上一帧选中的槽位（选板迟滞用）：两块板交替"最正对"时不让瞄点每帧跳 0.3 m。
   int aim_slot = -1;
   bool mesh_refinement_used = false;

@@ -130,14 +130,14 @@ void RotationEstimator::recompute() {
     sum_range += range;
     ++count;
   }
-  if (count < static_cast<int>(samples_.size() / 2)) { last_reason_ = "fail count %d/%zu\n"; ROT_DBG("fail count %d/%zu\n", count, samples_.size()); return; }
+  if (count < static_cast<int>(samples_.size() / 2)) { last_reason_ = "few_samples"; ROT_DBG("fail count %d/%zu\n", count, samples_.size()); return; }
   const double norm = std::hypot(sum_x, sum_y);
   if (!(norm > 1e-6)) return;
   RotationEstimate estimate;
   estimate.los = Eigen::Vector3d(sum_x / norm, sum_y / norm, 0.0);
   estimate.lateral = perpendicular(estimate.los);
   const double mean_range = sum_range / count;
-  if (!(mean_range > 0.5) || !std::isfinite(mean_range)) { last_reason_ = "fail range\n"; ROT_DBG("fail range\n"); return; }
+  if (!(mean_range > 0.5) || !std::isfinite(mean_range)) { last_reason_ = "bad_range"; ROT_DBG("fail range\n"); return; }
   double radius = std::clamp(p.nominal_radius, p.radius_min, p.radius_max);
   if (previous && previous->valid) radius = previous->radius;
 
@@ -160,7 +160,7 @@ void RotationEstimator::recompute() {
     const double sine = std::clamp(delta * depth / radius, -1.0, 1.0);
     phases.push_back({s.t, std::asin(sine), lateral, depth, s.position.z(), s.position});
   }
-  if (phases.size() < static_cast<std::size_t>(std::max(6, p.min_samples / 2))) { last_reason_ = "fail phases %zu\n"; ROT_DBG("fail phases %zu\n", phases.size()); return; }
+  if (phases.size() < static_cast<std::size_t>(std::max(6, p.min_samples / 2))) { last_reason_ = "few_phases"; ROT_DBG("fail phases %zu\n", phases.size()); return; }
 
   // ---- 3) 相位展开 + 粗角速度：折叠差分在 17 ms 帧间隔上被 PnP 横向噪声
   // （~1 cm → 0.05 rad）放大成 ±3 rad/s，直接取中位数会把分支展开错。这里对
@@ -233,7 +233,7 @@ void RotationEstimator::recompute() {
     }
   }
   if (!std::isfinite(best_candidate) || !std::isfinite(best_score)) {
-    last_reason_ = "fail candidate search n=%zu accepted=%d best_res=%.3f span=%.2f\n"; ROT_DBG("fail candidate search n=%zu accepted=%d best_res=%.3f span=%.2f\n", phases.size(),
+    last_reason_ = "no_candidate"; ROT_DBG("fail candidate search n=%zu accepted=%d best_res=%.3f span=%.2f\n", phases.size(),
             accepted_candidates, best_rejected, phase_span);
     return;
   }
@@ -264,7 +264,7 @@ void RotationEstimator::recompute() {
     phase0 = (sum_phi - omega * sum_t) / weight;
     if (!std::isfinite(omega) || !std::isfinite(phase0)) return;
     if (std::abs(omega) < p.min_rate || std::abs(omega) > p.max_rate) {
-      last_reason_ = "fail omega %.3f\n"; ROT_DBG("fail omega %.3f\n", omega);
+      last_reason_ = "omega_range"; ROT_DBG("fail omega %.3f\n", omega);
       return;
     }
     double sq = 0;
@@ -303,15 +303,15 @@ void RotationEstimator::recompute() {
   }
   const double lateral_residual = max_lateral - min_lateral;
   if (phase_residual > p.max_phase_residual_rad) {
-    last_reason_ = "fail phase_res %.3f\n"; ROT_DBG("fail phase_res %.3f\n", phase_residual);
+    last_reason_ = "phase_residual"; ROT_DBG("fail phase_res %.3f\n", phase_residual);
     return;
   }
   if (lateral_residual < p.min_lateral_span_m) {
-    last_reason_ = "fail span %.3f\n"; ROT_DBG("fail span %.3f\n", lateral_residual);
+    last_reason_ = "lateral_span"; ROT_DBG("fail span %.3f\n", lateral_residual);
     return;
   }
   if (max_abs_lateral > radius * 1.25) {
-    last_reason_ = "fail amplitude %.3f\n"; ROT_DBG("fail amplitude %.3f\n", max_abs_lateral);
+    last_reason_ = "lateral_amplitude"; ROT_DBG("fail amplitude %.3f\n", max_abs_lateral);
     return;
   }
   // ---- 5) 转轴位置：中心 = 板心 - R*(方向偏移) 的均值；同时给出各槽位高度 ----
@@ -385,10 +385,14 @@ void RotationEstimator::recompute() {
 }
 
 std::string RotationEstimator::debug_string() const {
-  char buffer[192];
+  char buffer[192] = {0};
   if (!current_ || !current_->valid) {
-    std::snprintf(buffer, sizeof(buffer), "rot:-/%zu/%s", samples_.size(),
-                  last_reason_.empty() ? "-" : last_reason_.c_str());
+    std::string reason = last_reason_.empty() ? "-" : last_reason_;
+    // JSON 日志里不能出现控制字符（换行会把一行 JSON 拆断，后续分析工具只能解析到
+    // 第一段）。这里统一替换成空格。
+    for (char& c : reason)
+      if (static_cast<unsigned char>(c) < 0x20 || c == '"' || c == '\\') c = ' ';
+    std::snprintf(buffer, sizeof(buffer), "rot:-/%zu/%s", samples_.size(), reason.c_str());
     return buffer;
   }
   std::snprintf(buffer, sizeof(buffer), "rot:%.2f/%.3f/%d/%zu", current_->omega,
