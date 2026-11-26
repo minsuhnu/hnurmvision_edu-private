@@ -699,6 +699,18 @@ std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, Ti
         s.pnp_branch.reference[1] = pool[1]->rotation_camera_object;
         s.pnp_branch.initialized = true;
         s.pnp_branch.score = 0.0;
+      } else {
+        // 换板检测：旋转靶每 0.785 s 换一块板，换板后"上一帧姿态"属于另一块板，
+        // 两支参考姿态都失效。若本帧最优候选与两支参考都相差 > 60°，说明换了板，
+        // 重新用当前候选初始化两支参考（否则时序迟滞会把选解锁在旧板的错支上，
+        // 实测旋转靶 59.1% -> 53.5%）。
+        const double d0 = angle_between(s.pnp_branch.reference[0], pool[0]->rotation_camera_object);
+        const double d1 = angle_between(s.pnp_branch.reference[1], pool[0]->rotation_camera_object);
+        if (std::min(d0, d1) > 1.05) {
+          s.pnp_branch.reference[0] = pool[0]->rotation_camera_object;
+          s.pnp_branch.reference[1] = pool[pool.size() >= 2 ? 1 : 0]->rotation_camera_object;
+          s.pnp_branch.score = 0.0;
+        }
       }
       double branch_rank[2] = {std::numeric_limits<double>::infinity(),
                                std::numeric_limits<double>::infinity()};
