@@ -21,6 +21,9 @@ detection:
   # true = 打开，剖面太弱/越界/长度异常时自动回退到旧端点。
   # 现场 A/B 可用 RM_LIGHTBAR_SUBPIXEL=0/1 覆盖本项。原理与实测见 docs/lightbar_subpixel.md。
   lightbar_subpixel: false
+  # 粘连灯条再分割（默认关）：>55° 时两条内侧灯条被辉光粘成一块，用更高阈值在块内
+  # 重新二值化再分割。现场 A/B 可用 RM_SPLIT_MERGED=0/1 覆盖。
+  split_merged_bars: false
 
 # 仿真环境下的相机内参
 camera_matrix: [1303.6753236814714, 0.0, 720.0,

@@ -90,6 +90,9 @@ void RealtimeProcessor::run() {
       calibration = calibration_;
     }
     try {
+      // 粘连灯条再分割只在旋转靶（整车模型有效）上启用：静止/平移靶的正面板不会
+      // 产生"两条灯条被辉光粘住"的块，开启反而可能在侧面板上引入伪灯条。
+      training::set_rotation_split_hint(tracking_.target && tracking_.target->rotation.valid);
       result->armors = lesson03_detection(result->input.image);
       // ROI 低阈值兜底：严格检测整帧为空时（旋转靶 ~45° 相位外圈灯条过不了阈值），
       // 只在上一帧锁定板周围的小窗口里重检一次。两个限制都是必要的：

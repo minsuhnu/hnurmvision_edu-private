@@ -9,6 +9,8 @@ namespace training {
 // 设置检测层配对策略（启动时调用一次；未调用时使用默认的"小板优先"策略）。
 void configure_detection(const DetectionOptions& options);
 std::vector<Armor> lesson03_detection(const cv::Mat& image);
+// 运行时提示：只在对"整车旋转模型有效"的目标（旋转靶）时开启粘连灯条再分割。
+void set_rotation_split_hint(bool enabled);
 // ROI 内的低阈值灯条检测（旋转靶 ~45° 相位时外圈灯条过不了严格阈值，整帧丢检；
 // 用跟踪器给出的预测 ROI 做局部低阈值兜底，避免把场地灯带/虚线配成伪装甲）。
 // roi 使用原图坐标；返回的角点已换算回原图坐标。

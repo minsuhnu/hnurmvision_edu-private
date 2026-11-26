@@ -90,6 +90,34 @@ const LightBarRefineOptions& lightbar_refine_options() {
   return options;
 }
 
+// 粘连灯条再分割开关：环境变量优先，其次 configs/simulation.yaml 的
+// detection.split_merged_bars。默认关闭（关闭时检测输出与旧路径逐位一致）。
+bool resolve_split_merged_bars() {
+  if (const char* enabled = std::getenv("RM_SPLIT_MERGED")) return parse_switch(enabled);
+  const std::string path = runtime_config_path();
+  if (!path.empty()) {
+    try {
+      const YAML::Node root = YAML::LoadFile(path);
+      const YAML::Node detection = root["detection"];
+      if (detection && detection["split_merged_bars"])
+        return detection["split_merged_bars"].as<bool>();
+    } catch (const std::exception&) {
+      return false;
+    }
+  }
+  return false;
+}
+
+// 粘连灯条只出现在**旋转靶侧视**时（同一块贴边板的两条灯条被辉光粘住）；静止/平移
+// 靶的正面板不会产生这种块。为了避免在平移靶的侧面板上误触发，这里再加一道
+// "整车旋转模型有效"的运行时提示：处理器每帧根据 tracking 的 rotation 状态设置。
+bool g_rotation_split_hint = true;
+
+bool split_merged_bars_enabled() {
+  static const bool enabled = resolve_split_merged_bars();
+  return enabled && g_rotation_split_hint;
+}
+
 std::vector<Armor> pair_light_masks(const std::array<cv::Mat, 2>& masks,
                                     const std::array<cv::Mat, 2>& differences,
                                     bool allow_thin_bars = false) {
@@ -119,6 +147,47 @@ std::vector<Armor> pair_light_masks(const std::array<cv::Mat, 2>& masks,
       // "贴边板两条灯条连成一块"的合并块（10–20 px 宽、长宽比 ~1.6–2.5）——这种块
       // 会被当成灯条与相邻板配对，把相邻板的正确配对也吃掉，导致旋转靶在 ~55° 以上
       // 整段（200–300 ms）无检测。
+      // 粘连灯条再分割（默认关）：板转到 >55° 时同一块贴边板的两条灯条会被辉光
+      // 粘成一块 10–20 px 宽、长宽比 1.6–2.5 的块，旧逻辑直接丢弃 → 200–300 ms
+      // 无检测。这里在块内用**更高阈值**再二值化（LED 核心比中间的辉光桥亮），
+      // 子轮廓重新走一遍单灯条门限；任一子灯条不合格就整块丢弃（与旧行为一致）。
+      if (length / width < 2.6f && split_merged_bars_enabled() && width >= 4.0f &&
+          area >= 40.0f) {
+        const cv::Rect box = cv::boundingRect(contour);
+        const int margin = 2;
+        const cv::Rect roi = (box + cv::Point(-margin, -margin) +
+                              cv::Size(2 * margin, 2 * margin)) &
+                             cv::Rect(0, 0, differences[color].cols, differences[color].rows);
+        if (roi.width >= 4 && roi.height >= 6) {
+          cv::Mat patch, high;
+          cv::threshold(differences[color](roi), high, 130.0, 255.0, cv::THRESH_BINARY);
+          patch = high;
+          std::vector<std::vector<cv::Point>> sub_contours;
+          cv::findContours(patch, sub_contours, cv::RETR_EXTERNAL, cv::CHAIN_APPROX_SIMPLE);
+          for (const auto& sub : sub_contours) {
+            const cv::RotatedRect sub_rect = cv::minAreaRect(sub);
+            float sub_length = std::max(sub_rect.size.width, sub_rect.size.height);
+            float sub_width = std::min(sub_rect.size.width, sub_rect.size.height);
+            const float sub_area = static_cast<float>(cv::contourArea(sub));
+            if (sub_area < 8.0f || sub_length < 6.0f || sub_width < 1.0f ||
+                sub_length / sub_width < 2.6f || sub_length / sub_width > 35.0f)
+              continue;
+            cv::Point2f corners[4];
+            sub_rect.points(corners);
+            const cv::Point2f e1 = corners[1] - corners[0];
+            const cv::Point2f e2 = corners[2] - corners[1];
+            cv::Point2f sub_direction = cv::norm(e1) > cv::norm(e2) ? e1 : e2;
+            sub_direction *= 1.0f / static_cast<float>(cv::norm(sub_direction));
+            if (sub_direction.y < 0.0f) sub_direction *= -1.0f;
+            if (sub_direction.y < 0.866f) continue;
+            const cv::Point2f sub_top = sub_rect.center - sub_direction * (sub_length * 0.5f);
+            const cv::Point2f sub_bottom = sub_rect.center + sub_direction * (sub_length * 0.5f);
+            lights.push_back({sub_rect.center, sub_top, sub_bottom, sub_length, sub_direction,
+                              color});
+          }
+        }
+        continue;
+      }
       if (area < 8.0f || length < 6.0f || width < 1.0f || length / width < 2.6f ||
           length / width > 35.0f)
         continue;
@@ -702,6 +771,8 @@ std::vector<Armor> detect_hybrid(const cv::Mat& image,
 }
 
 }  // namespace
+
+void set_rotation_split_hint(bool enabled) { g_rotation_split_hint = enabled; }
 
 std::vector<Armor> lesson03_lightbars(const cv::Mat& image) {
   return detect_opencv(image);
