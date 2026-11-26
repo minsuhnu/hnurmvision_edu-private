@@ -368,6 +368,9 @@ TrackingState load_tracking_state(const std::string& path) {
     p.rotation = rotation;
   }
   if (y["aim_vertical_bias_mm"]) p.aim_vertical_bias_m = y["aim_vertical_bias_mm"].as<double>() / 1000.0;
+  if (y["aim_lead_bias_ms"]) p.aim_lead_bias_s = y["aim_lead_bias_ms"].as<double>() / 1000.0;
+  if (!std::isfinite(p.aim_lead_bias_s) || p.aim_lead_bias_s < -0.1 || p.aim_lead_bias_s > 0.1)
+    throw std::runtime_error("invalid aim lead bias");
   if (y["fire_min_facing"]) p.fire_min_facing = y["fire_min_facing"].as<double>();
   if (!std::isfinite(p.aim_vertical_bias_m) || std::abs(p.aim_vertical_bias_m) > 0.3)
     throw std::runtime_error("invalid aim vertical bias");

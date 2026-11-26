@@ -164,6 +164,8 @@ struct TrackingParameters {
   // 3 m / 6 m 弹着点都在板心上方 41 mm（两次会话 p10–p90 < 1 mm），把解算目标
   // 下压该值即可把弹着点移回板心，垂直可用余量从 +19 mm/-102 mm 变为 ±62 mm。
   double aim_vertical_bias_m = 0.0;
+  // 提前量整体偏置（秒，正=多给）。标定依据见 lessons/lesson05_aiming.cpp 的注释。
+  double aim_lead_bias_s = 0.0;
   // 旋转靶开火朝向门控：命中时刻预测朝向 n·(-u) 低于该值不开火（0=不门控）。
   double fire_min_facing = 0.0;
   std::array<std::optional<LightbarModel>, 2> models;

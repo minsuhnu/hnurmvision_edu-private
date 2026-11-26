@@ -120,13 +120,17 @@ BallisticSolution solve_ballistic_drag(double speed_mps, double horizontal_m, do
 //   - pitch   : 世界/IMU 参考系下的绝对俯仰角，单位 rad。
 // 验收：仿真器完成静止靶、平移靶任务。
 Command lesson05_aiming(const Target& target, TimePoint timestamp, double bullet_speed,
-                        double extra_lead_s, double vertical_bias_m) {
+                        double extra_lead_s, double vertical_bias_m, double lead_bias_s) {
   Command command;
   const double image_age = std::chrono::duration<double>(Clock::now() - timestamp).count();
+  const double lead_bias = std::isfinite(lead_bias_s) ? lead_bias_s : 0.0;
   const double lead = std::isfinite(extra_lead_s) && extra_lead_s > 0 && extra_lead_s <= 0.2
                           ? extra_lead_s : 0.0;
-  const double dt = image_age + lead;
-  if (timestamp == TimePoint{} || !std::isfinite(dt) || dt < 0 || dt > 0.5 ||
+  const double dt = std::max(0.0, image_age + lead + lead_bias);
+  // 注意：fail-closed 的判据用**原始图像年龄**，而不是加偏置后的 dt——偏置允许
+  // 把 dt 压到 0（提前量矫正），但"时间戳在未来"仍然必须拒绝（旧行为）。
+  if (timestamp == TimePoint{} || !std::isfinite(image_age) || image_age < -0.005 ||
+      !std::isfinite(dt) || dt > 0.5 ||
       !std::isfinite(bullet_speed) || bullet_speed <= 0 ||
       !target.position.allFinite() || !target.velocity.allFinite())
     return command;

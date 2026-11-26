@@ -20,6 +20,10 @@ std::optional<Target> lesson04_tracking(const std::vector<Armor>& armors,
 // 云台到位、击发），用于运动目标的提前量；静止目标不受影响。
 // vertical_bias_m: 解算目标高度的系统偏置（米，正=目标被观测得偏高）。静态靶实测
 // 弹着点在板心上方 41 mm，把它下压即可回到板心（详见 configs/lesson05_tracking.yaml）。
+// lead_bias_s: 提前量偏置（秒）。实测平移靶弹着点相对板心系统性地偏移
+// 0.047 m / (1 m/s)，等价于提前量多给了约 47 ms（图像时间戳早于真实渲染时刻，
+// image_age 被高估）。这里允许把提前量整体修正一个固定值，正=多给。
 Command lesson05_aiming(const Target& target, TimePoint timestamp, double bullet_speed,
-                        double extra_lead_s = 0.0, double vertical_bias_m = 0.0);
+                        double extra_lead_s = 0.0, double vertical_bias_m = 0.0,
+                        double lead_bias_s = 0.0);
 }  // namespace training

@@ -113,6 +113,9 @@ void RealtimeProcessor::run() {
       // 而 4.5 m 旋转靶离不开它（整帧空检 35%→0.15%）。远距离交给 coast 与
       // detect_opencv 内部的全局低阈值兜底。
       const bool roi_recovery_allowed = tracked_range > 0.0 && tracked_range <= 5.0;
+      // 兜底触发条件：严格检测为空 + 已锁定 + 距离 <=5 m + 距上次成功 >35 ms（或不在
+      // TRACKING）。实测"当帧就兜底"能把旋转靶空检率 19%->12%，但多出来的低阈值
+      // 观测会让开火门控更难过（射击数 147->134、DPS 41.2->40.7），已回退。
       if (result->armors.empty() && tracking_.selected && roi_recovery_allowed &&
           recovery_needed && tracking_.phase != TrackPhase::Lost) {
         const auto& corners = tracking_.selected->corners;
@@ -132,7 +135,8 @@ void RealtimeProcessor::run() {
         result->command = lesson05_aiming(*target, result->input.timestamp,
                                           result->input.bullet_speed,
                                           tracking_.parameters.aim_lead_s,
-                                          tracking_.parameters.aim_vertical_bias_m);
+                                          tracking_.parameters.aim_vertical_bias_m,
+                                          tracking_.parameters.aim_lead_bias_s);
         // 指令低通：让云台停在可复现的角度上，"到位"门控才能稳定放行。速度决定强度：
         //   |v| < 0.15 m/s（静止/近静止靶）→ α=0.30，把 PnP 横向噪声引起的
         //     yaw 抖动（实测 0.017 rad，3 m 上 5 cm）压进 0.016 rad 门控容差；
