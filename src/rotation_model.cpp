@@ -293,6 +293,25 @@ void RotationEstimator::recompute() {
   for (char flag : keep) kept += flag ? 1 : 0;
   if (kept < 6) return;
   // 横向偏移必须真的在动（静止靶只剩 ~1 cm 噪声）且不超过半径（几何约束）。
+  // 法线水平方位角跨度（用于拒绝"目标其实没在转"的伪窗口）。用"最大空隙"法算
+  // 圆周跨度，避免 ±π 环绕把跨度算成 2π。
+  std::vector<double> normal_azimuths;
+  for (const auto& sample : samples_) {
+    if (sample.normal.norm() < 0.5) continue;
+    normal_azimuths.push_back(std::atan2(sample.normal.y(), sample.normal.x()));
+  }
+  double normal_azimuth_span = 0.0;
+  if (normal_azimuths.size() >= 3) {
+    std::sort(normal_azimuths.begin(), normal_azimuths.end());
+    double largest_gap = 0.0;
+    for (std::size_t i = 0; i < normal_azimuths.size(); ++i) {
+      const double next = i + 1 < normal_azimuths.size()
+                              ? normal_azimuths[i + 1]
+                              : normal_azimuths[0] + 2.0 * kPi;
+      largest_gap = std::max(largest_gap, next - normal_azimuths[i]);
+    }
+    normal_azimuth_span = std::max(0.0, 2.0 * kPi - largest_gap);
+  }
   double min_lateral = 1e9, max_lateral = -1e9, max_abs_lateral = 0.0;
   for (std::size_t i = 0; i < phases.size(); ++i) {
     if (!keep[i]) continue;
@@ -304,6 +323,12 @@ void RotationEstimator::recompute() {
   const double lateral_residual = max_lateral - min_lateral;
   if (phase_residual > p.max_phase_residual_rad) {
     last_reason_ = "phase_residual"; ROT_DBG("fail phase_res %.3f\n", phase_residual);
+    return;
+  }
+  if (p.min_normal_azimuth_span_deg > 0.0 &&
+      normal_azimuth_span < p.min_normal_azimuth_span_deg * kPi / 180.0) {
+    last_reason_ = "normal_span";
+    ROT_DBG("fail normal span %.1f deg\n", normal_azimuth_span * 180.0 / kPi);
     return;
   }
   if (lateral_residual < p.min_lateral_span_m) {

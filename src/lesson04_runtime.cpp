@@ -964,8 +964,17 @@ std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, Ti
   }
   // 旋转模型匹配成功时用模型的切向速度：换板瞬间 history 里是另一块板的历史，
   // 短窗差分不可信，而圆周运动的切向速度在任何相位都准确。
-  if (rotation_slot >= 0 && s.target && s.target->rotation.valid) {
-    const Eigen::Vector3d model_velocity = s.target->rotation.slot_velocity(rotation_dt, rotation_slot);
+  // 注意：这里刻意不要求 s.target 存在——重捕首帧 lose() 刚把 target 清掉，而整车
+  // 估计（last_rotation 锁存）仍然有效；用模型的切向速度可以让重捕首帧立刻恢复
+  // 速度→开火资格，实测旋转靶每次重捕因此少丢 1–2 帧控制（reacquired 45–63 次/20 s）。
+  const RotationEstimate* rotation_for_velocity = nullptr;
+  if (rotation_slot >= 0) {
+    if (s.target && s.target->rotation.valid) rotation_for_velocity = &s.target->rotation;
+    else if (s.last_rotation.valid) rotation_for_velocity = &s.last_rotation;
+  }
+  if (rotation_for_velocity) {
+    const Eigen::Vector3d model_velocity =
+        rotation_for_velocity->slot_velocity(rotation_dt, rotation_slot);
     if (model_velocity.allFinite() && model_velocity.norm() <= s.parameters.max_speed_mps) {
       next.velocity = model_velocity;
       s.velocity_valid = true;

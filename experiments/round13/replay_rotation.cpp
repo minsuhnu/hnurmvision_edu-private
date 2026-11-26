@@ -22,6 +22,7 @@ int main(int argc, char** argv) {
     if (flag == "--window-ms") parameters.window_s = std::atof(argv[++i]) / 1000.0;
     else if (flag == "--min-window-ms") parameters.min_window_s = std::atof(argv[++i]) / 1000.0;
     else if (flag == "--phase-res") parameters.max_phase_residual_rad = std::atof(argv[++i]);
+    else if (flag == "--normal-span-deg") parameters.min_normal_azimuth_span_deg = std::atof(argv[++i]);
     else if (flag == "--min-span") parameters.min_lateral_span_m = std::atof(argv[++i]);
     else if (flag == "--min-samples") parameters.min_samples = std::atoi(argv[++i]);
     else if (flag == "--print-every") print_every = std::atoi(argv[++i]);

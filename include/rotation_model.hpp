@@ -49,6 +49,11 @@ struct RotationParameters {
   double max_phase_residual_rad = 0.20;  // 相位直线拟合 RMS 上限（含 PnP 横向噪声）
   double min_lateral_span_m = 0.06;      // 窗口内横向偏移范围下限（静止靶不会通过）
   double max_normal_radial_angle_rad = 1.2;  // 法线与径向方向一致性（宽松）
+  // 法线水平方位角跨度下限（度）。整车在转时板法线会扫过几十度（实测旋转靶
+  // p10/p50/p90 = 23/39/68°），平移/静止靶的"法线"几乎不变（p50/p90 = 8.8/12°、静止 0°）。
+  // 用它把"目标其实没在转"的窗口拒掉——实测平移靶上误用整车模型的射击命中率 0–6%
+  // （GT 弹着横向偏 0.56–0.71 m），这是修复该错误的关键判据。0 = 关闭（旧行为）。
+  double min_normal_azimuth_span_deg = 18.0;
 };
 
 // 一次拟合得到的整车状态。anchor 是拟合窗口最后一帧的观测时间（秒，单调时钟）。
