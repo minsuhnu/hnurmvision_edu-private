@@ -641,9 +641,12 @@ std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, Ti
   auto result = solve_pnp_observation(in, c, opt);
   const PnpCandidate* selected = nullptr;
   double score = std::numeric_limits<double>::infinity();
+  // 按"候选下标"记录 rank（含被跳过的候选），供支解联合选解按同一索引取用。
   double ranks[64] = {0};
   std::size_t rank_count = 0;
-  for (const auto& candidate : result.candidates) {
+  for (std::size_t candidate_index = 0; candidate_index < result.candidates.size();
+       ++candidate_index) {
+    const auto& candidate = result.candidates[candidate_index];
     if (!candidate.finite || !candidate.positive_depth ||
         !candidate.passes_caller_reprojection_limit)
       continue;
@@ -659,7 +662,7 @@ std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, Ti
     if (s.model_pose_camera && rank < 0.5)
       rank += 0.02 *
               cv::norm(candidate.tvec_camera_m - s.model_pose_camera->translation_camera_object_m);
-    if (rank_count < 64) ranks[rank_count] = rank;
+    if (candidate_index < 64) ranks[candidate_index] = rank;
     ++rank_count;
     if (rank < score) {
       score = rank;
