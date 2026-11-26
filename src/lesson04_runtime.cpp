@@ -369,6 +369,7 @@ TrackingState load_tracking_state(const std::string& path) {
   }
   if (y["aim_vertical_bias_mm"]) p.aim_vertical_bias_m = y["aim_vertical_bias_mm"].as<double>() / 1000.0;
   if (y["aim_lead_bias_ms"]) p.aim_lead_bias_s = y["aim_lead_bias_ms"].as<double>() / 1000.0;
+  if (y["aim_slot_hysteresis"]) p.aim_slot_hysteresis = y["aim_slot_hysteresis"].as<double>();
   if (!std::isfinite(p.aim_lead_bias_s) || p.aim_lead_bias_s < -0.1 || p.aim_lead_bias_s > 0.1)
     throw std::runtime_error("invalid aim lead bias");
   if (y["fire_min_facing"]) p.fire_min_facing = y["fire_min_facing"].as<double>();
@@ -593,9 +594,11 @@ std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, Ti
     for (const auto& a : armors) {
       if (!valid_armor(a, c))
         continue;
-      if (locked &&
-          (a.large_armor != s.selected->large_armor ||
-           (a.class_id >= 0 && s.selected->class_id >= 0 && a.class_id != s.selected->class_id)))
+      // 关联只要求"大/小"一致，不要求 class_id 一致：神经网络分类器在斜视板上
+      // 会逐帧抖动（small/large 置信度接近时），按 class_id 过滤会让关联反复失败、
+      // 每帧重捕（hybrid 线实测）。板的类型已由比例门限约束，PnP 用哪套尺寸由
+      // 当前候选的 large 标志决定，不需要在这里重复限制。
+      if (locked && a.large_armor != s.selected->large_armor)
         continue;
       const double d = cv::norm(center(a) - anchor);
       if (locked && d > s.parameters.association_gate_px)
@@ -781,7 +784,8 @@ std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, Ti
     double facing_best = -2.0;
     const int best_slot = next.rotation.best_slot(kNominalLead, origin, &facing_best);
     if (previous_slot >= 0 && previous_slot < 4 &&
-        next.rotation.facing(kNominalLead, previous_slot, origin) > facing_best - 0.10) {
+        next.rotation.facing(kNominalLead, previous_slot, origin) >
+            facing_best - s.parameters.aim_slot_hysteresis) {
       next.preferred_slot = previous_slot;
     } else {
       next.preferred_slot = best_slot;

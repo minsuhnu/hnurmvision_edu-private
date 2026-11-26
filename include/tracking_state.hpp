@@ -166,6 +166,9 @@ struct TrackingParameters {
   double aim_vertical_bias_m = 0.0;
   // 提前量整体偏置（秒，正=多给）。标定依据见 lessons/lesson05_aiming.cpp 的注释。
   double aim_lead_bias_s = 0.0;
+  // 选板迟滞：新板要比当前板"明显更正对"才切换（0.10 = 约 6°）。调大 = 换板更少、
+  // 换板瞬间的云台到位损失更少，但有时会打更斜的板。
+  double aim_slot_hysteresis = 0.10;
   // 旋转靶开火朝向门控：命中时刻预测朝向 n·(-u) 低于该值不开火（0=不门控）。
   double fire_min_facing = 0.0;
   std::array<std::optional<LightbarModel>, 2> models;
