@@ -254,7 +254,11 @@ int main(int argc, char** argv) {
                   << training::load_calibration(config).width << "x"
                   << training::load_calibration(config).height << ")" << std::endl;
       }
-      if (backend == "hybrid" || backend == "opencv") lights = training::lesson03_lightbars(current->image);
+      // 灯条预览检测原来无条件跑在主循环的控制路径上（整帧灯条检测 ~2–4 ms），
+      // 但它只被下面的预览分支使用；无窗口（考核默认 display=false）时是纯浪费，
+      // 而且它挡在 processor.submit 之前，直接抬高"解算完成→发布指令"的延迟。
+      if (config.display && (backend == "hybrid" || backend == "opencv"))
+        lights = training::lesson03_lightbars(current->image);
       image_dumper.submit(current->ros_stamp_ns, current->image);
       processor.submit(sequence, *current);
     }
