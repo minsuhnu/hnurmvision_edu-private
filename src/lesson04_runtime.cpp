@@ -43,6 +43,11 @@ void lose(TrackingState& s) {
   s.history.clear();
   s.center_pose_camera.reset();
   s.model_pose_camera.reset();
+  // 关联锚点会优先用"最近一次整车旋转估计"预测板心。估计一旦是错的（例如上一段
+  // 会话/另一个靶留下的残差），投影出的锚点会落到几十像素之外，关联每帧失败 →
+  // 永远停在 DETECTING（实测旋转靶 0 发）。丢失时清掉这个锁存，下一帧退回
+  // "位置+速度"外推，关联即可恢复；估计器自己的样本不受影响。
+  s.last_rotation = RotationEstimate{};
   s.confirmations = 0;
   s.velocity_valid = false;
   s.stable_frames = 0;
@@ -609,10 +614,11 @@ std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, Ti
     for (const auto& a : armors) {
       if (!valid_armor(a, c))
         continue;
-      if (locked &&
-          (a.large_armor != s.selected->large_armor ||
-           (a.class_id >= 0 && s.selected->class_id >= 0 && a.class_id != s.selected->class_id)))
-        continue;
+      // 只按图像距离关联，不再要求"与本帧之前选中的板同类（大/小、class_id）"。
+      // 那个条件在伪配对/误分类下会把**所有**候选都过滤掉：pass 0 关联失败 →
+      // lose，pass 1 又从图像中心选回同类的伪板，下一帧再次全被过滤，形成死锁
+      // （实测旋转靶整段停在 DETECTING、0 发）。板的类型已经由比例门限与
+      // large 拒绝在检测层约束，这里不需要重复限制。
       const double d = cv::norm(center(a) - anchor);
       if (locked && d > s.parameters.association_gate_px)
         continue;
