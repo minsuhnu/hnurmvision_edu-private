@@ -25,8 +25,19 @@ int main(int argc, char** argv) {
     else if (flag == "--normal-span-deg") parameters.min_normal_azimuth_span_deg = std::atof(argv[++i]);
     else if (flag == "--min-span") parameters.min_lateral_span_m = std::atof(argv[++i]);
     else if (flag == "--min-samples") parameters.min_samples = std::atoi(argv[++i]);
+    else if (flag == "--max-gap") parameters.max_gap_s = std::atof(argv[++i]);
+    else if (flag == "--depth-dev") parameters.max_depth_deviation_m = std::atof(argv[++i]);
+    else if (flag == "--lateral-ratio") parameters.phase_max_lateral_ratio = std::atof(argv[++i]);
+    else if (flag == "--outlier-run") parameters.max_lateral_outlier_run = std::atoi(argv[++i]);
+    else if (flag == "--latch") parameters.latch_s = std::atof(argv[++i]);
     else if (flag == "--print-every") print_every = std::atoi(argv[++i]);
   }
+  std::string valid_csv;
+  for (int i = 2; i + 1 < argc; ++i) {
+    if (std::string(argv[i]) == "--valid-csv") valid_csv = argv[++i];
+  }
+  std::FILE* csv = nullptr;
+  if (!valid_csv.empty()) csv = std::fopen(valid_csv.c_str(), "w");
   training::RotationEstimator estimator;
   estimator.configure(parameters);
   std::ifstream input(argv[1]);
@@ -47,6 +58,9 @@ int main(int argc, char** argv) {
     const auto estimate = estimator.estimate();
     const bool ok = estimate && estimate->valid;
     if (ok) ++valid;
+    if (csv != nullptr)
+      std::fprintf(csv, "%.6f %d %.5f\n", t, ok ? 1 : 0,
+                   ok ? estimate->omega : 0.0);
     if (ok && (t - last_print >= 0.25 || t - last_print < 0)) {
       std::printf("t=%.3f valid omega=%.3f radius=%.3f center=(%.3f,%.3f,%.3f) los=(%.2f,%.2f) "
                   "phase=%.3f slots=%d n=%zu phase_res=%.3f span=%.3f\n",
@@ -59,6 +73,7 @@ int main(int argc, char** argv) {
     if (print_every > 0 && (++index % print_every) == 0 && !ok)
       std::printf("t=%.3f INVALID (%s)\n", t, estimator.debug_string().c_str());
   }
+  if (csv != nullptr) std::fclose(csv);
   std::printf("fed=%d valid=%d (%.1f%%)\n", fed, valid, fed ? 100.0 * valid / fed : 0.0);
   return 0;
 }

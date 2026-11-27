@@ -114,15 +114,61 @@ void RotationEstimator::recompute() {
   // 用指针而不是 optional 副本：既避免 -Wmaybe-uninitialized 误报，也省一次拷贝。
   const RotationEstimate* previous = current_ ? &*current_ : nullptr;
   current_.reset();
-  if (!p.enabled || samples_.size() < static_cast<std::size_t>(std::max(4, p.min_samples)))
+  // W5：诊断原因每帧重置。旧实现只在部分分支写 last_reason_（成功时清空），
+  // 其余早退路径会把上一帧的原因"粘"在日志里，A/B 时无法按原因归因。
+  last_reason_.clear();
+  if (!p.enabled || samples_.size() < static_cast<std::size_t>(std::max(4, p.min_samples))) {
+    last_reason_ = p.enabled ? "few_samples" : "disabled";
     return;
+  }
   const double span = samples_.back().t - samples_.front().t;
-  if (!(span >= p.min_window_s) || !std::isfinite(span)) return;
+  if (!(span >= p.min_window_s) || !std::isfinite(span)) {
+    last_reason_ = "short_span";
+    return;
+  }
+
+  // ---- 1a) 距离一致性预筛（W5，可选；默认关闭 = 旧行为） ----
+  // 仿真场地里的灯具/围挡/其它机器人会被配成"装甲板"并通过 PnP，假板心落在
+  // 8–15 m（2026-11-26 旋转靶 aim.jsonl 实测 153/3053 帧，角点仅 ~9 px）。这些
+  // 坏观测让整窗 phase_residual 冲到 0.17–0.21 rad 被 8° 门限拒绝。旋转靶的板心
+  // 水平距离在一个窗口内几乎不变（横向 ±0.15 m 只贡献 ≤2 cm 径向变化），用
+  // |p_xy| 的中位值偏差就能识别。注意不要用"沿视线深度"：它依赖尚未估计的 los，
+  // 坏观测会把圆周均值的 los 拉偏 ~1.8°，4.5 m 上就是 14 cm 横向偏置，整窗拟合
+  // 直接崩掉（合成测试复现）；先剔除再算参考方向，los 也更准。
+  std::vector<Sample> used;
+  used.reserve(samples_.size());
+  if (p.max_depth_deviation_m > 0.0) {
+    std::vector<double> ranges;
+    ranges.reserve(samples_.size());
+    for (const auto& s : samples_) {
+      const double range = std::hypot(s.position.x(), s.position.y());
+      if (range > 0.5 && std::isfinite(range)) ranges.push_back(range);
+    }
+    if (ranges.size() >= 4) {
+      const std::size_t middle = ranges.size() / 2;
+      std::nth_element(ranges.begin(), ranges.begin() + middle, ranges.end());
+      const double median_range = ranges[middle];
+      if (std::isfinite(median_range) && median_range > 0.5) {
+        for (const auto& s : samples_) {
+          const double range = std::hypot(s.position.x(), s.position.y());
+          if (std::isfinite(range) &&
+              std::abs(range - median_range) <= p.max_depth_deviation_m)
+            used.push_back(s);
+        }
+        if (used.size() < static_cast<std::size_t>(std::max(4, p.min_samples))) {
+          last_reason_ = "few_range_samples";
+          ROT_DBG("fail range filter %zu/%zu\n", used.size(), samples_.size());
+          return;
+        }
+      }
+    }
+  }
+  if (used.empty()) used.assign(samples_.begin(), samples_.end());
 
   // ---- 1) 参考方向：所有观测的水平方位的圆周均值（= 枪口→转轴方向） ----
   double sum_x = 0.0, sum_y = 0.0, sum_range = 0.0;
   int count = 0;
-  for (const auto& s : samples_) {
+  for (const auto& s : used) {
     const double range = std::hypot(s.position.x(), s.position.y());
     if (!(range > 0.5) || !std::isfinite(range)) continue;
     sum_x += s.position.x() / range;
@@ -130,9 +176,16 @@ void RotationEstimator::recompute() {
     sum_range += range;
     ++count;
   }
-  if (count < static_cast<int>(samples_.size() / 2)) { last_reason_ = "few_samples"; ROT_DBG("fail count %d/%zu\n", count, samples_.size()); return; }
+  if (count < static_cast<int>(used.size() / 2)) {
+    last_reason_ = "few_samples";
+    ROT_DBG("fail count %d/%zu\n", count, used.size());
+    return;
+  }
   const double norm = std::hypot(sum_x, sum_y);
-  if (!(norm > 1e-6)) return;
+  if (!(norm > 1e-6)) {
+    last_reason_ = "bad_reference";
+    return;
+  }
   RotationEstimate estimate;
   estimate.los = Eigen::Vector3d(sum_x / norm, sum_y / norm, 0.0);
   estimate.lateral = perpendicular(estimate.los);
@@ -151,8 +204,8 @@ void RotationEstimator::recompute() {
     Eigen::Vector3d position;
   };
   std::vector<PhaseSample> phases;
-  phases.reserve(samples_.size());
-  for (const auto& s : samples_) {
+  phases.reserve(used.size());
+  for (const auto& s : used) {
     const double depth = s.position.dot(estimate.los);
     const double lateral = s.position.dot(estimate.lateral);
     if (!(depth > 0.5)) continue;
@@ -160,14 +213,59 @@ void RotationEstimator::recompute() {
     const double sine = std::clamp(delta * depth / radius, -1.0, 1.0);
     phases.push_back({s.t, std::asin(sine), lateral, depth, s.position.z(), s.position});
   }
-  if (phases.size() < static_cast<std::size_t>(std::max(6, p.min_samples / 2))) { last_reason_ = "few_phases"; ROT_DBG("fail phases %zu\n", phases.size()); return; }
+  if (phases.size() < static_cast<std::size_t>(std::max(6, p.min_samples / 2))) {
+    last_reason_ = "few_phases";
+    ROT_DBG("fail phases %zu\n", phases.size());
+    return;
+  }
+  // ---- 2b) 圆内一致性预筛（W5，可选；默认关闭 = 旧行为）----
+  // 刚性旋转靶的板心必然在半径 R 的圆上；|横向偏移| > ratio*R 的观测只能是坏
+  // PnP 支解/跨板伪配对。只把圆内样本送进后续拟合，拟合与门限保持不变。
+  // 注意：单独开它不够——平移靶的"小圆弧段"也能拟合通过（离线复算平移靶冒
+  // 6–16% 伪 valid），必须配合下面的 max_lateral_outlier_run 连续性判据。
+  const std::size_t min_phase_samples =
+      static_cast<std::size_t>(std::max(6, p.min_samples / 2));
+  if (p.phase_max_lateral_ratio > 0.0 && phases.size() >= 4) {
+    const double lateral_limit = radius * p.phase_max_lateral_ratio;
+    std::size_t inside = 0;
+    int run = 0;
+    int max_run = 0;
+    for (const auto& phase : phases) {
+      const bool inlier = std::abs(phase.lateral_offset) <= lateral_limit;
+      if (inlier) {
+        ++inside;
+        run = 0;
+      } else {
+        ++run;
+        max_run = std::max(max_run, run);
+      }
+    }
+    if (p.max_lateral_outlier_run > 0 && max_run > p.max_lateral_outlier_run) {
+      last_reason_ = "lateral_outlier_run";
+      ROT_DBG("fail outlier run %d\n", max_run);
+      return;
+    }
+    std::vector<PhaseSample> inliers;
+    inliers.reserve(inside);
+    for (const auto& phase : phases)
+      if (std::abs(phase.lateral_offset) <= lateral_limit) inliers.push_back(phase);
+    if (inliers.size() < min_phase_samples) {
+      last_reason_ = "few_phases_inliers";
+      ROT_DBG("fail lateral filter %zu/%zu\n", inliers.size(), phases.size());
+      return;
+    }
+    phases.swap(inliers);
+  }
 
   // ---- 3) 相位展开 + 粗角速度：折叠差分在 17 ms 帧间隔上被 PnP 横向噪声
   // （~1 cm → 0.05 rad）放大成 ±3 rad/s，直接取中位数会把分支展开错。这里对
   // 候选角速度做网格搜索：每个候选按它展开，再拟合，取"相位残差最小"的候选
   // （有历史估计时给同类候选更小的惩罚，保持符号/幅值连续）。
   const double phase_span = phases.back().t - phases.front().t;
-  if (!(phase_span > 1e-3)) return;
+  if (!(phase_span > 1e-3)) {
+    last_reason_ = "short_phase_span";
+    return;
+  }
   double best_candidate = 0.0;
   double best_score = std::numeric_limits<double>::infinity();
   std::vector<double> unwrapped(phases.size(), 0.0);
@@ -257,12 +355,21 @@ void RotationEstimator::recompute() {
       sum_tphi += dt * unwrapped[i];
       weight += 1.0;
     }
-    if (weight < 6.0) return;
+    if (weight < 6.0) {
+      last_reason_ = "too_few_kept";
+      return;
+    }
     const double denominator = weight * sum_tt - sum_t * sum_t;
-    if (!(std::abs(denominator) > 1e-9)) return;
+    if (!(std::abs(denominator) > 1e-9)) {
+      last_reason_ = "degenerate_fit";
+      return;
+    }
     omega = (weight * sum_tphi - sum_t * sum_phi) / denominator;
     phase0 = (sum_phi - omega * sum_t) / weight;
-    if (!std::isfinite(omega) || !std::isfinite(phase0)) return;
+    if (!std::isfinite(omega) || !std::isfinite(phase0)) {
+      last_reason_ = "nonfinite_fit";
+      return;
+    }
     if (std::abs(omega) < p.min_rate || std::abs(omega) > p.max_rate) {
       last_reason_ = "omega_range"; ROT_DBG("fail omega %.3f\n", omega);
       return;
@@ -294,12 +401,15 @@ void RotationEstimator::recompute() {
   }
   int kept = 0;
   for (char flag : keep) kept += flag ? 1 : 0;
-  if (kept < 6) return;
+  if (kept < 6) {
+    last_reason_ = "too_few_kept";
+    return;
+  }
   // 横向偏移必须真的在动（静止靶只剩 ~1 cm 噪声）且不超过半径（几何约束）。
   // 法线水平方位角跨度（用于拒绝"目标其实没在转"的伪窗口）。用"最大空隙"法算
   // 圆周跨度，避免 ±π 环绕把跨度算成 2π。
   std::vector<double> normal_azimuths;
-  for (const auto& sample : samples_) {
+  for (const auto& sample : used) {
     if (sample.normal.norm() < 0.5) continue;
     normal_azimuths.push_back(std::atan2(sample.normal.y(), sample.normal.x()));
   }
@@ -380,14 +490,20 @@ void RotationEstimator::recompute() {
       ++slots_seen;
     }
   }
-  if (cx.empty() || cy.empty() || cz.empty()) return;
+  if (cx.empty() || cy.empty() || cz.empty()) {
+    last_reason_ = "no_center";
+    return;
+  }
   auto median = [](std::vector<double>& values) {
     const std::size_t middle = values.size() / 2;
     std::nth_element(values.begin(), values.begin() + middle, values.end());
     return values[middle];
   };
   Eigen::Vector3d center(median(cx), median(cy), median(cz));
-  if (!finite3(center)) return;
+  if (!finite3(center)) {
+    last_reason_ = "bad_center";
+    return;
+  }
   std::array<double, 4> slot_median{{0, 0, 0, 0}};
   for (int slot = 0; slot < 4; ++slot) {
     if (height_values[slot].empty()) continue;

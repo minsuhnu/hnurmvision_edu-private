@@ -17,7 +17,8 @@ ament_target_dependencies(training_io rclcpp sensor_msgs hnurm_interfaces)
 target_compile_options(training_io PRIVATE -Wall -Wextra -Wpedantic)
 add_library(training_lessons lessons/lesson02_io.cpp
  lessons/lesson03_detection.cpp lessons/lesson04_tracking.cpp
- lessons/lesson05_aiming.cpp src/pose_inference.cpp src/lesson04_runtime.cpp
+ lessons/lesson05_aiming.cpp src/pose_inference.cpp src/hybrid_classifier.cpp
+ src/lesson04_runtime.cpp
  src/motion_predictor.cpp src/rotation_model.cpp src/target_filter.cpp
  src/lightbar_refine.cpp)
 target_link_libraries(training_lessons PUBLIC training_io)
@@ -38,6 +39,25 @@ if(BUILD_LIGHTBAR_REFINE_TEST)
   target_compile_options(lightbar_refine_test PRIVATE -Wall -Wextra -Wpedantic)
   add_test(NAME lightbar_refine_test COMMAND lightbar_refine_test)
   set_tests_properties(lightbar_refine_test PROPERTIES TIMEOUT 120)
+endif()
+
+
+# hybrid 异步分类器的离线测试（W4）：只链接 OpenCV/Eigen/Threads，不依赖 ROS、CUDA、
+# socket 或权重——注入假的灯条检测器/网络检测器，验证：
+#   1) 控制路径不阻塞（异步路径立即返回 opencv 几何）；
+#   2) 后台 worker 填 TTL 缓存后，下一帧回填 class_id/confidence；
+#   3) RM_HYBRID_ASYNC=0 的同步回退路径仍立即给出编号；
+#   4) socket/推理不可用时优雅降级（保留几何、class=-1、不崩溃）；
+#   5) shutdown 可重复、之后不再有新推理。默认构建，ctest 名 hybrid_classifier_test。
+option(BUILD_HYBRID_CLASSIFIER_TEST "Build the offline hybrid async-classifier test" ON)
+if(BUILD_HYBRID_CLASSIFIER_TEST)
+  enable_testing()
+  add_executable(hybrid_classifier_test test/hybrid_classifier_test.cpp src/hybrid_classifier.cpp)
+  target_include_directories(hybrid_classifier_test PRIVATE include ${OpenCV_INCLUDE_DIRS})
+  target_link_libraries(hybrid_classifier_test PRIVATE Eigen3::Eigen Threads::Threads ${OpenCV_LIBS})
+  target_compile_options(hybrid_classifier_test PRIVATE -Wall -Wextra -Wpedantic)
+  add_test(NAME hybrid_classifier_test COMMAND hybrid_classifier_test)
+  set_tests_properties(hybrid_classifier_test PROPERTIES TIMEOUT 120)
 endif()
 
 # 第四讲离线测试，默认不构建。

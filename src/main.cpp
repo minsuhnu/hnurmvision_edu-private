@@ -258,20 +258,45 @@ int main(int argc, char** argv) {
   const long wait_override = wait_env ? std::strtol(wait_env, nullptr, 10) : 0;
   const auto publish_wait_timeout = std::chrono::milliseconds(
       wait_env && wait_override >= 5 && wait_override <= 500 ? wait_override : 50);
+  // W3 A/B 臂：completion-wake + 输入帧保发。
+  // 2026-11-27 闭环 A/B 根因（io.jsonl）：completion-wake 每结果只发一次，近静止下
+  // 消息间隔 = 处理周期（~28 ms），而仿真器射频冷却 ~100 ms 按收到消息计时，实际
+  // 发射间隔被量化成 ceil(100/28)*28 ≈ 112–117 ms（legacy 消息间隔 ~15 ms → ~108 ms），
+  // can_fire 比例两臂都是 99%，差异全部来自消息稀疏度 → 射速 -5%、DPS -4.5%。
+  // 打开后等待用短 tick（默认 3 ms）轮询结果：既保留"结果完成 ≤3 ms 内发布"，
+  // 又能像 legacy 一样在每次读到输入帧时重发最新结果命令（含 shoot，result_age<=150），
+  // 把消息间隔恢复到 legacy 的 ~15 ms 级别。
+  // RM_PUBLISH_REPUBLISH=0 = 回到"每结果只发一次"的 completion-wake（arm1）。
+  const bool publish_republish = [] {
+    const char* value = std::getenv("RM_PUBLISH_REPUBLISH");
+    return value == nullptr || std::atoi(value) != 0;
+  }();
+  const char* republish_env = std::getenv("RM_PUBLISH_REPUBLISH_MS");
+  const long republish_override = republish_env ? std::strtol(republish_env, nullptr, 10) : 0;
+  // tick 实测（桩 60 Hz 相机 + 8 s/臂）：tick=0/1/2/3 ms 下消息间隔都回到 ~10 ms，
+  // 而 result_ready->write p50 分别为 7.7/5.4/6.6/8.1 ms → 默认取 1 ms（最接近
+  // legacy 的 4.7 ms，同时保留 ~120 次/s 的密集发布）。
+  const auto republish_tick = std::chrono::milliseconds(
+      republish_env && republish_override >= 1 && republish_override <= 20 ? republish_override : 1);
+  const auto publish_wait =
+      publish_wake && publish_republish ? republish_tick : publish_wait_timeout;
   constexpr auto kKeepalivePeriod = std::chrono::milliseconds(50);
   std::uint64_t consumed = 0;  // 最近一次取到的结果序列号（wake 路径等待基准）
   training::Command held_command{};
   bool held_valid = false;
-  std::uint64_t publishes = 0, keepalives = 0;
+  std::shared_ptr<const training::ProcessedFrame> last_result;  // 保发用的最新结果
+  std::uint64_t publishes = 0, keepalives = 0, republishes = 0;
   std::vector<double> publish_wait_ms, solve_to_publish_ms;
+  std::vector<training::TimePoint> write_times;  // 全部 DDS 写时刻（发布节奏诊断）
   double last_publish_wait_ms = -1, last_solve_to_publish_ms = -1;
   // 启动日志：A/B 时先确认实际生效的发布路径与保发策略。
   std::cout << "Publish path: "
             << (publish_wake
-                    ? "completion-wake (publish once per result; no stale shoot repeats)"
+                    ? (publish_republish ? "completion-wake + input-frame republish"
+                                         : "completion-wake (publish once per result)")
                     : "legacy read-then-latest (input-rate repeats)")
             << " | keepalive=" << (keepalive_hold ? "hold-without-shoot" : "stop") << "@"
-            << kKeepalivePeriod.count() << "ms | wait_timeout=" << publish_wait_timeout.count()
+            << kKeepalivePeriod.count() << "ms | wait_timeout=" << publish_wait.count()
             << "ms" << std::endl;
   while (!interrupted) {
     const auto input = devices.read();
@@ -298,17 +323,19 @@ int main(int argc, char** argv) {
     // 不再"先 read() 等下一帧图像、再取 latest()"（旧结构额外等 7–11 ms）。
     std::shared_ptr<const training::ProcessedFrame> result;
     if (publish_wake)
-      result = processor.wait_latest(consumed, publish_wait_timeout);
+      result = processor.wait_latest(consumed, publish_wait);
     else
       result = processor.latest();  // 回退：round23 的非阻塞取法
     const auto now = training::Clock::now();
     const double result_age = result ? std::chrono::duration<double, std::milli>(now-result->input.timestamp).count() : 1e9;
     if (publish_wake && result) consumed = result->sequence;
+    if (result) last_result = result;  // 输入帧保发的最新命令来源
     // 先发布、后写日志：检测日志的格式化/写盘不能挡在"解算完成→发布"路径上。
     if (result && result->sequence != commanded && result->error.empty() && result_age <= 150) {
       commanded = result->sequence;
       devices.write(result->command);
       last_write = now;
+      write_times.push_back(now);
       held_command = result->command;  // 保发只保留控制量，shoot 一律清零
       held_valid = true;
       ++publishes;
@@ -329,6 +356,20 @@ int main(int argc, char** argv) {
       if (input && result && result->error.empty() && result_age <= 150) command = result->command;
       devices.write(command);
       last_write = now;
+      write_times.push_back(now);
+    } else if (publish_wake && publish_republish && input) {
+      // 输入帧保发（A/B arm2）：复刻 legacy 的"每次读到输入帧就重发最新结果命令"。
+      // 结果新鲜（<=150 ms）时带上 shoot，与 legacy 完全一致；过期则发零指令。
+      // 这不是额外引入的重复开火——legacy 基线本来就按输入帧率重发，本臂只是把它
+      // 找回来，同时保留"结果完成即发布"的低延迟。
+      training::Command command{};
+      if (last_result && last_result->error.empty() &&
+          std::chrono::duration<double, std::milli>(now - last_result->input.timestamp).count() <= 150)
+        command = last_result->command;
+      devices.write(command);
+      last_write = now;
+      ++republishes;
+      write_times.push_back(now);
     } else if (publish_wake && now-last_write >= kKeepalivePeriod) {
       // 无新结果超过 50 ms 才保发：默认重发上一帧控制指令但 shoot=false（云台伺服
       // 连续、不重复开火）；RM_PUBLISH_KEEPALIVE=stop 时发零指令 fail-closed。
@@ -339,6 +380,7 @@ int main(int argc, char** argv) {
       }
       devices.write(command);
       last_write = now;
+      write_times.push_back(now);
       ++keepalives;
     }
     if (result && result->sequence != logged) {
@@ -353,7 +395,8 @@ int main(int argc, char** argv) {
     if (++rounds % 500 == 0)
       std::cout << "IO frames=" << sequence << " processed=" << (result ? result->sequence : 0)
                 << " overwritten=" << processor.overwritten() << " publishes=" << publishes
-                << " keepalives=" << keepalives << " allow_fire=" << config.allow_fire << std::endl;
+                << " republishes=" << republishes << " keepalives=" << keepalives
+                << " allow_fire=" << config.allow_fire << std::endl;
     if (config.display) {
       if (current && now-last_preview >= std::chrono::duration<double>(1/preview_fps)) {
         const double camera_age = std::chrono::duration<double, std::milli>(now-current->timestamp).count();
@@ -447,14 +490,22 @@ int main(int argc, char** argv) {
       std::nth_element(values.begin(), values.begin() + index, values.end());
       return values[index];
     };
-    std::cout << "Publish latency (" << (publish_wake ? "wake" : "legacy") << "): n="
-              << publish_wait_ms.size() << " result_ready->write p50="
+    std::vector<double> write_gaps;
+    for (std::size_t i = 1; i < write_times.size(); ++i)
+      write_gaps.push_back(
+          std::chrono::duration<double, std::milli>(write_times[i] - write_times[i - 1]).count());
+    std::cout << "Publish latency ("
+              << (publish_wake ? (publish_republish ? "wake+republish" : "wake") : "legacy")
+              << "): n=" << publish_wait_ms.size() << " result_ready->write p50="
               << percentile(publish_wait_ms, 0.50) << " p90=" << percentile(publish_wait_ms, 0.90)
               << " p99=" << percentile(publish_wait_ms, 0.99)
               << " max=" << percentile(publish_wait_ms, 1.0)
               << " ms | solve_done->write p50=" << percentile(solve_to_publish_ms, 0.50)
               << " p90=" << percentile(solve_to_publish_ms, 0.90)
-              << " ms | publishes=" << publishes << " keepalives=" << keepalives << std::endl;
+              << " ms | writes=" << write_times.size() << " write_gap p50="
+              << percentile(write_gaps, 0.50) << " p90=" << percentile(write_gaps, 0.90)
+              << " ms | publishes=" << publishes << " republishes=" << republishes
+              << " keepalives=" << keepalives << std::endl;
   } else {
     std::cout << "Publish latency: no result published in this run (publishes=0)" << std::endl;
   }

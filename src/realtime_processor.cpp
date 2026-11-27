@@ -1,4 +1,5 @@
 #include "realtime_processor.hpp"
+#include "hybrid_classifier.hpp"
 #include <opencv2/imgproc.hpp>
 #include <utility>
 #include <cstdlib>
@@ -82,6 +83,11 @@ void RealtimeProcessor::stop() {
   completed_cv_.notify_all();
   if (thread_.joinable())
     thread_.join();
+  // 异步 NN 分类 worker 也在这里正常关停（join）。主进程退出前由处理器析构保证，
+  // 不依赖静态析构顺序；socket 卡在 2 s 超时时最多多等一次推理。
+  // 只在 hybrid 模式下调用：opencv/pose 路径不构造该单例、行为零改动。
+  const char* backend = std::getenv("RM_DETECTOR");
+  if (backend != nullptr && std::string(backend) == "hybrid") hybrid_classifier_shutdown();
 }
 
 void RealtimeProcessor::run() {
@@ -90,6 +96,11 @@ void RealtimeProcessor::run() {
     aim_log.open(path, std::ios::app);
     aim_log << std::setprecision(12);
   }
+  // hybrid 模式下 aim 日志标注"编号来源"（cache=TTL 缓存回填，pending=本帧已投递后台）。
+  const bool hybrid_backend = [] {
+    const char* value = std::getenv("RM_DETECTOR");
+    return value != nullptr && std::string(value) == "hybrid";
+  }();
   while (true) {
     Job job;
     {
@@ -263,6 +274,26 @@ void RealtimeProcessor::run() {
         const auto& t = s.center_pose_camera->translation_camera_object_m;
         aim_log << ",\"plate_normal\":[" << normal.x() << ',' << normal.y() << ',' << normal.z()
                 << "],\"plate_t_camera\":[" << t[0] << ',' << t[1] << ',' << t[2] << ']';
+      }
+      if (hybrid_backend) {
+        // 编号/置信度在控制链路无消费者，只用于预览/日志/证据；这里给出本帧编号来源：
+        //   src=cache    → 本帧有候选命中 verified 缓存并回填编号（可能滞后 1-2 帧）
+        //   src=pending  → 本帧只投递给后台 worker，编号尚未就绪（class=-1）
+        //   src=none     → 无候选需要/能够分类
+        const HybridStats hybrid = hybrid_classifier_stats();
+        const char* hybrid_source =
+            hybrid.cache_verified > 0 ? "cache" : (hybrid.submitted > 0 ? "pending" : "none");
+        aim_log << ",\"hybrid\":{\"async\":" << hybrid.async
+                << ",\"cv\":" << hybrid.cache_verified
+                << ",\"cr\":" << hybrid.cache_rejected
+                << ",\"submit\":" << hybrid.submitted
+                << ",\"skip\":" << hybrid.skipped
+                << ",\"src\":\"" << hybrid_source << '\"'
+                << ",\"nn_done\":" << hybrid.worker_done
+                << ",\"nn_ver\":" << hybrid.worker_verified
+                << ",\"nn_drop\":" << hybrid.worker_dropped
+                << ",\"nn_err\":" << hybrid.worker_errors
+                << ",\"nn_ms\":" << hybrid.last_nn_ms << '}';
       }
       aim_log << "}\n";
       if (result->sequence % 100 == 0) aim_log.flush();

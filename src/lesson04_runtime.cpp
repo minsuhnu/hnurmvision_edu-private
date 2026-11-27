@@ -20,6 +20,17 @@ double seconds(TimePoint a, TimePoint b) {
 cv::Point2f center(const Armor& a) {
   return (a.corners[0] + a.corners[1] + a.corners[2] + a.corners[3]) * 0.25f;
 }
+// W5 A/B 现场开关：环境变量优先于 YAML，未设置/非法时原样返回 fallback。
+// 用环境变量是为了不改配置文件就能在同一二进制上做 baseline/candidate 对照
+//（仓库既有的 RM_TARGET_FILTER / RM_BALLISTIC_DRAG 也是同一套路）。
+double environment_double(const char* name, double fallback) {
+  const char* value = std::getenv(name);
+  if (value == nullptr || *value == '\0') return fallback;
+  char* end = nullptr;
+  const double parsed = std::strtod(value, &end);
+  if (end == nullptr || *end != '\0' || !std::isfinite(parsed)) return fallback;
+  return parsed;
+}
 bool valid_armor(const Armor& a, const CameraCalibration& c) {
   for (auto p : a.corners)
     if (!std::isfinite(p.x) || !std::isfinite(p.y) || p.x < 0 || p.y < 0 || p.x >= c.width ||
@@ -381,7 +392,26 @@ TrackingState load_tracking_state(const std::string& path) {
         rotation.min_lateral_span_m = node["min_lateral_span_mm"].as<double>() / 1000.0;
       if (node["max_phase_residual_deg"])
         rotation.max_phase_residual_rad = node["max_phase_residual_deg"].as<double>() * kPi / 180.0;
+      // W5 覆盖率相关参数：全部可选，缺省值 = 旧行为（见 rotation_model.hpp 注释）。
+      if (node["max_gap_ms"]) rotation.max_gap_s = node["max_gap_ms"].as<double>() / 1000.0;
+      if (node["max_depth_deviation_mm"])
+        rotation.max_depth_deviation_m = node["max_depth_deviation_mm"].as<double>() / 1000.0;
+      if (node["phase_max_lateral_ratio"])
+        rotation.phase_max_lateral_ratio = node["phase_max_lateral_ratio"].as<double>();
+      if (node["max_lateral_outlier_run"])
+        rotation.max_lateral_outlier_run = node["max_lateral_outlier_run"].as<int>();
+      if (node["latch_ms"]) rotation.latch_s = node["latch_ms"].as<double>() / 1000.0;
     }
+    // A/B 现场覆盖（env 优先；不设置时与 YAML/默认值一致 = 旧行为）。
+    rotation.max_depth_deviation_m = environment_double(
+        "RM_ROTATION_MAX_DEPTH_DEV_M", rotation.max_depth_deviation_m);
+    rotation.phase_max_lateral_ratio = environment_double(
+        "RM_ROTATION_PHASE_MAX_LATERAL_RATIO", rotation.phase_max_lateral_ratio);
+    rotation.max_lateral_outlier_run = static_cast<int>(environment_double(
+        "RM_ROTATION_MAX_LATERAL_OUTLIER_RUN",
+        static_cast<double>(rotation.max_lateral_outlier_run)));
+    rotation.latch_s =
+        environment_double("RM_ROTATION_LATCH_MS", rotation.latch_s * 1000.0) / 1000.0;
     if (!std::isfinite(rotation.window_s) || rotation.window_s < 0.3 || rotation.window_s > 3.0 ||
         !std::isfinite(rotation.min_window_s) || rotation.min_window_s < 0.1 ||
         rotation.min_window_s > rotation.window_s ||
@@ -391,7 +421,14 @@ TrackingState load_tracking_state(const std::string& path) {
         !std::isfinite(rotation.min_rate) || rotation.min_rate < 0 ||
         !std::isfinite(rotation.max_rate) || rotation.max_rate <= rotation.min_rate ||
         !std::isfinite(rotation.min_lateral_span_m) || rotation.min_lateral_span_m <= 0 ||
-        !std::isfinite(rotation.max_phase_residual_rad) || rotation.max_phase_residual_rad <= 0)
+        !std::isfinite(rotation.max_phase_residual_rad) || rotation.max_phase_residual_rad <= 0 ||
+        !std::isfinite(rotation.max_gap_s) || rotation.max_gap_s < 0.02 ||
+        rotation.max_gap_s > 0.6 || !std::isfinite(rotation.max_depth_deviation_m) ||
+        rotation.max_depth_deviation_m < 0 || rotation.max_depth_deviation_m > 5.0 ||
+        !std::isfinite(rotation.phase_max_lateral_ratio) ||
+        rotation.phase_max_lateral_ratio < 0 || rotation.phase_max_lateral_ratio > 3.0 ||
+        rotation.max_lateral_outlier_run < 0 || rotation.max_lateral_outlier_run > 300 ||
+        !std::isfinite(rotation.latch_s) || rotation.latch_s < 0 || rotation.latch_s > 0.8)
       throw std::runtime_error("invalid rotation model parameter");
     p.rotation = rotation;
   }
@@ -592,12 +629,16 @@ TrackingState load_tracking_state(const std::string& path) {
                s.parameters.mesh_refine_fallback_max_range_m);
   std::fprintf(stderr,
                "[tracking] rotation_model enabled=%d window=%.2fs min_window=%.2fs samples=%d "
-               "radius=%.3f rate=[%.2f,%.2f] phase_res=%.3f span=%.3f\n",
+               "radius=%.3f rate=[%.2f,%.2f] phase_res=%.3f span=%.3f "
+               "gap=%.3fs depth_dev=%.3fm lateral_ratio=%.2f outlier_run=%d latch=%.3fs\n",
                s.parameters.rotation.enabled ? 1 : 0, s.parameters.rotation.window_s,
                s.parameters.rotation.min_window_s, s.parameters.rotation.min_samples,
                s.parameters.rotation.nominal_radius, s.parameters.rotation.min_rate,
                s.parameters.rotation.max_rate, s.parameters.rotation.max_phase_residual_rad,
-               s.parameters.rotation.min_lateral_span_m);
+                s.parameters.rotation.min_lateral_span_m, s.parameters.rotation.max_gap_s,
+                s.parameters.rotation.max_depth_deviation_m,
+                s.parameters.rotation.phase_max_lateral_ratio,
+                s.parameters.rotation.max_lateral_outlier_run, s.parameters.rotation.latch_s);
   // W3：启动即打印实际生效的网格精修预算，便于现场/A/B 核对 YAML、env 是否生效。
   std::fprintf(stderr,
                "[tracking] mesh_refine enabled=%d max_iterations=%d candidates=%s "
@@ -1041,9 +1082,14 @@ std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, Ti
     s.last_rotation = *estimate;
     ++s.rotation_streak;
   } else if (s.last_rotation.valid &&
-             steady_seconds(t) - s.last_rotation.anchor_t <= 0.25) {
-    // 估计器偶发不通过：沿用最近一次有效结果（≤250 ms），避免链路在
-    // "模型预测"与"位置+速度"之间来回切换造成的俯仰/距离跳变。
+             steady_seconds(t) - s.last_rotation.anchor_t <=
+                 s.parameters.rotation.latch_s) {
+    // 估计器偶发不通过：沿用最近一次有效结果（默认 250 ms = 旧行为；W5 改成
+    // rotation_model.latch_ms 可配），避免链路在"模型预测"与"位置+速度"之间
+    // 来回切换造成的俯仰/距离跳变。旋转靶换板/坏观测间隙 0.2–0.4 s，latch 调到
+    // 450 ms 可把这段控制断点补上；相位按 ω 外推，ω 误差 0.06 rad/s 时 450 ms
+    // 的板心横向误差 <1 cm。注意：latch 只在"本帧有观测但估计器没通过"时生效，
+    // 真正丢目标仍走 miss()/coast 的短时外推，不会把静止/平移靶拖进整车模型。
     next.rotation = s.last_rotation;
   } else {
     s.last_rotation = RotationEstimate{};

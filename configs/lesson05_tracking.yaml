@@ -168,6 +168,36 @@ rotation_model:
   max_rate_rad: 9.0
   min_lateral_span_mm: 60
   max_phase_residual_deg: 8
+  # ---- W5（2026-11-27）覆盖率/控制连续性补丁：默认全部 = 旧行为，可用 A/B 打开 ----
+  # 诊断（离线复算 6 个旋转会话）：无效帧 98% 已满足 samples/span 门槛，卡住的是
+  # 观测流被 8–15 m 远物错误关联/跨板伪配对污染后整窗 phase_residual 超 8°（占
+  # 无效原因 50–55%），lateral_amplitude 23–25%。下面两项只按物理约束剔除坏观测，
+  # 拟合与门限不改；latch 只是把"偶发无效"时沿用最近有效估计的时长参数化。
+  # 距离一致性门控（米；0=关）：观测距离偏离窗口中位值超过该值即视为错误关联。
+  # 旋转靶窗口内板心距离变化 ≤2 cm + PnP 深度噪声；平移/静止靶距离同样稳定，
+  # 因此该项不会让"平移=旋转"的伪模型更容易通过（离线复算平移/静止靶仍 0–0.4%）。
+  max_depth_deviation_mm: 0
+  # 圆内一致性门控（0=关）：只把 |横向偏移| <= ratio*R 的观测送进相位拟合。
+  # 单独用会把平移靶的小圆弧段拟合通过，必须与下一项一起用（stage-2 A/B）。
+  phase_max_lateral_ratio: 0.0
+  # 连续越界观测的最大帧数（0=关）：旋转靶的越界是孤立坏帧，平移靶是连续几十帧。
+  max_lateral_outlier_run: 0
+  # 估计器偶发无效时沿用最近有效估计并做相位外推的时长（毫秒）。旧实现硬编码 250。
+  latch_ms: 250
+  # 候选 A/B 配置（另见 configs/lesson05_tracking_rotation_cov.yaml 与 env 开关）：
+  #   max_depth_deviation_mm: 1000      # stage-1（低风险，平移靶实测 0 误判）
+  #   latch_ms: 450                     # stage-1
+  #   phase_max_lateral_ratio: 1.05     # stage-2（需闭环确认平移负向保护）
+  #   max_lateral_outlier_run: 10       # stage-2
+  # 离线复算（round13_replay_rotation，6 个旋转会话；见 docs/rotation_coverage_w5.md）：
+  #   在 round23-fixes（W2 已把 max_target_range_m=8.0 接到观测入口）口径下，再叠本组
+  #   门控：rotation_used 覆盖 63–79% -> 81–86%（全部 4 键 + latch450，模拟量程门控剔
+  #   >8 m 假观测后复算）；仅 distance 门控增量 0–2 pt（与量程门控部分重叠），主要增量
+  #   来自圆内一致性 + 越界连续性（+4–7 pt）。不含 W2 的旧日志口径为 45–58% -> 82–86%。
+  #   平移靶 rotation_used 0–2.5% -> 0–1.1%，静止靶 0（负向保护不变差）；有效帧角速度
+  #   中位 2.00–2.01 rad/s 与基线一致（不是靠放宽伪模型换覆盖率）。
+  # env 覆盖（无需改配置）：RM_ROTATION_MAX_DEPTH_DEV_M / RM_ROTATION_LATCH_MS /
+  #   RM_ROTATION_PHASE_MAX_LATERAL_RATIO / RM_ROTATION_MAX_LATERAL_OUTLIER_RUN
 
 # 解算目标竖直偏置（毫米）：静态靶 3 m 与 6 m 的弹着点都在板心上方 41 mm（相对
 # 模型 CENTER 为 32 mm，p10–p90 < 1 mm），把解算目标下压该值后弹着点回到板心，
