@@ -152,6 +152,13 @@ struct TrackingParameters {
   std::optional<double> expected_model_normal_z;
   double normal_prior_weight_px = 0;
   bool mesh_refinement_enabled = false;
+  // mesh 精修失败时的近似位姿回退（默认关）。近距离（约 2 m）上，虚拟灯条端点
+  // 平面模型与真实透视的失配会被 3 px 门限拒绝，当前实现直接 miss → 全程 LOST、
+  // 0 发射（2026-11-26 验收距离扫描复现）。开启后：若最优 PnP 候选本身满足 caller
+  // 重投影门限且距离 <= max_range，则使用该候选的近似位姿继续跟踪。
+  // 只允许近距离使用，避免中远距用未精修位姿污染命中率；必须 A/B 验证。
+  bool mesh_refine_fallback = false;
+  double mesh_refine_fallback_max_range_m = 2.6;
   double mounting_constraint_weight_px = 20;
   int confirm_frames = 3;
   bool continuous_association = true;

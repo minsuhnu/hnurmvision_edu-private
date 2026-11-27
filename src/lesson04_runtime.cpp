@@ -401,6 +401,12 @@ TrackingState load_tracking_state(const std::string& path) {
   if (y["lateral_max_residual_mm"])
     p.lateral_max_residual_m = y["lateral_max_residual_mm"].as<double>() / 1000.0;
   p.mesh_refinement_enabled = y["mesh_refinement_enabled"].as<bool>(false);
+  p.mesh_refine_fallback = y["mesh_refine_fallback"].as<bool>(false);
+  if (y["mesh_refine_fallback_max_range_m"])
+    p.mesh_refine_fallback_max_range_m = y["mesh_refine_fallback_max_range_m"].as<double>();
+  if (!std::isfinite(p.mesh_refine_fallback_max_range_m) ||
+      p.mesh_refine_fallback_max_range_m < 0.5 || p.mesh_refine_fallback_max_range_m > 8.0)
+    throw std::runtime_error("invalid mesh_refine_fallback_max_range_m");
   if (y["expected_model_normal_z"]) {
     p.expected_model_normal_z = y["expected_model_normal_z"].as<double>();
     p.normal_prior_weight_px = y["normal_prior_weight_px"].as<double>();
@@ -529,6 +535,10 @@ TrackingState load_tracking_state(const std::string& path) {
                s.parameters.aim_lead_s * 1000.0,
                s.parameters.aim_lead_bias_s * 1000.0,
                s.parameters.aim_slot_hysteresis);
+  std::fprintf(stderr, "[tracking] mesh_refinement=%d fallback=%d fallback_max_range=%.2fm\n",
+               s.parameters.mesh_refinement_enabled ? 1 : 0,
+               s.parameters.mesh_refine_fallback ? 1 : 0,
+               s.parameters.mesh_refine_fallback_max_range_m);
   std::fprintf(stderr,
                "[tracking] rotation_model enabled=%d window=%.2fs min_window=%.2fs samples=%d "
                "radius=%.3f rate=[%.2f,%.2f] phase_res=%.3f span=%.3f\n",
@@ -845,13 +855,24 @@ std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, Ti
         fit = next;
     }
     if (!fit || fit->rmse > s.parameters.reprojection_limit_px) {
-      s.diagnostic = "mesh observable refinement rejected";
-      s.current_pnp_observations.push_back(std::move(result));
-      return miss(s, t);
+      const double pnp_range = cv::norm(selected->tvec_camera_m);
+      const bool fallback = s.parameters.mesh_refine_fallback &&
+                            std::isfinite(pnp_range) &&
+                            pnp_range <= s.parameters.mesh_refine_fallback_max_range_m &&
+                            selected->passes_caller_reprojection_limit;
+      if (fallback) {
+        // 近距离：精修对端点近似模型失配，但最优候选本身重投影合格，先保住跟踪。
+        s.diagnostic = "mesh refinement rejected; approximate pose fallback";
+      } else {
+        s.diagnostic = "mesh observable refinement rejected";
+        s.current_pnp_observations.push_back(std::move(result));
+        return miss(s, t);
+      }
+    } else {
+      model_pose = fit->pose;
+      s.mesh_refinement_used = true;
+      s.mesh_reprojection_rmse_px = fit->rmse;
     }
-    model_pose = fit->pose;
-    s.mesh_refinement_used = true;
-    s.mesh_reprojection_rmse_px = fit->rmse;
   }
   const auto center_pose = marker_pose_to_center(model_pose, model->center_from_model_rotation,
                                                  model->center_from_model_translation_m);
