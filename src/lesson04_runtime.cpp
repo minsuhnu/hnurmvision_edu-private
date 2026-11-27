@@ -767,6 +767,13 @@ std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, Ti
     }
   }
 
+  if (!selected) {
+    // 防御：PnP 候选可能全部被过滤（退化灯条/强反光/极远极近）。此前这里直接解引用
+    // 空指针导致 SIGSEGV（2026-11-26 验收复现 8 次，bloom=0.5 可 100% 触发）。
+    s.diagnostic = "no feasible PnP candidate";
+    s.current_pnp_observations.push_back(std::move(result));
+    return miss(s, t);
+  }
   PnpPose model_pose{selected->rotation_camera_object, selected->tvec_camera_m};
   if (s.parameters.mesh_refinement_enabled) {
     std::optional<MeshFit> fit;
@@ -1014,7 +1021,7 @@ std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, Ti
 
 std::optional<Eigen::Vector3d> predict_target(const TrackingState& s, double horizon_ms) {
   if (!std::isfinite(horizon_ms) || horizon_ms < 0 || horizon_ms > 5000 || !s.observed ||
-      !s.target || !s.velocity_valid || s.phase != TrackPhase::Tracking)
+      !s.target || !s.selected || !s.velocity_valid || s.phase != TrackPhase::Tracking)
     return std::nullopt;
   if (s.target->motion.valid) return s.target->motion.position_at(horizon_ms / 1000.0);
   return s.target->position + s.target->velocity * (horizon_ms / 1000.0);
