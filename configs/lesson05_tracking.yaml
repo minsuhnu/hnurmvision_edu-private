@@ -176,14 +176,14 @@ rotation_model:
   # 距离一致性门控（米；0=关）：观测距离偏离窗口中位值超过该值即视为错误关联。
   # 旋转靶窗口内板心距离变化 ≤2 cm + PnP 深度噪声；平移/静止靶距离同样稳定，
   # 因此该项不会让"平移=旋转"的伪模型更容易通过（离线复算平移/静止靶仍 0–0.4%）。
-  max_depth_deviation_mm: 0
+  max_depth_deviation_mm: 1000   # 2026-11-27 A/B 采纳（stage-1；平移负向保护通过）
   # 圆内一致性门控（0=关）：只把 |横向偏移| <= ratio*R 的观测送进相位拟合。
   # 单独用会把平移靶的小圆弧段拟合通过，必须与下一项一起用（stage-2 A/B）。
-  phase_max_lateral_ratio: 0.0
+  phase_max_lateral_ratio: 1.05   # 2026-11-27 A/B 采纳（圆内一致性）
   # 连续越界观测的最大帧数（0=关）：旋转靶的越界是孤立坏帧，平移靶是连续几十帧。
-  max_lateral_outlier_run: 0
+  max_lateral_outlier_run: 10     # 2026-11-27 A/B 采纳（连续越界判据）
   # 估计器偶发无效时沿用最近有效估计并做相位外推的时长（毫秒）。旧实现硬编码 250。
-  latch_ms: 250
+  latch_ms: 450                   # 2026-11-27 A/B 采纳（控制连续性 +4-8pt）
   # 候选 A/B 配置（另见 configs/lesson05_tracking_rotation_cov.yaml 与 env 开关）：
   #   max_depth_deviation_mm: 1000      # stage-1（低风险，平移靶实测 0 误判）
   #   latch_ms: 450                     # stage-1
