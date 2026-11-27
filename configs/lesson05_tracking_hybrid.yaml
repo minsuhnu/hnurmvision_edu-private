@@ -98,6 +98,8 @@ motion_model:
   enabled: true
   validation_horizon_ms: 200
   max_error_mm: 60
+  # 与 opencv 线显式对齐：历史版本硬编码 1.6 s，sine 窗 2.0 s 被静默截断到 1.6 s。
+  history_ms: 1600
   # 弹道距离平滑：单目 PnP 距离噪声 ±0.35 m（4.5 m 小板），直接进弹道解算会让
   # 俯仰指令逐帧抖 ±0.025 rad，远超开火门控的 0.007 rad 到位容差，实测 can_fire
   # 只有 46%。用 EMA 距离（alpha≈0.2，τ≈70 ms）后俯仰抖动显著下降；板心真实
@@ -124,11 +126,6 @@ target_filter:
   accel_psd: 3.0            # 过程噪声谱密度（m²/s³），覆盖 1–2 m/s² 机动
   max_gap_ms: 300           # 超过该间隔视为重新捕获
   lateral_outlier_mm: 80    # 横向新息超过该值视为坏观测（只预测不更新）
-
-# 静止/近静止目标的独立 coast 时长（毫秒）。6 m 静止靶的漏检主要是远距
-# 灯条闪烁，目标速度接近 0，外推 100 ms 风险低；平移/旋转靶仍用 coast_ms=50，
-# 避免运动模型外推误差。A/B 时可设回 50（与旧行为一致）。
-coast_static_ms: 100
 
 # 横向正弦预测（Round 12）：在参考系 x 上拟合 1.2 s 的单频正弦，只覆盖
 # 命中时刻的 yaw 提前量；y/z 仍走 MotionBank/匀速。默认关闭，旋转 A/B 时打开。

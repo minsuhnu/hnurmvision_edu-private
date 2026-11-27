@@ -323,8 +323,15 @@ TrackingState load_tracking_state(const std::string& path) {
         motion.switch_gate_m = node["switch_gate_m"].as<double>();
       if (node["max_error_mm"])
         motion.max_error_m = node["max_error_mm"].as<double>() / 1000.0;
+      // history_ms: 运动模型样本历史上限。历史版本硬编码 1.6 s，导致
+      // sinusoid_window_ms>1600 时实际窗被静默截断（2.6 s 与 2.0 s 等价）。
+      // 显式可配后，长窗需要同时把 history_ms 调大才会真正生效。
+      if (node["history_ms"])
+        motion.history_s = node["history_ms"].as<double>() / 1000.0;
       motion.smooth_range = node["smooth_range"].as<bool>(false);
     }
+    if (!std::isfinite(motion.history_s) || motion.history_s < 0.5 || motion.history_s > 4.0)
+      throw std::runtime_error("invalid motion model history_s");
     if (!std::isfinite(motion.validation_horizon_s) || motion.validation_horizon_s <= 0 ||
         motion.validation_horizon_s > 0.5 ||
         !std::isfinite(motion.sinusoid_window_s) || motion.sinusoid_window_s < 0.3 ||
@@ -469,7 +476,59 @@ TrackingState load_tracking_state(const std::string& path) {
     }
   }
   s.rotation_estimator.configure(s.parameters.rotation);
-  s.target_filter.configure(TargetFilterParameters{});
+  // ---- 目标滤波器参数（历史版本恒用默认值，YAML 的 target_filter 段被忽略）----
+  {
+    TargetFilterParameters filter;
+    if (const auto node = y["target_filter"]) {
+      if (node["lateral_sigma_mm"])
+        filter.lateral_sigma_m = node["lateral_sigma_mm"].as<double>() / 1000.0;
+      if (node["depth_sigma_mm"])
+        filter.depth_sigma_m = node["depth_sigma_mm"].as<double>() / 1000.0;
+      if (node["accel_psd"]) filter.accel_psd = node["accel_psd"].as<double>();
+      if (node["max_gap_ms"]) filter.max_gap_s = node["max_gap_ms"].as<double>() / 1000.0;
+      if (node["lateral_outlier_mm"])
+        filter.lateral_outlier_m = node["lateral_outlier_mm"].as<double>() / 1000.0;
+    }
+    if (!std::isfinite(filter.lateral_sigma_m) || filter.lateral_sigma_m < 0.002 ||
+        filter.lateral_sigma_m > 0.2 ||
+        !std::isfinite(filter.depth_sigma_m) || filter.depth_sigma_m < 0.02 ||
+        filter.depth_sigma_m > 2.0 ||
+        !std::isfinite(filter.accel_psd) || filter.accel_psd < 0.1 || filter.accel_psd > 50 ||
+        !std::isfinite(filter.max_gap_s) || filter.max_gap_s < 0.05 || filter.max_gap_s > 1.0 ||
+        !std::isfinite(filter.lateral_outlier_m) || filter.lateral_outlier_m < 0.01 ||
+        filter.lateral_outlier_m > 0.5)
+      throw std::runtime_error("invalid target filter parameter");
+    s.target_filter.configure(filter);
+  }
+  // ---- 观测距离上限（历史版本只有字段没有实现）----
+  if (y["max_target_range_m"]) {
+    p.max_target_range_m = y["max_target_range_m"].as<double>();
+    if (!std::isfinite(p.max_target_range_m) || p.max_target_range_m < 1.0 ||
+        p.max_target_range_m > 50.0)
+      throw std::runtime_error("invalid max_target_range_m");
+  }
+  std::fprintf(stderr,
+               "[tracking] target_filter lateral=%.1fmm depth=%.1fmm accel_psd=%.2f "
+               "max_gap=%.0fms outlier=%.1fmm; motion history=%.2fs sinusoid=%.2fs "
+               "max_error=%.0fmm; max_target_range=%.2fm\n",
+               s.target_filter.parameters().lateral_sigma_m * 1000.0,
+               s.target_filter.parameters().depth_sigma_m * 1000.0,
+               s.target_filter.parameters().accel_psd,
+               s.target_filter.parameters().max_gap_s * 1000.0,
+               s.target_filter.parameters().lateral_outlier_m * 1000.0,
+               s.motion_bank.configuration().history_s,
+               s.motion_bank.configuration().sinusoid_window_s,
+               s.motion_bank.configuration().max_error_m * 1000.0,
+               s.parameters.max_target_range_m);
+  std::fprintf(stderr,
+               "[tracking] coast ms: motion=%.0f static=%.0f rotation=%.0f; "
+               "aim vertical_bias=%.1fmm lead=%.1fms lead_bias=%.1fms slot_hyst=%.2f\n",
+               s.parameters.coast_s * 1000.0, s.parameters.coast_static_s * 1000.0,
+               s.parameters.coast_rotation_s * 1000.0,
+               s.parameters.aim_vertical_bias_m * 1000.0,
+               s.parameters.aim_lead_s * 1000.0,
+               s.parameters.aim_lead_bias_s * 1000.0,
+               s.parameters.aim_slot_hysteresis);
   std::fprintf(stderr,
                "[tracking] rotation_model enabled=%d window=%.2fs min_window=%.2fs samples=%d "
                "radius=%.3f rate=[%.2f,%.2f] phase_res=%.3f span=%.3f\n",
@@ -805,6 +864,13 @@ std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, Ti
   next.position = R * eigen(center_pose->translation_camera_object_m) + offset;
   if (!next.position.allFinite())
     return miss(s, t);
+  // 观测距离上限：超出量程的观测不进入跟踪/控制（防止远处伪灯条/场景灯带污染）。
+  const double observation_range = next.position.norm();
+  if (!std::isfinite(observation_range) ||
+      observation_range > s.parameters.max_target_range_m) {
+    s.diagnostic = "observation beyond max target range";
+    return miss(s, t);
+  }
   if (s.parameters.lateral_model_enabled) {
     s.lateral_history.push_back({t, next.position});
     while (s.lateral_history.size() > 240) s.lateral_history.pop_front();
