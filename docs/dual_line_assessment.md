@@ -71,3 +71,23 @@ bash experiments/run_assessment.sh /tmp/rm-assessment-rehearsal
 | 照度参数 500、阴影开启 | 411/411 | 379/379 |
 
 [测量汇总](../submission/assessment_20261124_irK8Rd/render/summary.json) · [Hybrid 开阴影配置](../submission/assessment_20261124_irK8Rd/render/hybrid_shadows/config.toml)
+
+## 2026-11-26 现场复测（最新结果，替代本文表格作为最终依据）
+
+2026-11-26 20:38–21:12 在分支 round12-delivery / HEAD f03332a 上按同一官方四项口径完成
+23 个会话 / 42 次计分窗口复测，全程单会话串行（全局 flock），未修改交付二进制与配置，
+计分期间无人工干预（后续 round23-fixes 93dd382 修复了现场发现的 P0 空指针崩溃，待复测验证）：
+
+- opencv 线 best DPS：90.40 / 89.97 / 81.45 / 40.72（加权 70.69）；近/远静止命中率 100%、
+  平移 93.7%、旋转 58.2%；
+- hybrid 线 best DPS：89.40 / 77.98 / 77.98 / 36.25（加权 65.66）；
+- 验收官结论：**有条件通过（需整改）**——四项功能与量化水平达标，但需整改 1 个 P0 训练进程
+  SIGSEGV（已定位到 `src/lesson04_runtime.cpp:770` 空指针解引用）及若干配置/证据一致性缺陷。
+
+- 完整报告、证据索引与复现命令：[final_acceptance_report_20261126.md](final_acceptance_report_20261126.md)
+- 2026-11-27 冻结复测包：[submission/final_acceptance_20261127/](../submission/final_acceptance_20261127/README.md)
+- 整改状态跟踪：[fix_status_20261127.md](fix_status_20261127.md)
+
+> 说明：本文上方表格是 2026-11-24 冻结基线 818f0cc7 的演练数据（该轮 opencv 加权 55.2），
+> 仅作历史对照；Round 13/17 与 11-26 复测均已超过该基线。最终成绩以 11-26 验收报告与
+> 2026-11-27 冻结复测结果为准。

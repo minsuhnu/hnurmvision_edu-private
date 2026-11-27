@@ -181,6 +181,27 @@ hnurmvision-training/
 - OpenCV、Eigen3、yaml-cpp
 - Rustup 和 Rust 1.95.0（只在编译仿真器时需要）
 
+#### hybrid（神经网络）线的额外依赖（opencv 线不需要）
+
+正式计分推荐 opencv 线（不依赖 CUDA/权重，见上文 Part2B）；hybrid 仅用于答辩/自由演示，额外需要：
+
+- **CUDA GPU 与可用的 NVIDIA 驱动/CUDA runtime**：`scripts/run_realtime.sh --mode hybrid` 默认启动
+  `scripts/pose_gpu_server.py`（PyTorch/Ultralytics worker）。无 GPU 时可用 `--device cpu` 回退
+  OpenCV DNN 跑 640 ONNX，但 640 推理无法实时，不可用于闭环成绩。
+- **Python 3 + torch + ultralytics**：默认解释器 `$HOME/miniforge3/envs/rm-vision/bin/python`，
+  可用 `--python` / `RM_POSE_PYTHON` 覆盖（`scripts/run_realtime.sh:4`）。仓库不提供该环境。
+- **仓库外权重/模型**（均不在 git 中，需自备并记录 SHA-256；换机器不可直接复现）：
+  - CUDA 权重：`models/armor_pose.pt`，缺省回退
+    `../week3/week3_submission/03_improved_pose/weights/best.pt`
+    （`scripts/run_realtime.sh:97-104`，可用 `--weights` / `RM_POSE_WEIGHTS` 覆盖）；
+    `experiments/bench.py:43` 的 hybrid 默认权重同样是该绝对路径。
+  - CPU 回退模型：`models/armor_pose_640.onnx`，缺省回退
+    `../hnurmvision_edu-model/models/armor_pose_640.onnx`
+    （`scripts/run_realtime.sh:50-53`，可用 `RM_POSE_ONNX` 覆盖）。
+- 启动示例：`bash scripts/run_realtime.sh --mode hybrid --weights /path/to/best.pt --python /path/to/python --device cuda`。
+- 闭环 bench 的 hybrid 分支会校验 worker 上报的权重 SHA-256（`experiments/bench.py:536-538`），
+  权重不一致直接退出；证据包必须记录该哈希（见 `submission/final_acceptance_20261127/README.md`）。
+
 所有命令都在仓库根目录执行。首次使用时先编译主程序及 ROS2 消息，再编译仿真器。
 
 ### 1. 编译培训主程序
