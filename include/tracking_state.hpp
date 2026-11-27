@@ -164,7 +164,6 @@ struct TrackingParameters {
   int mesh_refine_max_iterations = 20;
   bool mesh_refine_selected_only = false;
   int mesh_refine_skip_frames = 1;
-  std::uint64_t mesh_refine_tick = 0;
   double mounting_constraint_weight_px = 20;
   int confirm_frames = 3;
   bool continuous_association = true;
