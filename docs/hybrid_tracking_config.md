@@ -12,8 +12,9 @@
 1. **`target_filter.*` 已接线**：`src/lesson04_runtime.cpp:485-507` 从 YAML 读取五项并做
    fail-closed 校验，启动时 stderr 打印生效值（`[tracking] target_filter lateral=... depth=...`，
    `src/lesson04_runtime.cpp:516`）。因此：
-   - hybrid yaml 的 `depth_sigma_mm: 600`（`configs/lesson05_tracking_hybrid.yaml:125`）
-     **现在会真正生效**（`2d6602d` 之前该值没有消费者）；
+   - hybrid yaml 的 `depth_sigma_mm` 已按 2026-11-27 A/B 回退为 **350**（与 opencv 一致）：
+     600 在接线后首次真正生效时的实测（远静止 mean 87.45 vs 350 的 88.65、平移 82.20 vs
+     82.73）不支持历史假设，已采纳 350（commit `48cfa08`）；
    - opencv 主 yaml 的取值（lateral 20 / depth 350 / accel 3.0 / max_gap 300 / outlier 80）
      与旧代码默认值一致 → **opencv 线行为不变**。
 2. **运动模型历史窗已可配**：`motion_model.history_ms`（`src/lesson04_runtime.cpp:326-330`
@@ -29,7 +30,7 @@
 
    | 配置项 | opencv 主 yaml | hybrid yaml | 状态 |
    |---|---|---|---|
-   | `target_filter.depth_sigma_mm` | 350（:141） | 600（:125） | `2d6602d` 后**真正生效**；尚未在新构建上做公平 A/B |
+   | `target_filter.depth_sigma_mm` | 350（:141） | 350（:127，A/B 后回退） | 2026-11-27 A/B：600 无收益，已对齐 |
    | `motion_model.max_error_mm` | 80（:117） | 60（:100） | 未同步；round20 已证明 60 会让平移靶 7–16% 的帧退化为"无模型" |
    | `motion_model.sinusoid_window_ms` | 2600（:109） | **缺失**（代码默认 2000） | 两线运动模型拟合窗不同 |
    | `motion_model.history_ms` | 1600（:113） | 1600（:102） | 已显式对齐（均保持历史行为） |
@@ -50,9 +51,9 @@
 
 | # | 项 | 状态 | 建议 |
 |---|---|---|---|
-| 1 | hybrid `depth_sigma=600` 生效后的公平 A/B（hybrid 线，平移/远静止为主） | 待 A/B | 同一二进制、同一会话协议，只改 `--tracking`（hybrid yaml vs 主 yaml）；≥2 attempts×20 s；须记录启动 stderr 的生效参数 |
+| 1 | hybrid `depth_sigma=600` 公平 A/B | **已完成（600 被否决）** | 2026-11-27：同二进制、hybrid 检测器、各 2 attempts；async 模式下远静止 88.65(d350) vs 87.45(d600)、平移 82.73 vs 82.20 → 采纳 350 |
 | 2 | `history_ms=2600` vs `1600`（让 sinusoid 2.6 窗真正生效）的 A/B | 待 A/B | 平移项；结果写入 [fix_status_20261127.md](fix_status_20261127.md)（W2 的 yaml 注释已指向该文件） |
-| 3 | hybrid yaml 同步 `max_error_mm`、补 `sinusoid_window_ms`；`coast_static_ms` 250 vs 100 是否对齐 | 待定 | 若保留 hybrid yaml 就同步；否则删除 yaml、承认两线共用主 yaml |
+| 3 | hybrid yaml 同步 `max_error_mm`、补 `sinusoid_window_ms`；`coast_static_ms` 250 vs 100 | 部分完成 | W5 旋转预筛键已与 opencv 对齐（`48cfa08`）；`max_error_mm` 60 与 `coast_static_ms` 250 保留为 hybrid 线历史值（未做 A/B，不作结论） |
 | 4 | bench/run_assessment 按线传 yaml 并在 provenance 记录解析后 yaml 哈希 | 待做 | 否则 B 线证据不可复算 |
 | 5 | 正式计分线选择 | 已定 | opencv（不依赖 GPU/权重，且本轮四项不劣于 hybrid） |
 

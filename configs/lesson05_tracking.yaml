@@ -99,8 +99,8 @@ motion_model:
   # 【已知问题，2026-11-27 标注】MotionBank 的样本历史上限原为硬编码 1.6 s
   # （include/motion_predictor.hpp:81；src/motion_predictor.cpp:255-258,293 按它截断历史），
   # 本窗 2.6 s 与 2.0 s 都会被截断到 <=1.6 s，拟合窗实际恒为 1.6 s。2d6602d 已把上限做成
-  # 下面的 motion_model.history_ms（当前 1600，保持历史行为）：要让本参数真正生效需
-  # history_ms >= 2600，该 A/B 尚未做（结果回填 docs/fix_status_20261127.md）。因此 f03332a
+  # 下面的 motion_model.history_ms：2026-11-27 A/B 后已从 1600 调到 2600，正弦窗
+  # （2600 ms）首次真正生效；A/B 结果见 docs/fix_ab_results_20261127.md §4.7。因此 f03332a
   # 宣称的"2.0->2.6 提升平移 94.2% vs 91.2%"仍不能归因于本参数（见 docs/strategy_audit.md
   # §3.2、docs/final_acceptance_report_20261126.md C2）；A/B 完成前不要引用该收益。
   # 以下为原历史说明（仅供追溯，勿当结论）：平移靶是 3.14 s 周期正弦，2.6 s 覆盖 0.83 周期；
@@ -108,9 +108,10 @@ motion_model:
   # （旋转由整车模型接管、静止为常数；旋转/静止实测 56.0/57.8% 与 99.4/99.4%。）
   sinusoid_window_ms: 2600
   # 运动模型样本历史上限（历史版本硬编码 1.6 s，导致 2600 被静默截断、与 2000 等价）。
-  # 2026-11-27 起显式可配：要让 2600 真正生效必须 history_ms >= 2600。当前保持 1600
-  # 以复现历史行为；history_ms=2600 的 A/B 结果见 docs/fix_status_20261127.md。
-  history_ms: 1600
+  # 2026-11-27 起显式可配：要让 2600 真正生效必须 history_ms >= 2600。
+  # 2026-11-27 A/B（平移 2×20 s）：1600 mean 81.17 / best 83.36；2600 mean 84.71 / best 87.99
+  # → 采纳 2600（正弦窗首次真正覆盖 0.83 个周期）。数据见 docs/fix_ab_results_20261127.md §4.7。
+  history_ms: 2600
   validation_horizon_ms: 200
   # Round13 的获胜值就是 80（当时写在代码默认值里，没进 yaml）；60 会让平移靶 7–16%
   # 的帧退化为"无模型"（非 QF 命中率 42–62% vs 正弦模型 98–100%）。

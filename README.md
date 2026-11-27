@@ -4,6 +4,25 @@
 逐条验收、缺陷状态和本轮复验证据见[第二阶段双线验收清单](docs/course_acceptance_checklist.md)。
 各周提交、考核证据和历史归档的入口见[本地材料索引](submission/README.md)。
 
+## Round 23 验收整改与验证（2026-11-27）
+
+依据 [2026-11-26 验收报告](docs/final_acceptance_report_20261126.md) 的问题清单完成整改，全程按
+"不违反官方规则、不降低 DPS/命中率/稳定性"执行，所有改动经同日 A/B 验证，退步项已回退。
+详见 [整改验证报告](docs/final_acceptance_report_20261127.md) · [A/B 记录](docs/fix_ab_results_20261127.md) ·
+[整改状态](docs/fix_status_20261127.md) · [证据包](submission/final_acceptance_20261127/README.md)。
+
+- **P0 崩溃修复**：修复 lesson04_runtime.cpp 中 PnP 候选全空时的空指针（bloom=0.5 曾 100% SIGSEGV）；
+  bloom 回归通过，最终矩阵 8 会话 0 崩溃。
+- **官方四项（2026-11-27，2×20 s best of 2，default 配置）**：opencv 加权 **75.11**（同日基线 71.73）；
+  hybrid 加权 **75.91**（基线 69.24），16/16 attempt 有效。
+- **关键提升**：旋转 rotation_used 覆盖率 51–56%→76–79%、旋转 best DPS 42.22→48.18（opencv）；
+  hybrid 异步分类后远静止 82.45→90.40、平移 79.96→83.44、旋转 42.22→53.69；
+  发布链路 completion-wake+republish 使 result_age p99 下降 18–95 ms；history_ms 2600 使正弦窗真正生效
+  （平移 best 83.36→87.99）；target_filter/history/max_range 配置首次真正生效。
+- **被数据否决并回退**：发布"每结果单发"、mesh 精修 10 迭代（旋转回退）、hybrid depth 600、
+  W6 fallback 默认开启；均保留开关。
+- 正式计分仍建议 opencv 线；hybrid 仅用于答辩/自由演示（需 CUDA/权重/仓库外模型）。
+
 ## Round 11 静止/近静止自适应 coasting（2026-11-25）
 
 把漏检 coasting 拆成静止/近静止 100 ms、运动 50 ms：`|v| < 0.25 m/s` 时用

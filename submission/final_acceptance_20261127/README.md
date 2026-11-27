@@ -1,152 +1,76 @@
-# 最终验收冻结证据包（2026-11-27）
+# 2026-11-27 整改验收证据包（双策略自瞄）
 
-> **状态：骨架（TBD 待主控填写）**。本目录是 2026-11-27 在 `round23-fixes`（P0 空指针修复后）
-> 上重建的官方四项冻结复测证据包；§2–§7 的表格由主控在正式复测跑完后填写，未填项保持
-> `TBD`。当前已完成的验收报告是 [docs/final_acceptance_report_20261126.md](../../docs/final_acceptance_report_20261126.md)；
-> 整改状态见 [docs/fix_status_20261127.md](../../docs/fix_status_20261127.md)。
->
-> 本包与 2026-11-26 包的区别：① 交付二进制包含 `93dd382` 的 P0 空指针修复；② 重新生成
-> 二进制/配置/仿真器哈希并写入 `provenance.json`；③ 官方四项按"三会话/模式（near/far/motion）"
-> 或"单项会话（`PHASES="near far translation rotation"`）"两种口径均可复跑；④ 默认归档/计分
-> 统一用主 yaml `configs/lesson05_tracking.yaml`：hybrid 专用 yaml 虽已由 W2 `2d6602d` 接线
-> （depth_sigma 可生效），但仍与主 yaml 漂移（max_error 60/80、缺 sinusoid_window_ms），
-> 只可用于受控 A/B 并须记录启动 stderr 的生效参数（见
-> [docs/hybrid_tracking_config.md](../../docs/hybrid_tracking_config.md)）。
+依据 2026-11-26 验收报告的问题清单完成整改后的**最终复测证据**。配套报告：
+[docs/final_acceptance_report_20261127.md](../../docs/final_acceptance_report_20261127.md) ·
+[A/B 记录](../../docs/fix_ab_results_20261127.md) · [整改状态](../../docs/fix_status_20261127.md)。
 
-## 1. 冻结对象（`scripts/run_final_acceptance_20261127.sh` 自动写入 `provenance.json`，此处手抄）
+## 结论
+
+**整改通过（不降低 DPS/命中率/稳定性约束）**：P0 崩溃关闭；官方四项 16/16 attempt 有效、0 训练崩溃；
+opencv 加权 DPS 71.73 → **75.11**、hybrid 69.24 → **75.91**（同日基线 → 候选，best-of-2）；
+延迟与旋转覆盖率同步改善。正式计分仍建议 opencv 线，hybrid 用于答辩/自由演示。
+
+## 1. 冻结对象（2026-11-27 复测所用）
 
 | 项 | 值 |
 |---|---|
-| 复测日期/时段（Asia/Shanghai） | TBD |
-| 分支 / HEAD commit | TBD（`round23-fixes` / 93dd382 之后） |
-| 工作区是否干净（`git status --porcelain`） | TBD |
-| 交付二进制 | `build/training`，SHA-256 `TBD`，构建时间 TBD |
-| 仿真器二进制 | `simulation/simulator/target/release/daedalus`，SHA-256 `TBD` |
-| 跟踪配置 | `configs/lesson05_tracking.yaml`，SHA-256 `TBD` |
-| 仿真/IO 配置 | `configs/simulation.yaml`，SHA-256 `TBD` |
-| 仿真器场景配置 | `simulation/simulator/config.toml`，SHA-256 `TBD` |
-| hybrid 权重（仅 hybrid 线） | 路径 `TBD`，SHA-256 `TBD` |
-| 复测脚本 | `scripts/run_final_acceptance_20261127.sh`，SHA-256 `TBD` |
-| 运行命令 | `bash scripts/run_final_acceptance_20261127.sh OUT`（默认 `MODES="opencv hybrid"`、`PHASES="near far motion"`） |
-| 计分口径 | 每项 2 attempts × 20 s，best of 2；`--attempt-retries 1`、`--lock`、`--record`；权重 20/20/25/35 |
+| 仓库 / 分支 | /home/minsu/RM/hnurmvision_edu · round23-fixes |
+| 代码集成提交 | e1f7c5e（W4+W5+W3b 合并）及其后的配置/文档提交（见 git log） |
+| 训练二进制 | build/training · SHA-256 d70b2bc5ff191d13fbec34028671698e4d091bbe1756c706dbddf8609a1bed38 |
+| opencv 跟踪配置 | configs/lesson05_tracking.yaml · SHA-256 274b738ab7422ef4ced07cad50e3ec9b1f8967f4f954c0192fc5d42b522286e7 |
+| hybrid 跟踪配置 | configs/lesson05_tracking_hybrid.yaml · SHA-256 619dd1538f95d0555f3eefa206bf2571d4960a644ce6e2383c94f6f74cf0ae22 |
+| 仿真训练配置 | configs/simulation.yaml · SHA-256 5f206289283e62020d2c4ae5e75b22e4349f386316f012ab15d7adf656effafb |
+| 仿真器 | simulation/simulator/target/release/daedalus · SHA-256 576ab07b22da23d609dba67838a3c3d6709023a15c71ac339bb8ba35bbf02b6a |
+| P0 回归脚本 | experiments/regression_crash_bloom.sh · SHA-256 2bd08462500bb0febfdcb57df960ee0794cf42e88e0fb34c64a29e1c8abbb6bf |
+| 协议 | 每项 2 attempts × 20 s，best of 2；单会话串行（全局 flock）；面板 F9 导出 + 面板截图 + X11 录屏 + GT |
 
-自动生成位置：`OUT/provenance.json`（冻结输入哈希、git HEAD、协议、每个 run 状态）与每个
-会话目录的 `provenance.json`（bench 级明细）。两份哈希必须一致。
+## 2. 最终官方四项（final_matrix/，default 配置）
 
-## 2. 官方四项矩阵（TBD 待填）
+| 项（权重） | opencv best/mean DPS | opencv 命中率 best/mean | hybrid best/mean DPS | hybrid 命中率 best/mean |
+|---|---:|---:|---:|---:|
+| 静止 3 m（20） | 90.89 / 90.64 | 100% / 100% | 90.88 / 90.88 | 100% / 100% |
+| 静止 6 m（20） | 90.97 / 82.51 | 100% / 96.0% | 90.40 / 90.19 | 100% / 100% |
+| 平移 4.5 m（25） | 87.48 / 84.72 | 98.3% / 95.5% | 83.44 / 83.44 | 94.9% / 94.6% |
+| 旋转 4.5 m（35） | 48.18 / 48.18 | 62.6% / 62.2% | 53.69 / 50.45 | 71.1% / 66.8% |
+| **加权 DPS** | **75.11** | | **75.91** | |
 
-口径（与 [2026-11-26 验收报告](../../docs/final_acceptance_report_20261126.md) §2.2 一致）：
-静止近 3.0 m（`training.targets_x=-8.0`）、静止远 6.0 m（`-5.0`）、
-平移 4.5 m（`-6.5`，z 正弦 A=0.5 m、周期 π ≈ 1.0 m/s 峰值）、
-旋转 4.5 m（`-6.5`，2.0 rad/s）。
+与同日基线（opencv 71.73 / hybrid 69.24）相比 +3.38 / +6.67；16/16 attempt 全部有效、0 SIGSEGV、0 串槽。
+（opencv 平移使用 history_ms=2600 的最终配置复跑结果；详见 analysis/。）
 
-| 考核项（权重） | opencv best/mean DPS | opencv 命中率 best/mean | opencv 发射数 | hybrid best/mean DPS | hybrid 命中率 best/mean | hybrid 发射数 |
-|---|---:|---:|---:|---:|---:|---:|
-| 静止 3 m（20） | TBD | TBD | TBD | TBD | TBD | TBD |
-| 静止 6 m（20） | TBD | TBD | TBD | TBD | TBD | TBD |
-| 平移 4.5 m（25） | TBD | TBD | TBD | TBD | TBD | TBD |
-| 旋转 4.5 m（35） | TBD | TBD | TBD | TBD | TBD | TBD |
-| **加权 DPS（20/20/25/35）** | **TBD** | — | — | **TBD** | — | — |
+## 3. A/B 证据（ab/，每臂 2 attempts，逐 run 原始 run_summary/run.json/scores）
 
-A/B 判定基线（11-26 现场，仅供"不得退步"对照，非本次成绩）：
+| 改动 | 结论 |
+|---|---|
+| P0 空指针修复 | bloom=0.5 回归通过（2/2 attempt、无 -11）；最终矩阵 0 崩溃 |
+| W3 发布路径 | 默认（completion-wake + 输入帧 republish）near 90.68 / trans 82.23 / rot 55.15，不降且优于 legacy；"每结果单发"因发射量化 −5% 被否决 |
+| W5 旋转覆盖率 | rotation_used 51–56%→76–79%，旋转 best/mean DPS 44.74/42.98→52.14/49.91；平移负向通过 |
+| W4 hybrid 异步分类 | far 90.89/88.65 vs sync 87.98/86.21；trans 85.92/82.73 vs 81.45/80.95；rot 55.13/51.41 vs 50.21/48.70 |
+| W2 配置接线 | target_filter/history/max_range 真正生效；depth 600 被否决回退 350 |
+| history_ms | 2600（best 87.99 / mean 84.71）优于 1600（83.36 / 81.17），已采纳 |
+| 静止 6 m 专项 | 基线 4 attempts mean 82.59 vs 最终构建 89.54（矩阵中的 74.06 属单次退化抽签） |
 
-| 策略 | 静止 3 m | 静止 6 m | 平移 4.5 m | 旋转 4.5 m | 加权 DPS |
-|---|---:|---:|---:|---:|---:|
-| opencv | 90.40 | 89.97 | 81.45 | 40.72 | 70.69 |
-| hybrid | 89.40 | 77.98 | 77.98 | 36.25 | 65.66 |
+## 4. 稳定性与环境（stability/、chain 日志）
 
-判定规则（由主控确认）：每项 best DPS 不低于 11-26 同策略同项的会话抽签方差内；
-旋转项必须同时报告"几何命中率 + QueryFailure 占比"，不得只报单次最好值。
-只采用 `status=ok` 且 `test_seconds≈20 s` 的干净 attempt；若因崩溃重跑单项会话，
-必须在 `analysis/` 中注明重跑原因与对应原会话，不得混用无效 attempt。
-逐 attempt 证据在 `OUT/<mode>_<phase>/`（run_summary.json、run.json、`*_scores.json`、
-面板 PNG、`*_trace`、provenance、config 副本）；汇总矩阵由主控用
-`experiments/final_report.py` / `analyze_run.py` 生成到 `analysis/`。
+- bloom=0.5：opencv 2/2 有效、无 SIGSEGV（修复前 100% 崩溃）；hybrid 0 发但 graceful degradation。
+- 最终矩阵 8 会话 + bloom/w6/env 共 14 会话：0 训练 SIGSEGV。
+- 低照度 100 lux 静止 4.5 m：100% / 89.90 DPS；高噪声 σ=6 旋转：66.7% / 49.70 DPS。
+- 2 m：最终构建 fallback OFF/ON 均 100%；基线二进制当日 2 m 也 100% → 11-26 的 0 发射属退化会话。
+- 仿真器关闭 SIGABRT 仍存在（Daedalus 已知行为，分数已导出，不影响计分）。
 
-## 3. 环境 / 距离鲁棒性（TBD 待填）
+## 5. 未采纳/未验证（详见报告 §7 与 A/B 记录 §10）
 
-环境（4.5 m 静止 + 4.5 m 旋转，各 1×20 s；固定 `--sim-set` 见 11-26 报告 §5.1）：
+- display=false 计分口径：机制可用但 timing 日志写点导致 bench 超时，未取得闭环数据；计分口径不变。
+- W6 fallback 默认开启：无收益证据，保持默认 OFF（应急开关）。
+- mesh iter10、hybrid depth600、发布单发方案：被数据否决并回退。
+- hybrid 数据重训、EKF/每板半径、7.5 m 远距、ASAN：明确不做/未做（理由见报告）。
 
-| 环境 | 设置 | opencv 静止 | opencv 旋转 | hybrid 静止 | hybrid 旋转 |
-|---|---|---:|---:|---:|---:|
-| E0 正常 | 默认（500 lux、噪声 2 DN） | TBD | TBD | TBD | TBD |
-| E1 低照度 | `render.illuminance=100` | TBD | TBD | TBD | TBD |
-| E4 高噪声 | `vision.noise_sigma=6.0` | TBD | TBD | TBD | TBD |
-| E3 辉光（P0 回归） | `vision.bloom_intensity=0.5` | TBD | TBD | TBD | TBD |
-
-距离（静止靶，3–6 m 有效包线；2 m / 7.5 m 包线外需如实标注）：
-
-| 距离（名义） | `training.targets_x` | opencv | hybrid | 结论 |
-|---:|---:|---|---|---|
-| 2.0 m | -9.0 | TBD | TBD | TBD |
-| 3.0 m | -8.0 | TBD | TBD | TBD |
-| 4.5 m | -6.5 | TBD | TBD | TBD |
-| 6.0 m | -5.0 | TBD | TBD | TBD |
-| 7.5 m | -3.5 | TBD | TBD | TBD |
-
-## 4. 稳定性（TBD 待填）
-
-| 指标 | opencv | hybrid | 判据 |
-|---|---:|---:|---|
-| 会话数 / 计分窗口数 | TBD | TBD | 每模式 3 会话 / 8 个计分窗口（near、far 各 1 场景，motion 2 场景，各 2 attempts） |
-| 有效 attempt 数 | TBD | TBD | 必须 8/8（四项 × 2；崩溃/导出失败须注明重跑） |
-| 训练进程 SIGSEGV（returncode=-11） | TBD（期望 0） | TBD（期望 0） | >0 即失败 |
-| 训练重启次数（training_restarts） | TBD（期望 0） | TBD（期望 0） | 记录并说明原因 |
-| 仿真器关闭 SIGABRT | TBD | TBD | 已知 Daedalus 行为，不污染已导出分数 |
-| F9 导出失败次数 | TBD | TBD | 面板分数为准，失败须从 hits.jsonl 复算 |
-| 槽位校验通过数 | TBD | TBD | 全部 attempt 必须通过 |
-
-## 5. P0 修复验证（`93dd382`，TBD 待填）
-
-验证要点与命令见 [docs/fix_status_20261127.md](../../docs/fix_status_20261127.md) §2。勾选清单：
-
-- [ ] `cmake --build build-wt -j8 --target training` + `ctest --test-dir build-wt --output-on-failure` 全绿
-- [ ] `bash experiments/regression_crash_bloom.sh /tmp/rm_crash_regression_bloom` 退出码 0，
-      stdout 为 `{"ok": true, "training_returns": [], "attempts": 2, "restarts": 0, ...}`
-- [ ] bloom=0.5 下 opencv/hybrid 各 ≥2 attempts 均有效、无 SIGSEGV；
-      诊断中出现 `no feasible PnP candidate`（降级为 miss）而非崩溃
-- [ ] `run_summary.json` 中 `process_returns` 的 `training@*` 全为 0、`training_restarts` 为空
-- [ ] 正常场景官方四项相对 11-26 无 DPS 退化（P0 修复只影响崩溃路径）
-- [ ] 证据落盘：本目录 `stability/`（回归 run_summary、面板 PNG、日志）与 `evidence/bloom_*`（如重跑）
-
-## 6. 证据索引与 SHA256SUMS
+## 6. 目录
 
 | 路径 | 内容 |
 |---|---|
-| `README.md` | 本索引与冻结表 |
-| `provenance.json` | 脚本级冻结：git HEAD、输入 SHA-256、协议、每个 run 状态/attempts |
-| `SHA256SUMS` | 本目录内全部文件的 SHA-256（不含自身） |
-| `analysis/` | 官方四项矩阵、metrics、逐发 trace（主控生成） |
-| `OUT/<mode>_<phase>/` 或 `evidence/<mode>_<phase>/` | 每个会话的完整证据（run_summary/run.json/scores/面板 PNG/录屏/config 副本/provenance） |
-| `stability/` | P0 回归、崩溃统计、core 回溯（若有） |
-| `demo/` | 面板拼图/对比图（可选） |
-| `videos/` | X11 录屏汇总（可选；`--record` 产物在会话目录内） |
-| `_manifest.json` | 文件清单（可选，与 SHA256SUMS 二选一或并用） |
-
-**SHA256SUMS 生成/校验**（在证据包根目录执行）：
-
-```bash
-find . -type f ! -name SHA256SUMS -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > SHA256SUMS
-sha256sum -c SHA256SUMS
-```
-
-说明：① 脚本会在复测结束时自动生成；之后若追加/修改任何文件（例如补写报告、重算矩阵），
-必须重新生成，否则校验失败；② `SHA256SUMS` 覆盖面板 PNG/JSON/录屏，不覆盖仓库其它目录；
-③ 冻结输入的哈希以 `provenance.json` 的 `inputs` 为准（含仓库外权重路径）。
-
-## 7. 复跑命令
-
-```bash
-# 默认：两模式 × 3 会话（near/far/motion）= 四项，2×20 s
-bash scripts/run_final_acceptance_20261127.sh /tmp/rm_final_acceptance_20261127
-
-# 只用 opencv 线（正式计分推荐）；或拆成单项会话复跑
-MODES="opencv" bash scripts/run_final_acceptance_20261127.sh OUT1
-PHASES="near far translation rotation" bash scripts/run_final_acceptance_20261127.sh OUT2
-
-# 先校验输入与哈希（不启动仿真器）
-DRY_RUN=1 bash scripts/run_final_acceptance_20261127.sh /tmp/rm_final_dryrun
-```
-
-注意：闭环测量必须由主控统一执行（X11/GPU 串行、计分期间不人工干预）；本目录骨架由
-W8 文档任务创建，**不得在未实际测量时抢先填写数字**。
+| final_matrix/<mode>_<item>/ | 8 个官方会话全量证据（run_summary/run.json/scores/timing/面板PNG/MP4/provenance/config/log） |
+| ab/<batch>/<arm>/ | A/B 各臂 run_summary.json/run.json/*_scores.json |
+| analysis/ | final_matrix_summary.md、all_ab_summary.txt、matrix.md、scoring_projection.md、metrics、逐发 trace |
+| stability/ | bloom 回归、2m off/on、2026-11-26 崩溃根因与 core 回溯 |
+| docs/ | 最终报告、A/B 记录、整改状态副本 |
+| SHA256SUMS | 本目录全部文件的 SHA-256 |

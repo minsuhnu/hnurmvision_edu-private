@@ -134,3 +134,33 @@ P0 修复无开关（`git revert 93dd382` 为唯一回退，不推荐）。
 5. 是否需要把 round13 的归档 matrix 也加"历史快照"声明（报告 C6 提到 round13/14/16），本轮任务
    只要求 round14/16，待主控确认。
 6. hybrid 专用 yaml 的去留（C5）与两线 `coast_static_ms` 250/100 的选择，需在 A/B 后由主控决定。
+
+---
+
+# 6. 2026-11-27 A/B 执行结果与状态更新（主控回填）
+
+> 完整 A/B 数据见 [fix_ab_results_20261127.md](fix_ab_results_20261127.md)。最终候选二进制
+> /tmp/training_final_r1（commit e1f7c5e 集成构建，SHA-256 d70b2bc5f…）。以下状态已据此更新。
+
+| 编号 | 更新后状态 | 依据 |
+|---|---|---|
+| P0-1 | **已修复并验证（关闭）** | 93dd382 null guard；bloom 回归在最终构建通过（ok=true、2/2 attempts、training_returns=[]、无 -11）；最终矩阵 8 会话 0 崩溃 |
+| P0-2 | **已完成** | final_matrix 8 会话（两模式×四项，default 配置，2 attempts）证据包见 submission/final_acceptance_20261127/ |
+| P0-3 | **已完成** | 冻结表（HEAD e1f7c5e 之后 + 二进制/配置哈希）见 evidence README；启动 stderr 打印生效参数 |
+| P1-4 | **已修复并验证** | W2：target_filter/history_ms/max_target_range 接线（opencv 默认行为不变）；depth 600 A/B 否决，回退 350（48cfa08）；hybrid yaml 已对齐 W5 键 |
+| P1-5 | **已改进并验证** | W5：rotation_used 51–56%→76–79%，旋转 mean DPS +6.9、命中 +6.8pt，平移负向通过；默认已采纳（2edf543） |
+| P1-6 | **已改进并验证** | W3b：completion-wake + 输入帧 republish 后 near/trans/rot 不降：near 90.68 vs 90.89、trans 82.23 vs 79.75、rot 55.15 vs 53.89；result_age p99 全项下降 18–95ms。mesh10 因旋转 −5.9 被否决 |
+| P2-7 | **已改进并验证** | W4 hybrid 异步分类：hybrid 远静止 88.65 vs 86.21、平移 82.73 vs 80.96、旋转 51.41 vs 48.70（async vs sync）；depth 600 否决；hybrid 仍不用于正式计分 |
+| P2-8 | **已完成** | W8 文档/证据清理已合并（e5aff98）；历史矩阵加"快照"声明 |
+| P2-9 | **部分完成/明确取舍** | 近远包线：W6 fallback 可选（默认关；本轮 2 m 在最终构建上 off/on 均 100%，不采纳默认开启）；hybrid 数据重训/EKF/每板半径不做（无收益证据/风险高），答辩说明依据 |
+
+## 6.1 最终官方四项（2026-11-27，default 配置，2×20 s，best of 2）
+
+见 [fix_ab_results_20261127.md](fix_ab_results_20261127.md) §9 与冻结包 final_matrix 证据。
+
+## 6.2 被数据否决/回退的改动（保留代码与开关，默认关闭）
+
+1. W3 arm1"每结果单发"发布：near DPS 86.92 vs 90.89（消息间隔量化→发射少 5%）；默认改为 republish。
+2. mesh_refine_max_iterations=10：平移 +4.5 但旋转 −5.9（35 分权重项回退），默认保持 20。
+3. hybrid depth_sigma=600：接线后实测无收益（far 87.45 vs 88.65、trans 82.20 vs 82.73），回退 350。
+4. W6 近距离近似位姿 fallback：最终构建 2 m off/on 均 100%（0 发射问题未复现），默认保持 OFF，作为 2.5 m 内退化场景的现场应急开关。

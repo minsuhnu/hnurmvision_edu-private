@@ -314,6 +314,9 @@ def main():
                    help="simulator binary; default is the release build, pass "
                         "simulation/simulator/bin/daedalus for the shipped binary")
     # hardening knobs (all backwards compatible defaults)
+    p.add_argument("--no-training-window", action="store_true",
+                   help="do not wait for the 'RoboMaster training' GUI window; needed when the "
+                        "training YAML sets display=false for scoring runs")
     p.add_argument("--no-screenshot", action="store_true",
                    help="skip the per-attempt score-panel PNG evidence")
     p.add_argument("--export-timeout", type=float, default=3.0,
@@ -468,7 +471,8 @@ def main():
             stop_process(previous)
         previous_size = (out / "timing.jsonl").stat().st_size if (out / "timing.jsonl").exists() else 0
         training = launch([str(args.binary), str(out / "simulation.yaml")], log_name, "training")
-        wait_window("RoboMaster training", 30)
+        if not args.no_training_window:
+            wait_window("RoboMaster training", 30)
         # wait for the restarted process to open its timing log (append mode)
         deadline = time.monotonic() + 20
         while time.monotonic() < deadline:
@@ -543,7 +547,8 @@ def main():
         sim = launch([str(sim_binary)], "simulator.log", "simulator", cwd=out)
         simwin = wait_window("daedalus", 40)
         training = launch([str(args.binary), str(out / "simulation.yaml")], "training.log", "training")
-        wait_window("RoboMaster training", 30)
+        if not args.no_training_window:
+            wait_window("RoboMaster training", 30)
         wait_for_file(out / "timing.jsonl", training, 30, 600)
         time.sleep(2.0)
 
