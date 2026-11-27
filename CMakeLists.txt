@@ -78,3 +78,30 @@ if(BUILD_LESSON05_TEST)
   target_compile_options(lesson05_aiming_test PRIVATE -Wall -Wextra -Wpedantic)
   add_test(NAME lesson05_aiming_test COMMAND lesson05_aiming_test)
 endif()
+
+# W3 实时链路回归测试（默认不构建，避免改变既有构建/测试集合）：
+#   realtime_processor_publish_test —— 完成驱动发布 wait_latest 的语义（解算完成唤醒、
+#     无在途任务不空等、不重复消费、stop() 立即唤醒）。需要 ROS 库，但不需要节点/仿真器。
+#   mesh_refine_budget_test —— 网格精修降本旋钮的耗时代价与位姿近似（纯 CPU）。
+# 打开方式：cmake -S . -B build -DBUILD_REALTIME_CHAIN_TESTS=ON
+option(BUILD_REALTIME_CHAIN_TESTS "Build W3 realtime publish path / mesh budget tests" OFF)
+if(BUILD_REALTIME_CHAIN_TESTS)
+  enable_testing()
+  add_executable(realtime_processor_publish_test test/realtime_processor_publish_test.cpp
+    src/realtime_processor.cpp)
+  target_link_libraries(realtime_processor_publish_test PRIVATE training_lessons Threads::Threads)
+  target_compile_options(realtime_processor_publish_test PRIVATE -Wall -Wextra -Wpedantic)
+  add_test(NAME realtime_processor_publish_test COMMAND realtime_processor_publish_test
+    ${CMAKE_CURRENT_SOURCE_DIR}/configs/lesson04.yaml)
+  set_tests_properties(realtime_processor_publish_test PROPERTIES TIMEOUT 60)
+
+  add_executable(mesh_refine_budget_test test/mesh_refine_budget_test.cpp
+    lessons/lesson04_tracking.cpp src/lesson04_runtime.cpp
+    src/motion_predictor.cpp src/rotation_model.cpp src/target_filter.cpp)
+  target_include_directories(mesh_refine_budget_test PRIVATE include ${OpenCV_INCLUDE_DIRS})
+  target_link_libraries(mesh_refine_budget_test PRIVATE Eigen3::Eigen yaml-cpp ${OpenCV_LIBS})
+  target_compile_options(mesh_refine_budget_test PRIVATE -Wall -Wextra -Wpedantic)
+  add_test(NAME mesh_refine_budget_test COMMAND mesh_refine_budget_test
+    ${CMAKE_CURRENT_SOURCE_DIR}/configs/lesson04.yaml)
+  set_tests_properties(mesh_refine_budget_test PROPERTIES TIMEOUT 120)
+endif()

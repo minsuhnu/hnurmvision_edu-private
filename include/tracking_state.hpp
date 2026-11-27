@@ -159,6 +159,12 @@ struct TrackingParameters {
   // 只允许近距离使用，避免中远距用未精修位姿污染命中率；必须 A/B 验证。
   bool mesh_refine_fallback = false;
   double mesh_refine_fallback_max_range_m = 2.6;
+  // W3 网格精修降本旋钮（默认值 = 改动前行为）。YAML 同名键可覆盖，环境变量
+  // RM_MESH_REFINE_* 优先级最高，便于现场 A/B 不改配置文件。
+  int mesh_refine_max_iterations = 20;
+  bool mesh_refine_selected_only = false;
+  int mesh_refine_skip_frames = 1;
+  std::uint64_t mesh_refine_tick = 0;
   double mounting_constraint_weight_px = 20;
   int confirm_frames = 3;
   bool continuous_association = true;
@@ -253,6 +259,8 @@ struct TrackingState {
   PnpBranchState pnp_branch;
   // 上一帧选中的槽位（选板迟滞用）：两块板交替"最正对"时不让瞄点每帧跳 0.3 m。
   int aim_slot = -1;
+  // W3：mesh 精修降频用的帧计数（仅 mesh_refine_skip_frames>1 时递增，默认不改变行为）。
+  std::uint64_t mesh_refine_tick = 0;
   bool mesh_refinement_used = false;
   double mesh_reprojection_rmse_px = std::numeric_limits<double>::quiet_NaN();
   std::string diagnostic;

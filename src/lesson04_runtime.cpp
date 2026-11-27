@@ -1,11 +1,14 @@
 #include "tracking_state.hpp"
 #include <cstdio>
+#include <cstdlib>
+#include <cstring>
 #include <opencv2/calib3d.hpp>
 #include <opencv2/imgproc.hpp>
 #include <yaml-cpp/yaml.h>
 #include <algorithm>
 #include <cmath>
 #include <stdexcept>
+#include <string>
 #include <Eigen/Cholesky>
 #include <filesystem>
 
@@ -106,6 +109,21 @@ std::optional<Target> miss(TrackingState& s, TimePoint t) {
   // 保留历史供重关联，本帧不输出观测。
   return std::nullopt;
 }
+// W3：网格精修参数解析辅助。YAML 可写同名键；环境变量覆盖优先级更高，
+// 现场 A/B 只改环境变量即可（例如 RM_MESH_REFINE_MAX_ITERATIONS=6）。
+bool flag_value(const char* text) {
+  return text != nullptr && std::atoi(text) != 0;
+}
+int int_override(const char* name, int current) {
+  const char* text = std::getenv(name);
+  if (!text || *text == '\0')
+    return current;
+  char* end = nullptr;
+  const long parsed = std::strtol(text, &end, 10);
+  if (end == text || *end != '\0')
+    return current;
+  return static_cast<int>(parsed);
+}
 struct MeshFit {
   PnpPose pose;
   double cost = 0, rmse = 0;
@@ -184,7 +202,9 @@ std::optional<MeshFit> refine_mesh(const LightbarModel& model, const Armor& armo
   if (!r)
     return std::nullopt;
   double lambda = .01;
-  for (int iter = 0; iter < 20; ++iter) {
+  // W3：最大迭代数由参数给出（默认 20 = 改动前硬编码值，行为完全一致）。
+  const int max_iterations = std::clamp(parameters.mesh_refine_max_iterations, 1, 100);
+  for (int iter = 0; iter < max_iterations; ++iter) {
     Eigen::Matrix<double, 10, 6> J;
     bool valid = true;
     for (int k = 0; k < 6; ++k) {
@@ -407,6 +427,37 @@ TrackingState load_tracking_state(const std::string& path) {
   if (!std::isfinite(p.mesh_refine_fallback_max_range_m) ||
       p.mesh_refine_fallback_max_range_m < 0.5 || p.mesh_refine_fallback_max_range_m > 8.0)
     throw std::runtime_error("invalid mesh_refine_fallback_max_range_m");
+  // W3 网格精修降本参数（全部可选；缺省值 = 改动前行为，A/B 时才覆盖）。
+  // YAML 同名键 < 环境变量 RM_MESH_REFINE_*（后者优先级最高）。
+  if (y["mesh_refine_max_iterations"])
+    p.mesh_refine_max_iterations = y["mesh_refine_max_iterations"].as<int>();
+  if (y["mesh_refine_candidates"]) {
+    const auto value = y["mesh_refine_candidates"].as<std::string>();
+    if (value == "selected_only")
+      p.mesh_refine_selected_only = true;
+    else if (value != "all")
+      throw std::runtime_error("invalid mesh_refine_candidates");
+  }
+  if (y["mesh_refine_skip_frames"])
+    p.mesh_refine_skip_frames = y["mesh_refine_skip_frames"].as<int>();
+  if (const char* value = std::getenv("RM_MESH_REFINEMENT"))
+    p.mesh_refinement_enabled = flag_value(value);
+  p.mesh_refine_max_iterations =
+      int_override("RM_MESH_REFINE_MAX_ITERATIONS", p.mesh_refine_max_iterations);
+  p.mesh_refine_skip_frames =
+      int_override("RM_MESH_REFINE_SKIP_FRAMES", p.mesh_refine_skip_frames);
+  if (const char* value = std::getenv("RM_MESH_REFINE_CANDIDATES")) {
+    const std::string candidates(value);
+    if (candidates == "selected_only")
+      p.mesh_refine_selected_only = true;
+    else if (candidates == "all")
+      p.mesh_refine_selected_only = false;
+    else
+      throw std::runtime_error("invalid RM_MESH_REFINE_CANDIDATES");
+  }
+  if (p.mesh_refine_max_iterations < 1 || p.mesh_refine_max_iterations > 100 ||
+      p.mesh_refine_skip_frames < 1 || p.mesh_refine_skip_frames > 20)
+    throw std::runtime_error("invalid mesh refinement budget parameter");
   if (y["expected_model_normal_z"]) {
     p.expected_model_normal_z = y["expected_model_normal_z"].as<double>();
     p.normal_prior_weight_px = y["normal_prior_weight_px"].as<double>();
@@ -547,6 +598,14 @@ TrackingState load_tracking_state(const std::string& path) {
                s.parameters.rotation.nominal_radius, s.parameters.rotation.min_rate,
                s.parameters.rotation.max_rate, s.parameters.rotation.max_phase_residual_rad,
                s.parameters.rotation.min_lateral_span_m);
+  // W3：启动即打印实际生效的网格精修预算，便于现场/A/B 核对 YAML、env 是否生效。
+  std::fprintf(stderr,
+               "[tracking] mesh_refine enabled=%d max_iterations=%d candidates=%s "
+               "skip_frames=%d\n",
+               s.parameters.mesh_refinement_enabled ? 1 : 0,
+               s.parameters.mesh_refine_max_iterations,
+               s.parameters.mesh_refine_selected_only ? "selected_only" : "all",
+               s.parameters.mesh_refine_skip_frames);
   return s;
 }
 
@@ -845,33 +904,48 @@ std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, Ti
   }
   PnpPose model_pose{selected->rotation_camera_object, selected->tvec_camera_m};
   if (s.parameters.mesh_refinement_enabled) {
-    std::optional<MeshFit> fit;
-    for (const auto& candidate : result.candidates) {
-      if (!candidate.finite || !candidate.positive_depth ||
-          !candidate.passes_caller_reprojection_limit)
-        continue;
-      auto next = refine_mesh(*model, *chosen, c, R, s.parameters, candidate);
-      if (next && (!fit || next->cost < fit->cost))
-        fit = next;
+    // W3 降频：mesh_refine_skip_frames=1（默认）时恒为 true 且不递增计数，
+    // 与改动前完全一致；>1 时非精修帧直接使用本帧 PnP 选中位姿。
+    bool refine_now = true;
+    if (s.parameters.mesh_refine_skip_frames > 1) {
+      refine_now =
+          s.mesh_refine_tick % static_cast<std::uint64_t>(s.parameters.mesh_refine_skip_frames) == 0;
+      ++s.mesh_refine_tick;
     }
-    if (!fit || fit->rmse > s.parameters.reprojection_limit_px) {
-      const double pnp_range = cv::norm(selected->tvec_camera_m);
-      const bool fallback = s.parameters.mesh_refine_fallback &&
-                            std::isfinite(pnp_range) &&
-                            pnp_range <= s.parameters.mesh_refine_fallback_max_range_m &&
-                            selected->passes_caller_reprojection_limit;
-      if (fallback) {
-        // 近距离：精修对端点近似模型失配，但最优候选本身重投影合格，先保住跟踪。
-        s.diagnostic = "mesh refinement rejected; approximate pose fallback";
+    if (refine_now) {
+      std::optional<MeshFit> fit;
+      if (s.parameters.mesh_refine_selected_only) {
+        // W3：只精修排序选中的 1 个候选（IPPE 通常输出 2 个，开销约减半）。
+        fit = refine_mesh(*model, *chosen, c, R, s.parameters, *selected);
       } else {
-        s.diagnostic = "mesh observable refinement rejected";
-        s.current_pnp_observations.push_back(std::move(result));
-        return miss(s, t);
+        for (const auto& candidate : result.candidates) {
+          if (!candidate.finite || !candidate.positive_depth ||
+              !candidate.passes_caller_reprojection_limit)
+            continue;
+          auto next = refine_mesh(*model, *chosen, c, R, s.parameters, candidate);
+          if (next && (!fit || next->cost < fit->cost))
+            fit = next;
+        }
       }
-    } else {
-      model_pose = fit->pose;
-      s.mesh_refinement_used = true;
-      s.mesh_reprojection_rmse_px = fit->rmse;
+      if (!fit || fit->rmse > s.parameters.reprojection_limit_px) {
+        // W6 近距离近似位姿回退（默认关，A/B 开关）：精修对端点近似模型失配，
+        // 但最优候选本身重投影合格时保住跟踪（用于 2 m 近端包线）。
+        const double pnp_range = cv::norm(selected->tvec_camera_m);
+        const bool fallback = s.parameters.mesh_refine_fallback && std::isfinite(pnp_range) &&
+                              pnp_range <= s.parameters.mesh_refine_fallback_max_range_m &&
+                              selected->passes_caller_reprojection_limit;
+        if (fallback) {
+          s.diagnostic = "mesh refinement rejected; approximate pose fallback";
+        } else {
+          s.diagnostic = "mesh observable refinement rejected";
+          s.current_pnp_observations.push_back(std::move(result));
+          return miss(s, t);
+        }
+      } else {
+        model_pose = fit->pose;
+        s.mesh_refinement_used = true;
+        s.mesh_reprojection_rmse_px = fit->rmse;
+      }
     }
   }
   const auto center_pose = marker_pose_to_center(model_pose, model->center_from_model_rotation,

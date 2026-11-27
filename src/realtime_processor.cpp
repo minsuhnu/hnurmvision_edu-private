@@ -33,6 +33,7 @@ void RealtimeProcessor::submit(std::uint64_t sequence, const SensorData& input) 
   if (pending_)
     ++overwritten_;
   pending_ = Job{sequence, input};  // 图像共享只读像素，任务持有引用。
+  in_flight_ = true;                // submit→结果完成之间 wait_latest 才需要阻塞。
   ready_.notify_one();
 }
 
@@ -48,6 +49,24 @@ std::shared_ptr<const ProcessedFrame> RealtimeProcessor::latest() const {
   return completed_;
 }
 
+// W3：完成驱动的发布等待。主循环在 submit 之后调用它，处理器线程一算完就唤醒，
+// 把"解算完成→发布"的额外等待从"最多一整帧（read() 的 10 ms 超时/下一帧 16.7 ms）"
+// 降到条件变量唤醒（µs 级）。没有在途任务时立即返回，避免主循环空等。
+std::shared_ptr<const ProcessedFrame> RealtimeProcessor::wait_latest(
+    std::uint64_t known_sequence, std::chrono::milliseconds timeout) {
+  std::unique_lock<std::mutex> lock(mutex_);
+  const auto ready = [&] {
+    return stopping_ || (completed_ && completed_->sequence != known_sequence) || !in_flight_;
+  };
+  if (!ready() && timeout.count() > 0)
+    completed_cv_.wait_for(lock, timeout, ready);
+  if (stopping_)
+    return nullptr;
+  if (completed_ && completed_->sequence != known_sequence)
+    return completed_;
+  return nullptr;
+}
+
 std::uint64_t RealtimeProcessor::overwritten() const {
   std::lock_guard<std::mutex> lock(mutex_);
   return overwritten_;
@@ -60,6 +79,7 @@ void RealtimeProcessor::stop() {
     pending_.reset();
   }
   ready_.notify_one();
+  completed_cv_.notify_all();
   if (thread_.joinable())
     thread_.join();
 }
@@ -79,6 +99,7 @@ void RealtimeProcessor::run() {
         return;
       job = std::move(*pending_);
       pending_.reset();
+      in_flight_ = true;  // 从"提交"到"结果完成"都算在途（含本帧处理期间）。
     }
     auto result = std::make_shared<ProcessedFrame>();
     result->sequence = job.sequence;
@@ -176,8 +197,9 @@ void RealtimeProcessor::run() {
       result->armors.clear();
       result->command = {};
     }
-    result->processing_ms =
-        std::chrono::duration<double, std::milli>(Clock::now() - started).count();
+    const auto processed_at = Clock::now();
+    result->processing_ms = std::chrono::duration<double, std::milli>(processed_at - started).count();
+    result->processed_at = processed_at;
     if (aim_log.is_open()) {
       const auto& s = result->tracking;
       const double now_s = std::chrono::duration<double>(Clock::now().time_since_epoch()).count();
@@ -245,10 +267,15 @@ void RealtimeProcessor::run() {
       aim_log << "}\n";
       if (result->sequence % 100 == 0) aim_log.flush();
     }
+    result->completed_at = Clock::now();
     {
       std::lock_guard<std::mutex> lock(mutex_);
       completed_ = std::move(result);
+      // 若主循环在处理期间又提交了新帧，保持 in_flight_=true（还有活要干），
+      // 否则清除，让 wait_latest 在没有在途任务时立即返回。
+      in_flight_ = pending_.has_value();
     }
+    completed_cv_.notify_all();
   }
 }
 }  // namespace training
