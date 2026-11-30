@@ -1,5 +1,9 @@
+#include <algorithm>
 #include "realtime_processor.hpp"
 #include "hybrid_classifier.hpp"
+#include "nn_proposal.hpp"
+#include "rotation_model.hpp"
+#include <opencv2/calib3d.hpp>
 #include <opencv2/imgproc.hpp>
 #include <utility>
 #include <cstdlib>
@@ -125,6 +129,17 @@ void RealtimeProcessor::run() {
       // 粘连灯条再分割只在旋转靶（整车模型有效）上启用：静止/平移靶的正面板不会
       // 产生"两条灯条被辉光粘住"的块，开启反而可能在侧面板上引入伪灯条。
       training::set_rotation_split_hint(tracking_.target && tracking_.target->rotation.valid);
+      // 全局最优配对只在旋转帧启用（闭环 A/B：旋转 Δbest +8.01 / Δmean +9.58，
+      // 命中率 90.44%→99.04%、std 4.18→2.04；远静止在噪声内/略负）。静止与平移帧
+      // hint=false → 完全走旧的贪心配对代码（结构性无回归）。用 0.5 s latch 覆盖
+      // 换板瞬间 rotation.valid 短暂为 false 的帧。
+      bool global_pairing_hint = tracking_.target && tracking_.target->rotation.valid;
+      if (!global_pairing_hint && tracking_.last_rotation.valid) {
+        const double now_s = std::chrono::duration<double>(
+                                 result->input.timestamp.time_since_epoch()).count();
+        global_pairing_hint = now_s - tracking_.last_rotation.anchor_t <= 0.5;
+      }
+      training::set_global_pairing_hint(global_pairing_hint);
       result->armors = lesson03_detection(result->input.image);
       // ROI 低阈值兜底：严格检测整帧为空时（旋转靶 ~45° 相位外圈灯条过不了阈值），
       // 只在上一帧锁定板周围的小窗口里重检一次。两个限制都是必要的：
@@ -162,6 +177,86 @@ void RealtimeProcessor::run() {
         box.height += 2 * margin;
         result->armors = lesson03_detection_roi(result->input.image, box, 40.0);
         result->roi_recovery = !result->armors.empty();
+      }
+      // 神经网络全帧兜底（模型2 的控制链路入口，默认开）。
+      // 触发条件（结构性约束，保证非旋转场景零行为变化）：
+      //   1) 几何检测整帧为空；2) 已有跟踪的整车旋转模型连续有效（rotation_streak>=5）；
+      //   3) 配了 pose 后端（只有 hybrid 线满足）。
+      // 关键教训：早期版本对"任意丢检帧"都跑全帧网络，网络在静止/平移靶上会额外检出
+      // 侧板/背景，喂给旋转估计器后伪造出圆周运动 → 假 rotation_used 与跟踪反复重捕
+      // （hybrid 远静止 generation 95 次、命中率 38%）。现改为：只接受落在"整车模型
+      // 预测槽位"像素门内的网络检测（全帧模式）或直接以槽位 ROI 检测（ROI 模式），
+      // 网络观测不可能再喂出伪旋转模型。
+      static const bool nn_fallback_enabled = [] {
+        const char* value = std::getenv("RM_NN_FALLBACK");
+        return value == nullptr || std::string(value) != "0";
+      }();
+      static const bool nn_fallback_roi = [] {
+        const char* value = std::getenv("RM_NN_FALLBACK_MODE");
+        return value != nullptr && std::string(value) == "roi";
+      }();
+      const bool nn_gap_candidate =
+          result->armors.empty() && tracking_.target && tracking_.target->rotation.valid &&
+          tracking_.rotation_streak >= 5 && tracking_.phase != TrackPhase::Lost &&
+          nn_pose_available();
+      if (nn_fallback_enabled && nn_gap_candidate) {
+        const RotationEstimate& rotation = tracking_.target->rotation;
+        const double now_s = std::chrono::duration<double>(
+                                 result->input.timestamp.time_since_epoch()).count();
+        const double dt_slot = now_s - rotation.anchor_t;
+        if (std::isfinite(dt_slot) && dt_slot >= -0.05 && dt_slot <= 0.5) {
+          const Eigen::Matrix3d R_gim = result->input.imu_q.normalized().toRotationMatrix() *
+                                        calibration.camera_to_gimbal;
+          const Eigen::Vector3d offset_gim =
+              result->input.imu_q.normalized() * calibration.camera_to_gimbal_translation;
+          const double focal = calibration.matrix.at<double>(0, 0);
+          const double target_range = std::max(0.5, tracking_.target->position.norm());
+          const double plate_px = focal * 0.126 / target_range;
+          const int half = static_cast<int>(std::clamp(plate_px * 2.0, 48.0, 160.0));
+          std::vector<std::pair<double, cv::Point2f>> predicted_px;
+          for (int slot = 0; slot < 4; ++slot) {
+            const Eigen::Vector3d center_gim = rotation.slot_center(dt_slot, slot);
+            if (!center_gim.allFinite()) continue;
+            const double facing = rotation.facing(dt_slot + 0.2, slot, Eigen::Vector3d::Zero());
+            if (!std::isfinite(facing) || facing < -0.3) continue;
+            const Eigen::Vector3d pc = R_gim.transpose() * (center_gim - offset_gim);
+            if (!(pc.z() > 0.3) || !pc.allFinite()) continue;
+            std::vector<cv::Point2d> uv;
+            cv::projectPoints(std::vector<cv::Point3d>{{pc.x(), pc.y(), pc.z()}}, cv::Vec3d{},
+                              cv::Vec3d{}, calibration.matrix, calibration.distortion, uv);
+            if (!std::isfinite(uv[0].x) || !std::isfinite(uv[0].y)) continue;
+            predicted_px.emplace_back(facing, cv::Point2f(uv[0]));
+          }
+          if (!predicted_px.empty()) {
+            std::vector<cv::Rect> rois;
+            if (nn_fallback_roi) {
+              std::sort(predicted_px.begin(), predicted_px.end(),
+                        [](const auto& a, const auto& b) { return a.first > b.first; });
+              for (std::size_t k = 0; k < predicted_px.size() && k < 2; ++k)
+                rois.emplace_back(cv::Rect(cvRound(predicted_px[k].second.x) - half,
+                                           cvRound(predicted_px[k].second.y) - half,
+                                           2 * half, 2 * half));
+            } else {
+              rois.emplace_back(cv::Rect(0, 0, result->input.image.cols, result->input.image.rows));
+            }
+            std::vector<Armor> detected =
+                detect_pose_roi(result->input.image, rois, NnProposalOptions{});
+            // 全帧模式：只保留落在"预测槽位"像素门内的检测（门 = 2.5 板宽，夹 40–120 px）。
+            const double gate_px = std::clamp(plate_px * 2.5, 40.0, 120.0);
+            std::vector<Armor> gated;
+            for (const auto& armor : detected) {
+              const cv::Point2f c =
+                  (armor.corners[0] + armor.corners[1] + armor.corners[2] + armor.corners[3]) *
+                  0.25f;
+              double best = std::numeric_limits<double>::infinity();
+              for (const auto& predicted : predicted_px)
+                best = std::min(best, cv::norm(c - predicted.second));
+              if (best <= gate_px) gated.push_back(armor);
+            }
+            result->armors = std::move(gated);
+            result->nn_fallback = !result->armors.empty();
+          }
+        }
       }
       const auto target = lesson04_tracking(result->armors, result->input.timestamp,
                                             result->input.imu_q, calibration, tracking_);

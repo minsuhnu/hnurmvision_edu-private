@@ -301,7 +301,13 @@ bash experiments/run.sh --out /tmp/env_matrix/E0_opencv_far --detector opencv --
 - 开火在 ROS2 回调里被 `AverageRateLimiter::from_hz(10.0)`（`ros2/plugin.rs:412-419,564`；实现见 `ros2/prelude.rs:19-24`，注释专门提醒“f32 会把名义 10 Hz 变成 8 Hz”）+ `projectile.cooldown=0.05` 双重限制。单发 10 伤害 → **DPS 上限 100**（`docs/part2b_optimization_report.md:32-35`）。
 - 实测开火间隔被 60 fps 帧栅格与 100 ms 门量化：104 个 116.7 ms 间隔里 97 个已在死区窗口内（`docs/round20_research_synthesis.md:81-82`）；近静止 DPS 90–92 已是上限的 90–92%（`docs/round13_optimization_report.md:22,278`）。结论：**近距静止项上，任何只改检测/环境、不改射速的方案都很难在 DPS 上产生 >5% 的可分辨变化**；应改用命中率/`can_fire`/检出率，或改 4.5–6 m。
 
-### 6.2 swept 命中判定的 QueryFailure（环境上限，不可由程序侧消除）
+### 6.2 swept 命中判定的 QueryFailure（已于 2026-11-27 修复）
+
+> **2026-11-27 更正**：本节“QF 是环境上限、程序侧不可消除”的结论已被证伪并修复。QF 的真实原因是
+> Parry 对旋转装甲返回 `Failed/OutOfIterations` 后被旧代码扩大成整发失败；另发现线性查询浅擦装甲板
+> 会静默漏检。修复后真实日志回放 117/117 发恢复，现场旋转 A/B 的 QF 104→0、面板命中率
+> 64.74%/67.53%→90.97%/90.91%；计分语义未改。详见
+> [simulator_hit_detection_fix.md](simulator_hit_detection_fix.md)。以下旧记录保留用于历史追溯。
 
 - 权威命中 = `ballistics.rs::first_hit` 对运动物体做 `cast_shapes_nonlinear`（`ballistics.rs:366,395-451`）；GJK/距离查询失败、TOI 非有限或越界即整发 `QueryFailure`（`:445-451,718-727,771-773`），只算 miss、不计伤害（`scoreboard.rs:102-129`、`score_model.rs:50-60`）。
 - 实测：旋转靶 QF 占发射 29–35%（`docs/round13_optimization_report.md:77-92`、`docs/round20_research_synthesis.md:79-80`）；不同会话 24–35%（`docs/round13_optimization_report.md:246`）；某些配置/会话到 40–50%（`docs/part2a_optimization_report.md:112,169`）。这意味着**旋转项面板命中率上限约 65–71%**；把它当“算法退化”会误判，必须按“可转化上界”单列（同 docs 做法）。改 `hit_detection`/物理来消除 QF = 违规。

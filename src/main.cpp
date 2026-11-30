@@ -278,6 +278,27 @@ int main(int argc, char** argv) {
   // legacy 的 4.7 ms，同时保留 ~120 次/s 的密集发布）。
   const auto republish_tick = std::chrono::milliseconds(
       republish_env && republish_override >= 1 && republish_override <= 20 ? republish_override : 1);
+  // 指令发布频率（Hz）。仿真器射频闸门是"每帧 tick 累积 >= 100 ms 就绪，但只在
+  // 收到新消息的那一帧才发射"（ros2/plugin.rs process_subscription + AverageRateLimiter），
+  // 因此实际发射间隔 = 100 ms + "闸门就绪后等到下一条消息"的平均时延。旧实现只在
+  // 读到输入帧（~60 Hz）时保发，平均等待 ~8 ms → 184 发/20 s（9.14 Hz，损失 8.6%）。
+  // 把保发改成与输入帧解耦的定时重发（默认 200 Hz，平均等待 ~2.5 ms）可把射频
+  // 量化损失压到 ~3%：near/far 静止 +5~6 DPS，平移/旋转同比例受益。
+  // 语义不变：仍然只重发"最新的新鲜结果"（result_age<=150 ms，含程序自己的 shoot
+  // 门控），过期后走 50 ms keepalive（shoot=false）。RM_PUBLISH_RATE_HZ=0 回退旧行为。
+  const char* publish_rate_env = std::getenv("RM_PUBLISH_RATE_HZ");
+  const long publish_rate_override = publish_rate_env ? std::strtol(publish_rate_env, nullptr, 10) : 0;
+  // 默认 0 = 关闭定时保发，保持"只在读到输入帧时保发"的旧行为（A/B 实测 200 Hz
+  // 定时保发反而 -2.5 DPS：仿真订阅端每帧只消费一条消息，发布率高于消费率会积压
+  // 陈旧指令）。保留开关用于探索与消费率匹配的中间频率（如 100/120 Hz）。
+  const double publish_rate_hz =
+      publish_rate_env && publish_rate_override >= 0 && publish_rate_override <= 1000
+          ? static_cast<double>(publish_rate_override)
+          : 0.0;
+  const auto republish_min_gap = publish_rate_hz > 0
+      ? std::chrono::duration_cast<training::Clock::duration>(
+            std::chrono::duration<double>(1.0 / publish_rate_hz))
+      : training::Clock::duration::zero();
   const auto publish_wait =
       publish_wake && publish_republish ? republish_tick : publish_wait_timeout;
   constexpr auto kKeepalivePeriod = std::chrono::milliseconds(50);
@@ -357,7 +378,8 @@ int main(int argc, char** argv) {
       devices.write(command);
       last_write = now;
       write_times.push_back(now);
-    } else if (publish_wake && publish_republish && input) {
+    } else if (publish_wake && publish_republish &&
+               (input || (publish_rate_hz > 0 && now - last_write >= republish_min_gap))) {
       // 输入帧保发（A/B arm2）：复刻 legacy 的"每次读到输入帧就重发最新结果命令"。
       // 结果新鲜（<=150 ms）时带上 shoot，与 legacy 完全一致；过期则发零指令。
       // 这不是额外引入的重复开火——legacy 基线本来就按输入帧率重发，本臂只是把它
@@ -404,8 +426,19 @@ int main(int argc, char** argv) {
         if (camera_age <= 200) {
           // W3：预览灯条检测从"submit 之前的控制路径"移进预览分支，只在预览 tick
           // 对同一张 current 图像跑一次；输入图像与检测函数不变，显示语义一致。
-          if (backend == "hybrid" || backend == "opencv")
-            lights = training::lesson03_lightbars(current->image);
+          // 预览复用（RM_PREVIEW_REUSE=0 可回退）：若控制线程已经处理完这一帧，
+          // 直接复用它的检测结果，避免主线程再做一次全帧灯条检测（省 2–4 ms/预览 tick
+          // 的 CPU，降低与控制线程的争用；显示内容逐位一致）。
+          static const bool preview_reuse = [] {
+            const char* value = std::getenv("RM_PREVIEW_REUSE");
+            return value == nullptr || std::string(value) != "0";
+          }();
+          if (backend == "hybrid" || backend == "opencv") {
+            if (preview_reuse && result && result->error.empty() && result->sequence == sequence)
+              lights = result->armors;
+            else
+              lights = training::lesson03_lightbars(current->image);
+          }
           if (backend == "opencv") armors = lights;
           else if (result && result->error.empty() && result_age <= 200) {
             if (backend == "hybrid") {

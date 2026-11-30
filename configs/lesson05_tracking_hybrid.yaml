@@ -97,9 +97,10 @@ lamp_mesh_file: lesson04_lamp_meshes.json
 motion_model:
   enabled: true
   validation_horizon_ms: 200
-  max_error_mm: 60
+  max_error_mm: 80
   # 与 opencv 线显式对齐：历史版本硬编码 1.6 s，sine 窗 2.0 s 被静默截断到 1.6 s。
-  history_ms: 1600
+  history_ms: 2600
+  sinusoid_window_ms: 2600
   # 弹道距离平滑：单目 PnP 距离噪声 ±0.35 m（4.5 m 小板），直接进弹道解算会让
   # 俯仰指令逐帧抖 ±0.025 rad，远超开火门控的 0.007 rad 到位容差，实测 can_fire
   # 只有 46%。用 EMA 距离（alpha≈0.2，τ≈70 ms）后俯仰抖动显著下降；板心真实

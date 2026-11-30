@@ -20,7 +20,7 @@ add_library(training_lessons lessons/lesson02_io.cpp
  lessons/lesson05_aiming.cpp src/pose_inference.cpp src/hybrid_classifier.cpp
  src/lesson04_runtime.cpp
  src/motion_predictor.cpp src/rotation_model.cpp src/target_filter.cpp
- src/lightbar_refine.cpp)
+ src/lightbar_refine.cpp src/nn_proposal.cpp)
 target_link_libraries(training_lessons PUBLIC training_io)
 add_executable(training src/main.cpp src/realtime_processor.cpp)
 target_link_libraries(training PRIVATE training_lessons Threads::Threads)

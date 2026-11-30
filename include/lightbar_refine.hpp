@@ -62,4 +62,41 @@ LightBarRefineResult refine_lightbar_endpoints(const cv::Mat& difference,
                                                const cv::Point2f& direction, float length,
                                                float width,
                                                const LightBarRefineOptions& options);
+
+// ---------------------------------------------------------------------------
+// 粘连灯条分割 v2（A 方案）
+//
+// >55° 侧视时同一侧两条内侧灯条被辉光粘成一块（宽 10–20px、长宽比 1.6–2.5），
+// 旧实现只用固定高阈值 130 再二值化，辉光桥较亮时会整块切开失败。v2 改为：
+//   1) 沿 minAreaRect 长轴做横向平均得到"垂直长轴方向"的 1D 灰度剖面；
+//   2) 在剖面里找两个峰 + 中间谷（双峰性）；
+//   3) 用峰高比、谷深比、峰间距构造分割置信度；不可靠时 ok=false，调用方回退。
+// 返回值第一段的 top/bottom 沿用检测层约定：direction 指向"下"（y>0）。
+struct SplitMergedOptions {
+  bool enabled = true;
+  float axis_step_px = 0.25f;      // 沿长轴方向的横向平均采样步长
+  float across_step_px = 0.20f;    // 垂直长轴方向的剖面采样步长
+  float min_contrast = 18.0f;      // 双峰的最小绝对落差（差分图 DN）
+  float min_peak_ratio = 0.45f;    // 双峰中较矮者/较高者 的下限
+  float max_valley_ratio = 0.78f;  // 谷值/较矮峰 的上限（越低越可分）
+  float min_peak_separation_px = 2.0f;
+};
+
+struct SplitMergedResult {
+  bool ok = false;
+  // 两段灯条的几何（center/length 沿传入 direction 约定）。
+  cv::Point2f center[2];
+  cv::Point2f top[2];
+  cv::Point2f bottom[2];
+  float length[2] = {0.0f, 0.0f};
+  float confidence = 0.0f;  // 0..1，越大越可信
+  float peak_ratio = 0.0f;
+  float valley_ratio = 1.0f;
+  float peak_separation_px = 0.0f;
+};
+
+// difference: CV_8UC1 差分图；center/direction/length/width: 粘连块的 minAreaRect 几何。
+SplitMergedResult split_merged_lightbar(const cv::Mat& difference, const cv::Point2f& center,
+                                        const cv::Point2f& direction, float length, float width,
+                                        const SplitMergedOptions& options);
 }  // namespace training

@@ -745,24 +745,53 @@ std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, Ti
   const Eigen::Vector3d offset = imu.normalized() * c.camera_to_gimbal_translation;
   const cv::Point2f image_center(c.width * 0.5f, c.height * 0.5f);
   const char* reacquire_reason = nullptr;
+  // 多槽位关联（env RM_MULTISLOT_ASSOC=1，默认关 = 旧行为）：旋转靶每 0.785 s 换一块板，
+  // 旧实现只把"上一帧那块板"的预测位置作为关联锚点，换板瞬间新板必然落在 association_gate_px
+  // 之外 → 判"关联失败"→ lose() → 重捕（实测旋转会话 2717 帧里 101 帧，占 3.7%，且每次
+  // 重捕都要重新收敛速度）。打开后同时用整车模型的四个槽位预测做关联锚点：换板只是槽位
+  // 变化，不再触发重捕；同时恒存在一个"合法槽位"锚点，可挡掉 8–15 m 的远物伪板
+  //（"observation beyond max target range" 在旋转会话占 2.6%）。
+  // 默认开启（A/B：旋转 control 80.6%→81.3%、rotation_used 71.2%→73.0%、
+  // 板心 abs 误差 p50 2.14→1.58 cm）；RM_MULTISLOT_ASSOC=0 可回退旧行为。
+  static const bool multi_slot_association = [] {
+    const char* value = std::getenv("RM_MULTISLOT_ASSOC");
+    return value == nullptr || std::string(value) != "0";
+  }();
+  auto project_gimbal_point = [&](const Eigen::Vector3d& point, cv::Point2f* out) {
+    const Eigen::Vector3d pc = R.transpose() * (point - offset);
+    if (!(pc.z() > 0) || !pc.allFinite()) return false;
+    std::vector<cv::Point2d> uv;
+    cv::projectPoints(std::vector<cv::Point3d>{{pc.x(), pc.y(), pc.z()}}, cv::Vec3d{}, cv::Vec3d{},
+                      c.matrix, c.distortion, uv);
+    *out = cv::Point2f(uv[0]);
+    return true;
+  };
   const Armor* chosen = nullptr;
   for (int pass = 0; pass < 2 && !chosen; ++pass) {
     const bool locked =
         pass == 0 && s.parameters.continuous_association && s.selected && s.target;
-    cv::Point2f anchor = image_center;
+    std::vector<cv::Point2f> anchors;
+    anchors.reserve(5);
     if (locked) {
       Eigen::Vector3d predicted = s.target->position + s.target->velocity * seconds(t, s.last_seen);
+      bool have_prediction = true;
       if (const auto model = rotation_tracked_position(
               s.target->rotation, s.target->position, steady_seconds(t) - s.target->rotation.anchor_t))
         predicted = *model;
-      const Eigen::Vector3d pc = R.transpose() * (predicted - offset);
-      if (pc.z() > 0) {
-        std::vector<cv::Point2d> uv;
-        cv::projectPoints(std::vector<cv::Point3d>{{pc.x(), pc.y(), pc.z()}}, cv::Vec3d{},
-                          cv::Vec3d{}, c.matrix, c.distortion, uv);
-        anchor = cv::Point2f(uv[0]);
-      } else
-        anchor = center(*s.selected);
+      cv::Point2f projected;
+      if (project_gimbal_point(predicted, &projected)) anchors.push_back(projected);
+      else have_prediction = false;
+      if (multi_slot_association && s.target->rotation.valid) {
+        const double slot_dt = steady_seconds(t) - s.target->rotation.anchor_t;
+        for (int slot = 0; slot < 4; ++slot) {
+          const Eigen::Vector3d slot_center = s.target->rotation.slot_center(slot_dt, slot);
+          cv::Point2f slot_px;
+          if (project_gimbal_point(slot_center, &slot_px)) anchors.push_back(slot_px);
+        }
+      }
+      if (anchors.empty()) anchors.push_back(have_prediction ? center(*s.selected) : image_center);
+    } else {
+      anchors.push_back(image_center);
     }
     double best = std::numeric_limits<double>::infinity();
     for (const auto& a : armors) {
@@ -774,9 +803,17 @@ std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, Ti
       // 当前候选的 large 标志决定，不需要在这里重复限制。
       if (locked && a.large_armor != s.selected->large_armor)
         continue;
-      const double d = cv::norm(center(a) - anchor);
-      if (locked && d > s.parameters.association_gate_px)
-        continue;
+      double d;
+      if (locked) {
+        // 到最近关联锚点的距离：锚点 0 = 上一帧那块板的预测位置，其余 = 整车模型
+        // 四个槽位的预测位置（仅 RM_MULTISLOT_ASSOC=1 时存在）。
+        d = std::numeric_limits<double>::infinity();
+        for (const auto& anchor : anchors) d = std::min(d, cv::norm(center(a) - anchor));
+        if (d > s.parameters.association_gate_px)
+          continue;
+      } else {
+        d = cv::norm(center(a) - anchors.front());
+      }
       if (d < best) {
         best = d;
         chosen = &a;

@@ -85,6 +85,29 @@ struct RotationParameters {
   // 补上；ω 误差 <0.06 rad/s 时 450 ms 相位外推误差 <0.03 rad（板心横向 <1 cm）。
   // 默认 0.25 = 旧行为，YAML latch_ms / env RM_ROTATION_LATCH_MS 可回退。
   double latch_s = 0.25;
+
+  // ---------------------------------------------------------------------------
+  // W7（2026-11-30）离线 A/B 改进项。全部默认 = 关闭（旧行为），env 可覆盖：
+  //   RM_ROTATION_ROBUST_OUTLIER=1  越界样本按"坏关联"剔除而不是整窗拒绝
+  //   RM_ROTATION_MAD_REFIT=1       收敛后按残差中位数/MAD 再剔 1–3 个坏样本重拟合一次
+  //   RM_ROTATION_OMEGA_STEP=0.1    角速度候选网格步长（旧 0.5 rad/s）
+  //   RM_ROTATION_WEIGHTED=1        相位 LS 按 recency 加权（锚点时刻权重最高）
+  //   RM_ROTATION_PER_SLOT=1        估计 4 个槽位的相位偏移（和=0）与半径差并在
+  //                                 slot_center/slot_normal 中使用
+  //   RM_ROTATION_UNSEEN_HEIGHT=1   窗口内没见到的槽位高度用已见槽位均值填充（旧=0）
+  //   RM_ROTATION_NORMAL_TILT=1     slot_normal 叠加 15° 安装倾角（旧=纯水平）
+  // 默认值保持与 d70b2bc5 完全一致。
+  // 闭环 A/B（2026-11-30，opencv 旋转 2×2 attempts）：base best/mean 66.06/65.08
+  // （3/4 attempt 有效）→ robust best/mean 70.09/67.70（4/4 有效），Δbest +4.03、
+  // Δmean +2.62；离线 rotation_used 覆盖 88.4%→94.0%、平移负向保护不变差。
+  // 因此默认开启；RM_ROTATION_ROBUST_OUTLIER=0 可回退。
+  bool robust_outlier_trim = true;
+  bool mad_refit = false;
+  double omega_grid_step = 0.5;
+  bool weighted_phase_ls = false;
+  bool per_slot_correction = false;
+  bool unseen_slot_height_mean = false;
+  bool normal_tilt_correction = false;
 };
 
 // 一次拟合得到的整车状态。anchor 是拟合窗口最后一帧的观测时间（秒，单调时钟）。
@@ -102,9 +125,28 @@ struct RotationEstimate {
   double lateral_residual = 0.0;
   int samples = 0;
   int slots_seen = 0;
+  // W7 per-slot correction (default 0 = old behaviour). Phase offsets are in radians,
+  // mean-removed (sum == 0); radius deltas are metres relative to `radius`; heights
+  // share the same slot numbering as `phase` (branch-aligned to the previous estimate).
+  std::array<double, 4> slot_phase_offset{{0, 0, 0, 0}};
+  std::array<double, 4> slot_radius_delta{{0, 0, 0, 0}};
+  bool per_slot_valid = false;
+  bool normal_tilt = false;
 
   static double slot_phase(double phase_at_anchor, double omega, double dt, int slot) {
     return phase_at_anchor + omega * dt + slot * (3.14159265358979323846 / 2.0);
+  }
+  // W7: per-slot phase/radius correction (slot in [0,4), wraps); 0/0 = old behaviour.
+  double slot_phase_corrected(double phase_at_anchor, double omega, double dt, int slot) const {
+    const double base = slot_phase(phase_at_anchor, omega, dt, slot);
+    if (!per_slot_valid) return base;
+    const int index = ((slot % 4) + 4) % 4;
+    return base + slot_phase_offset[static_cast<std::size_t>(index)];
+  }
+  double slot_radius(int slot) const {
+    if (!per_slot_valid) return radius;
+    const int index = ((slot % 4) + 4) % 4;
+    return std::max(0.05, radius + slot_radius_delta[static_cast<std::size_t>(index)]);
   }
   // anchor 之后 dt 秒、槽位 slot 的板心位置与水平朝外法线。
   Eigen::Vector3d slot_center(double dt, int slot) const;

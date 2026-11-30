@@ -1,0 +1,24 @@
+{
+ "base": {},
+ "A_outlier": {
+  "RM_ROTATION_ROBUST_OUTLIER": "1"
+ },
+ "A_mad": {
+  "RM_ROTATION_ROBUST_OUTLIER": "1",
+  "RM_ROTATION_MAD_REFIT": "1"
+ },
+ "B_weighted": {
+  "RM_ROTATION_WEIGHTED": "1"
+ },
+ "C_height": {
+  "RM_ROTATION_UNSEEN_HEIGHT": "1"
+ },
+ "ABC": {
+  "RM_ROTATION_ROBUST_OUTLIER": "1",
+  "RM_ROTATION_WEIGHTED": "1",
+  "RM_ROTATION_OMEGA_STEP": "0.1",
+  "RM_ROTATION_PER_SLOT": "1",
+  "RM_ROTATION_UNSEEN_HEIGHT": "1",
+  "RM_ROTATION_MAD_REFIT": "1"
+ }
+}

@@ -9,6 +9,7 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <cstdint>
 #include <cstdlib>
 #include <fstream>
 #include <stdexcept>
@@ -111,10 +112,291 @@ bool resolve_split_merged_bars() {
 // 靶的正面板不会产生这种块。为了避免在平移靶的侧面板上误触发，这里再加一道
 // "整车旋转模型有效"的运行时提示：处理器每帧根据 tracking 的 rotation 状态设置。
 bool g_rotation_split_hint = true;
+// D（全局最优配对）的运行时提示：生产链路只在旋转靶上置 true（见 set_global_pairing_hint）。
+bool g_global_pairing_hint = true;
 
 bool split_merged_bars_enabled() {
   static const bool enabled = resolve_split_merged_bars();
   return enabled && g_rotation_split_hint;
+}
+
+// ---- A 方案：粘连灯条分割 v2（默认开启；RM_SPLIT_MERGED_V2=0 回退旧的固定高阈值法）
+bool split_merged_v2_enabled() {
+  static const bool enabled = [] {
+    const char* value = std::getenv("RM_SPLIT_MERGED_V2");
+    return value == nullptr ? true : parse_switch(value);
+  }();
+  return enabled;
+}
+
+// ---- B 方案：局部对比度自适应阈值（默认关闭，RM_LOCAL_THRESHOLD=1 打开）
+bool local_threshold_enabled() {
+  static const bool enabled = [] {
+    const char* value = std::getenv("RM_LOCAL_THRESHOLD");
+    return value == nullptr ? false : parse_switch(value);
+  }();
+  return enabled;
+}
+
+double local_threshold_value() {
+  static const double value = [] {
+    const char* raw = std::getenv("RM_LOCAL_THRESHOLD_VALUE");
+    const double parsed = raw ? std::atof(raw) : 30.0;
+    return std::isfinite(parsed) && parsed >= 5.0 && parsed <= 120.0 ? parsed : 30.0;
+  }();
+  return value;
+}
+
+double local_threshold_floor() {
+  static const double value = [] {
+    const char* raw = std::getenv("RM_LOCAL_THRESHOLD_FLOOR");
+    const double parsed = raw ? std::atof(raw) : 45.0;
+    return std::isfinite(parsed) && parsed >= 0.0 && parsed <= 200.0 ? parsed : 45.0;
+  }();
+  return value;
+}
+
+// ---- B-fast v2：低延迟局部阈值（默认关闭，RM_LOCAL_THRESHOLD_FAST=1 打开）----
+//
+// 设计（与慢版 B 的区别）：
+//   1) 两级触发：严格路径（阈值 70）先跑；**只有严格路径为空**才进入本路径，
+//      正常帧零额外开销；
+//   2) 背景估计用 0.5x 降采样 + 11x11 box blur（等效全分辨率 ~22px 均值背景），
+//      比两幅 1440x1080 的 21x21 中值快一个量级；
+//   3) 候选门控：优先只用"上一帧接受检测框"扩张出来的 ROI（丢跟踪时自然跟住上一目标），
+//      没有历史框（首帧/长时丢失）才回退整帧；弱候选被 ROI 结构性限制在预测板附近，
+//      避免进入跟踪关联；
+//   4) 只输出 ROI 内且四角在 ROI 内收缩 1px 的候选。
+bool fast_local_threshold_enabled() {
+  static const bool enabled = [] {
+    const char* value = std::getenv("RM_LOCAL_THRESHOLD_FAST");
+    return value == nullptr ? false : parse_switch(value);
+  }();
+  return enabled;
+}
+
+double fast_local_value() {
+  static const double value = [] {
+    const char* raw = std::getenv("RM_LOCAL_THRESHOLD_FAST_VALUE");
+    const double parsed = raw ? std::atof(raw) : 26.0;
+    return std::isfinite(parsed) && parsed >= 5.0 && parsed <= 120.0 ? parsed : 26.0;
+  }();
+  return value;
+}
+
+double fast_local_floor() {
+  static const double value = [] {
+    const char* raw = std::getenv("RM_LOCAL_THRESHOLD_FAST_FLOOR");
+    const double parsed = raw ? std::atof(raw) : 42.0;
+    return std::isfinite(parsed) && parsed >= 0.0 && parsed <= 200.0 ? parsed : 42.0;
+  }();
+  return value;
+}
+
+int fast_local_max_gap() {
+  static const int value = [] {
+    const char* raw = std::getenv("RM_LOCAL_THRESHOLD_FAST_MAX_GAP");
+    const int parsed = raw ? std::atoi(raw) : 30;
+    return parsed >= 1 && parsed <= 300 ? parsed : 30;
+  }();
+  return value;
+}
+
+// 离线/闭环路径诊断：RM_DET_LAB_TRACE=<path> 时每次 detect_opencv 追加一行 JSON。
+// 默认不设置，生产路径零开销；用于把逐帧耗时拆成"严格路径命中帧 / 触发 B-fast 帧"。
+struct DetectionTrace {
+  std::ofstream stream;
+  std::uint64_t call = 0;
+  DetectionTrace() {
+    const char* path = std::getenv("RM_DET_LAB_TRACE");
+    if (path && *path) stream.open(path, std::ios::app);
+  }
+  void write(const char* path, std::size_t strict, std::size_t fast, double roi_fraction) {
+    if (!stream.is_open()) return;
+    stream << "{\"call\":" << call << ",\"path\":\"" << path << "\",\"strict\":"
+           << strict << ",\"fast\":" << fast << ",\"roi\":" << roi_fraction << "}\n";
+    ++call;
+  }
+};
+DetectionTrace& detection_trace() {
+  static DetectionTrace trace;
+  return trace;
+}
+
+// 检测层内部"上一帧接受检测"记忆：B-fast 的 ROI 门控用。
+struct LastDetectionMemory {
+  std::vector<cv::Rect2f> boxes;
+  int last_call = -1;
+};
+LastDetectionMemory& last_detection_memory() {
+  static LastDetectionMemory memory;
+  return memory;
+}
+
+int& detection_call_counter() {
+  static int counter = 0;
+  return counter;
+}
+
+void remember_detections(const std::vector<Armor>& armors) {
+  auto& memory = last_detection_memory();
+  memory.boxes.clear();
+  for (const auto& armor : armors) {
+    float min_x = armor.corners[0].x, max_x = armor.corners[0].x;
+    float min_y = armor.corners[0].y, max_y = armor.corners[0].y;
+    for (const auto& corner : armor.corners) {
+      min_x = std::min(min_x, corner.x);
+      max_x = std::max(max_x, corner.x);
+      min_y = std::min(min_y, corner.y);
+      max_y = std::max(max_y, corner.y);
+    }
+    const float width = std::max(4.0f, max_x - min_x);
+    const float height = std::max(4.0f, max_y - min_y);
+    memory.boxes.emplace_back(min_x - 0.5f * width, min_y - 0.6f * height,
+                              2.0f * width, 2.2f * height);
+    if (memory.boxes.size() >= 3) break;
+  }
+  memory.last_call = detection_call_counter();
+}
+
+cv::Rect fast_local_roi(const cv::Size& size, float* fraction) {
+  auto& memory = last_detection_memory();
+  const int gap = detection_call_counter() - memory.last_call;
+  *fraction = 1.0f;
+  if (memory.boxes.empty() || memory.last_call < 0 || gap > fast_local_max_gap()) {
+    memory.boxes.clear();
+    return cv::Rect(0, 0, size.width, size.height);
+  }
+  // 跟踪空档越长，预测框扩张越大（板在旋转/平移）。
+  const float grow = 14.0f + 3.0f * static_cast<float>(std::min(gap, 30));
+  float min_x = 1e9f, min_y = 1e9f, max_x = -1e9f, max_y = -1e9f;
+  for (const auto& box : memory.boxes) {
+    min_x = std::min(min_x, box.x - grow);
+    min_y = std::min(min_y, box.y - grow);
+    max_x = std::max(max_x, box.x + box.width + grow);
+    max_y = std::max(max_y, box.y + box.height + grow);
+  }
+  cv::Rect roi(cvRound(min_x), cvRound(min_y), cvRound(max_x - min_x), cvRound(max_y - min_y));
+  roi &= cv::Rect(0, 0, size.width, size.height);
+  *fraction = static_cast<float>(roi.area()) /
+              static_cast<float>(std::max(1, size.width * size.height));
+  if (roi.width < 24 || roi.height < 16 || *fraction > 0.60f)
+    return cv::Rect(0, 0, size.width, size.height);
+  return roi;
+}
+
+// ---- D 方案：全局最优配对（默认开启，RM_PAIR_GLOBAL=0 可回退）
+// 闭环 A/B（2026-11-30，opencv 旋转 2×2 attempts，同二进制仅切 env）：
+//   cand best/mean 73.05/71.04、命中率 94.08%、std 1.42
+//   → pair best/mean 79.40/77.84、命中率 99.68%、std 1.21，Δbest +6.34、Δmean +6.80
+//   （两轮一致 +6.45/+6.34）。远静止 hint=false → 与旧路径逐项相同（Δbest −0.01~+0.03），
+//   说明运行时提示把"只对旋转帧生效"做成了结构性无回归。
+bool global_pairing_enabled() {
+  static const bool env_enabled = [] {
+    const char* value = std::getenv("RM_PAIR_GLOBAL");
+    return value == nullptr ? true : parse_switch(value);
+  }();
+  // 总闸 = env（默认开） && 运行时提示（旋转靶才开；静止/平移完全走旧贪心配对）。
+  return env_enabled && g_global_pairing_hint;
+}
+
+// 全局配对的最小对置信度：低于该值的候选对不值得占用灯条（默认 0.45）。
+float global_pairing_min_confidence() {
+  static const float value = [] {
+    const char* raw = std::getenv("RM_PAIR_GLOBAL_MIN_CONF");
+    const double parsed = raw ? std::atof(raw) : 0.45;
+    return std::isfinite(parsed) && parsed >= 0.0 && parsed <= 1.0
+               ? static_cast<float>(parsed) : 0.45f;
+  }();
+  return value;
+}
+
+// ---- D 方案：最大权匹配（小规模子集 DP，n<=18 精确；更多灯条回退贪心）----
+// 候选对已经过全部几何门限；这里只在"互斥"约束下选总置信度最大的一组对，
+// 避免贪心排序把高置信度候选互相堵死。灯条数超过 18 时退化为旧贪心。
+std::vector<Armor> select_pairs_global(const std::vector<LightBar>& lights,
+                                       const std::vector<ArmorCandidate>& candidates) {
+  constexpr std::size_t kMaxExactLights = 18;
+  const std::size_t n = lights.size();
+  std::vector<std::vector<std::pair<int, float>>> adjacency(n);
+  const float min_confidence = global_pairing_min_confidence();
+  for (const auto& candidate : candidates) {
+    const float score = static_cast<float>(candidate.armor.confidence) - min_confidence;
+    if (score <= 0.0f) continue;
+    adjacency[candidate.left].push_back({static_cast<int>(candidate.right), score});
+  }
+  if (n == 0 || n > kMaxExactLights) {
+    // 回退：按置信度贪心（与旧行为一致的确定性顺序）。
+    std::vector<ArmorCandidate> sorted = candidates;
+    std::sort(sorted.begin(), sorted.end(), [](const ArmorCandidate& a, const ArmorCandidate& b) {
+      return a.armor.confidence > b.armor.confidence;
+    });
+    std::vector<bool> used(n, false);
+    std::vector<Armor> armors;
+    for (const auto& candidate : sorted) {
+      if (used[candidate.left] || used[candidate.right]) continue;
+      used[candidate.left] = used[candidate.right] = true;
+      armors.push_back(candidate.armor);
+    }
+    return armors;
+  }
+  const std::size_t full = (static_cast<std::size_t>(1) << n) - 1;
+  std::vector<float> memo(full + 1, -1.0f);
+  std::vector<std::int8_t> choice(full + 1, -1);   // -1 = skip, 2*i+? 编码选中的对
+  std::vector<std::int8_t> choice_j(full + 1, -1);
+  auto solve = [&](auto&& self, std::size_t mask) -> float {
+    if (mask == 0) return 0.0f;
+    if (memo[mask] >= 0.0f) return memo[mask];
+    const std::size_t first = static_cast<std::size_t>(__builtin_ctzll(mask));
+    const std::size_t without = mask & ~(static_cast<std::size_t>(1) << first);
+    float best = self(self, without);  // 放弃 first
+    int best_i = -1, best_j = -1;
+    for (const auto& [right, score] : adjacency[first]) {
+      if (right < 0 || static_cast<std::size_t>(right) >= n) continue;
+      const std::size_t bit = static_cast<std::size_t>(1) << right;
+      if (!(mask & bit)) continue;
+      const float value = score + self(self, without & ~bit);
+      if (value > best + 1e-6f) {
+        best = value;
+        best_i = static_cast<int>(first);
+        best_j = right;
+      }
+    }
+    memo[mask] = best;
+    if (best_i >= 0 && best > self(self, without) + 1e-6f) {
+      choice[mask] = static_cast<std::int8_t>(best_i);
+      choice_j[mask] = static_cast<std::int8_t>(best_j);
+    }
+    return best;
+  };
+  solve(solve, full);
+  // 回溯，记录被选中的 (left,right) 对。
+  std::vector<std::pair<int, int>> selected;
+  std::size_t mask = full;
+  while (mask != 0) {
+    const std::size_t first = static_cast<std::size_t>(__builtin_ctzll(mask));
+    const std::size_t without = mask & ~(static_cast<std::size_t>(1) << first);
+    if (choice[mask] == static_cast<std::int8_t>(first) && choice_j[mask] >= 0) {
+      const int right = choice_j[mask];
+      selected.push_back({static_cast<int>(first), right});
+      mask = without & ~(static_cast<std::size_t>(1) << right);
+    } else {
+      mask = without;
+    }
+  }
+  std::sort(selected.begin(), selected.end(),
+            [](const auto& a, const auto& b) { return a.first < b.first; });
+  std::vector<Armor> armors;
+  for (const auto& [left, right] : selected) {
+    for (const auto& candidate : candidates) {
+      if (candidate.left == static_cast<std::size_t>(left) &&
+          candidate.right == static_cast<std::size_t>(right)) {
+        armors.push_back(candidate.armor);
+        break;
+      }
+    }
+  }
+  return armors;
 }
 
 std::vector<Armor> pair_light_masks(const std::array<cv::Mat, 2>& masks,
@@ -152,6 +434,32 @@ std::vector<Armor> pair_light_masks(const std::array<cv::Mat, 2>& masks,
       // 子轮廓重新走一遍单灯条门限；任一子灯条不合格就整块丢弃（与旧行为一致）。
       if (length / width < 2.6f && split_merged_bars_enabled() && width >= 4.0f &&
           area >= 40.0f) {
+        // A 方案 v2：横向 1D 剖面的双峰/谷分割。置信度不足时回退旧的高阈值
+        // 再二值化（v1），两者都失败则整块丢弃（与关闭时行为一致）。
+        if (split_merged_v2_enabled()) {
+          cv::Point2f dir(0.0f, 1.0f);
+          {
+            cv::Point2f corners[4];
+            const cv::RotatedRect axis_rect = cv::minAreaRect(contour);
+            axis_rect.points(corners);
+            const cv::Point2f e1 = corners[1] - corners[0];
+            const cv::Point2f e2 = corners[2] - corners[1];
+            dir = cv::norm(e1) > cv::norm(e2) ? e1 : e2;
+            dir *= 1.0f / std::max(1e-6f, static_cast<float>(cv::norm(dir)));
+            if (dir.y < 0.0f) dir *= -1.0f;
+          }
+          SplitMergedOptions split_options;
+          const SplitMergedResult split = split_merged_lightbar(
+              differences[color], rect.center, dir, std::max(length, 6.0f), width,
+              split_options);
+          if (split.ok) {
+            for (int bar = 0; bar < 2; ++bar) {
+              lights.push_back({split.center[bar], split.top[bar], split.bottom[bar],
+                                split.length[bar], dir, color});
+            }
+            continue;
+          }
+        }
         const cv::Rect box = cv::boundingRect(contour);
         const int margin = 2;
         const cv::Rect roi = (box + cv::Point(-margin, -margin) +
@@ -287,6 +595,7 @@ std::vector<Armor> pair_light_masks(const std::array<cv::Mat, 2>& masks,
     }
     return a.armor.confidence > b.armor.confidence;
   });
+  if (global_pairing_enabled()) return select_pairs_global(lights, candidates);
   std::vector<bool> used(lights.size(), false);
   std::vector<Armor> armors;
   for (const auto& candidate : candidates) {
@@ -297,8 +606,71 @@ std::vector<Armor> pair_light_masks(const std::array<cv::Mat, 2>& masks,
   return armors;
 }
 
+// ---- B-fast v2：低延迟局部阈值检测（只在严格路径为空时调用）----
+std::vector<Armor> detect_local_fast(const std::array<cv::Mat, 2>& differences,
+                                     float* roi_fraction, bool allow_memory = true) {
+  cv::Rect roi;
+  if (allow_memory) {
+    roi = fast_local_roi(differences[0].size(), roi_fraction);
+  } else {
+    roi = cv::Rect(0, 0, differences[0].cols, differences[0].rows);
+    *roi_fraction = 1.0f;
+  }
+  const bool full_image = roi.x == 0 && roi.y == 0 && roi.width == differences[0].cols &&
+                          roi.height == differences[0].rows;
+  std::array<cv::Mat, 2> local_masks;
+  for (int color = 0; color < 2; ++color) {
+    const cv::Mat crop = differences[color](roi);
+    cv::Mat small;
+    bool downsampled = false;
+    if (crop.cols >= 160 && crop.rows >= 120) {
+      cv::resize(crop, small, cv::Size(), 0.5, 0.5, cv::INTER_AREA);
+      downsampled = true;
+    } else {
+      small = crop;
+    }
+    cv::Mat background;
+    cv::blur(small, background, cv::Size(11, 11));  // 等效全分辨率 ~22px 均值背景
+    cv::Mat contrast;
+    cv::subtract(small, background, contrast, cv::noArray(), CV_16S);
+    cv::Mat positive;
+    contrast.convertTo(positive, CV_8U);  // 负值/溢出饱和
+    cv::Mat local_small;
+    cv::threshold(positive, local_small, fast_local_value(), 255, cv::THRESH_BINARY);
+    if (downsampled) {
+      cv::resize(local_small, local_masks[color], crop.size(), 0.0, 0.0, cv::INTER_NEAREST);
+    } else {
+      local_masks[color] = local_small;
+    }
+    if (fast_local_floor() > 0.0) {
+      cv::Mat absolute;
+      cv::threshold(crop, absolute, fast_local_floor(), 255, cv::THRESH_BINARY);
+      cv::bitwise_and(local_masks[color], absolute, local_masks[color]);
+    }
+  }
+  std::array<cv::Mat, 2> roi_differences{differences[0](roi), differences[1](roi)};
+  auto armors = pair_light_masks(local_masks, roi_differences, true);
+  std::vector<Armor> filtered;
+  filtered.reserve(armors.size());
+  for (auto& armor : armors) {
+    bool inside = true;
+    for (auto& corner : armor.corners) {
+      corner += cv::Point2f(static_cast<float>(roi.x), static_cast<float>(roi.y));
+      if (corner.x < static_cast<float>(roi.x + 1) ||
+          corner.x > static_cast<float>(roi.x + roi.width - 2) ||
+          corner.y < static_cast<float>(roi.y + 1) ||
+          corner.y > static_cast<float>(roi.y + roi.height - 2))
+        inside = false;
+    }
+    if (inside) filtered.push_back(armor);
+  }
+  (void)full_image;
+  return filtered;
+}
+
 std::vector<Armor> detect_opencv(const cv::Mat& image) {
   if (image.empty() || image.type() != CV_8UC3) return {};
+  ++detection_call_counter();
 
   std::vector<cv::Mat> channels;
   cv::split(image, channels);
@@ -322,6 +694,8 @@ std::vector<Armor> detect_opencv(const cv::Mat& image) {
   auto armors = pair_light_masks(masks, differences);
   if (!armors.empty()) {
     consecutive_empty = 0;
+    remember_detections(armors);
+    detection_trace().write("strict", armors.size(), 0, 0.0f);
     return armors;
   }
   // 低阈值兜底（默认开启，RM_FAR_RECOVERY=0 可关）：仿真相机 fx=1303.7，6 m 时灯条只有
@@ -335,20 +709,85 @@ std::vector<Armor> detect_opencv(const cv::Mat& image) {
   //   当帧兜底（=1）：   空  34 帧（ 5%），1.16 检测/帧；bar_h p99=2.99，没有伪配对
   // 因此默认改为"严格路径当帧为空就立刻低阈值兜底"；跨板伪配对由配对比例门限
   // （3.0）挡住，不再需要靠延迟兜底来回避。
+  // B-fast v2：两级触发——严格路径为空才跑；优先在"上一帧接受检测框"的 ROI 内做
+  // 低延迟局部阈值（0.5x 降采样 + box 背景），弱候选被 ROI 结构性限制在预测板附近。
+  if (fast_local_threshold_enabled()) {
+    // 第一级：上一帧检测框 ROI 内（跟住目标，弱候选被 ROI 门控）。
+    float roi_fraction = 1.0f;
+    auto fast_armors = detect_local_fast(differences, &roi_fraction);
+    if (!fast_armors.empty()) {
+      consecutive_empty = 0;
+      remember_detections(fast_armors);
+      detection_trace().write("local_fast_roi", 0, fast_armors.size(), roi_fraction);
+      return fast_armors;
+    }
+    // 第二级：ROI 内没找到才回退整帧局部阈值。只发生在"本来就没有控制输出"的
+    // 丢检帧，结构上不增加有控制帧的延迟；用于首帧/换板/ROI 跟不上时重新捕获。
+    if (roi_fraction < 0.999f) {
+      auto full_armors = detect_local_fast(differences, &roi_fraction, false);
+      if (!full_armors.empty()) {
+        consecutive_empty = 0;
+        remember_detections(full_armors);
+        detection_trace().write("local_fast_full", 0, full_armors.size(), 1.0f);
+        return full_armors;
+      }
+      detection_trace().write("local_fast_miss", 0, 0, 1.0f);
+    }
+  }
+
+  // B 方案：局部对比度自适应阈值（默认关闭）。远距（6 m）灯条只有 1 px 宽、
+  // 差分峰值 80–90，固定 70 阈值会把宽度削成 0；这里先用 21x21 中值背景做
+  // 局部对比度归一化，在"比邻域背景亮 N DN 且绝对差分不低于 floor"的像素上
+  // 二值化，再用允许细条的门限配对。局部归一化同时抑制大面积渐晕/场地灯。
+  if (local_threshold_enabled()) {
+    std::array<cv::Mat, 2> local_masks;
+    for (int color = 0; color < 2; ++color) {
+      cv::Mat background;
+      cv::medianBlur(differences[color], background, 21);
+      cv::Mat contrast;
+      cv::subtract(differences[color], background, contrast, cv::noArray(), CV_16S);
+      cv::Mat positive;
+      contrast.convertTo(positive, CV_8U);  // 负值/溢出饱和到 0/255
+      cv::threshold(positive, local_masks[color], local_threshold_value(), 255,
+                    cv::THRESH_BINARY);
+      if (local_threshold_floor() > 0.0) {
+        cv::Mat absolute;
+        cv::threshold(differences[color], absolute, local_threshold_floor(), 255,
+                      cv::THRESH_BINARY);
+        cv::bitwise_and(local_masks[color], absolute, local_masks[color]);
+      }
+    }
+    armors = pair_light_masks(local_masks, differences, true);
+    if (!armors.empty()) {
+      consecutive_empty = 0;
+      remember_detections(armors);
+      detection_trace().write("local_slow", 0, armors.size(), 1.0f);
+      return armors;
+    }
+  }
   static const bool far_recovery = [] {
     const char* value = std::getenv("RM_FAR_RECOVERY");
     return value == nullptr || std::string(value) != "0";
   }();
-  if (!far_recovery) return {};
+  if (!far_recovery) {
+    detection_trace().write("empty", 0, 0, 0.0f);
+    return {};
+  }
   static const int recovery_frames = [] {
     const char* value = std::getenv("RM_FAR_RECOVERY_FRAMES");
     const int frames = value ? std::atoi(value) : 12;
     return frames >= 1 && frames <= 100 ? frames : 12;
   }();
-  if (++consecutive_empty < recovery_frames) return {};
+  if (++consecutive_empty < recovery_frames) {
+    detection_trace().write("hold", 0, 0, 0.0f);
+    return {};
+  }
   for (int color = 0; color < 2; ++color)
     cv::threshold(differences[color], masks[color], 40, 255, cv::THRESH_BINARY);
-  return pair_light_masks(masks, differences, true);
+  auto recovered = pair_light_masks(masks, differences, true);
+  remember_detections(recovered);
+  detection_trace().write("far", 0, recovered.size(), 1.0f);
+  return recovered;
 }
 
 std::vector<Armor> detect_pose(const cv::Mat& image) {
@@ -497,6 +936,8 @@ HybridOptions resolve_hybrid_options() {
 }  // namespace
 
 void set_rotation_split_hint(bool enabled) { g_rotation_split_hint = enabled; }
+
+void set_global_pairing_hint(bool enabled) { g_global_pairing_hint = enabled; }
 
 std::vector<Armor> lesson03_lightbars(const cv::Mat& image) {
   return detect_opencv(image);

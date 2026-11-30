@@ -20,6 +20,8 @@ struct ProcessedFrame {
   Command command;
   // 本帧是否用 ROI 低阈值兜底重检过（诊断用）。
   bool roi_recovery = false;
+  // 本帧是否用神经网络 ROI 兜底检测（模型2 控制链路，诊断用）。
+  bool nn_fallback = false;
   double processing_ms = 0;
   // W3 发布延迟诊断时间戳：
   //   processed_at = 解算结束时刻（processing_ms 计时终点）；

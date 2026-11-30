@@ -139,6 +139,24 @@ Command lesson05_aiming(const Target& target, TimePoint timestamp, double bullet
       std::isfinite(vertical_bias_m) && std::abs(vertical_bias_m) <= 0.3 ? vertical_bias_m : 0.0;
   const double now_seconds =
       std::chrono::duration<double>(Clock::now().time_since_epoch()).count();
+  // 旋转提前量模式（env 开关，默认 legacy = 旧行为，可随时回退）：
+  //   RM_ROT_ANCHOR_MODE=obs：整车旋转模型的状态锚定在"最后一次观测的成像时刻"，
+  //     从 anchor 到命中时刻的真实时长 = (now-anchor) + 链路提前量 + 弹道飞行；
+  //     旧实现此处在 (now-anchor) 之外又加了一次 impact_lead（其中已含 image_age），
+  //     等价于把图像年龄算了两次（实测 image_age p50 55 ms → 相位多转 0.11 rad，
+  //     板心切向偏 2.3 cm）。默认关，用于 A/B 与现场回退。
+  //   RM_ROT_LEAD_MS=<ms>：旋转项专属额外提前量（正=多给），用于精细标定。
+  // 默认采用 obs 锚定 + 25 ms 精细标定（A/B：板心切向偏差 -1.46 cm → +0.25 cm，
+  // abs p50 2.14 → 1.58 cm，control +0.7 pt）。RM_ROT_ANCHOR_MODE=legacy 回退旧行为；
+  // RM_ROT_LEAD_MS 覆盖额外提前量。
+  static const bool rotation_anchor_obs = [] {
+    const char* value = std::getenv("RM_ROT_ANCHOR_MODE");
+    return value == nullptr || std::string(value) != "legacy";
+  }();
+  static const double rotation_lead_extra_s = [] {
+    const char* value = std::getenv("RM_ROT_LEAD_MS");
+    return value ? std::stod(value) / 1000.0 : 0.025;
+  }();
   double impact_facing = 1.0;
   double flight = 0;
   for (int i = 0; i < 30; ++i) {
@@ -151,7 +169,10 @@ Command lesson05_aiming(const Target& target, TimePoint timestamp, double bullet
       // 整车旋转：命中时刻 = 观测时刻 + 图像年龄 + 链路提前量 + 弹道飞行时间。
       // 直接预测四块板的位置/朝向，选最正对枪口的一块（带迟滞，避免两块板交替
       // 最正对时瞄点每帧来回跳 0.3 m）。这是旋转靶的核心预测路径。
-      const double from_anchor = now_seconds - target.rotation.anchor_t + impact_lead;
+      const double from_anchor =
+          now_seconds - target.rotation.anchor_t +
+          (rotation_anchor_obs ? (lead + lead_bias + flight) : impact_lead) +
+          rotation_lead_extra_s;
       double facing_best = -2.0;
       const int best_slot = target.rotation.best_slot(from_anchor, Eigen::Vector3d::Zero(), &facing_best);
       int slot = best_slot;

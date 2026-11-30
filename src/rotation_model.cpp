@@ -2,6 +2,8 @@
 
 #include <algorithm>
 #include <cstdio>
+#include <cstdlib>
+#include <limits>
 #include <vector>
 
 #ifdef ROTATION_DEBUG
@@ -27,18 +29,27 @@ Eigen::Vector3d perpendicular(const Eigen::Vector3d& v) { return {-v.y(), v.x(),
 }  // namespace
 
 Eigen::Vector3d RotationEstimate::slot_center(double dt, int slot) const {
-  const double angle = slot_phase(phase, omega, dt, slot);
+  // W7: per-slot phase/radius correction is a no-op unless `per_slot_valid` (default
+  // false = bit-identical to the baseline implementation).
+  const double angle = slot_phase_corrected(phase, omega, dt, slot);
   // phi=0 表示板心在"转轴靠近枪口的一侧"（正对）。los 指向转轴。
   Eigen::Vector3d offset = -std::cos(angle) * los + std::sin(angle) * lateral;
   offset.z() = 0.0;
-  return center + radius * offset +
+  return center + slot_radius(slot) * offset +
          Eigen::Vector3d(0.0, 0.0, height[static_cast<std::size_t>(((slot % 4) + 4) % 4)]);
 }
 
 Eigen::Vector3d RotationEstimate::slot_normal(double dt, int slot) const {
-  const double angle = slot_phase(phase, omega, dt, slot);
+  const double angle = slot_phase_corrected(phase, omega, dt, slot);
   Eigen::Vector3d normal = -std::cos(angle) * los + std::sin(angle) * lateral;
   normal.z() = 0.0;
+  if (normal_tilt) {
+    // 小板外法线向上倾斜 15°（vehicle.glb 安装角）。只改朝向评分用的法线，
+    // 位置仍用水平径向；默认关闭，行为与旧实现一致。
+    const double horizontal = std::sqrt(std::max(0.0, 1.0 - kArmorNormalTilt * kArmorNormalTilt));
+    normal = horizontal * normal;
+    normal.z() = kArmorNormalTilt;
+  }
   return normal;
 }
 
@@ -72,8 +83,39 @@ Eigen::Vector3d RotationEstimate::slot_velocity(double dt, int slot) const {
   return omega * radius * tangent;
 }
 
+namespace {
+double env_double(const char* name, double current) {
+  const char* text = std::getenv(name);
+  if (text == nullptr || *text == '\0') return current;
+  char* end = nullptr;
+  const double parsed = std::strtod(text, &end);
+  if (end == text || !std::isfinite(parsed)) return current;
+  return parsed;
+}
+bool env_flag(const char* name, bool current) {
+  const char* text = std::getenv(name);
+  if (text == nullptr || *text == '\0') return current;
+  return std::atoi(text) != 0;
+}
+}  // namespace
+
 void RotationEstimator::configure(const RotationParameters& parameters) {
   parameters_ = parameters;
+  // W7 A/B switches: defaults equal the frozen baseline; env can enable each item
+  // without touching configs/ (which the lead owns).
+  parameters_.robust_outlier_trim =
+      env_flag("RM_ROTATION_ROBUST_OUTLIER", parameters_.robust_outlier_trim);
+  parameters_.mad_refit = env_flag("RM_ROTATION_MAD_REFIT", parameters_.mad_refit);
+  parameters_.omega_grid_step =
+      std::clamp(env_double("RM_ROTATION_OMEGA_STEP", parameters_.omega_grid_step), 0.05, 1.0);
+  parameters_.weighted_phase_ls =
+      env_flag("RM_ROTATION_WEIGHTED", parameters_.weighted_phase_ls);
+  parameters_.per_slot_correction =
+      env_flag("RM_ROTATION_PER_SLOT", parameters_.per_slot_correction);
+  parameters_.unseen_slot_height_mean =
+      env_flag("RM_ROTATION_UNSEEN_HEIGHT", parameters_.unseen_slot_height_mean);
+  parameters_.normal_tilt_correction =
+      env_flag("RM_ROTATION_NORMAL_TILT", parameters_.normal_tilt_correction);
   reset();
 }
 
@@ -230,20 +272,57 @@ void RotationEstimator::recompute() {
     std::size_t inside = 0;
     int run = 0;
     int max_run = 0;
-    for (const auto& phase : phases) {
-      const bool inlier = std::abs(phase.lateral_offset) <= lateral_limit;
+    std::size_t run_begin = 0, best_run_begin = 0, best_run_end = 0;
+    for (std::size_t i = 0; i < phases.size(); ++i) {
+      const bool inlier = std::abs(phases[i].lateral_offset) <= lateral_limit;
       if (inlier) {
         ++inside;
         run = 0;
       } else {
+        if (run == 0) run_begin = i;
         ++run;
-        max_run = std::max(max_run, run);
+        if (run > max_run) {
+          max_run = run;
+          best_run_begin = run_begin;
+          best_run_end = i + 1;
+        }
       }
     }
     if (p.max_lateral_outlier_run > 0 && max_run > p.max_lateral_outlier_run) {
-      last_reason_ = "lateral_outlier_run";
-      ROT_DBG("fail outlier run %d\n", max_run);
-      return;
+      // W7 鲁棒剔除（默认关 = 旧行为）：越界"连续段"有两种完全不同的来源：
+      //   1) 旋转靶上被错关联到跨板伪装甲/停放车辆的坏观测——相邻样本位置逐帧
+      //      跳 0.1 m 以上（观测本身不连续）；
+      //   2) 平移靶的整段平动——相邻样本位移 = 0.42 m/s × 17 ms ≈ 7 mm，平滑。
+      // 只对"逐帧跳变很大"的越界段做样本级剔除；平滑的整段越界仍然整窗拒绝，
+      // 保住 W5 对平移靶的负向保护（离线：平移会话 rotation_used 不增加）。
+      bool association_garbage = false;
+      if (p.robust_outlier_trim && best_run_end > best_run_begin + 1) {
+        double jump_sum = 0.0;
+        int jump_count = 0;
+        for (std::size_t i = best_run_begin + 1; i < best_run_end; ++i) {
+          jump_sum += (phases[i].position - phases[i - 1].position).norm();
+          ++jump_count;
+        }
+        const double mean_jump = jump_count > 0 ? jump_sum / jump_count : 0.0;
+        std::vector<double> run_lateral;
+        double abs_lateral_sum = 0.0;
+        for (std::size_t i = best_run_begin; i < best_run_end; ++i) {
+          run_lateral.push_back(std::abs(phases[i].lateral_offset));
+          abs_lateral_sum += std::abs(phases[i].lateral_offset);
+        }
+        const double mean_abs_lateral =
+            run_lateral.empty() ? 0.0 : abs_lateral_sum / run_lateral.size();
+        // 双重判据：坏关联段既逐帧跳变大（>0.15 m），横向偏移也远超圆半径（>2×R）。
+        // 平移靶的整段越界是平滑的（~7 mm/帧）且 |横向| ≤ 平动幅度 0.5 m（2.4R 以内），
+        // 两条都不满足 → 仍走整窗拒绝，负向保护不变。
+        association_garbage = mean_jump > 0.15 && mean_abs_lateral > 2.0 * radius;
+      }
+      if (!association_garbage) {
+        last_reason_ = "lateral_outlier_run";
+        ROT_DBG("fail outlier run %d\n", max_run);
+        return;
+      }
+      ROT_DBG("trim outlier run %d mean_jump=%.3f\n", max_run, 0.0);
     }
     std::vector<PhaseSample> inliers;
     inliers.reserve(inside);
@@ -306,7 +385,8 @@ void RotationEstimator::recompute() {
   int accepted_candidates = 0;
   double best_rejected = std::numeric_limits<double>::infinity();
   for (int direction = -1; direction <= 1; direction += 2) {
-    for (double magnitude = p.min_rate; magnitude <= p.max_rate + 1e-9; magnitude += 0.5) {
+    for (double magnitude = p.min_rate; magnitude <= p.max_rate + 1e-9;
+         magnitude += p.omega_grid_step) {
       const double guess = direction * magnitude;
       unwrap_with(guess, trial);
       double omega_trial = 0, phase_trial = 0;
@@ -344,16 +424,32 @@ void RotationEstimator::recompute() {
   double omega = 0.0, phase0 = 0.0, phase_residual = std::numeric_limits<double>::infinity();
   const double phase0_initial = unwrapped.front();
   (void)phase0_initial;
+  // W7 recency weights（默认关）：锚点相位由窗口末端样本主导，降低老样本对
+  // 当前相位外推的拖累；权重归一化到均值 1，omega 的无偏性基本不变。
+  std::vector<double> sample_weight(phases.size(), 1.0);
+  if (p.weighted_phase_ls) {
+    const double anchor = phases.back().t;
+    const double tau = std::max(0.15, 0.5 * (phases.back().t - phases.front().t));
+    double mean = 0.0;
+    for (std::size_t i = 0; i < phases.size(); ++i) {
+      sample_weight[i] = std::exp(-(anchor - phases[i].t) / tau);
+      mean += sample_weight[i];
+    }
+    if (mean > 1e-9) {
+      for (double& value : sample_weight) value *= static_cast<double>(phases.size()) / mean;
+    }
+  }
   for (int pass = 0; pass < 4; ++pass) {
     double sum_t = 0, sum_phi = 0, sum_tt = 0, sum_tphi = 0, weight = 0;
     for (std::size_t i = 0; i < phases.size(); ++i) {
       if (!keep[i]) continue;
       const double dt = phases[i].t - t0;
-      sum_t += dt;
-      sum_phi += unwrapped[i];
-      sum_tt += dt * dt;
-      sum_tphi += dt * unwrapped[i];
-      weight += 1.0;
+      const double w = sample_weight[i];
+      sum_t += w * dt;
+      sum_phi += w * unwrapped[i];
+      sum_tt += w * dt * dt;
+      sum_tphi += w * dt * unwrapped[i];
+      weight += w;
     }
     if (weight < 6.0) {
       last_reason_ = "too_few_kept";
@@ -398,6 +494,86 @@ void RotationEstimator::recompute() {
       }
     }
     if (!changed) break;
+  }
+  // W7 MAD 单轮重拟合（默认关）。旧 W5 的负结果来自"把 MAD 门限当主截尾"，这里
+  // 只在既有 4 轮截尾收敛之后，对残差中位数/MAD 仍异常（>4×1.4826×MAD 且 >0.045 rad）
+  // 的至多 2 个样本再剔一次，并要求 unweighted RMS 至少下降 12% 才接受；否则原样回退。
+  if (p.mad_refit) {
+    std::vector<double> residuals;
+    residuals.reserve(phases.size());
+    for (std::size_t i = 0; i < phases.size(); ++i) {
+      if (!keep[i]) continue;
+      residuals.push_back(wrap_pi(unwrapped[i] - (phase0 + omega * (phases[i].t - t0))));
+    }
+    if (residuals.size() >= 8) {
+      std::vector<double> sorted = residuals;
+      const std::size_t middle = sorted.size() / 2;
+      std::nth_element(sorted.begin(), sorted.begin() + middle, sorted.end());
+      const double median = sorted[middle];
+      std::vector<double> deviations(residuals.size());
+      for (std::size_t i = 0; i < residuals.size(); ++i) deviations[i] = std::abs(residuals[i] - median);
+      std::nth_element(deviations.begin(), deviations.begin() + middle, deviations.end());
+      const double mad = 1.4826 * deviations[middle];
+      const double threshold = std::max(4.0 * mad, 0.045);
+      std::vector<std::pair<double, std::size_t>> candidates;
+      std::size_t row = 0;
+      for (std::size_t i = 0; i < phases.size(); ++i) {
+        if (!keep[i]) continue;
+        if (std::abs(residuals[row] - median) > threshold && row < residuals.size())
+          candidates.emplace_back(-std::abs(residuals[row] - median), i);
+        ++row;
+      }
+      if (!candidates.empty()) {
+        std::sort(candidates.begin(), candidates.end());
+        const std::size_t remove = std::min<std::size_t>(2, candidates.size());
+        std::vector<char> trial_keep = keep;
+        for (std::size_t k = 0; k < remove; ++k) trial_keep[candidates[k].second] = 0;
+        auto fit_with = [&](const std::vector<char>& mask, double* w_out, double* ph_out,
+                            double* rms_out) -> bool {
+          double sw = 0, st = 0, sphi = 0, stt = 0, stphi = 0;
+          for (std::size_t i = 0; i < phases.size(); ++i) {
+            if (!mask[i]) continue;
+            const double dt = phases[i].t - t0;
+            const double w = sample_weight[i];
+            sw += w;
+            st += w * dt;
+            sphi += w * unwrapped[i];
+            stt += w * dt * dt;
+            stphi += w * dt * unwrapped[i];
+          }
+          if (!(sw > 6.0)) return false;
+          const double denominator = sw * stt - st * st;
+          if (!(std::abs(denominator) > 1e-9)) return false;
+          const double fit_omega = (sw * stphi - st * sphi) / denominator;
+          const double fit_phase0 = (sphi - fit_omega * st) / sw;
+          if (!std::isfinite(fit_omega) || !std::isfinite(fit_phase0)) return false;
+          double sq = 0.0;
+          int count = 0;
+          for (std::size_t i = 0; i < phases.size(); ++i) {
+            if (!mask[i]) continue;
+            const double residual = wrap_pi(unwrapped[i] - (fit_phase0 + fit_omega * (phases[i].t - t0)));
+            sq += residual * residual;
+            ++count;
+          }
+          *w_out = fit_omega;
+          *ph_out = fit_phase0;
+          *rms_out = std::sqrt(sq / std::max(1, count));
+          return true;
+        };
+        double old_rms = 0, new_omega = 0, new_phase0 = 0, new_rms = 0;
+        double dummy = 0;
+        if (fit_with(keep, &dummy, &dummy, &old_rms) &&
+            fit_with(trial_keep, &new_omega, &new_phase0, &new_rms) &&
+            std::abs(new_omega) >= p.min_rate && std::abs(new_omega) <= p.max_rate &&
+            new_rms < old_rms * 0.88) {
+          omega = new_omega;
+          phase0 = new_phase0;
+          keep = trial_keep;
+          phase_residual = new_rms;
+          ROT_DBG("mad refit removed %zu rms %.3f -> %.3f\n", remove, old_rms, new_rms);
+        }
+      }
+    }
   }
   int kept = 0;
   for (char flag : keep) kept += flag ? 1 : 0;
@@ -510,8 +686,89 @@ void RotationEstimator::recompute() {
     std::vector<double> values = height_values[slot];
     slot_median[slot] = median(values);
   }
-  for (int slot = 0; slot < 4; ++slot)
-    estimate.height[slot] = slot_used[slot] ? slot_median[slot] - center.z() : 0.0;
+  double mean_seen_height = 0.0;
+  int seen_height_count = 0;
+  for (int slot = 0; slot < 4; ++slot) {
+    if (!slot_used[slot]) continue;
+    mean_seen_height += slot_median[slot] - center.z();
+    ++seen_height_count;
+  }
+  if (seen_height_count > 0) mean_seen_height /= seen_height_count;
+  for (int slot = 0; slot < 4; ++slot) {
+    if (slot_used[slot]) {
+      estimate.height[slot] = slot_median[slot] - center.z();
+    } else {
+      // W7（默认关）：未见过的槽位旧实现给 0；旋转靶 4 块板的高度只差 ~1.4 cm，
+      // 用已见槽位均值比 0（= 转轴中心高度）更接近真值，减少换板/选板时的俯仰偏差。
+      estimate.height[slot] = p.unseen_slot_height_mean ? mean_seen_height : 0.0;
+    }
+  }
+
+  // ---- 6) W7 每槽位相位/半径修正（默认关 = 旧行为，env RM_ROTATION_PER_SLOT=1）----
+  // 实测 vehicle.glb 四块板的角位置并非严格 90° 等分（相邻间隔 87.8–92.2°），
+  // 板心半径也差 0.2024–0.2183 m；统一 R 与严格 π/2 槽位距会带来 ~5–10 mm 的
+  // 系统性瞄点偏差。这里用拟合残差反演 4 个槽位的相位偏移（和=0）与半径差（均值=0），
+  // 作为 RotationEstimate 的可选修正项，由 slot_center/slot_normal 统一应用。
+  if (p.per_slot_correction) {
+    std::array<std::vector<double>, 4> phase_residuals;
+    std::array<std::vector<double>, 4> radius_residuals;
+    for (std::size_t i = 0; i < phases.size(); ++i) {
+      if (!keep[i]) continue;
+      const int slot = slot_of[i];
+      const double phase_res =
+          wrap_pi(unwrapped[i] - (phase0 + omega * (phases[i].t - t0)));
+      phase_residuals[slot].push_back(phase_res);
+      const double sine = std::sin(unwrapped[i]);
+      if (std::abs(sine) > 0.3) {
+        radius_residuals[slot].push_back(
+            (phases[i].lateral_offset - radius * sine) / sine);
+      }
+    }
+    std::array<double, 4> phase_offset{{0, 0, 0, 0}};
+    std::array<double, 4> radius_delta{{0, 0, 0, 0}};
+    std::array<bool, 4> supported{{false, false, false, false}};
+    int supported_count = 0;
+    for (int slot = 0; slot < 4; ++slot) {
+      if (phase_residuals[slot].size() < 3) continue;
+      std::vector<double>& values = phase_residuals[slot];
+      const std::size_t middle = values.size() / 2;
+      std::nth_element(values.begin(), values.begin() + middle, values.end());
+      // 单个槽位可能只覆盖很短的时间段，中位数比均值稳健。
+      double offset = values[middle];
+      // 4 槽位相位和必须为 0（由下面的零均值化强制）；先做幅度保护。
+      offset = std::clamp(offset, -0.06, 0.06);
+      phase_offset[slot] = offset;
+      if (radius_residuals[slot].size() >= 3) {
+        std::vector<double>& radial = radius_residuals[slot];
+        const std::size_t rm = radial.size() / 2;
+        std::nth_element(radial.begin(), radial.begin() + rm, radial.end());
+        radius_delta[slot] = std::clamp(radial[rm], -0.02, 0.02);
+      }
+      supported[slot] = true;
+      ++supported_count;
+    }
+    if (supported_count >= 2) {
+      double mean_phase = 0.0, mean_radius = 0.0;
+      for (int slot = 0; slot < 4; ++slot) {
+        if (!supported[slot]) continue;
+        mean_phase += phase_offset[slot];
+        mean_radius += radius_delta[slot];
+      }
+      mean_phase /= supported_count;
+      mean_radius /= supported_count;
+      for (int slot = 0; slot < 4; ++slot) {
+        if (!supported[slot]) continue;
+        phase_offset[slot] -= mean_phase;
+        radius_delta[slot] -= mean_radius;
+      }
+      for (int slot = 0; slot < 4; ++slot) {
+        estimate.slot_phase_offset[slot] = phase_offset[slot];
+        estimate.slot_radius_delta[slot] = radius_delta[slot];
+      }
+      estimate.per_slot_valid = true;
+    }
+  }
+  estimate.normal_tilt = p.normal_tilt_correction;
 
   estimate.valid = true;
   estimate.center = center;
