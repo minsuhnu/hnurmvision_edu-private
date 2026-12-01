@@ -1,0 +1,61 @@
+{
+  "out": "/tmp/rm-sprint/rotflag-tr-ab-cand4/translation_r1_on",
+  "ok": true,
+  "command": "experiments/bench.py --out /tmp/rm-sprint/rotflag-tr-ab-cand4/translation_r1_on --detector opencv --seconds 20 --attempts 2 --attempt-retries 1 --lock --no-screenshot --binary /tmp/rm-sprint/cand1/training_0814074a --tracking /tmp/rm-sprint/v1/lesson05_tracking_mesh10.yaml --sim-yaml configs/simulation.yaml --sim simulation/simulator/target/release/daedalus --scenes translation --sim-set training.targets_x=-6.5 --sim-set training.translation_amplitude=0.5 --sim-set training.translation_period=3.14159265 --env RM_ROT_VEL_BYPASS=1 --env RM_ROT_DEPTH_REACQ=1 --env RM_ROI_LOST=1",
+  "started_at_epoch": 1796090449.471,
+  "wall_seconds": 54.527,
+  "lock_wait_seconds": 0.0,
+  "scenes": [
+    "translation"
+  ],
+  "attempts_per_scene": 2,
+  "seconds_per_window": 20.0,
+  "detector": "opencv",
+  "observe_only": false,
+  "attempts_total": 2,
+  "attempts_ok": 2,
+  "scores": {
+    "translation_1": {
+      "scene": "translation",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 181,
+      "hits": 180,
+      "accuracy_percent": 99.4475138121547,
+      "dps": 89.39921810502186,
+      "off_target": 0,
+      "test_seconds": 20.134404283999974
+    },
+    "translation_2": {
+      "scene": "translation",
+      "attempt": 2,
+      "status": "ok",
+      "shots": 180,
+      "hits": 177,
+      "accuracy_percent": 98.33333333333333,
+      "dps": 87.90964708138867,
+      "off_target": 0,
+      "test_seconds": 20.134309017999986
+    }
+  },
+  "training_restarts": [],
+  "failures": [],
+  "cleanup_killed": [],
+  "process_returns": {
+    "gt_logger@39289": 0,
+    "simulator@39290": -6,
+    "training@39379": 0
+  },
+  "notes": [
+    "simulator exited with SIGABRT during shutdown; scores were exported before this and are unaffected (known Daedalus shutdown behaviour)"
+  ],
+  "artifacts": {
+    "run_json": "/tmp/rm-sprint/rotflag-tr-ab-cand4/translation_r1_on/run.json",
+    "gt_jsonl": "/tmp/rm-sprint/rotflag-tr-ab-cand4/translation_r1_on/gt.jsonl",
+    "panel_pngs": [],
+    "scores_jsons": [
+      "/tmp/rm-sprint/rotflag-tr-ab-cand4/translation_r1_on/translation_1_scores.json",
+      "/tmp/rm-sprint/rotflag-tr-ab-cand4/translation_r1_on/translation_2_scores.json"
+    ]
+  }
+}

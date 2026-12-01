@@ -1,4 +1,5 @@
 #include <algorithm>
+#include <cmath>
 #include "realtime_processor.hpp"
 #include "hybrid_classifier.hpp"
 #include "nn_proposal.hpp"
@@ -177,6 +178,70 @@ void RealtimeProcessor::run() {
         box.height += 2 * margin;
         result->armors = lesson03_detection_roi(result->input.image, box, 40.0);
         result->roi_recovery = !result->armors.empty();
+      }
+      // 旋转 Lost/空检 ROI 恢复（2026-12-01 起默认开；RM_ROI_LOST=0 回退）：当整车旋转模型
+      // 仍在 latch 有效期内时，用模型预测的"最正对槽位"在图像中的位置做小 ROI
+      // 低阈值重检，解决两类控制断点：(a) 真板掉检使检测只剩远处伪板（armors
+      // 非空但关联失败→lose），(b) 已 Lost 后 selected 为空、原 ROI 兜底被
+      // "tracking_.selected && phase != Lost" 双重挡住。只在旋转模型锁存有效时
+      // 触发，静止/平移结构性不进入；ROI 为空时保留原检测结果。
+      static const bool roi_lost_recovery = [] {
+        const char* value = std::getenv("RM_ROI_LOST");
+        return value == nullptr || *value == '\0' || std::string(value) != "0";
+      }();
+      const bool roi_lost_needed = result->armors.empty() || tracking_.phase == TrackPhase::Lost ||
+                                   !tracking_.selected;
+      const bool rotation_latch_plausible =
+          tracking_.last_rotation.valid &&
+          std::abs(tracking_.last_rotation.omega) >= 1.2 &&
+          tracking_.last_rotation.center.norm() > 2.0 &&
+          tracking_.last_rotation.center.norm() < 5.6 &&
+          tracking_.last_rotation.samples >= 20;
+      if (roi_lost_recovery && roi_lost_needed && rotation_latch_plausible &&
+          tracking_.last_rotation.anchor_t > 0.0) {
+        const double now_s = std::chrono::duration<double>(
+                                 result->input.timestamp.time_since_epoch()).count();
+        const double dt_slot = now_s - tracking_.last_rotation.anchor_t;
+        if (dt_slot >= -0.05 && dt_slot <= tracking_.parameters.rotation.latch_s) {
+          const Eigen::Matrix3d R_gim = result->input.imu_q.normalized().toRotationMatrix() *
+                                        calibration.camera_to_gimbal;
+          const Eigen::Vector3d offset_gim =
+              result->input.imu_q.normalized() * calibration.camera_to_gimbal_translation;
+          const double focal = calibration.matrix.at<double>(0, 0);
+          const double target_range = std::max(0.5, tracking_.last_rotation.center.norm());
+          const double plate_px = focal * 0.126 / target_range;
+          const int half = static_cast<int>(std::clamp(plate_px * 2.0, 48.0, 160.0));
+          int best_slot = -1;
+          double best_facing = -2.0;
+          cv::Point2f best_px;
+          for (int slot = 0; slot < 4; ++slot) {
+            const double facing =
+                tracking_.last_rotation.facing(dt_slot + 0.2, slot, Eigen::Vector3d::Zero());
+            if (!std::isfinite(facing) || facing <= best_facing) continue;
+            const Eigen::Vector3d center_gim = tracking_.last_rotation.slot_center(dt_slot, slot);
+            if (!center_gim.allFinite()) continue;
+            const Eigen::Vector3d pc = R_gim.transpose() * (center_gim - offset_gim);
+            if (!(pc.z() > 0.3) || !pc.allFinite()) continue;
+            std::vector<cv::Point2d> uv;
+            cv::projectPoints(std::vector<cv::Point3d>{{pc.x(), pc.y(), pc.z()}}, cv::Vec3d{},
+                              cv::Vec3d{}, calibration.matrix, calibration.distortion, uv);
+            if (!std::isfinite(uv[0].x) || !std::isfinite(uv[0].y)) continue;
+            best_slot = slot;
+            best_facing = facing;
+            best_px = cv::Point2f(uv[0]);
+          }
+          if (best_slot >= 0) {
+            cv::Rect box(cvRound(best_px.x) - half, cvRound(best_px.y) - half, 2 * half, 2 * half);
+            box &= cv::Rect(0, 0, result->input.image.cols, result->input.image.rows);
+            if (box.width >= 24 && box.height >= 24) {
+              auto recovered = lesson03_detection_roi(result->input.image, {box}, 40.0);
+              if (!recovered.empty()) {
+                result->armors = std::move(recovered);
+                result->roi_recovery = true;
+              }
+            }
+          }
+        }
       }
       // 神经网络全帧兜底（模型2 的控制链路入口，默认开）。
       // 触发条件（结构性约束，保证非旋转场景零行为变化）：

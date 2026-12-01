@@ -1,0 +1,61 @@
+{
+  "out": "/tmp/rm-sprint/final-ab/CAND_r1_translation",
+  "ok": true,
+  "command": "experiments/bench.py --out /tmp/rm-sprint/final-ab/CAND_r1_translation --detector opencv --seconds 20 --attempts 2 --attempt-retries 1 --lock --no-screenshot --binary /home/minsu/RM/hnurmvision_edu/build/training --tracking configs/lesson05_tracking.yaml --sim-yaml configs/simulation.yaml --sim simulation/simulator/target/release/daedalus --scenes translation --sim-set training.targets_x=-6.5 --sim-set training.translation_amplitude=0.5 --sim-set training.translation_period=3.14159265",
+  "started_at_epoch": 1796091242.35,
+  "wall_seconds": 54.588,
+  "lock_wait_seconds": 0.0,
+  "scenes": [
+    "translation"
+  ],
+  "attempts_per_scene": 2,
+  "seconds_per_window": 20.0,
+  "detector": "opencv",
+  "observe_only": false,
+  "attempts_total": 2,
+  "attempts_ok": 2,
+  "scores": {
+    "translation_1": {
+      "scene": "translation",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 182,
+      "hits": 177,
+      "accuracy_percent": 97.25274725274726,
+      "dps": 87.97636744978963,
+      "off_target": 0,
+      "test_seconds": 20.119039366000013
+    },
+    "translation_2": {
+      "scene": "translation",
+      "attempt": 2,
+      "status": "ok",
+      "shots": 181,
+      "hits": 175,
+      "accuracy_percent": 96.68508287292818,
+      "dps": 86.92526119078342,
+      "off_target": 0,
+      "test_seconds": 20.132237464999996
+    }
+  },
+  "training_restarts": [],
+  "failures": [],
+  "cleanup_killed": [],
+  "process_returns": {
+    "gt_logger@42428": 0,
+    "simulator@42429": -6,
+    "training@42519": 0
+  },
+  "notes": [
+    "simulator exited with SIGABRT during shutdown; scores were exported before this and are unaffected (known Daedalus shutdown behaviour)"
+  ],
+  "artifacts": {
+    "run_json": "/tmp/rm-sprint/final-ab/CAND_r1_translation/run.json",
+    "gt_jsonl": "/tmp/rm-sprint/final-ab/CAND_r1_translation/gt.jsonl",
+    "panel_pngs": [],
+    "scores_jsons": [
+      "/tmp/rm-sprint/final-ab/CAND_r1_translation/translation_1_scores.json",
+      "/tmp/rm-sprint/final-ab/CAND_r1_translation/translation_2_scores.json"
+    ]
+  }
+}

@@ -1,5 +1,13 @@
 # 跃鹿战队算法组二阶段培训与考核
 
+> **2026-12-01 Sprint 候选版（未覆盖 round24-frozen-v1）**：
+> 网格精修迭代 20→10（processing p50 17→10–11 ms）+ 旋转控制长尾三项修复（Lost ROI 恢复 /
+> 模型速度旁路 / 深度重捕守卫，均带物理包线与运动类型守卫）。两轮完整四项配对 A/B：
+> opencv 原始加权 86.29→**88.59**（mean 83.10→87.04），hybrid 83.93→**88.90**（mean 81.37→86.29），
+> 四项均无结构性下降。详见 [Sprint 改进报告](docs/sprint_20261201_improvement_report.md) 与
+> 证据包 [submission/sprint_20261201](submission/sprint_20261201/README.md)。
+> 回退：\`round24-frozen-v1\` 标签 + 原 tracking yaml，或 \`RM_ROI_LOST=0 RM_ROT_VEL_BYPASS=0 RM_ROT_DEPTH_REACQ=0\`。
+
 双线考核补测、启动方式和光照干扰结果见[双线考核复核](docs/dual_line_assessment.md)。
 逐条验收、缺陷状态和本轮复验证据见[第二阶段双线验收清单](docs/course_acceptance_checklist.md)。
 各周提交、考核证据和历史归档的入口见[本地材料索引](submission/README.md)。

@@ -1,0 +1,61 @@
+{
+  "out": "/tmp/rm-sprint/fullmesh-ab/r2_A_it20_rotation",
+  "ok": true,
+  "command": "experiments/bench.py --out /tmp/rm-sprint/fullmesh-ab/r2_A_it20_rotation --detector opencv --seconds 20 --attempts 2 --attempt-retries 1 --lock --no-screenshot --binary /tmp/rm-sprint/v1/training_10a4cc37 --tracking configs/lesson05_tracking.yaml --sim-yaml configs/simulation.yaml --sim simulation/simulator/target/release/daedalus --scenes rotation --sim-set training.targets_x=-6.5 --sim-set training.rotation_speed=2.0 --env RM_MESH_REFINE_MAX_ITERATIONS=20",
+  "started_at_epoch": 1796087975.664,
+  "wall_seconds": 55.155,
+  "lock_wait_seconds": 0.0,
+  "scenes": [
+    "rotation"
+  ],
+  "attempts_per_scene": 2,
+  "seconds_per_window": 20.0,
+  "detector": "opencv",
+  "observe_only": false,
+  "attempts_total": 2,
+  "attempts_ok": 2,
+  "scores": {
+    "rotation_1": {
+      "scene": "rotation",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 156,
+      "hits": 152,
+      "accuracy_percent": 97.43589743589743,
+      "dps": 75.484378769228,
+      "off_target": 0,
+      "test_seconds": 20.136616672000006
+    },
+    "rotation_2": {
+      "scene": "rotation",
+      "attempt": 2,
+      "status": "ok",
+      "shots": 158,
+      "hits": 156,
+      "accuracy_percent": 98.73417721518987,
+      "dps": 77.5504077924067,
+      "off_target": 0,
+      "test_seconds": 20.115948379999963
+    }
+  },
+  "training_restarts": [],
+  "failures": [],
+  "cleanup_killed": [],
+  "process_returns": {
+    "gt_logger@27416": 0,
+    "simulator@27417": -6,
+    "training@27507": 0
+  },
+  "notes": [
+    "simulator exited with SIGABRT during shutdown; scores were exported before this and are unaffected (known Daedalus shutdown behaviour)"
+  ],
+  "artifacts": {
+    "run_json": "/tmp/rm-sprint/fullmesh-ab/r2_A_it20_rotation/run.json",
+    "gt_jsonl": "/tmp/rm-sprint/fullmesh-ab/r2_A_it20_rotation/gt.jsonl",
+    "panel_pngs": [],
+    "scores_jsons": [
+      "/tmp/rm-sprint/fullmesh-ab/r2_A_it20_rotation/rotation_1_scores.json",
+      "/tmp/rm-sprint/fullmesh-ab/r2_A_it20_rotation/rotation_2_scores.json"
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "out": "/tmp/rm-sprint/fullmesh-ab/r1_A_it20_translation",
+  "ok": true,
+  "command": "experiments/bench.py --out /tmp/rm-sprint/fullmesh-ab/r1_A_it20_translation --detector opencv --seconds 20 --attempts 2 --attempt-retries 1 --lock --no-screenshot --binary /tmp/rm-sprint/v1/training_10a4cc37 --tracking configs/lesson05_tracking.yaml --sim-yaml configs/simulation.yaml --sim simulation/simulator/target/release/daedalus --scenes translation --sim-set training.targets_x=-6.5 --sim-set training.translation_amplitude=0.5 --sim-set training.translation_period=3.14159265 --env RM_MESH_REFINE_MAX_ITERATIONS=20",
+  "started_at_epoch": 1796087267.088,
+  "wall_seconds": 54.529,
+  "lock_wait_seconds": 0.0,
+  "scenes": [
+    "translation"
+  ],
+  "attempts_per_scene": 2,
+  "seconds_per_window": 20.0,
+  "detector": "opencv",
+  "observe_only": false,
+  "attempts_total": 2,
+  "attempts_ok": 2,
+  "scores": {
+    "translation_1": {
+      "scene": "translation",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 178,
+      "hits": 160,
+      "accuracy_percent": 89.88764044943821,
+      "dps": 79.47641426663708,
+      "off_target": 0,
+      "test_seconds": 20.131758770999994
+    },
+    "translation_2": {
+      "scene": "translation",
+      "attempt": 2,
+      "status": "ok",
+      "shots": 176,
+      "hits": 157,
+      "accuracy_percent": 89.20454545454545,
+      "dps": 77.9864330878829,
+      "off_target": 0,
+      "test_seconds": 20.131706732000005
+    }
+  },
+  "training_restarts": [],
+  "failures": [],
+  "cleanup_killed": [],
+  "process_returns": {
+    "gt_logger@23166": 0,
+    "simulator@23167": -6,
+    "training@23256": 0
+  },
+  "notes": [
+    "simulator exited with SIGABRT during shutdown; scores were exported before this and are unaffected (known Daedalus shutdown behaviour)"
+  ],
+  "artifacts": {
+    "run_json": "/tmp/rm-sprint/fullmesh-ab/r1_A_it20_translation/run.json",
+    "gt_jsonl": "/tmp/rm-sprint/fullmesh-ab/r1_A_it20_translation/gt.jsonl",
+    "panel_pngs": [],
+    "scores_jsons": [
+      "/tmp/rm-sprint/fullmesh-ab/r1_A_it20_translation/translation_1_scores.json",
+      "/tmp/rm-sprint/fullmesh-ab/r1_A_it20_translation/translation_2_scores.json"
+    ]
+  }
+}

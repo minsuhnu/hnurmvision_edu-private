@@ -706,6 +706,47 @@ int match_rotation_slot(const RotationEstimate& rotation, const Eigen::Vector3d&
   }
   return best_distance <= gate_m * gate_m ? best_slot : -1;
 }
+
+// 只比较"垂直于视线"方向的偏差：单目 PnP 的深度噪声（沿视线 p90≈0.13–0.20 m）
+// 会把 0.12 m 的 3D 槽位门打穿，导致重捕首帧/换板帧无法匹配到模型槽位。
+// 横向分量不受深度噪声影响（4.5 m 旋转靶实测板心横向 σ≈2 cm），因此用横向量
+// 做槽位匹配对"模型速度旁路"和"深度跳变重捕守卫"都更稳。
+// 旋转模型"可作为控制依据"的结构性判据：真实旋转靶 ω≈2 rad/s、距离≈4.5 m；
+// 静止远靶（6 m）偶发伪 valid（ω≈0.83、center≈5.7 m、samples≈37）时，若把它
+// 当作 latch/ROI/速度来源，会形成"伪模型→ROI 观测→再喂模型"的自激环路。
+// 这里用与场景无关的物理量（ω 下限、距离包线）挡住非旋转靶的伪模型；真实旋转
+// 帧 ω≥1.67、center≈4.5 m，全部通过。
+bool rotation_model_control_plausible(const RotationEstimate& rotation) {
+  if (!rotation.valid || !std::isfinite(rotation.omega)) return false;
+  if (std::abs(rotation.omega) < 1.2) return false;
+  const double range = rotation.center.norm();
+  return std::isfinite(range) && range > 2.0 && range < 5.6 && rotation.samples >= 20;
+}
+// 平移靶是单频正弦，MotionBank 会给出 SINUSOID/QUADRATIC；旋转靶的圆周运动
+// 无法用这些模型表达，真实旋转帧 motion=NONE（2645/2647 帧实测）。因此若当前
+// 运动模型是正弦/二次，说明目标是平移靶，旋转专属的 ROI/速度旁路不应生效。
+bool rotation_flags_motion_compatible(const TrackingState& s) {
+  const auto motion = s.motion_bank.current();
+  return !(motion && motion->valid &&
+           (motion->kind == MotionKind::Sinusoid || motion->kind == MotionKind::Quadratic));
+}
+int match_rotation_slot_transverse(const RotationEstimate& rotation,
+                                   const Eigen::Vector3d& position, double dt, double gate_m) {
+  if (!rotation.valid) return -1;
+  const double range = position.norm();
+  const Eigen::Vector3d los = range > 1e-6 ? position / range : Eigen::Vector3d(1, 0, 0);
+  int best_slot = -1;
+  double best_distance = std::numeric_limits<double>::infinity();
+  for (int slot = 0; slot < 4; ++slot) {
+    const Eigen::Vector3d delta = rotation.slot_center(dt, slot) - position;
+    const double transverse = (delta - delta.dot(los) * los).norm();
+    if (transverse < best_distance) {
+      best_distance = transverse;
+      best_slot = slot;
+    }
+  }
+  return best_distance <= gate_m ? best_slot : -1;
+}
 }  // namespace
 
 std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, TimePoint t,
@@ -757,6 +798,16 @@ std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, Ti
     const char* value = std::getenv("RM_MULTISLOT_ASSOC");
     return value == nullptr || std::string(value) != "0";
   }();
+  // 伪候选拒绝（A/B 开关 RM_REJECT_FAKE_ARMOR，默认关 = 旧行为）：平移靶在"真板
+  // 漏检 1 帧 + 只剩远处/场地伪候选"时会从图像中心重捕到伪板，伪板 PnP 距离
+  // 5.4–8 m、随后 lose() → motion_bank.reset()，正弦模型 0.3–0.6 s 内退回匀速，
+  // 在平移端点外扩 5–12 cm（实测 25 发未中里 13 发来自这一链路）。伪板同窗
+  // conf≈0.36–0.37、bar_h≈1.20–1.41；真板同窗 conf≥0.56、bar_h≥2.45。
+  // 只在"从图像中心选板"（未锁定）时过滤，正常跟踪的锁定关联不受影响。
+  static const bool reject_fake_armor = [] {
+    const char* value = std::getenv("RM_REJECT_FAKE_ARMOR");
+    return value != nullptr && *value != '\0' && std::string(value) != "0";
+  }();
   auto project_gimbal_point = [&](const Eigen::Vector3d& point, cv::Point2f* out) {
     const Eigen::Vector3d pc = R.transpose() * (point - offset);
     if (!(pc.z() > 0) || !pc.allFinite()) return false;
@@ -796,6 +847,8 @@ std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, Ti
     double best = std::numeric_limits<double>::infinity();
     for (const auto& a : armors) {
       if (!valid_armor(a, c))
+        continue;
+      if (reject_fake_armor && !locked && a.confidence < 0.5 && a.bar_horizontal < 1.8)
         continue;
       // 关联只要求"大/小"一致，不要求 class_id 一致：神经网络分类器在斜视板上
       // 会逐帧抖动（small/large 置信度接近时），按 class_id 过滤会让关联反复失败、
@@ -1072,10 +1125,42 @@ std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, Ti
   // 匹配成功说明"只是换了一块板"，跟踪状态不需要重建：旧实现把它当成速度跳变
   // 直接 lose，旋转靶上每 0.2–0.8 s 丢 2–3 帧控制并让速度重新收敛。匹配失败
   // 时才回退原来的 innovation 判据。
+  // A/B 开关（2026-12-01 起默认开；env=0 回退旧行为）：
+  //   RM_ROT_VEL_BYPASS=1：旋转模型有效时，用横向槽位匹配 + last_rotation 锁存，在
+  //     重捕/换板首帧也允许模型切向速度进入 velocity_valid（原先只在 s.target 存在
+  //     时才能匹配槽位，重捕首帧结构性拿不到速度；槽位速度还误用了 dt=0）。
+  //   RM_ROT_DEPTH_REACQ=1：深度跳变 >0.5 m 但观测与旋转模型槽位横向一致时，不再
+  //     触发 innovation 重捕（单目深度噪声不应被当成目标跳变）。
+  static const bool rot_velocity_bypass = [] {
+    const char* value = std::getenv("RM_ROT_VEL_BYPASS");
+    return value == nullptr || *value == '\0' || std::string(value) != "0";
+  }();
+  static const bool rot_depth_reacquire_guard = [] {
+    const char* value = std::getenv("RM_ROT_DEPTH_REACQ");
+    return value == nullptr || *value == '\0' || std::string(value) != "0";
+  }();
   const double rotation_dt =
       s.target && s.target->rotation.valid ? steady_seconds(t) - s.target->rotation.anchor_t : 0.0;
   const int rotation_slot =
       s.target ? match_rotation_slot(s.target->rotation, next.position, rotation_dt, 0.12) : -1;
+  const RotationEstimate* rotation_model_for_slot = nullptr;
+  double rotation_dt_for_slot = rotation_dt;
+  if (s.target && s.target->rotation.valid) {
+    rotation_model_for_slot = &s.target->rotation;
+  } else if (s.last_rotation.valid) {
+    const double age = steady_seconds(t) - s.last_rotation.anchor_t;
+    if (age >= 0.0 && age <= s.parameters.rotation.latch_s + 0.06) {
+      rotation_model_for_slot = &s.last_rotation;
+      rotation_dt_for_slot = age;
+    }
+  }
+  int rotation_slot_velocity = rotation_slot;
+  if (rot_velocity_bypass && rotation_slot_velocity < 0 && rotation_model_for_slot &&
+      rotation_model_control_plausible(*rotation_model_for_slot) &&
+      rotation_flags_motion_compatible(s)) {
+    rotation_slot_velocity = match_rotation_slot_transverse(
+        *rotation_model_for_slot, next.position, rotation_dt_for_slot, 0.12);
+  }
   // ---- 目标位置/速度滤波（各向异性测量噪声的恒速卡尔曼）----
   // 单目深度噪声（±0.35 m）远大于横向噪声（±2 cm）：不滤波时 80 ms 差分速度会被
   // 放大成 1-3 m/s 的伪速度，0.24 s 提前量直接错 0.2-0.5 m（平移靶两次尝试相差
@@ -1167,9 +1252,15 @@ std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, Ti
     // ±0.35 m（逐帧可达 0.2 m）几乎全在沿视线方向，用三维跳变做判据会让平移靶
     // 每秒误判 2 次重捕、把正弦运动模型窗反复清零（模型可用率只有 40%，提前量
     // 退回 80 ms 差分速度）。横向跳变超过"速度上限×dt"或沿视线 >0.5 m 才重捕。
+    const bool depth_jump =
+        along > 0.5 && !(rot_depth_reacquire_guard && rotation_slot_velocity >= 0 &&
+                         rotation_model_for_slot &&
+                         rotation_model_control_plausible(*rotation_model_for_slot) &&
+                         rotation_flags_motion_compatible(s));
     const bool transverse_jump =
-        rotation_slot < 0 && dt > 1e-5 && across / dt > s.parameters.max_speed_mps;
-    if (dt <= 1e-5 || along > 0.5 || transverse_jump) {
+        rotation_slot < 0 && rotation_slot_velocity < 0 && dt > 1e-5 &&
+        across / dt > s.parameters.max_speed_mps;
+    if (dt <= 1e-5 || depth_jump || transverse_jump) {
       lose(s);
       s.reacquired_this_frame = true;
       reacquire_reason = "innovation";
@@ -1218,14 +1309,24 @@ std::optional<Target> update_lightbar_track(const std::vector<Armor>& armors, Ti
   // 注意：这里刻意不要求 s.target 存在——重捕首帧 lose() 刚把 target 清掉，而整车
   // 估计（last_rotation 锁存）仍然有效；用模型的切向速度可以让重捕首帧立刻恢复
   // 速度→开火资格，实测旋转靶每次重捕因此少丢 1–2 帧控制（reacquired 45–63 次/20 s）。
+  const int slot_for_velocity = rot_velocity_bypass ? rotation_slot_velocity : rotation_slot;
   const RotationEstimate* rotation_for_velocity = nullptr;
-  if (rotation_slot >= 0) {
-    if (s.target && s.target->rotation.valid) rotation_for_velocity = &s.target->rotation;
-    else if (s.last_rotation.valid) rotation_for_velocity = &s.last_rotation;
+  double velocity_dt = rotation_dt;
+  if (slot_for_velocity >= 0) {
+    if (rot_velocity_bypass && rotation_model_for_slot &&
+        rotation_model_control_plausible(*rotation_model_for_slot) &&
+        rotation_flags_motion_compatible(s)) {
+      rotation_for_velocity = rotation_model_for_slot;
+      velocity_dt = rotation_dt_for_slot;
+    } else if (s.target && s.target->rotation.valid) {
+      rotation_for_velocity = &s.target->rotation;
+    } else if (s.last_rotation.valid) {
+      rotation_for_velocity = &s.last_rotation;
+    }
   }
   if (rotation_for_velocity) {
     const Eigen::Vector3d model_velocity =
-        rotation_for_velocity->slot_velocity(rotation_dt, rotation_slot);
+        rotation_for_velocity->slot_velocity(velocity_dt, slot_for_velocity);
     if (model_velocity.allFinite() && model_velocity.norm() <= s.parameters.max_speed_mps) {
       next.velocity = model_velocity;
       s.velocity_valid = true;

@@ -1,0 +1,59 @@
+{
+  "out": "/tmp/rm-sprint/final-ab/CAND_r2_translation",
+  "ok": true,
+  "command": "experiments/bench.py --out /tmp/rm-sprint/final-ab/CAND_r2_translation --detector opencv --seconds 20 --attempts 2 --attempt-retries 1 --lock --no-screenshot --binary /home/minsu/RM/hnurmvision_edu/build/training --tracking configs/lesson05_tracking.yaml --sim-yaml configs/simulation.yaml --sim simulation/simulator/target/release/daedalus --scenes translation --sim-set training.targets_x=-6.5 --sim-set training.translation_amplitude=0.5 --sim-set training.translation_period=3.14159265",
+  "started_at_epoch": 1796091460.293,
+  "wall_seconds": 54.719,
+  "lock_wait_seconds": 0.0,
+  "scenes": [
+    "translation"
+  ],
+  "attempts_per_scene": 2,
+  "seconds_per_window": 20.0,
+  "detector": "opencv",
+  "observe_only": false,
+  "attempts_total": 2,
+  "attempts_ok": 2,
+  "scores": {
+    "translation_1": {
+      "scene": "translation",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 181,
+      "hits": 168,
+      "accuracy_percent": 92.81767955801105,
+      "dps": 83.449006463396,
+      "off_target": 0,
+      "test_seconds": 20.132055146000013
+    },
+    "translation_2": {
+      "scene": "translation",
+      "attempt": 2,
+      "status": "ok",
+      "shots": 181,
+      "hits": 171,
+      "accuracy_percent": 94.47513812154696,
+      "dps": 84.93657530863625,
+      "off_target": 0,
+      "test_seconds": 20.132669510000003
+    }
+  },
+  "training_restarts": [],
+  "failures": [],
+  "cleanup_killed": [],
+  "process_returns": {
+    "gt_logger@43137": 0,
+    "simulator@43138": 0,
+    "training@43228": 0
+  },
+  "notes": [],
+  "artifacts": {
+    "run_json": "/tmp/rm-sprint/final-ab/CAND_r2_translation/run.json",
+    "gt_jsonl": "/tmp/rm-sprint/final-ab/CAND_r2_translation/gt.jsonl",
+    "panel_pngs": [],
+    "scores_jsons": [
+      "/tmp/rm-sprint/final-ab/CAND_r2_translation/translation_1_scores.json",
+      "/tmp/rm-sprint/final-ab/CAND_r2_translation/translation_2_scores.json"
+    ]
+  }
+}

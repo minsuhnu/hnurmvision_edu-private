@@ -1,0 +1,62 @@
+{
+  "out": "/tmp/rm-sprint/hybrid-final-ab/CAND_rotation",
+  "ok": true,
+  "command": "experiments/bench.py --out /tmp/rm-sprint/hybrid-final-ab/CAND_rotation --detector hybrid --seconds 20 --attempts 2 --attempt-retries 1 --lock --no-screenshot --binary /home/minsu/RM/hnurmvision_edu/build/training --tracking configs/lesson05_tracking.yaml --sim-yaml configs/simulation.yaml --sim simulation/simulator/target/release/daedalus --scenes rotation --sim-set training.targets_x=-6.5 --sim-set training.rotation_speed=2.0 --weights models/armor_pose_final_v3_best.pt --pose-python /home/minsu/miniforge3/envs/rm-vision/bin/python",
+  "started_at_epoch": 1796092192.622,
+  "wall_seconds": 57.34,
+  "lock_wait_seconds": 0.0,
+  "scenes": [
+    "rotation"
+  ],
+  "attempts_per_scene": 2,
+  "seconds_per_window": 20.0,
+  "detector": "hybrid",
+  "observe_only": false,
+  "attempts_total": 2,
+  "attempts_ok": 2,
+  "scores": {
+    "rotation_1": {
+      "scene": "rotation",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 167,
+      "hits": 162,
+      "accuracy_percent": 97.0059880239521,
+      "dps": 80.51672484509395,
+      "off_target": 0,
+      "test_seconds": 20.120043421000002
+    },
+    "rotation_2": {
+      "scene": "rotation",
+      "attempt": 2,
+      "status": "ok",
+      "shots": 172,
+      "hits": 159,
+      "accuracy_percent": 92.44186046511628,
+      "dps": 78.97500157803971,
+      "off_target": 0,
+      "test_seconds": 20.13295306400001
+    }
+  },
+  "training_restarts": [],
+  "failures": [],
+  "cleanup_killed": [],
+  "process_returns": {
+    "pose_gpu@46344": 0,
+    "gt_logger@46383": 0,
+    "simulator@46384": -6,
+    "training@46471": 0
+  },
+  "notes": [
+    "simulator exited with SIGABRT during shutdown; scores were exported before this and are unaffected (known Daedalus shutdown behaviour)"
+  ],
+  "artifacts": {
+    "run_json": "/tmp/rm-sprint/hybrid-final-ab/CAND_rotation/run.json",
+    "gt_jsonl": "/tmp/rm-sprint/hybrid-final-ab/CAND_rotation/gt.jsonl",
+    "panel_pngs": [],
+    "scores_jsons": [
+      "/tmp/rm-sprint/hybrid-final-ab/CAND_rotation/rotation_1_scores.json",
+      "/tmp/rm-sprint/hybrid-final-ab/CAND_rotation/rotation_2_scores.json"
+    ]
+  }
+}

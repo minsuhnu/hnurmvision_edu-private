@@ -1,0 +1,59 @@
+{
+  "out": "/tmp/rm-sprint/final-ab/CAND_r2_near",
+  "ok": true,
+  "command": "experiments/bench.py --out /tmp/rm-sprint/final-ab/CAND_r2_near --detector opencv --seconds 20 --attempts 2 --attempt-retries 1 --lock --no-screenshot --binary /home/minsu/RM/hnurmvision_edu/build/training --tracking configs/lesson05_tracking.yaml --sim-yaml configs/simulation.yaml --sim simulation/simulator/target/release/daedalus --scenes static --sim-set training.targets_x=-8.0",
+  "started_at_epoch": 1796091352.186,
+  "wall_seconds": 54.027,
+  "lock_wait_seconds": 0.0,
+  "scenes": [
+    "static"
+  ],
+  "attempts_per_scene": 2,
+  "seconds_per_window": 20.0,
+  "detector": "opencv",
+  "observe_only": false,
+  "attempts_total": 2,
+  "attempts_ok": 2,
+  "scores": {
+    "static_1": {
+      "scene": "static",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 184,
+      "hits": 184,
+      "accuracy_percent": 100.0,
+      "dps": 91.38560484605307,
+      "off_target": 0,
+      "test_seconds": 20.13446213
+    },
+    "static_2": {
+      "scene": "static",
+      "attempt": 2,
+      "status": "ok",
+      "shots": 183,
+      "hits": 183,
+      "accuracy_percent": 100.0,
+      "dps": 90.89667184086133,
+      "off_target": 0,
+      "test_seconds": 20.132750329999972
+    }
+  },
+  "training_restarts": [],
+  "failures": [],
+  "cleanup_killed": [],
+  "process_returns": {
+    "gt_logger@42665": 0,
+    "simulator@42666": 0,
+    "training@42756": 0
+  },
+  "notes": [],
+  "artifacts": {
+    "run_json": "/tmp/rm-sprint/final-ab/CAND_r2_near/run.json",
+    "gt_jsonl": "/tmp/rm-sprint/final-ab/CAND_r2_near/gt.jsonl",
+    "panel_pngs": [],
+    "scores_jsons": [
+      "/tmp/rm-sprint/final-ab/CAND_r2_near/static_1_scores.json",
+      "/tmp/rm-sprint/final-ab/CAND_r2_near/static_2_scores.json"
+    ]
+  }
+}

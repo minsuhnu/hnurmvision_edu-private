@@ -1,0 +1,60 @@
+{
+  "out": "/tmp/rm-sprint/hybrid-final-ab/V1_rotation",
+  "ok": true,
+  "command": "experiments/bench.py --out /tmp/rm-sprint/hybrid-final-ab/V1_rotation --detector hybrid --seconds 20 --attempts 2 --attempt-retries 1 --lock --no-screenshot --binary /tmp/rm-sprint/v1/training_10a4cc37 --tracking /tmp/rm-sprint/v1/lesson05_tracking.yaml --sim-yaml configs/simulation.yaml --sim simulation/simulator/target/release/daedalus --scenes rotation --sim-set training.targets_x=-6.5 --sim-set training.rotation_speed=2.0 --weights models/armor_pose_final_v3_best.pt --pose-python /home/minsu/miniforge3/envs/rm-vision/bin/python",
+  "started_at_epoch": 1796091965.803,
+  "wall_seconds": 57.392,
+  "lock_wait_seconds": 0.0,
+  "scenes": [
+    "rotation"
+  ],
+  "attempts_per_scene": 2,
+  "seconds_per_window": 20.0,
+  "detector": "hybrid",
+  "observe_only": false,
+  "attempts_total": 2,
+  "attempts_ok": 2,
+  "scores": {
+    "rotation_1": {
+      "scene": "rotation",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 146,
+      "hits": 143,
+      "accuracy_percent": 97.94520547945206,
+      "dps": 71.00626712396577,
+      "off_target": 0,
+      "test_seconds": 20.139067407999985
+    },
+    "rotation_2": {
+      "scene": "rotation",
+      "attempt": 2,
+      "status": "ok",
+      "shots": 145,
+      "hits": 144,
+      "accuracy_percent": 99.3103448275862,
+      "dps": 71.5755019420419,
+      "off_target": 0,
+      "test_seconds": 20.118615461000005
+    }
+  },
+  "training_restarts": [],
+  "failures": [],
+  "cleanup_killed": [],
+  "process_returns": {
+    "pose_gpu@45604": 0,
+    "gt_logger@45643": 0,
+    "simulator@45644": 0,
+    "training@45731": 0
+  },
+  "notes": [],
+  "artifacts": {
+    "run_json": "/tmp/rm-sprint/hybrid-final-ab/V1_rotation/run.json",
+    "gt_jsonl": "/tmp/rm-sprint/hybrid-final-ab/V1_rotation/gt.jsonl",
+    "panel_pngs": [],
+    "scores_jsons": [
+      "/tmp/rm-sprint/hybrid-final-ab/V1_rotation/rotation_1_scores.json",
+      "/tmp/rm-sprint/hybrid-final-ab/V1_rotation/rotation_2_scores.json"
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "out": "/tmp/rm-sprint/fullmesh-ab/r2_A_it20_far",
+  "ok": true,
+  "command": "experiments/bench.py --out /tmp/rm-sprint/fullmesh-ab/r2_A_it20_far --detector opencv --seconds 20 --attempts 2 --attempt-retries 1 --lock --no-screenshot --binary /tmp/rm-sprint/v1/training_10a4cc37 --tracking configs/lesson05_tracking.yaml --sim-yaml configs/simulation.yaml --sim simulation/simulator/target/release/daedalus --scenes static --sim-set training.targets_x=-5.0 --env RM_MESH_REFINE_MAX_ITERATIONS=20",
+  "started_at_epoch": 1796087866.955,
+  "wall_seconds": 53.99,
+  "lock_wait_seconds": 0.0,
+  "scenes": [
+    "static"
+  ],
+  "attempts_per_scene": 2,
+  "seconds_per_window": 20.0,
+  "detector": "opencv",
+  "observe_only": false,
+  "attempts_total": 2,
+  "attempts_ok": 2,
+  "scores": {
+    "static_1": {
+      "scene": "static",
+      "attempt": 1,
+      "status": "ok",
+      "shots": 171,
+      "hits": 171,
+      "accuracy_percent": 100.0,
+      "dps": 84.93410766926841,
+      "off_target": 0,
+      "test_seconds": 20.133254436
+    },
+    "static_2": {
+      "scene": "static",
+      "attempt": 2,
+      "status": "ok",
+      "shots": 183,
+      "hits": 183,
+      "accuracy_percent": 100.0,
+      "dps": 90.96657561650618,
+      "off_target": 0,
+      "test_seconds": 20.117279205000003
+    }
+  },
+  "training_restarts": [],
+  "failures": [],
+  "cleanup_killed": [],
+  "process_returns": {
+    "gt_logger@27176": 0,
+    "simulator@27177": 0,
+    "training@27267": 0
+  },
+  "notes": [],
+  "artifacts": {
+    "run_json": "/tmp/rm-sprint/fullmesh-ab/r2_A_it20_far/run.json",
+    "gt_jsonl": "/tmp/rm-sprint/fullmesh-ab/r2_A_it20_far/gt.jsonl",
+    "panel_pngs": [],
+    "scores_jsons": [
+      "/tmp/rm-sprint/fullmesh-ab/r2_A_it20_far/static_1_scores.json",
+      "/tmp/rm-sprint/fullmesh-ab/r2_A_it20_far/static_2_scores.json"
+    ]
+  }
+}
